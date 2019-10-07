@@ -6,49 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.statement.AjaxStatement;
-import org.beetl.core.statement.AndExpression;
-import org.beetl.core.statement.ArthExpression;
-import org.beetl.core.statement.BlockStatement;
-import org.beetl.core.statement.BreakStatement;
-import org.beetl.core.statement.CompareExpression;
-import org.beetl.core.statement.ContentBodyExpression;
-import org.beetl.core.statement.ContinueStatement;
-import org.beetl.core.statement.Expression;
-import org.beetl.core.statement.ForStatement;
-import org.beetl.core.statement.FormatExpression;
-import org.beetl.core.statement.FunctionExpression;
-import org.beetl.core.statement.GeneralForStatement;
-import org.beetl.core.statement.GrammarToken;
-import org.beetl.core.statement.IfStatement;
-import org.beetl.core.statement.IncDecExpression;
-import org.beetl.core.statement.JsonArrayExpression;
-import org.beetl.core.statement.JsonMapExpression;
-import org.beetl.core.statement.Literal;
-import org.beetl.core.statement.NativeCallExpression;
-import org.beetl.core.statement.NegExpression;
-import org.beetl.core.statement.NotBooleanExpression;
-import org.beetl.core.statement.OrExpression;
-import org.beetl.core.statement.PlaceholderST;
-import org.beetl.core.statement.ReturnStatement;
-import org.beetl.core.statement.SelectStatement;
-import org.beetl.core.statement.Statement;
-import org.beetl.core.statement.StatementExpression;
-import org.beetl.core.statement.StaticTextASTNode;
-import org.beetl.core.statement.StaticTextByteASTNode;
-import org.beetl.core.statement.SwitchStatement;
-import org.beetl.core.statement.TagStatement;
-import org.beetl.core.statement.TagVarBindingStatement;
-import org.beetl.core.statement.TernaryExpression;
-import org.beetl.core.statement.TryCatchStatement;
-import org.beetl.core.statement.VarAssignStatement;
-import org.beetl.core.statement.VarAssignStatementSeq;
-import org.beetl.core.statement.VarAttribute;
-import org.beetl.core.statement.VarDefineNode;
-import org.beetl.core.statement.VarRef;
-import org.beetl.core.statement.VarRefAssignExpress;
-import org.beetl.core.statement.VarRefAssignStatement;
-import org.beetl.core.statement.WhileStatement;
+import org.beetl.core.statement.*;
 import org.beetl.core.statement.nat.ClassNode;
 import org.beetl.core.statement.nat.InstanceNode;
 import org.beetl.core.statement.nat.NativeNode;
@@ -103,6 +61,12 @@ public class GrammarCreator {
 
 	public BlockStatement createBlock(Statement[] nodes, GrammarToken token) {
 		BlockStatement block = new BlockStatement(nodes, token);
+		return block;
+
+	}
+
+	public QuoteBlockStatement createQuoteBlock(Statement[] nodes, GrammarToken token) {
+		QuoteBlockStatement block = new QuoteBlockStatement(nodes, token);
 		return block;
 
 	}

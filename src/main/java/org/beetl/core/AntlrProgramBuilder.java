@@ -130,55 +130,7 @@ import org.beetl.core.parser.BeetlParser.VarRefContext;
 import org.beetl.core.parser.BeetlParser.VarRefExpContext;
 import org.beetl.core.parser.BeetlParser.VarStContext;
 import org.beetl.core.parser.BeetlParser.WhileStContext;
-import org.beetl.core.statement.ASTNode;
-import org.beetl.core.statement.AjaxStatement;
-import org.beetl.core.statement.AndExpression;
-import org.beetl.core.statement.ArthExpression;
-import org.beetl.core.statement.BlockStatement;
-import org.beetl.core.statement.BreakStatement;
-import org.beetl.core.statement.CompareExpression;
-import org.beetl.core.statement.ContentBodyExpression;
-import org.beetl.core.statement.ContinueStatement;
-import org.beetl.core.statement.DirectiveStatement;
-import org.beetl.core.statement.EndStatement;
-import org.beetl.core.statement.Expression;
-import org.beetl.core.statement.ExpressionRuntime;
-import org.beetl.core.statement.ForStatement;
-import org.beetl.core.statement.FormatExpression;
-import org.beetl.core.statement.FunctionExpression;
-import org.beetl.core.statement.GeneralForStatement;
-import org.beetl.core.statement.GrammarToken;
-import org.beetl.core.statement.IGoto;
-import org.beetl.core.statement.IfStatement;
-import org.beetl.core.statement.IncDecExpression;
-import org.beetl.core.statement.JsonArrayExpression;
-import org.beetl.core.statement.JsonMapExpression;
-import org.beetl.core.statement.Literal;
-import org.beetl.core.statement.NativeCallExpression;
-import org.beetl.core.statement.NegExpression;
-import org.beetl.core.statement.NotBooleanExpression;
-import org.beetl.core.statement.OrExpression;
-import org.beetl.core.statement.PlaceholderST;
-import org.beetl.core.statement.ProgramMetaData;
-import org.beetl.core.statement.ReturnStatement;
-import org.beetl.core.statement.SelectStatement;
-import org.beetl.core.statement.Statement;
-import org.beetl.core.statement.StatementExpression;
-import org.beetl.core.statement.StaticTextASTNode;
-import org.beetl.core.statement.StaticTextByteASTNode;
-import org.beetl.core.statement.SwitchStatement;
-import org.beetl.core.statement.TagStatement;
-import org.beetl.core.statement.TryCatchStatement;
-import org.beetl.core.statement.VarAssignStatement;
-import org.beetl.core.statement.VarAssignStatementSeq;
-import org.beetl.core.statement.VarAttribute;
-import org.beetl.core.statement.VarDefineNode;
-import org.beetl.core.statement.VarRef;
-import org.beetl.core.statement.VarRefAssignExpress;
-import org.beetl.core.statement.VarRefAssignStatement;
-import org.beetl.core.statement.VarSquareAttribute;
-import org.beetl.core.statement.VarVirtualAttribute;
-import org.beetl.core.statement.WhileStatement;
+import org.beetl.core.statement.*;
 import org.beetl.core.statement.nat.ClassNode;
 import org.beetl.core.statement.nat.InstanceNode;
 import org.beetl.core.statement.nat.NativeArrayNode;
@@ -361,7 +313,15 @@ public class AntlrProgramBuilder {
 		} else if (node instanceof AjaxStContext) {
 			return this.parseAjax((AjaxStContext) node);
 		}
-
+		else if(node instanceof BeetlParser.QuoteBlockContext){
+			/*
+			QuoteBlockContext 不同于{},有语言上意义，quoteblock没有，只是个标记，说我这里特殊,可能需要修改语法树
+			在beetlsql里使用，第二对定界符可以翻译成这个，重写GrammarCreator.createQuoteBlock并特殊处理
+			*/
+			BeetlParser.QuoteBlockContext bc = (BeetlParser.QuoteBlockContext) node;
+			Statement block = parseQuoteBlock(bc.statement(), node);
+			return block;
+		}
 		else if (node instanceof EndContext) {
 			return endStatment;
 		}
@@ -1777,6 +1737,18 @@ public class AntlrProgramBuilder {
 
 		this.checkGoto(block);
 		pbCtx.exitBlock();
+		return block;
+	}
+
+
+	protected QuoteBlockStatement parseQuoteBlock(List list, ParserRuleContext ctx) {
+		ASTNode[] statements = new ASTNode[list.size()];
+		List<Statement> nodes = new ArrayList<Statement>();
+		boolean hasGoto = false;
+		for (int i = 0; i < statements.length; i++) {
+			nodes.add(parseStatment((ParserRuleContext) list.get(i)));
+		}
+		QuoteBlockStatement block = this.gc.createQuoteBlock(nodes.toArray(new Statement[0]), this.getBTToken(ctx.getStart()));
 		return block;
 	}
 

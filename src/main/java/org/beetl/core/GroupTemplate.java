@@ -57,6 +57,7 @@ import org.beetl.core.statement.Program;
 import org.beetl.core.tag.TagFactory;
 import org.beetl.core.text.AttributeNameConvert;
 import org.beetl.core.text.TextParser;
+import org.beetl.core.text.TextParserListener;
 
 /**
  * 系统核心类，重量级对象，详见指南
@@ -97,6 +98,10 @@ public class GroupTemplate {
 
 	// 用于解析html tag得属性，转化为符合js变量名字
 	AttributeNameConvert htmlTagAttrNameConvert = null;
+	//第一遍模板到脚本解析中的一些可以有的特俗处理
+	TextParserListener textParserListener = null;
+
+
 
 
 	/**
@@ -185,7 +190,9 @@ public class GroupTemplate {
 		}
 
 		htmlTagAttrNameConvert = (AttributeNameConvert)ObjectUtil.instance(conf.htmlTagAttributeConvert, classLoader);
-
+		if(conf.textParserListener!=null){
+			textParserListener = (TextParserListener)ObjectUtil.instance(conf.textParserListener, classLoader);
+		}
 
 
 
@@ -567,6 +574,7 @@ public class GroupTemplate {
 		try {
 			Reader reader = res.openReader();
 			text = new TextParser(conf.getPlaceHolderDelimeter(), conf.getScriptDelimeter(), conf.getTagConf());
+			text.setTextParserListener(this.textParserListener);
 			text.doParse(reader);
 
 			Reader scriptReader = new StringReader(text.getScript().toString());

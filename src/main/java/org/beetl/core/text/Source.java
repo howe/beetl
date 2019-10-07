@@ -261,4 +261,14 @@ public class Source {
     public String toString() {
         return new String(cs, 0, p);
     }
+
+	public PlaceHolderDelimeter getPd() {
+		return pd;
+	}
+
+	public ScriptDelimeter getSd() {
+		return sd;
+	}
+
+
 }

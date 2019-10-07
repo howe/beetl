@@ -110,6 +110,7 @@ public class Configuration {
 
 
 	String htmlTagAttributeConvert="org.beetl.core.text.DefaultAttributeNameConvert";
+	String textParserListener = null;
 
 	/**
 	 * 类搜索的包名列表
@@ -177,6 +178,7 @@ public class Configuration {
 	public static String NATIVE_SECUARTY_MANAGER = "NATIVE_SECUARTY_MANAGER";
 	public static String RESOURCE_LOADER = "RESOURCE_LOADER";
 	public static String HTML_TAG_BINDING_ATTRIBUTE = "HTML_TAG_BINDING_ATTRIBUTE";
+	public static String TEXT_PARSER_LISTENER = "TEXT_PARSER_LISTENER";
 
 	public static String BUFFER_SIZE = "buffer.maxSize";
 	public static String BUFFER_NUM = "buffer.num";
@@ -348,7 +350,10 @@ public class Configuration {
 			}
 		} else if (key.equalsIgnoreCase(BUFFER_NUM)) {
 			this.buffeerNum =Integer.parseInt(value);
-		} else {
+		}else if(key.equals(TEXT_PARSER_LISTENER)) {
+			this.textParserListener = value;
+		}
+		else {
 			// 扩展
 
 			if (key.startsWith("fn.") || key.startsWith("FN.")) {
@@ -751,6 +756,14 @@ public class Configuration {
 
 	public void setPs(Properties ps) {
 		this.ps = ps;
+	}
+
+	public String getTextParserListener() {
+		return textParserListener;
+	}
+
+	public void setTextParserListener(String textParserListener) {
+		this.textParserListener = textParserListener;
 	}
 
 	private void buildDelimeter(){

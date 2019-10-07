@@ -10,7 +10,9 @@ public class PlaceHolderFragment extends BeetlFragment {
 
     @Override
     public StringBuilder getScript() {
-       
+		if(source.parser.textParserListener!=null){
+			script = source.parser.textParserListener.getPlaceHolder(script,this);
+		}
         return script;
     }
 

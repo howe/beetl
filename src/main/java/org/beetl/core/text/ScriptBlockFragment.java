@@ -3,15 +3,19 @@ package org.beetl.core.text;
 public class ScriptBlockFragment extends ScriptFragment {
 
 
-
+	boolean isMatchFirst;
     public ScriptBlockFragment(Source source) {
         super(source);
         this.source = source;
+        this.isMatchFirst = source.getSd().isMatchFirstGroup;
     }
 
     @Override
     public StringBuilder getScript() {
-        return script;
+		if(source.parser.textParserListener!=null){
+			script = source.parser.textParserListener.getScript(script,this);
+		}
+    	return script;
     }
 
     @Override
@@ -32,6 +36,7 @@ public class ScriptBlockFragment extends ScriptFragment {
 		
 	}
 
-
-
+	public boolean isMatchFirst() {
+		return isMatchFirst;
+	}
 }

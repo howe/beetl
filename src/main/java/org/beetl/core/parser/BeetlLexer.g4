@@ -64,6 +64,9 @@ LEFT_TOKEN:'<<';
 LEFT_TOKEN2:'<#';
 RIGHT_TOKEN:'>>';
 LEFT_TEXT_TOKEN	:'<$';
+// second delimter
+LEFT_QUOTE_BRACE:'`{';
+RIGHT_QUOTE_BRACE:'}`';
      
 
 // LEXER

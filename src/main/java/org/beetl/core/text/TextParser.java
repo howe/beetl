@@ -36,6 +36,8 @@ public class TextParser {
 
 	AttributeNameConvert attributeNameConvert;
 
+	TextParserListener textParserListener ;
+
 	public TextParser(GroupTemplate groupTemplate, Configuration.DelimeterHolder pdConfig, Configuration.DelimeterHolder sdConfig) {
 		if(groupTemplate==null){
 			attributeNameConvert = new DefaultAttributeNameConvert();
@@ -134,8 +136,10 @@ public class TextParser {
 		this.textVars = textVars;
 	}
 
-	
-	
+	public void setTextParserListener(TextParserListener textParserListener) {
+		this.textParserListener = textParserListener;
+	}
+
 	public String getTextCr() {
 		return textCr;
 	}
@@ -146,7 +150,7 @@ public class TextParser {
 		Configuration.DelimeterHolder sd = new Configuration.DelimeterHolder("@".toCharArray(), null, "<%".toCharArray(), "%>".toCharArray());
 
 		Configuration.HtmlTagHolder htmlConfig = new Configuration.HtmlTagHolder();;
-		String text = "<% var a='bcd';%>";
+		String text = "@ var n=1;\n<% var a='bcd';%>";
 
 		StringReader str = new StringReader(text);
 		TextParser textParser = new TextParser(null,pd, sd, htmlConfig);

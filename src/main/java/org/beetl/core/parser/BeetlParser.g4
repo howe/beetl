@@ -15,11 +15,16 @@ block
     :   LEFT_BRACE statement* RIGHT_BRACE
     ;
 
+quoteBlock
+    :LEFT_QUOTE_BRACE statement* RIGHT_QUOTE_BRACE
+    ;
+
 
 // STATMENT
 statement
   
     :   block   #blockSt
+    |   quoteBlock #quoteBlockSt
     |   textStatment    #textOutputSt
     |   constantsTextStatment #staticOutputSt
     |   COMMENT_TAG commentTypeTag  #commentTagSt
@@ -41,7 +46,7 @@ statement
     |   END   #end
       
     ;
-//注解:@type User user,List<User> userList
+//注解:@type User user,List<User> userList,3.x版本已经取消了
 commentTypeTag: LEFT_PAR1 commentTypeItemTag (COMMA1 commentTypeItemTag)* RIGHT_PAR1;
 commentTypeItemTag:    classOrInterfaceType   Identifier1    
                   ;

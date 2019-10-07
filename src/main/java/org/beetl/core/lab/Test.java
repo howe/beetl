@@ -8,6 +8,9 @@ import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
 import org.beetl.core.io.NoLockStringWriter;
 import org.beetl.core.resource.ClasspathResourceLoader;
+import org.beetl.core.text.PlaceHolderFragment;
+import org.beetl.core.text.ScriptBlockFragment;
+import org.beetl.core.text.TextParserListener;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -21,10 +24,7 @@ import java.util.List;
  */
 public class Test {
 		public static void main(String[] args) throws Exception {
-//			TestUserAccess ta = new TestUserAccess();
-//			System.out.println(ta.value(new TestUser(),"isSuccess"));
-			System.out.println("isSuccess".hashCode());
-			System.out.println("success".hashCode());
+
 		ClasspathResourceLoader resourceLoader = new ClasspathResourceLoader("lab/");
 		Configuration cfg = Configuration.defaultConfiguration();
 
@@ -33,6 +33,8 @@ public class Test {
 		cfg.getPkgList().add("org.beetl.core.lab.");
 		cfg.setStatementStart("<%");
 		cfg.setStatementEnd("%>");
+		cfg.setTextParserListener("org.beetl.core.lab.Test$MyTextParserExt");
+
 		// js 里专用
 //		cfg.setStatementStart2("//#");
 //		cfg.setStatementEnd2(null);
@@ -70,5 +72,21 @@ public class Test {
 
 	}
 
+	public static class MyTextParserExt implements TextParserListener{
+
+		@Override
+		public StringBuilder getPlaceHolder(StringBuilder old, PlaceHolderFragment fragment) {
+			return old;
+		}
+
+		@Override
+		public StringBuilder getScript(StringBuilder old, ScriptBlockFragment fragment) {
+			if(!fragment.isMatchFirst()){
+				return new StringBuilder("`{").append(old).append("}'");
+			}else{
+				return old;
+			}
+		}
+	}
 
 }
