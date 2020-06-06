@@ -39,6 +39,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.concurrent.locks.ReentrantLock;
 
 import org.beetl.core.cache.Cache;
 import org.beetl.core.cache.ProgramCacheFactory;
@@ -97,6 +98,8 @@ public class GroupTemplate {
 
 	// 用于解析html tag得属性，转化为符合js变量名字
 	AttributeNameConvert htmlTagAttrNameConvert = null;
+
+	KeyLock<String> keyLock = new KeyLock<>();
 
 
 	/**
@@ -407,21 +410,30 @@ public class GroupTemplate {
 	private Script loadScriptTemplate(String key, ResourceLoader loader) {
 		Program program = (Program) this.programCache.get(key);
 		if (program == null) {
-			synchronized (key) {
+			ReentrantLock lock = keyLock.lockFor(key);
+			lock.lock();
+			try {
+				program = (Program) this.programCache.get(key);
 				if (program == null) {
 					Resource resource = loader.getResource(key);
 					program = this.loadScript(resource);
 					this.programCache.set(key, program);
 					return new Script(this, program, this.conf);
 				}
+			} finally {
+				lock.unlock();
 			}
 		}
 
 		if (resourceLoader.isModified(program.res)) {
-			synchronized (key) {
+			ReentrantLock lock = keyLock.lockFor(key);
+			lock.lock();
+			try {
 				Resource resource = loader.getResource(key);
 				program = this.loadScript(resource);
 				this.programCache.set(key, program);
+			} finally {
+				lock.unlock();
 			}
 		}
 
@@ -495,22 +507,31 @@ public class GroupTemplate {
 //		key = key.intern();
 		Program program = (Program) this.programCache.get(key);
 		if (program == null) {
-			synchronized (key) {
+			ReentrantLock lock = keyLock.lockFor(key);
+			lock.lock();
+			try {
+				program = (Program) this.programCache.get(key);
 				if (program == null) {
 					Resource resource = loader.getResource(key);
 					program = this.loadTemplate(resource);
 					this.programCache.set(key, program);
 					return buffers==null?new Template(this, program, this.conf):new Template(this, program, this.conf,buffers);
 				}
+			} finally {
+				lock.unlock();
 			}
 		}
 
 		if (resourceLoader.isModified(program.res)) {
-			synchronized (key) {
+            ReentrantLock lock = keyLock.lockFor(key);
+            lock.lock();
+            try {
 				Resource resource = loader.getResource(key);
 				program = this.loadTemplate(resource);
 				this.programCache.set(key, program);
-			}
+			} finally {
+                lock.unlock();
+            }
 		}
 
 		return buffers==null?new Template(this, program, this.conf):new Template(this, program, this.conf,buffers);
