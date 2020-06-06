@@ -11,6 +11,7 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
  * 按指定Key，生成锁，如果锁不再引用，由系统GC自动回收，也可手动回收(调用clear方法)不再使用的锁
  *
  * @param <Key>
+ * @author butnet
  */
 public class KeyLock<Key> {
     private final WeakHashMap<Key, WeakReference<ReentrantLock>> keys = new WeakHashMap<Key, WeakReference<ReentrantLock>>();
@@ -70,7 +71,10 @@ public class KeyLock<Key> {
         writeLock.lock();
         try {
             WeakReference<ReentrantLock> reference = keys.get(key);
-            if (reference != null || reference.get() == null || reference.isEnqueued()) {
+            if (reference == null) {
+                return false;
+            }
+            if (reference.get() == null || reference.isEnqueued()) {
                 keys.remove(key);
                 return true;
             }
@@ -89,6 +93,9 @@ public class KeyLock<Key> {
             for (Iterator<Map.Entry<Key, WeakReference<ReentrantLock>>> it = keys.entrySet().iterator(); it.hasNext(); ) {
                 Map.Entry<Key, WeakReference<ReentrantLock>> entry = it.next();
                 WeakReference<ReentrantLock> reference = entry.getValue();
+                if (reference == null) {
+                    continue;
+                }
                 if (reference.get() == null || reference.isEnqueued()) {
                     it.remove();
                 }
