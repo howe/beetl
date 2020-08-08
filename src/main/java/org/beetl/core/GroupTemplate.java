@@ -97,6 +97,12 @@ public class GroupTemplate {
 	// 用于解析html tag得属性，转化为符合js变量名字
 	AttributeNameConvert htmlTagAttrNameConvert = null;
 
+	ScriptType scriptType = null;
+
+	public enum ScriptType{
+		SCRIPT,TEMPLATE
+	}
+
 
 	/**
 	 * 使用默认的配置和默认的模板资源加载器{@link ClasspathResourceLoader}，
@@ -129,7 +135,7 @@ public class GroupTemplate {
 
 	/**
 	 * 使用loader 和 conf初始化GroupTempalte
-	 * 
+	 *
 	 * @param loader
 	 *            资源加载器
 	 * @param conf
@@ -277,10 +283,10 @@ public class GroupTemplate {
 
 	/**
 	 * GroupTempalte 动态加载默写类使用的classloader
-	 * 
+	 *
 	 * @param classLoader
 	 *            资源加载器
-	 * 
+	 *
 	 */
 
 	public void setClassLoader(ClassLoader classLoader) {
@@ -296,8 +302,8 @@ public class GroupTemplate {
 	 * @return
 	 */
 	public Script getScript(String key){
-	  Script t = loadScriptTemplate(key, this.resourceLoader);
-	  return t;
+		Script t = loadScriptTemplate(key, this.resourceLoader);
+		return t;
 	}
 
 	/**
@@ -311,9 +317,9 @@ public class GroupTemplate {
 		return t;
 	}
 
-	
+
 	/**执行某个脚本，参数是paras，返回的是顶级变量
-	 * 
+	 *
 	 * @param key
 	 * @param paras
 	 * @return
@@ -400,40 +406,18 @@ public class GroupTemplate {
 		return result;
 	}
 
-//	private Script loadScriptTemplate(String key, ResourceLoader loader) {
-//
-//		Program program = (Program) this.programCache.get(key,k->{
-//			Resource resource = loader.getResource(key);
-//			Program loadProgram = this.loadTemplate(resource);
-//			return loadProgram;
-//		});
-//		if (resourceLoader.isModified(program.res)) {
-//			Resource resource = loader.getResource(key);
-//			program = this.loadScript(resource);
-//			this.programCache.set(key, program);
-//		}
-//		return new Script(this, program, this.conf);
-//	}
-
 	private Script loadScriptTemplate(String key, ResourceLoader loader) {
-		Program program = (Program) this.programCache.get(key,k->{
-			Resource resource = loader.getResource(key);
-			Program prog = this.loadScript(resource);
-			return prog;
-
-		});
-
-		if (resourceLoader.isModified(program.res)) {
-				Resource resource = loader.getResource(key);
-				program = this.loadScript(resource);
-				this.programCache.set(key, program);
+		if (scriptType == null) {
+			scriptType = ScriptType.SCRIPT;
 		}
+		Program program = fetchProgram(key, loader);
+
 		return new Script(this, program, this.conf);
 	}
 
 	/**使用额外的资源加载器加载模板
 	 * @param key
-	 * @param loader 
+	 * @param loader
 	 * @return
 	 */
 	public Template getTemplate(String key, ResourceLoader loader) {
@@ -505,18 +489,7 @@ public class GroupTemplate {
 	}
 
 	private Template getTemplateByLoader(String key, ResourceLoader loader,ContextBuffer  buffers) {
-		Program program = (Program) this.programCache.get(key,k->{
-			Resource resource = loader.getResource(key);
-			Program loadProgram = this.loadTemplate(resource);
-			return loadProgram;
-		});
-
-		if (resourceLoader.isModified(program.res)) {
-			Resource resource = loader.getResource(key);
-			program = this.loadTemplate(resource);
-			this.programCache.set(key, program);
-		}
-
+		Program program = fetchProgram(key, loader);
 		return buffers==null?new Template(this, program, this.conf):new Template(this, program, this.conf,buffers);
 	}
 
@@ -596,6 +569,24 @@ public class GroupTemplate {
 
 	}
 
+	private Program fetchProgram(String key, ResourceLoader loader){
+		Program program = (Program) this.programCache.get(key);
+		if (program == null || resourceLoader.isModified(program.res)) {
+			synchronized (key) {
+				if (program == null || resourceLoader.isModified(program.res)) {
+					Resource resource = loader.getResource(key);
+					if(scriptType == ScriptType.SCRIPT){
+						program = this.loadScript(resource);
+					} else {
+						program = this.loadTemplate(resource);
+					}
+					this.programCache.set(key, program);
+				}
+			}
+		}
+		return program;
+	}
+
 	/**
 	 * 关闭GroupTemplate，清理所有的资源
 	 */
@@ -654,7 +645,7 @@ public class GroupTemplate {
 	/**
 	 * 注册一个function包，包名由packageName指定，方法名是对象o里的所有方法
 	 * 如果方法定义为void，则方法返回null，如果方法参数最后一个Context，则传入一个Context
-	 * 
+	 *
 	 * @param packageName
 	 * @param o
 	 */
@@ -720,7 +711,7 @@ public class GroupTemplate {
 
 	/**
 	 * 注册一个自定义格式化函数
-	 * 
+	 *
 	 * @param name
 	 * @param format
 	 */
@@ -902,5 +893,13 @@ public class GroupTemplate {
 
 	public AttributeNameConvert getHtmlTagAttrNameConvert() {
 		return htmlTagAttrNameConvert;
+	}
+
+	public ScriptType getScriptType() {
+		return scriptType;
+	}
+
+	public void setScriptType(ScriptType scriptType) {
+		this.scriptType = scriptType;
 	}
 }

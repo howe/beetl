@@ -2096,6 +2096,26 @@ return a+1;
 
 
 
+如需要执行一般脚本（含脚本定界符），只需要在运行前设置GroupTemplate的scriptType为GroupTemplate.ScriptType.TEMPLATE即可。
+```java
+groupTemplate.setScriptType(GroupTemplate.ScriptType.TEMPLATE);
+groupTemplate.runScript(...);
+```
+```javascript
+<%var a = {%>
+abc
+<%};
+var b = 2;
+return a;
+%>
+```
+输出Map
+```javascript
+{"return": "abc", "a": "abc", "b":2}
+```
+
+同样的，在getTemplate方法之前设置scriptType为GroupTemplate.ScriptType.SCRIPT可以使用script做为模板运行。
+
 ### 4. Web集成
 
 #### 4.1. Web提供的全局变量
