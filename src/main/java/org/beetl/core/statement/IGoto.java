@@ -28,18 +28,17 @@
 package org.beetl.core.statement;
 
 /**
- *  流程控制
- * @author joelli
+ * 流程控制
  *
+ * @author xiandafu
  */
-public interface IGoto
-{
-	public final static short NORMAL = 0;
-	public final static short CONTINUE = 1;
-	public final static short BREAK = 2;
-	public final static short RETURN = 3;
+public interface IGoto {
+    short NORMAL = 0;
+    short CONTINUE = 1;
+    short BREAK = 2;
+    short RETURN = 3;
 
-	public boolean hasGoto();
+    boolean hasGoto();
 
-	public void setGoto(boolean occour);
+    void setGoto(boolean occour);
 }

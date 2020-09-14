@@ -30,20 +30,19 @@ package org.beetl.core.cache;
 import java.util.function.Function;
 
 /**
- * Cache标准接口,每个方法都必须线程安全
- * @author joelli
+ * 缓存
+ * 每个方法都必须线程安全
  *
+ * @author xiandafu
  */
-public interface Cache
-{
-	public Object get(Object key);
+public interface Cache {
+    Object get(Object key);
 
-	public Object get(Object key, Function function);
+    Object get(Object key, Function<Object, Object> function);
 
-	public void remove(Object key);
+    void remove(Object key);
 
-	public void set(Object key, Object value);
+    void set(Object key, Object value);
 
-	public void clearAll();
-
+    void clearAll();
 }

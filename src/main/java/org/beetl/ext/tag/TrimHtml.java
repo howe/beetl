@@ -4,30 +4,22 @@ import java.io.IOException;
 
 import org.beetl.core.tag.Tag;
 
-public class TrimHtml extends Tag
-{
+public class TrimHtml extends Tag {
 
-	@Override
-	public void render()
-	{
-		String content = this.getBodyContent().toString();
-		try
-		{
-			this.bw.writeString(trimLine(content));
-		}
-		catch (IOException e)
-		{
-			//do nothing
-		}
+    @Override
+    public void render() {
+        String content = this.getBodyContent().toString();
+        try {
+            this.bw.writeString(trimLine(content));
+        } catch (IOException ignored) {
+        }
+    }
 
-	}
-
-	private String trimLine(String html)
-	{
-		StringBuilder sb = new StringBuilder(html.length());
-		for (String s : html.split("\n"))
-			sb.append(s.trim());
-
-		return sb.toString();
-	}
+    private String trimLine(String html) {
+        StringBuilder sb = new StringBuilder(html.length());
+        for (String s : html.split("\n")) {
+            sb.append(s.trim());
+        }
+        return sb.toString();
+    }
 }

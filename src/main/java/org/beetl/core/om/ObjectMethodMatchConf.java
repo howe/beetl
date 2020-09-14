@@ -34,7 +34,7 @@ import java.math.BigDecimal;
 /**
  * 用于本地调用类型转化
  *
- * @author joelli
+ * @author xiandafu
  */
 public class ObjectMethodMatchConf {
     public final static int INT_CONVERT = 1;
@@ -54,12 +54,14 @@ public class ObjectMethodMatchConf {
     // 是否需要转化
     public boolean isNeedConvert;
 
+    @Override
     public String toString() {
-        String str = method.toString() + ",";
+        StringBuilder sb = new StringBuilder();
+        sb.append(method.toString()).append(',');
         for (int i : convert) {
-            str = str + i + ",";
+            sb.append(i).append(',');
         }
-        return str;
+        return sb.toString();
     }
 
     public Object[] convert(Object[] args) {
@@ -74,19 +76,15 @@ public class ObjectMethodMatchConf {
                     Object arrayObj = Array.newInstance(c, args.length - i);
                     Object[] objs = new Object[args.length - i];
                     for (int j = 0; j < objs.length; j++) {
-
                         Array.set(arrayObj, j, args[i + j]);
                     }
                     newArgs[i] = arrayObj;
-
                 }
-
             }
             return newArgs;
         } else {
             return args;
         }
-
     }
 
     private Object convert(Object o, int i) {
@@ -115,7 +113,6 @@ public class ObjectMethodMatchConf {
             case SHORT_CONVERT: {
                 return ((Number) o).shortValue();
             }
-
             case BIGDECIMAL_CONVERT: {
                 return new BigDecimal(o.toString());
             }

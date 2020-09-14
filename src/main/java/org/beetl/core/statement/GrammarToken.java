@@ -27,44 +27,47 @@
  */
 package org.beetl.core.statement;
 
-/** 语法节点，包含所在行数，以及内容
- * @author joelli
+/**
+ * 语法节点，包含所在行数，以及内容
  *
+ * @author xiaodafu
  */
-public class GrammarToken implements Cloneable, java.io.Serializable
-{
-	public int line;
-	public String text;
-	public int col;
+public class GrammarToken implements Cloneable, java.io.Serializable {
+    /** 行号 */
+    public int line;
+    /** Token 的文本表示 */
+    public String text;
+    /** 列号 */
+    public int col;
 
-	public GrammarToken(String text, int line, int col)
-	{
-		this.text = text;
-		this.line = line;
-		this.col = col;
-	}
+    /**
+     * 构造方法
+     *
+     * @param text Token的文本表示
+     * @param line 行号
+     * @param col  列号
+     */
+    public GrammarToken(String text, int line, int col) {
+        this.text = text;
+        this.line = line;
+        this.col = col;
+    }
 
-	public static GrammarToken createToken(String tagName, int line)
-	{
-		return new GrammarToken(tagName, line, 1);
-	}
+    public static GrammarToken createToken(String tagName, int line) {
+        return new GrammarToken(tagName, line, 1);
+    }
 
-	@Override
-	public Object clone()
-	{
-		try
-		{
-			return super.clone();
-		}
-		catch (CloneNotSupportedException e)
-		{
-			throw new RuntimeException(e);
-		}
+    @Override
+    public Object clone() {
+        try {
+            return super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
-	}
-
-	public String toString()
-	{
-		return text;
-	}
+    @Override
+    public String toString() {
+        return text;
+    }
 }

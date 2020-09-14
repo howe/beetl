@@ -27,8 +27,14 @@
  */
 package org.beetl.core.statement.nat;
 
-public abstract class NativeNode implements java.io.Serializable
-{
-	abstract public String getName();
-
+/**
+ * AST结点 - 本地方法
+ */
+public abstract class NativeNode implements java.io.Serializable {
+    /**
+     * 获取结点的名称
+     *
+     * @return 结点的名称
+     */
+    public abstract String getName();
 }
