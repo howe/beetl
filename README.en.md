@@ -1,36 +1,87 @@
-# Beetl 高速模板引擎
+---
+typora-root-url: ../beetl3.0
+---
 
-#### Description
-Beetl3.0,从https://github.com/javamonkey/beetl2.0/ 迁移过来
+```text
+ ______                 _________  _____     
+|_   _ \               |  _   _  ||_   _|    
+  | |_) |  .---.  .---.|_/ | | \_|  | |      
+  |  __'. / /__\\/ /__\\   | |      | |   _  
+ _| |__) || \__.,| \__.,  _| |_    _| |__/ | 
+|_______/  '.__.' '.__.' |_____|  |________| 
 
-#### Software Architecture
-Software architecture description
+                                  Beetl 3.0
+```
 
-#### Installation
+## Beetl3 高速模板引擎
 
-1. xxxx
-2. xxxx
-3. xxxx
+[iBeetl.com](iBeetl.com) © 2011 ~ 2019，国内流行模板引擎
 
-#### Instructions
+#### 功能 
 
-1. xxxx
-2. xxxx
-3. xxxx
+[http://ibeetl.com/guide/#beetl](http://ibeetl.com/guide/#beetl)
 
-#### Contribution
-
-1. Fork the repository
-2. Create Feat_xxx branch
-3. Commit your code
-4. Create Pull Request
+* 动态页面生成
+* 静态页面生成
+* 代码生成
+* 通过生成XML文本中间格式间接生成PDF，WORD等格式
+* 短信，微信等模板内容生成
+* 脚本引擎
+* 规则引擎
 
 
-#### Gitee Feature
 
-1. You can use Readme\_XXX.md to support different languages, such as Readme\_en.md, Readme\_zh.md
-2. Gitee blog [blog.gitee.com](https://blog.gitee.com)
-3. Explore open source project [https://gitee.com/explore](https://gitee.com/explore)
-4. The most valuable open source project [GVP](https://gitee.com/gvp)
-5. The manual of Gitee [https://gitee.com/help](https://gitee.com/help)
-6. The most popular members  [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+#### 介绍
+
+Beetl  ['biːtl]  3.0，从 [https://github.com/javamonkey/beetl2.0/](https://github.com/javamonkey/beetl2.0/) 迁移过来
+
+Beetl 的成长离不开以下人员的帮助（排名不分先后）：
+
+- [作死模式](javascript:;)
+- [一粟蜉蝣](javascript:;)
+- [逝水fox](javascript:;)
+- [kraken](javascript:;)
+- [西安玛雅牛](javascript:;)
+- [级?!](javascript:;)
+- [orangetys](javascript:;)
+- [Oo不懂oO](javascript:;)
+- [原上一颗草](javascript:;)
+- [龙图腾飞](javascript:;)
+- [nutz](javascript:;)
+- [天方地圆](javascript:;)
+- [九月](javascript:;)
+- [Daemons](javascript:;)
+- [Gavin.King](javascript:;)
+- [Sue](javascript:;)
+- [Zhoupan](javascript:;)
+- [woate](javascript:;)
+- [fitz](javascript:;)
+- [darren](http://darren.ink/)
+- [zqq](javascript:;)
+- [ 醉引花眠](javascript:;)
+
+
+
+
+QQ交流群：636321496,219324263
+
+Beetl 官网：[ibeetl.com](ibeetl.com) 
+
+Beetl 社区：[bbs.ibeetl.com](http://42.96.162.109/bbs/bbs/index/1.html)
+
+
+#### 性能
+
+<https://github.com/fizzed/template-benchmark>
+
+![p1](/doc/resources/p1.png) 
+
+
+
+#### 支持
+
+任何企业和个人都可以免费使用，并能免费得到社区，论坛，QQ群和作者的免费技术支持。以下情况需要收费技术支持，详情可联系微信（lliijjzz），备注“商业技术支持”
+
+* 任何公开申明了996工作制度的企业，将收取 7996元/年 的费用
+* 想获得商业技术支持，如培训，技术咨询，定制，售后等，可根据公司规模收取 1000-10000元 年费
+

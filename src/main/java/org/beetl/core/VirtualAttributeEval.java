@@ -29,12 +29,9 @@ package org.beetl.core;
 
 /**
  * 虚拟属性,
- * 
- * @author joelli
- * 
+ *
+ * @author xiandafu
  */
-public interface VirtualAttributeEval extends VirtualClassAttribute
-{
-
-	public boolean isSupport(Class c, String attributeName);
+public interface VirtualAttributeEval extends VirtualClassAttribute {
+    boolean isSupport(Class c, String attributeName);
 }

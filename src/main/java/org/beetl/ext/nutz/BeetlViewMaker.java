@@ -22,39 +22,28 @@ import org.nutz.mvc.ViewMaker;
  * <p>Beelt for Nutz</p>
  * <b>使用方法</b><p></p>
  * <code>
- * @Views(BeetlViewMaker.class) <p></p>
- * 
- * @Ok("beetl:/hello.html")
- * </code><p/>
- * <b>本实现的默认配置</b><p></p>
- * <code>
- * RESOURCE_LOADER=org.beetl.core.resource.WebAppResourceLoader <p></p>
- * DIRECT_BYTE_OUTPUT=true <p></p>
- * ERROR_HANDLER=org.beetl.ext.nutz.LogErrorHandler <p></p>
- * </code><p></p>
+ *
  * @author wendal
- * 
  */
 public class BeetlViewMaker implements ViewMaker {
-    
+
     private static final Log log = Logs.get();
 
     public GroupTemplate groupTemplate;
-    
+
     public WebRender render;
-    
+
     public BeetlViewMaker() throws IOException {
         // 主动设置webroot, 解决maven项目下,Beetl无法找到正确的webapp路径的问题
-    		String webroot = null;
-    		if(Mvcs.getServletContext()!=null){
-    			webroot = Mvcs.getServletContext().getRealPath("/");
-    	        if (!Strings.isBlank(webroot))
-    	            BeetlUtil.setWebroot(webroot);
+        String webroot = null;
+        if (Mvcs.getServletContext() != null) {
+            webroot = Mvcs.getServletContext().getRealPath("/");
+            if (!Strings.isBlank(webroot))
+                BeetlUtil.setWebroot(webroot);
         }
-    		 
         init();
     }
-    
+
     public void init() throws IOException {
         log.debug("beetl init ....");
         Configuration cfg = Configuration.defaultConfiguration();
@@ -64,8 +53,7 @@ public class BeetlViewMaker implements ViewMaker {
             log.debug("found beetl.properties, loading ...");
             try {
                 prop.load(ins);
-            }
-            finally {
+            } finally {
                 Streams.safeClose(ins);
             }
         }
@@ -93,13 +81,12 @@ public class BeetlViewMaker implements ViewMaker {
     }
 
     public void depose() {
-        if (groupTemplate != null)
+        if (groupTemplate != null) {
             groupTemplate.close();
+        }
     }
 
     public View make(Ioc ioc, String type, String value) {
-        if ("beetl".equals(type))
-            return new BeetlView(render, value);
-        return null;
+        return "beetl".equals(type) ? new BeetlView(render, value) : null;
     }
 }

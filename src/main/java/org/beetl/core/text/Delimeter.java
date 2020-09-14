@@ -2,9 +2,8 @@ package org.beetl.core.text;
 
 /**
  * 支持俩个占位符号
- * 
- * @author Administrator
  *
+ * @author Administrator
  */
 public class Delimeter {
     Source source;
@@ -26,14 +25,13 @@ public class Delimeter {
     }
 
     public boolean matchStart() {
-        boolean match = false;
-        match = source.matchAndSKip(start);
+        boolean match = source.matchAndSKip(start);
         if (!match && hasTwoGroup) {
             match = source.matchAndSKip(start1);
             if (match) {
                 isMatchFirstGroup = false;
             }
-        }else{
+        } else {
             isMatchFirstGroup = true;
         }
         return match;

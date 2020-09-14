@@ -36,20 +36,13 @@ package org.beetl.core.om;
  * <li>普通PoJo对象,</li>
  * </ul>
  *
- * @author joelli
+ * @author xiandafu
  */
 public class AABuilder {
-
-    /**
-     * 可以重新设置，做一些扩展点
-     */
+    /** 可以重新设置，做一些扩展点 */
     public static DefaultAAFactory defalutAAFactory = new DefaultAAFactory();
 
     public static AttributeAccess buildFiledAccessor(Class c) {
-
-      return defalutAAFactory.buildFiledAccessor(c);
-
+        return defalutAAFactory.buildFiledAccessor(c);
     }
-
-
 }
