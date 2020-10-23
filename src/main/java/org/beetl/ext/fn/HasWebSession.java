@@ -39,10 +39,10 @@ import org.beetl.core.Function;
  */
 public class HasWebSession implements Function {
 
+    @Override
     public Boolean call(Object[] paras, Context ctx) {
         HttpServletRequest requet = (HttpServletRequest) ctx.getGlobal("request");
         return requet.getSession(false) != null;
-
     }
 
 }

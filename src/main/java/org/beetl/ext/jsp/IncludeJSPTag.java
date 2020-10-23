@@ -78,7 +78,7 @@ public class IncludeJSPTag extends Tag {
 
     protected String getPrefix(File root) {
         ResourceLoader rs = ctx.gt.getResourceLoader();
-        if(!(rs instanceof FileResourceLoader)) {
+        if (!(rs instanceof FileResourceLoader)) {
             return "";
         }
         String loaderRoot = ((FileResourceLoader) rs).getRoot();

@@ -52,9 +52,9 @@ import org.beetl.core.misc.PrimitiveArrayUtil;
 public class IsNotEmptyExpressionFunction implements Function {
     EmptyExpressionFunction fn = new EmptyExpressionFunction();
 
+    @Override
     public Boolean call(Object[] paras, Context ctx) {
         return !fn.call(paras, ctx);
-
     }
 
 }

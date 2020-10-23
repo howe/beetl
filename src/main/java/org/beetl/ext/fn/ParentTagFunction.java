@@ -8,7 +8,6 @@ public class ParentTagFunction implements Function {
 
     @Override
     public Tag call(Object[] paras, Context ctx) {
-
         Tag current = ctx.getCurrentTag();
         return current != null ? current.getParent() : null;
     }

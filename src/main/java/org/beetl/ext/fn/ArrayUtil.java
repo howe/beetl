@@ -33,14 +33,15 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * @author 张健川  dlut.zjc@gmail.com
+ * @author 张健川 dlut.zjc@gmail.com
  */
 public class ArrayUtil {
     public Object[] range(Object arrayOrCollection, int start, int end) {
         if (arrayOrCollection.getClass().isArray()) {
             Object[] array = (Object[]) arrayOrCollection;
-            if (start >= end || start < 0 || end > array.length)
+            if (start >= end || start < 0 || end > array.length) {
                 throw new RuntimeException("start,end参数设置不正确");
+            }
             Object[] newArray = new Object[end - start];
             int index = 0;
             for (int i = start; i < end; i++) {
@@ -49,8 +50,9 @@ public class ArrayUtil {
             return newArray;
         } else if (arrayOrCollection instanceof Collection) {
             Collection<Object> collections = (Collection<Object>) arrayOrCollection;
-            if (start >= end || start < 0 || end > collections.size())
+            if (start >= end || start < 0 || end > collections.size()) {
                 throw new RuntimeException("start,end参数设置不正确");
+            }
             Object[] array = new Object[end - start];
             Iterator<Object> iterator = collections.iterator();
             int i = 0;
@@ -60,8 +62,9 @@ public class ArrayUtil {
                     array[index] = iterator.next();
                     index++;
                 } else {
-                    if (i >= end)
+                    if (i >= end) {
                         break;
+                    }
                     iterator.next();
                 }
                 i++;
@@ -86,8 +89,9 @@ public class ArrayUtil {
                             flag = 1;
                             continue;
                         }
-                        if (i - flag == oldArray.length - 1)
+                        if (i - flag == oldArray.length - 1) {
                             return oldArray;
+                        }
                         newArray[i - flag] = oldArray[i];
                     }
                     return newArray;
