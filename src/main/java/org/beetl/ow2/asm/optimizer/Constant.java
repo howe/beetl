@@ -53,52 +53,31 @@ class Constant {
      */
     char type;
 
-    /**
-     * Value of this item, for an integer item.
-     */
+    /** Value of this item, for an integer item. */
     int intVal;
 
-    /**
-     * Value of this item, for a long item.
-     */
+    /** Value of this item, for a long item. */
     long longVal;
 
-    /**
-     * Value of this item, for a float item.
-     */
+    /** Value of this item, for a float item. */
     float floatVal;
 
-    /**
-     * Value of this item, for a double item.
-     */
+    /** Value of this item, for a double item. */
     double doubleVal;
 
-    /**
-     * First part of the value of this item, for items that do not hold a
-     * primitive value.
-     */
+    /** First part of the value of this item, for items that do not hold a primitive value. */
     String strVal1;
 
-    /**
-     * Second part of the value of this item, for items that do not hold a
-     * primitive value.
-     */
+    /** Second part of the value of this item, for items that do not hold a primitive value. */
     String strVal2;
 
-    /**
-     * Third part of the value of this item, for items that do not hold a
-     * primitive value.
-     */
+    /** Third part of the value of this item, for items that do not hold a primitive value. */
     Object objVal3;
 
-    /**
-     * InvokeDynamic's constant values.
-     */
+    /** InvokeDynamic's constant values. */
     Object[] objVals;
 
-    /**
-     * The hash code value of this constant pool item.
-     */
+    /** The hash code value of this constant pool item. */
     int hashCode;
 
     Constant() {
@@ -120,8 +99,7 @@ class Constant {
     /**
      * Sets this item to an integer item.
      *
-     * @param intVal
-     *            the value of this item.
+     * @param intVal the value of this item.
      */
     void set(final int intVal) {
         this.type = 'I';
@@ -132,8 +110,7 @@ class Constant {
     /**
      * Sets this item to a long item.
      *
-     * @param longVal
-     *            the value of this item.
+     * @param longVal the value of this item.
      */
     void set(final long longVal) {
         this.type = 'J';
@@ -144,8 +121,7 @@ class Constant {
     /**
      * Sets this item to a float item.
      *
-     * @param floatVal
-     *            the value of this item.
+     * @param floatVal the value of this item.
      */
     void set(final float floatVal) {
         this.type = 'F';
@@ -156,8 +132,7 @@ class Constant {
     /**
      * Sets this item to a double item.
      *
-     * @param doubleVal
-     *            the value of this item.
+     * @param doubleVal the value of this item.
      */
     void set(final double doubleVal) {
         this.type = 'D';
@@ -168,17 +143,12 @@ class Constant {
     /**
      * Sets this item to an item that do not hold a primitive value.
      *
-     * @param type
-     *            the type of this item.
-     * @param strVal1
-     *            first part of the value of this item.
-     * @param strVal2
-     *            second part of the value of this item.
-     * @param strVal3
-     *            third part of the value of this item.
+     * @param type    the type of this item.
+     * @param strVal1 first part of the value of this item.
+     * @param strVal2 second part of the value of this item.
+     * @param strVal3 third part of the value of this item.
      */
-    void set(final char type, final String strVal1, final String strVal2,
-             final String strVal3) {
+    void set(final char type, final String strVal1, final String strVal2, final String strVal3) {
         this.type = type;
         this.strVal1 = strVal1;
         this.strVal2 = strVal2;
@@ -191,33 +161,26 @@ class Constant {
                 hashCode = 0x7FFFFFFF & (type + strVal1.hashCode());
                 return;
             case 'T':
-                hashCode = 0x7FFFFFFF & (type + strVal1.hashCode()
-                        * strVal2.hashCode());
+                hashCode = 0x7FFFFFFF & (type + strVal1.hashCode() * strVal2.hashCode());
                 return;
             // case 'G':
             // case 'M':
             // case 'N':
             // case 'h' ... 'p':
             default:
-                hashCode = 0x7FFFFFFF & (type + strVal1.hashCode()
-                        * strVal2.hashCode() * strVal3.hashCode());
+                hashCode = 0x7FFFFFFF & (type + strVal1.hashCode() * strVal2.hashCode() * strVal3.hashCode());
         }
     }
 
     /**
      * Set this item to an InvokeDynamic item.
      *
-     * @param name
-     *            invokedynamic's className.
-     * @param desc
-     *            invokedynamic's descriptor.
-     * @param bsm
-     *            bootstrap method.
-     * @param bsmArgs
-     *            bootstrap method constant arguments.
+     * @param name    invokedynamic's className.
+     * @param desc    invokedynamic's descriptor.
+     * @param bsm     bootstrap method.
+     * @param bsmArgs bootstrap method constant arguments.
      */
-    void set(final String name, final String desc, final Handle bsm,
-             final Object[] bsmArgs) {
+    void set(final String name, final String desc, final Handle bsm, final Object[] bsmArgs) {
         this.type = 'y';
         this.strVal1 = name;
         this.strVal2 = desc;
@@ -302,8 +265,7 @@ class Constant {
                     return c.strVal1.equals(strVal1) && c.strVal2.equals(strVal2);
                 case 'y':
                     return c.strVal1.equals(strVal1) && c.strVal2.equals(strVal2)
-                            && c.objVal3.equals(objVal3)
-                            && Arrays.equals(c.objVals, objVals);
+                            && c.objVal3.equals(objVal3) && Arrays.equals(c.objVals, objVals);
                 // case 'G':
                 // case 'M':
                 // case 'N':

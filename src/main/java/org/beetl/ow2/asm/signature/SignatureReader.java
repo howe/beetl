@@ -49,28 +49,21 @@ public class SignatureReader {
     /**
      * Constructs a {@link SignatureReader} for the given signature.
      *
-     * @param signature
-     *            A <i>ClassSignature</i>, <i>MethodTypeSignature</i>, or
-     *            <i>FieldTypeSignature</i>.
+     * @param signature A <i>ClassSignature</i>, <i>MethodTypeSignature</i>, or <i>FieldTypeSignature</i>.
      */
     public SignatureReader(final String signature) {
         this.signature = signature;
     }
 
     /**
-     * Makes the given visitor visit the signature of this
-     * {@link SignatureReader}. This signature is the one specified in the
-     * constructor (see {@link #SignatureReader(String) SignatureReader}). This
-     * method is intended to be called on a {@link SignatureReader} that was
-     * created using a <i>ClassSignature</i> (such as the <code>signature</code>
-     * parameter of the {@link ClassVisitor#visit
-     * ClassVisitor.visit} method) or a <i>MethodTypeSignature</i> (such as the
-     * <code>signature</code> parameter of the
-     * {@link ClassVisitor#visitMethod
-     * ClassVisitor.visitMethod} method).
+     * Makes the given visitor visit the signature of this {@link SignatureReader}.
+     * This signature is the one specified in the constructor (see {@link #SignatureReader(String) SignatureReader}).
+     * This method is intended to be called on a {@link SignatureReader} that was
+     * created using a <i>ClassSignature</i> (such as the <code>signature</code> parameter of
+     * the {@link ClassVisitor#visit ClassVisitor.visit} method) or a <i>MethodTypeSignature</i> (such as the
+     * <code>signature</code> parameter of the {@link ClassVisitor#visitMethod ClassVisitor.visitMethod} method).
      *
-     * @param v
-     *            the visitor that must visit this signature.
+     * @param v the visitor that must visit this signature.
      */
     public void accept(final SignatureVisitor v) {
         String signature = this.signature;
@@ -126,8 +119,7 @@ public class SignatureReader {
      * or {@link MethodVisitor#visitLocalVariable
      * MethodVisitor.visitLocalVariable} methods.
      *
-     * @param v
-     *            the visitor that must visit this signature.
+     * @param v the visitor that must visit this signature.
      */
     public void acceptType(final SignatureVisitor v) {
         parseType(this.signature, 0, v);
@@ -136,16 +128,12 @@ public class SignatureReader {
     /**
      * Parses a field type signature and makes the given visitor visit it.
      *
-     * @param signature
-     *            a string containing the signature that must be parsed.
-     * @param pos
-     *            index of the first character of the signature to parsed.
-     * @param v
-     *            the visitor that must visit this signature.
+     * @param signature a string containing the signature that must be parsed.
+     * @param pos       index of the first character of the signature to parsed.
+     * @param v         the visitor that must visit this signature.
      * @return the index of the first character after the parsed signature.
      */
-    private static int parseType(final String signature, int pos,
-                                 final SignatureVisitor v) {
+    private static int parseType(final String signature, int pos, final SignatureVisitor v) {
         char c;
         int start, end;
         boolean visited, inner;
@@ -216,12 +204,10 @@ public class SignatureReader {
                                         break;
                                     case '+':
                                     case '-':
-                                        pos = parseType(signature, pos + 1,
-                                                v.visitTypeArgument(c));
+                                        pos = parseType(signature, pos + 1, v.visitTypeArgument(c));
                                         break;
                                     default:
-                                        pos = parseType(signature, pos,
-                                                v.visitTypeArgument('='));
+                                        pos = parseType(signature, pos, v.visitTypeArgument('='));
                                         break;
                                 }
                             }

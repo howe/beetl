@@ -30,6 +30,7 @@
 package org.beetl.ow2.asm.optimizer;
 
 //asm5 改包名
+
 import org.beetl.ow2.asm.commons.Remapper;
 import org.beetl.ow2.asm.commons.RemappingMethodAdapter;
 import org.beetl.ow2.asm.*;
@@ -72,22 +73,19 @@ public class MethodOptimizer extends RemappingMethodAdapter implements Opcodes {
     }
 
     @Override
-    public AnnotationVisitor visitTypeAnnotation(int typeRef,
-                                                 TypePath typePath, String desc, boolean visible) {
+    public AnnotationVisitor visitTypeAnnotation(int typeRef, TypePath typePath, String desc, boolean visible) {
         return null;
     }
 
     @Override
-    public AnnotationVisitor visitParameterAnnotation(final int parameter,
-                                                      final String desc, final boolean visible) {
+    public AnnotationVisitor visitParameterAnnotation(final int parameter, final String desc, final boolean visible) {
         // remove annotations
         return null;
     }
 
     @Override
-    public void visitLocalVariable(final String name, final String desc,
-                                   final String signature, final Label start, final Label end,
-                                   final int index) {
+    public void visitLocalVariable(final String name, final String desc, final String signature,
+                                   final Label start, final Label end, final int index) {
         // remove debug info
     }
 
@@ -97,8 +95,7 @@ public class MethodOptimizer extends RemappingMethodAdapter implements Opcodes {
     }
 
     @Override
-    public void visitFrame(int type, int local, Object[] local2, int stack,
-                           Object[] stack2) {
+    public void visitFrame(int type, int local, Object[] local2, int stack, Object[] stack2) {
         // remove frame info
     }
 

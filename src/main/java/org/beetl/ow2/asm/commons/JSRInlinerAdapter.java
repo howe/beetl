@@ -49,49 +49,35 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
 
     private static final boolean LOGGING = false;
 
-    /**
-     * For each label that is jumped to by a JSR, we create a BitSet instance.
-     */
+    /** For each label that is jumped to by a JSR, we create a BitSet instance. */
     private final Map<LabelNode, BitSet> subroutineHeads = new HashMap<LabelNode, BitSet>();
 
     /**
      * This subroutine instance denotes the line of execution that is not
-     * contained within any subroutine; i.e., the "subroutine" that is executing
-     * when a method first begins.
+     * contained within any subroutine; i.e., the "subroutine" that is executing when a method first begins.
      */
     private final BitSet mainSubroutine = new BitSet();
 
     /**
-     * This BitSet contains the index of every instruction that belongs to more
-     * than one subroutine. This should not happen often.
+     * This BitSet contains the index of every instruction that belongs to more than one subroutine.
+     * This should not happen often.
      */
     final BitSet dualCitizens = new BitSet();
 
     /**
-     * Creates a new JSRInliner. <i>Subclasses must not use this
-     * constructor</i>. Instead, they must use the
-     * {@link #JSRInlinerAdapter(int, MethodVisitor, int, String, String, String, String[])}
-     * version.
+     * Creates a new JSRInliner. <i>Subclasses must not use this constructor</i>. Instead, they must use the
+     * {@link #JSRInlinerAdapter(int, MethodVisitor, int, String, String, String, String[])} version.
      *
-     * @param mv
-     *            the <code>MethodVisitor</code> to send the resulting inlined
-     *            method code to (use <code>null</code> for none).
-     * @param access
-     *            the method's access flags (see {@link Opcodes}). This
-     *            parameter also indicates if the method is synthetic and/or
-     *            deprecated.
-     * @param name
-     *            the method's className.
-     * @param desc
-     *            the method's descriptor (see {@link Type}).
-     * @param signature
-     *            the method's signature. May be <tt>null</tt>.
-     * @param exceptions
-     *            the internal names of the method's exception classes (see
-     *            {@link Type#getInternalName() getInternalName}). May be
-     *            <tt>null</tt>.
-     * @throws IllegalStateException
-     *             If a subclass calls this constructor.
+     * @param mv         the <code>MethodVisitor</code> to send the resulting inlined
+     *                   method code to (use <code>null</code> for none).
+     * @param access     the method's access flags (see {@link Opcodes}).
+     *                   This parameter also indicates if the method is synthetic and/or deprecated.
+     * @param name       the method's className.
+     * @param desc       the method's descriptor (see {@link Type}).
+     * @param signature  the method's signature. May be <tt>null</tt>.
+     * @param exceptions the internal names of the method's exception classes
+     *                   (see {@link Type#getInternalName() getInternalName}). May be <tt>null</tt>.
+     * @throws IllegalStateException If a subclass calls this constructor.
      */
     public JSRInlinerAdapter(final MethodVisitor mv, final int access,
                              final String name, final String desc, final String signature,
@@ -105,26 +91,17 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
     /**
      * Creates a new JSRInliner.
      *
-     * @param api
-     *            the ASM API version implemented by this visitor. Must be one
-     *            of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
-     * @param mv
-     *            the <code>MethodVisitor</code> to send the resulting inlined
-     *            method code to (use <code>null</code> for none).
-     * @param access
-     *            the method's access flags (see {@link Opcodes}). This
-     *            parameter also indicates if the method is synthetic and/or
-     *            deprecated.
-     * @param name
-     *            the method's className.
-     * @param desc
-     *            the method's descriptor (see {@link Type}).
-     * @param signature
-     *            the method's signature. May be <tt>null</tt>.
-     * @param exceptions
-     *            the internal names of the method's exception classes (see
-     *            {@link Type#getInternalName() getInternalName}). May be
-     *            <tt>null</tt>.
+     * @param api        the ASM API version implemented by this visitor.
+     *                   Must be one of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
+     * @param mv         the <code>MethodVisitor</code> to send the resulting inlined
+     *                   method code to (use <code>null</code> for none).
+     * @param access     the method's access flags (see {@link Opcodes}).
+     *                   This parameter also indicates if the method is synthetic and/or deprecated.
+     * @param name       the method's className.
+     * @param desc       the method's descriptor (see {@link Type}).
+     * @param signature  the method's signature. May be <tt>null</tt>.
+     * @param exceptions the internal names of the method's exception classes
+     *                   (see {@link Type#getInternalName() getInternalName}). May be <tt>null</tt>.
      */
     protected JSRInlinerAdapter(final int api, final MethodVisitor mv,
                                 final int access, final String name, final String desc,
@@ -134,8 +111,7 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
     }
 
     /**
-     * Detects a JSR instruction and sets a flag to indicate we will need to do
-     * inlining.
+     * Detects a JSR instruction and sets a flag to indicate we will need to do inlining.
      */
     @Override
     public void visitJumpInsn(final int opcode, final Label lbl) {
@@ -147,8 +123,7 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
     }
 
     /**
-     * If any JSRs were seen, triggers the inlining process. Otherwise, forwards
-     * the byte codes untouched.
+     * If any JSRs were seen, triggers the inlining process. Otherwise, forwards the byte codes untouched.
      */
     @Override
     public void visitEnd() {
@@ -172,8 +147,7 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
     }
 
     /**
-     * Walks the method and determines which internal subroutine(s), if any,
-     * each instruction is a method of.
+     * Walks the method and determines which internal subroutine(s), if any, each instruction is a method of.
      */
     private void markSubroutines() {
         BitSet anyvisited = new BitSet();
@@ -195,23 +169,18 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
     }
 
     /**
-     * Performs a depth first search walking the normal byte code path starting
-     * at <code>index</code>, and adding each instruction encountered into the
-     * subroutine <code>sub</code>. After this walk is complete, iterates over
-     * the exception handlers to ensure that we also include those byte codes
-     * which are reachable through an exception that may be thrown during the
+     * Performs a depth first search walking the normal byte code path starting at <code>index</code>,
+     * and adding each instruction encountered into the subroutine <code>sub</code>.
+     * After this walk is complete, iterates over the exception handlers to ensure that
+     * we also include those byte codes which are reachable through an exception that may be thrown during the
      * execution of the subroutine. Invoked from <code>markSubroutines()</code>.
      *
-     * @param sub
-     *            the subroutine whose instructions must be computed.
-     * @param index
-     *            an instruction of this subroutine.
-     * @param anyvisited
-     *            indexes of the already visited instructions, i.e. marked as
-     *            part of this subroutine or any previously computed subroutine.
+     * @param sub        the subroutine whose instructions must be computed.
+     * @param index      an instruction of this subroutine.
+     * @param anyvisited indexes of the already visited instructions, i.e. marked as
+     *                   part of this subroutine or any previously computed subroutine.
      */
-    private void markSubroutineWalk(final BitSet sub, final int index,
-                                    final BitSet anyvisited) {
+    private void markSubroutineWalk(final BitSet sub, final int index, final BitSet anyvisited) {
         if (LOGGING) {
             log("markSubroutineWalk: sub=" + sub + " index=" + index);
         }
@@ -223,8 +192,7 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
         boolean loop = true;
         while (loop) {
             loop = false;
-            for (Iterator<TryCatchBlockNode> it = tryCatchBlocks.iterator(); it
-                    .hasNext(); ) {
+            for (Iterator<TryCatchBlockNode> it = tryCatchBlocks.iterator(); it.hasNext(); ) {
                 TryCatchBlockNode trycatch = it.next();
 
                 if (LOGGING) {
@@ -243,9 +211,8 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
                 int nextbit = sub.nextSetBit(startindex);
                 if (nextbit != -1 && nextbit < endindex) {
                     if (LOGGING) {
-                        log("Adding exception handler: " + startindex + '-'
-                                + endindex + " due to " + nextbit + " handler "
-                                + handlerindex);
+                        log("Adding exception handler: " + startindex + '-' + endindex
+                                + " due to " + nextbit + " handler " + handlerindex);
                     }
                     markSubroutineWalkDFS(sub, handlerindex, anyvisited);
                     loop = true;
@@ -259,13 +226,10 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
      * subroutine <code>sub</code>. Starts from <code>index</code>. Invoked only
      * by <code>markSubroutineWalk()</code>.
      *
-     * @param sub
-     *            the subroutine whose instructions must be computed.
-     * @param index
-     *            an instruction of this subroutine.
-     * @param anyvisited
-     *            indexes of the already visited instructions, i.e. marked as
-     *            part of this subroutine or any previously computed subroutine.
+     * @param sub        the subroutine whose instructions must be computed.
+     * @param index      an instruction of this subroutine.
+     * @param anyvisited indexes of the already visited instructions, i.e. marked as
+     *                   part of this subroutine or any previously computed subroutine.
      */
     private void markSubroutineWalkDFS(final BitSet sub, int index,
                                        final BitSet anyvisited) {
@@ -330,10 +294,10 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
                 case ARETURN:
                 case RETURN:
                 case ATHROW:
-                /*
-                 * note: this either returns from this subroutine, or a parent
-                 * subroutine which invoked it
-                 */
+                    /*
+                     * note: this either returns from this subroutine, or a parent
+                     * subroutine which invoked it
+                     */
                     return;
             }
 
@@ -385,16 +349,12 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
      * one to the <code>worklist</code> parameter, and new try/catch blocks to
      * <code>newTryCatchBlocks</code>.
      *
-     * @param instant
-     *            the instantiation that must be performed.
-     * @param worklist
-     *            list of the instantiations that remain to be done.
-     * @param newInstructions
-     *            the instruction list to which the instantiated code must be
-     *            appended.
-     * @param newTryCatchBlocks
-     *            the exception handler list to which the instantiated handlers
-     *            must be appended.
+     * @param instant           the instantiation that must be performed.
+     * @param worklist          list of the instantiations that remain to be done.
+     * @param newInstructions   the instruction list to which the instantiated code must be
+     *                          appended.
+     * @param newTryCatchBlocks the exception handler list to which the instantiated handlers
+     *                          must be appended.
      */
     private void emitSubroutine(final Instantiation instant,
                                 final List<Instantiation> worklist, final InsnList newInstructions,
@@ -566,15 +526,9 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
      */
     private class Instantiation extends AbstractMap<LabelNode, LabelNode> {
 
-        /**
-         * Previous instantiations; the stack must be statically predictable to
-         * be inlinable.
-         */
+        /** Previous instantiations; the stack must be statically predictable to be inlinable. */
         final Instantiation previous;
-
-        /**
-         * The subroutine this is an instantiation of.
-         */
+        /** The subroutine this is an instantiation of. */
         public final BitSet subroutine;
 
         /**
@@ -593,9 +547,7 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
          */
         public final Map<LabelNode, LabelNode> rangeTable = new HashMap<LabelNode, LabelNode>();
 
-        /**
-         * All returns for this instantiation will be mapped to this label
-         */
+        /** All returns for this instantiation will be mapped to this label */
         public final LabelNode returnLabel;
 
         Instantiation(final Instantiation prev, final BitSet sub) {
@@ -665,10 +617,8 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
          * owner is the subroutine that appears lowest on the stack, and which
          * also owns the instruction in question.
          *
-         * @param i
-         *            the index of the instruction in the original code
-         * @return the "owner" of a particular instruction relative to this
-         *         instantiation.
+         * @param i the index of the instruction in the original code
+         * @return the "owner" of a particular instruction relative to this instantiation.
          */
         public Instantiation findOwner(final int i) {
             if (!subroutine.get(i)) {
@@ -692,8 +642,7 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
          * inlined code that is appropriate for use by an instruction that
          * branched to the original label.
          *
-         * @param l
-         *            The label we will be translating
+         * @param l The label we will be translating
          * @return a label for use by a branch instruction in the inlined code
          * @see #rangeLabel
          */
@@ -706,14 +655,11 @@ public class JSRInlinerAdapter extends MethodNode implements Opcodes {
 
         /**
          * Looks up the label <code>l</code> in the <code>rangeTable</code>,
-         * thus translating it from a Label in the original code, to a Label in
-         * the inlined code that is appropriate for use by an try/catch or
-         * variable use annotation.
+         * thus translating it from a Label in the original code,
+         * to a Label in the inlined code that is appropriate for use by an try/catch or variable use annotation.
          *
-         * @param l
-         *            The label we will be translating
-         * @return a label for use by a try/catch or variable annotation in the
-         *         original code
+         * @param l The label we will be translating
+         * @return a label for use by a try/catch or variable annotation in the original code
          * @see #rangeTable
          */
         public LabelNode rangeLabel(final LabelNode l) {

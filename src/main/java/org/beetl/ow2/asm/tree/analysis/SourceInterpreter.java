@@ -43,8 +43,7 @@ import java.util.Set;
  *
  * @author Eric Bruneton
  */
-public class SourceInterpreter extends Interpreter<SourceValue> implements
-        Opcodes {
+public class SourceInterpreter extends Interpreter<SourceValue> implements Opcodes {
 
     public SourceInterpreter() {
         super(ASM5);
@@ -86,14 +85,12 @@ public class SourceInterpreter extends Interpreter<SourceValue> implements
     }
 
     @Override
-    public SourceValue copyOperation(final AbstractInsnNode insn,
-                                     final SourceValue value) {
+    public SourceValue copyOperation(final AbstractInsnNode insn, final SourceValue value) {
         return new SourceValue(value.getSize(), insn);
     }
 
     @Override
-    public SourceValue unaryOperation(final AbstractInsnNode insn,
-                                      final SourceValue value) {
+    public SourceValue unaryOperation(final AbstractInsnNode insn, final SourceValue value) {
         int size;
         switch (insn.getOpcode()) {
             case LNEG:

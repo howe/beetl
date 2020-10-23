@@ -43,51 +43,35 @@ import java.util.List;
  */
 public class SimpleVerifier extends BasicVerifier {
 
-    /**
-     * The class that is verified.
-     */
+    /** The class that is verified. */
     private final Type currentClass;
 
-    /**
-     * The super class of the class that is verified.
-     */
+    /** The super class of the class that is verified. */
     private final Type currentSuperClass;
 
-    /**
-     * The interfaces implemented by the class that is verified.
-     */
+    /** The interfaces implemented by the class that is verified. */
     private final List<Type> currentClassInterfaces;
 
-    /**
-     * If the class that is verified is an interface.
-     */
+    /** If the class that is verified is an interface. */
     private final boolean isInterface;
 
-    /**
-     * The loader to use for referenced classes.
-     */
+    /** The loader to use for referenced classes. */
     private ClassLoader loader = getClass().getClassLoader();
 
-    /**
-     * Constructs a new {@link SimpleVerifier}.
-     */
+    /** Constructs a new {@link SimpleVerifier}. */
     public SimpleVerifier() {
         this(null, null, false);
     }
 
     /**
-     * Constructs a new {@link SimpleVerifier} to verify a specific class. This
-     * class will not be loaded into the JVM since it may be incorrect.
+     * Constructs a new {@link SimpleVerifier} to verify a specific class.
+     * This class will not be loaded into the JVM since it may be incorrect.
      *
-     * @param currentClass
-     *            the class that is verified.
-     * @param currentSuperClass
-     *            the super class of the class that is verified.
-     * @param isInterface
-     *            if the class that is verified is an interface.
+     * @param currentClass      the class that is verified.
+     * @param currentSuperClass the super class of the class that is verified.
+     * @param isInterface       if the class that is verified is an interface.
      */
-    public SimpleVerifier(final Type currentClass,
-                          final Type currentSuperClass, final boolean isInterface) {
+    public SimpleVerifier(final Type currentClass, final Type currentSuperClass, final boolean isInterface) {
         this(currentClass, currentSuperClass, null, isInterface);
     }
 
@@ -95,20 +79,15 @@ public class SimpleVerifier extends BasicVerifier {
      * Constructs a new {@link SimpleVerifier} to verify a specific class. This
      * class will not be loaded into the JVM since it may be incorrect.
      *
-     * @param currentClass
-     *            the class that is verified.
-     * @param currentSuperClass
-     *            the super class of the class that is verified.
-     * @param currentClassInterfaces
-     *            the interfaces implemented by the class that is verified.
-     * @param isInterface
-     *            if the class that is verified is an interface.
+     * @param currentClass           the class that is verified.
+     * @param currentSuperClass      the super class of the class that is verified.
+     * @param currentClassInterfaces the interfaces implemented by the class that is verified.
+     * @param isInterface            if the class that is verified is an interface.
      */
     public SimpleVerifier(final Type currentClass,
                           final Type currentSuperClass,
                           final List<Type> currentClassInterfaces, final boolean isInterface) {
-        this(ASM5, currentClass, currentSuperClass, currentClassInterfaces,
-                isInterface);
+        this(ASM5, currentClass, currentSuperClass, currentClassInterfaces, isInterface);
     }
 
     protected SimpleVerifier(final int api, final Type currentClass,
@@ -126,8 +105,7 @@ public class SimpleVerifier extends BasicVerifier {
      * classes. This is useful if you are verifying multiple interdependent
      * classes.
      *
-     * @param loader
-     *            a <code>ClassLoader</code> to use
+     * @param loader a <code>ClassLoader</code> to use
      */
     public void setClassLoader(final ClassLoader loader) {
         this.loader = loader;
@@ -169,18 +147,15 @@ public class SimpleVerifier extends BasicVerifier {
     @Override
     protected boolean isArrayValue(final BasicValue value) {
         Type t = value.getType();
-        return t != null
-                && ("Lnull;".equals(t.getDescriptor()) || t.getSort() == Type.ARRAY);
+        return t != null && ("Lnull;".equals(t.getDescriptor()) || t.getSort() == Type.ARRAY);
     }
 
     @Override
-    protected BasicValue getElementValue(final BasicValue objectArrayValue)
-            throws AnalyzerException {
+    protected BasicValue getElementValue(final BasicValue objectArrayValue) throws AnalyzerException {
         Type arrayType = objectArrayValue.getType();
         if (arrayType != null) {
             if (arrayType.getSort() == Type.ARRAY) {
-                return newValue(Type.getType(arrayType.getDescriptor()
-                        .substring(1)));
+                return newValue(Type.getType(arrayType.getDescriptor().substring(1)));
             } else if ("Lnull;".equals(arrayType.getDescriptor())) {
                 return objectArrayValue;
             }
@@ -189,8 +164,7 @@ public class SimpleVerifier extends BasicVerifier {
     }
 
     @Override
-    protected boolean isSubTypeOf(final BasicValue value,
-                                  final BasicValue expected) {
+    protected boolean isSubTypeOf(final BasicValue value, final BasicValue expected) {
         Type expectedType = expected.getType();
         Type type = value.getType();
         switch (expectedType.getSort()) {
@@ -203,8 +177,7 @@ public class SimpleVerifier extends BasicVerifier {
             case Type.OBJECT:
                 if ("Lnull;".equals(type.getDescriptor())) {
                     return true;
-                } else if (type.getSort() == Type.OBJECT
-                        || type.getSort() == Type.ARRAY) {
+                } else if (type.getSort() == Type.OBJECT || type.getSort() == Type.ARRAY) {
                     return isAssignableFrom(expectedType, type);
                 } else {
                     return false;
@@ -309,8 +282,7 @@ public class SimpleVerifier extends BasicVerifier {
     protected Class<?> getClass(final Type t) {
         try {
             if (t.getSort() == Type.ARRAY) {
-                return Class.forName(t.getDescriptor().replace('/', '.'),
-                        false, loader);
+                return Class.forName(t.getDescriptor().replace('/', '.'), false, loader);
             }
             return Class.forName(t.getClassName(), false, loader);
         } catch (ClassNotFoundException e) {

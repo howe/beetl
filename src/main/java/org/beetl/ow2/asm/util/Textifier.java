@@ -142,8 +142,7 @@ public class Textifier extends Printer {
      * constructor</i>. Instead, they must use the {@link #Textifier(int)}
      * version.
      *
-     * @throws IllegalStateException
-     *             If a subclass calls this constructor.
+     * @throws IllegalStateException If a subclass calls this constructor.
      */
     public Textifier() {
         this(Opcodes.ASM5);
@@ -155,8 +154,7 @@ public class Textifier extends Printer {
     /**
      * Constructs a new {@link Textifier}.
      *
-     * @param api
-     *            the ASM API version implemented by this visitor. Must be one
+     * @param api the ASM API version implemented by this visitor. Must be one
      *            of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
      */
     protected Textifier(final int api) {
@@ -168,11 +166,8 @@ public class Textifier extends Printer {
      * <p>
      * Usage: Textifier [-debug] &lt;binary class className or class file className &gt;
      *
-     * @param args
-     *            the command line arguments.
-     *
-     * @throws Exception
-     *             if the class cannot be found, or if an IO exception occurs.
+     * @param args the command line arguments.
+     * @throws Exception if the class cannot be found, or if an IO exception occurs.
      */
     public static void main(final String[] args) throws Exception {
         int i = 0;
@@ -1085,10 +1080,8 @@ public class Textifier extends Printer {
     /**
      * Prints a disassembled view of the given annotation.
      *
-     * @param desc
-     *            the class descriptor of the annotation class.
-     * @param visible
-     *            <tt>true</tt> if the annotation is visible at runtime.
+     * @param desc    the class descriptor of the annotation class.
+     * @param visible <tt>true</tt> if the annotation is visible at runtime.
      * @return a visitor to visit the annotation values.
      */
     public Textifier visitAnnotation(final String desc, final boolean visible) {
@@ -1106,16 +1099,12 @@ public class Textifier extends Printer {
     /**
      * Prints a disassembled view of the given type annotation.
      *
-     * @param typeRef
-     *            a reference to the annotated type. See {@link TypeReference}.
-     * @param typePath
-     *            the path to the annotated type argument, wildcard bound, array
-     *            element type, or static inner type within 'typeRef'. May be
-     *            <tt>null</tt> if the annotation targets 'typeRef' as a whole.
-     * @param desc
-     *            the class descriptor of the annotation class.
-     * @param visible
-     *            <tt>true</tt> if the annotation is visible at runtime.
+     * @param typeRef  a reference to the annotated type. See {@link TypeReference}.
+     * @param typePath the path to the annotated type argument, wildcard bound, array
+     *                 element type, or static inner type within 'typeRef'. May be
+     *                 <tt>null</tt> if the annotation targets 'typeRef' as a whole.
+     * @param desc     the class descriptor of the annotation class.
+     * @param visible  <tt>true</tt> if the annotation is visible at runtime.
      * @return a visitor to visit the annotation values.
      */
     public Textifier visitTypeAnnotation(final int typeRef,
@@ -1139,8 +1128,7 @@ public class Textifier extends Printer {
     /**
      * Prints a disassembled view of the given attribute.
      *
-     * @param attr
-     *            an attribute.
+     * @param attr an attribute.
      */
     public void visitAttribute(final Attribute attr) {
         buf.setLength(0);
@@ -1173,12 +1161,10 @@ public class Textifier extends Printer {
      * Appends an internal className, a type descriptor or a type signature to
      * {@link #buf buf}.
      *
-     * @param type
-     *            indicates if desc is an internal className, a field descriptor, a
-     *            method descriptor, a class signature, ...
-     * @param desc
-     *            an internal className, type descriptor, or type signature. May be
-     *            <tt>null</tt>.
+     * @param type indicates if desc is an internal className, a field descriptor, a
+     *             method descriptor, a class signature, ...
+     * @param desc an internal className, type descriptor, or type signature. May be
+     *             <tt>null</tt>.
      */
     protected void appendDescriptor(final int type, final String desc) {
         if (type == CLASS_SIGNATURE || type == FIELD_SIGNATURE
@@ -1195,8 +1181,7 @@ public class Textifier extends Printer {
      * Appends the className of the given label to {@link #buf buf}. Creates a new
      * label className if the given label does not yet have one.
      *
-     * @param l
-     *            a label.
+     * @param l a label.
      */
     protected void appendLabel(final Label l) {
         if (labelNames == null) {
@@ -1213,8 +1198,7 @@ public class Textifier extends Printer {
     /**
      * Appends the information about the given handle to {@link #buf buf}.
      *
-     * @param h
-     *            a handle, non null.
+     * @param h a handle, non null.
      */
     protected void appendHandle(final Handle h) {
         int tag = h.getTag();
@@ -1273,8 +1257,7 @@ public class Textifier extends Printer {
      * Appends a string representation of the given access modifiers to
      * {@link #buf buf}.
      *
-     * @param access
-     *            some access modifiers.
+     * @param access some access modifiers.
      */
     private void appendAccess(final int access) {
         if ((access & Opcodes.ACC_PUBLIC) != 0) {

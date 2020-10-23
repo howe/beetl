@@ -41,15 +41,12 @@ import java.util.Set;
  */
 public class SourceValue implements Value {
 
-    /**
-     * The size of this value.
-     */
+    /** The size of this value. */
     public final int size;
 
     /**
-     * The instructions that can produce this value. For example, for the Java
-     * code below, the instructions that can produce the value of <tt>i</tt> at
-     * line 5 are the txo ISTORE instructions at line 1 and 3:
+     * The instructions that can produce this value.  For example, for the Java code below,  the instructions
+     * that can produce the value of <tt>i</tt> at line 5 are the txo ISTORE instructions at line 1 and 3:
      *
      * <pre>
      * 1: i = 0;

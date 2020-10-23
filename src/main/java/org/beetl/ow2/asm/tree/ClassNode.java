@@ -42,136 +42,100 @@ import java.util.List;
  */
 public class ClassNode extends ClassVisitor {
 
-    /**
-     * The class version.
-     */
+    /** The class version. */
     public int version;
 
-    /**
-     * The class's access flags (see {@link Opcodes}). This
-     * field also indicates if the class is deprecated.
-     */
+    /** The class's access flags (see {@link Opcodes}). This field also indicates if the class is deprecated. */
     public int access;
 
-    /**
-     * The internal className of the class (see
-     * {@link Type#getInternalName() getInternalName}).
-     */
+    /** The internal className of the class (see {@link Type#getInternalName() getInternalName}). */
     public String name;
 
-    /**
-     * The signature of the class. May be <tt>null</tt>.
-     */
+    /** The signature of the class. May be <tt>null</tt>. */
     public String signature;
 
     /**
-     * The internal of className of the super class (see
-     * {@link Type#getInternalName() getInternalName}). For
-     * interfaces, the super class is {@link Object}. May be <tt>null</tt>, but
-     * only for the {@link Object} class.
+     * The internal of className of the super class (see {@link Type#getInternalName() getInternalName}).
+     * For interfaces, the super class is {@link Object}. May be <tt>null</tt>, but only for the {@link Object} class.
      */
     public String superName;
 
     /**
-     * The internal names of the class's interfaces (see
-     * {@link Type#getInternalName() getInternalName}). This
-     * list is a list of {@link String} objects.
+     * The internal names of the class's interfaces (see {@link Type#getInternalName() getInternalName}).
+     * This list is a list of {@link String} objects.
      */
     public List<String> interfaces;
 
     /**
-     * The className of the srccode file from which this class was compiled. May be
-     * <tt>null</tt>.
+     * The className of the srccode file from which this class was compiled. May be <tt>null</tt>.
      */
     public String sourceFile;
 
     /**
-     * Debug information to compute the correspondence between srccode and
-     * compiled elements of the class. May be <tt>null</tt>.
+     * Debug information to compute the correspondence between srccode and compiled elements of the class.
+     * May be <tt>null</tt>.
      */
     public String sourceDebug;
 
     /**
-     * The internal className of the enclosing class of the class. May be
-     * <tt>null</tt>.
+     * The internal className of the enclosing class of the class. May be <tt>null</tt>.
      */
     public String outerClass;
 
     /**
-     * The className of the method that contains the class, or <tt>null</tt> if the
-     * class is not enclosed in a method.
+     * The className of the method that contains the class, or <tt>null</tt> if the class is not enclosed in a method.
      */
     public String outerMethod;
 
     /**
-     * The descriptor of the method that contains the class, or <tt>null</tt> if
-     * the class is not enclosed in a method.
+     * The descriptor of the method that contains the class, or <tt>null</tt> if the class is not enclosed in a method.
      */
     public String outerMethodDesc;
 
     /**
      * The runtime visible annotations of this class. This list is a list of
      * {@link AnnotationNode} objects. May be <tt>null</tt>.
-     *
      */
     public List<AnnotationNode> visibleAnnotations;
 
     /**
      * The runtime invisible annotations of this class. This list is a list of
      * {@link AnnotationNode} objects. May be <tt>null</tt>.
-     *
      */
     public List<AnnotationNode> invisibleAnnotations;
 
     /**
      * The runtime visible type annotations of this class. This list is a list
      * of {@link TypeAnnotationNode} objects. May be <tt>null</tt>.
-     *
      */
     public List<TypeAnnotationNode> visibleTypeAnnotations;
 
     /**
      * The runtime invisible type annotations of this class. This list is a list
      * of {@link TypeAnnotationNode} objects. May be <tt>null</tt>.
-     *
      */
     public List<TypeAnnotationNode> invisibleTypeAnnotations;
 
     /**
      * The non standard attributes of this class. This list is a list of
      * {@link Attribute} objects. May be <tt>null</tt>.
-     *
      */
     public List<Attribute> attrs;
 
-    /**
-     * Informations about the inner classes of this class. This list is a list
-     * of {@link InnerClassNode} objects.
-     *
-     */
+    /** Informations about the inner classes of this class. This list is a list of {@link InnerClassNode} objects. */
     public List<InnerClassNode> innerClasses;
 
-    /**
-     * The fields of this class. This list is a list of {@link FieldNode}
-     * objects.
-     *
-     */
+    /** The fields of this class. This list is a list of {@link FieldNode} objects. */
     public List<FieldNode> fields;
 
-    /**
-     * The methods of this class. This list is a list of {@link MethodNode}
-     * objects.
-     *
-     */
+    /** The methods of this class. This list is a list of {@link MethodNode} objects. */
     public List<MethodNode> methods;
 
     /**
-     * Constructs a new {@link ClassNode}. <i>Subclasses must not use this
-     * constructor</i>. Instead, they must use the {@link #ClassNode(int)}
-     * version.
+     * Constructs a new {@link ClassNode}. <i>Subclasses must not use this constructor</i>.
+     * Instead, they must use the {@link #ClassNode(int)} version.
      *
-     * @throws IllegalStateException
-     *             If a subclass calls this constructor.
+     * @throws IllegalStateException If a subclass calls this constructor.
      */
     public ClassNode() {
         this(Opcodes.ASM5);
@@ -183,9 +147,8 @@ public class ClassNode extends ClassVisitor {
     /**
      * Constructs a new {@link ClassNode}.
      *
-     * @param api
-     *            the ASM API version implemented by this visitor. Must be one
-     *            of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
+     * @param api the ASM API version implemented by this visitor.
+     *            Must be one of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
      */
     public ClassNode(final int api) {
         super(api);
@@ -228,8 +191,7 @@ public class ClassNode extends ClassVisitor {
     }
 
     @Override
-    public AnnotationVisitor visitAnnotation(final String desc,
-                                             final boolean visible) {
+    public AnnotationVisitor visitAnnotation(final String desc, final boolean visible) {
         AnnotationNode an = new AnnotationNode(desc);
         if (visible) {
             if (visibleAnnotations == null) {
@@ -246,8 +208,7 @@ public class ClassNode extends ClassVisitor {
     }
 
     @Override
-    public AnnotationVisitor visitTypeAnnotation(int typeRef,
-                                                 TypePath typePath, String desc, boolean visible) {
+    public AnnotationVisitor visitTypeAnnotation(int typeRef, TypePath typePath, String desc, boolean visible) {
         TypeAnnotationNode an = new TypeAnnotationNode(typeRef, typePath, desc);
         if (visible) {
             if (visibleTypeAnnotations == null) {
@@ -310,18 +271,14 @@ public class ClassNode extends ClassVisitor {
      * contain elements that were introduced in more recent versions of the ASM
      * API than the given version.
      *
-     * @param api
-     *            an ASM API version. Must be one of {@link Opcodes#ASM4} or
-     *            {@link Opcodes#ASM5}.
+     * @param api an ASM API version. Must be one of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
      */
     public void check(final int api) {
         if (api == Opcodes.ASM4) {
-            if (visibleTypeAnnotations != null
-                    && visibleTypeAnnotations.size() > 0) {
+            if (visibleTypeAnnotations != null && visibleTypeAnnotations.size() > 0) {
                 throw new RuntimeException();
             }
-            if (invisibleTypeAnnotations != null
-                    && invisibleTypeAnnotations.size() > 0) {
+            if (invisibleTypeAnnotations != null && invisibleTypeAnnotations.size() > 0) {
                 throw new RuntimeException();
             }
             for (FieldNode f : fields) {
@@ -336,8 +293,7 @@ public class ClassNode extends ClassVisitor {
     /**
      * Makes the given class visitor visit this class.
      *
-     * @param cv
-     *            a class visitor.
+     * @param cv a class visitor.
      */
     public void accept(final ClassVisitor cv) {
         // visits header
@@ -367,15 +323,12 @@ public class ClassNode extends ClassVisitor {
         n = visibleTypeAnnotations == null ? 0 : visibleTypeAnnotations.size();
         for (i = 0; i < n; ++i) {
             TypeAnnotationNode an = visibleTypeAnnotations.get(i);
-            an.accept(cv.visitTypeAnnotation(an.typeRef, an.typePath, an.desc,
-                    true));
+            an.accept(cv.visitTypeAnnotation(an.typeRef, an.typePath, an.desc, true));
         }
-        n = invisibleTypeAnnotations == null ? 0 : invisibleTypeAnnotations
-                .size();
+        n = invisibleTypeAnnotations == null ? 0 : invisibleTypeAnnotations.size();
         for (i = 0; i < n; ++i) {
             TypeAnnotationNode an = invisibleTypeAnnotations.get(i);
-            an.accept(cv.visitTypeAnnotation(an.typeRef, an.typePath, an.desc,
-                    false));
+            an.accept(cv.visitTypeAnnotation(an.typeRef, an.typePath, an.desc, false));
         }
         n = attrs == null ? 0 : attrs.size();
         for (i = 0; i < n; ++i) {

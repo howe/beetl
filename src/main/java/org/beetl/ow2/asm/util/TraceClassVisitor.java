@@ -30,6 +30,7 @@
 package org.beetl.ow2.asm.util;
 
 //asm5 改包名
+
 import org.beetl.ow2.asm.*;
 
 import java.io.PrintWriter;
@@ -91,8 +92,7 @@ public final class TraceClassVisitor extends ClassVisitor {
     /**
      * Constructs a new {@link TraceClassVisitor}.
      *
-     * @param pw
-     *            the print writer to be used to print the class.
+     * @param pw the print writer to be used to print the class.
      */
     public TraceClassVisitor(final PrintWriter pw) {
         this(null, pw);
@@ -101,11 +101,9 @@ public final class TraceClassVisitor extends ClassVisitor {
     /**
      * Constructs a new {@link TraceClassVisitor}.
      *
-     * @param cv
-     *            the {@link ClassVisitor} to which this visitor delegates
-     *            calls. May be <tt>null</tt>.
-     * @param pw
-     *            the print writer to be used to print the class.
+     * @param cv the {@link ClassVisitor} to which this visitor delegates
+     *           calls. May be <tt>null</tt>.
+     * @param pw the print writer to be used to print the class.
      */
     public TraceClassVisitor(final ClassVisitor cv, final PrintWriter pw) {
         this(cv, new Textifier(), pw);
@@ -114,15 +112,12 @@ public final class TraceClassVisitor extends ClassVisitor {
     /**
      * Constructs a new {@link TraceClassVisitor}.
      *
-     * @param cv
-     *            the {@link ClassVisitor} to which this visitor delegates
-     *            calls. May be <tt>null</tt>.
-     * @param p
-     *            the object that actually converts visit events into text.
-     * @param pw
-     *            the print writer to be used to print the class. May be null if
-     *            you simply want to use the result via
-     *            {@link Printer#getText()}, instead of printing it.
+     * @param cv the {@link ClassVisitor} to which this visitor delegates
+     *           calls. May be <tt>null</tt>.
+     * @param p  the object that actually converts visit events into text.
+     * @param pw the print writer to be used to print the class. May be null if
+     *           you simply want to use the result via
+     *           {@link Printer#getText()}, instead of printing it.
      */
     public TraceClassVisitor(final ClassVisitor cv, final Printer p,
                              final PrintWriter pw) {

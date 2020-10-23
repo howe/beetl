@@ -312,7 +312,7 @@ public class Processor {
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see java.util.Observer#update(java.util.Observable, java.lang.Object)
      */
     protected void update(final Object arg, final int n) {
@@ -562,11 +562,9 @@ public class Processor {
         /**
          * Creates <code>SAXWriter</code>.
          *
-         * @param w
-         *            writer
-         * @param optimizeEmptyElements
-         *            if set to <code>true</code>, short XML syntax will be used
-         *            for empty elements
+         * @param w                     writer
+         * @param optimizeEmptyElements if set to <code>true</code>, short XML syntax will be used
+         *                              for empty elements
          */
         SAXWriter(final Writer w, final boolean optimizeEmptyElements) {
             this.w = w;
@@ -677,8 +675,7 @@ public class Processor {
         /**
          * Encode string with escaping.
          *
-         * @param str
-         *            string to encode.
+         * @param str string to encode.
          * @return encoded string
          */
         private static final String esc(final String str) {
@@ -762,15 +759,12 @@ public class Processor {
          * Constructs a new {@link InputSlicingHandler SubdocumentHandler}
          * object.
          *
-         * @param subdocumentRoot
-         *            className/path to the root element of the subdocument
-         * @param rootHandler
-         *            content handler for the entire document (subdocument
-         *            envelope).
-         * @param subdocumentHandlerFactory
-         *            a {@link ContentHandlerFactory ContentHandlerFactory} used
-         *            to create {@link ContentHandler ContentHandler} instances
-         *            for subdocuments.
+         * @param subdocumentRoot           className/path to the root element of the subdocument
+         * @param rootHandler               content handler for the entire document (subdocument
+         *                                  envelope).
+         * @param subdocumentHandlerFactory a {@link ContentHandlerFactory ContentHandlerFactory} used
+         *                                  to create {@link ContentHandler ContentHandler} instances
+         *                                  for subdocuments.
          */
         InputSlicingHandler(final String subdocumentRoot,
                             final ContentHandler rootHandler,
@@ -868,14 +862,11 @@ public class Processor {
          * Constructs a new {@link OutputSlicingHandler SubdocumentHandler}
          * object.
          *
-         * @param subdocumentHandlerFactory
-         *            a {@link ContentHandlerFactory ContentHandlerFactory} used
-         *            to create {@link ContentHandler ContentHandler} instances
-         *            for subdocuments.
-         * @param entryElement
-         *            TODO.
-         * @param isXml
-         *            TODO.
+         * @param subdocumentHandlerFactory a {@link ContentHandlerFactory ContentHandlerFactory} used
+         *                                  to create {@link ContentHandler ContentHandler} instances
+         *                                  for subdocuments.
+         * @param entryElement              TODO.
+         * @param isXml                     TODO.
          */
         OutputSlicingHandler(
                 final ContentHandlerFactory subdocumentHandlerFactory,

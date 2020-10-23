@@ -7,7 +7,7 @@ public class AsmException extends RuntimeException {
 
     private AsmContext context;
 
-    public AsmException(String fmt, Object ... msg) {
+    public AsmException(String fmt, Object... msg) {
         super(String.format(fmt, msg));
         context = AsmContext.reset();
     }
@@ -33,7 +33,7 @@ public class AsmException extends RuntimeException {
         return new AsmException(cause);
     }
 
-    public static AsmException of(String fmt, Object ... args) {
+    public static AsmException of(String fmt, Object... args) {
         return new AsmException(fmt, args);
     }
 }

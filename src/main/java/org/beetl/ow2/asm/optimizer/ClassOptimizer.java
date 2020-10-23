@@ -30,6 +30,7 @@
 package org.beetl.ow2.asm.optimizer;
 
 //asm5 改包名
+
 import org.beetl.ow2.asm.commons.Remapper;
 import org.beetl.ow2.asm.commons.RemappingClassAdapter;
 import org.beetl.ow2.asm.*;
@@ -57,8 +58,7 @@ public class ClassOptimizer extends RemappingClassAdapter {
         super(Opcodes.ASM5, cv, remapper);
     }
 
-    FieldVisitor syntheticFieldVisitor(final int access, final String name,
-                                       final String desc) {
+    FieldVisitor syntheticFieldVisitor(final int access, final String name, final String desc) {
         return super.visitField(access, name, desc, null, null);
     }
 
@@ -68,15 +68,10 @@ public class ClassOptimizer extends RemappingClassAdapter {
 
     @Override
     public void visit(final int version, final int access, final String name,
-                      final String signature, final String superName,
-                      final String[] interfaces) {
+                      final String signature, final String superName, final String[] interfaces) {
         super.visit(Opcodes.V1_2, access, name, null, superName, interfaces);
         int index = name.lastIndexOf('/');
-        if (index > 0) {
-            pkgName = name.substring(0, index);
-        } else {
-            pkgName = "";
-        }
+        pkgName = index > 0 ? name.substring(0, index) : "";
         clsName = name;
         isInterface = (access & Opcodes.ACC_INTERFACE) != 0;
     }
@@ -87,21 +82,18 @@ public class ClassOptimizer extends RemappingClassAdapter {
     }
 
     @Override
-    public void visitOuterClass(final String owner, final String name,
-                                final String desc) {
+    public void visitOuterClass(final String owner, final String name, final String desc) {
         // remove debug info
     }
 
     @Override
-    public AnnotationVisitor visitAnnotation(final String desc,
-                                             final boolean visible) {
+    public AnnotationVisitor visitAnnotation(final String desc, final boolean visible) {
         // remove annotations
         return null;
     }
 
     @Override
-    public AnnotationVisitor visitTypeAnnotation(int typeRef,
-                                                 TypePath typePath, String desc, boolean visible) {
+    public AnnotationVisitor visitTypeAnnotation(int typeRef, TypePath typePath, String desc, boolean visible) {
         // remove annotations
         return null;
     }
@@ -112,8 +104,7 @@ public class ClassOptimizer extends RemappingClassAdapter {
     }
 
     @Override
-    public void visitInnerClass(final String name, final String outerName,
-                                final String innerName, final int access) {
+    public void visitInnerClass(final String name, final String outerName, final String innerName, final int access) {
         // remove debug info
     }
 
@@ -130,8 +121,7 @@ public class ClassOptimizer extends RemappingClassAdapter {
                 return null;
             }
             if ("org/objectweb/asm".equals(pkgName) && s.equals(name)) {
-                System.out.println("INFO: " + clsName + "." + s
-                        + " could be renamed");
+                System.out.println("INFO: " + clsName + "." + s + " could be renamed");
             }
             super.visitField(access, name, desc, null, value);
         } else {
@@ -159,32 +149,27 @@ public class ClassOptimizer extends RemappingClassAdapter {
                 @Override
                 public void visitCode() {
                     super.visitCode();
-                    mv.visitMethodInsn(Opcodes.INVOKESTATIC, clsName,
-                            "_clinit_", "()V", false);
+                    mv.visitMethodInsn(Opcodes.INVOKESTATIC, clsName, "_clinit_", "()V", false);
                 }
             };
         }
 
         if ((access & (Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED)) == 0) {
-            if ("org/objectweb/asm".equals(pkgName) && !name.startsWith("<")
-                    && s.equals(name)) {
-                System.out.println("INFO: " + clsName + "." + s
-                        + " could be renamed");
+            if ("org/objectweb/asm".equals(pkgName) && !name.startsWith("<") && s.equals(name)) {
+                System.out.println("INFO: " + clsName + "." + s + " could be renamed");
             }
             return super.visitMethod(access, name, desc, null, exceptions);
         } else {
             if (!s.equals(name)) {
-                throw new RuntimeException("The public or protected method "
-                        + className + '.' + name + desc
-                        + " must not be renamed.");
+                throw new RuntimeException("The public or protected method " + className + '.' + name
+                        + desc + " must not be renamed.");
             }
             return super.visitMethod(access, name, desc, null, exceptions);
         }
     }
 
     @Override
-    protected MethodVisitor createRemappingMethodAdapter(int access,
-                                                         String newDesc, MethodVisitor mv) {
+    protected MethodVisitor createRemappingMethodAdapter(int access, String newDesc, MethodVisitor mv) {
         return new MethodOptimizer(this, access, newDesc, mv, remapper);
     }
 
@@ -200,15 +185,13 @@ public class ClassOptimizer extends RemappingClassAdapter {
                 mv.visitEnd();
             }
         } else {
-            MethodVisitor mv = cv.visitMethod(Opcodes.ACC_STATIC
-                            | Opcodes.ACC_SYNTHETIC, "class$",
+            MethodVisitor mv = cv.visitMethod(Opcodes.ACC_STATIC | Opcodes.ACC_SYNTHETIC, "class$",
                     "(Ljava/lang/String;)Ljava/lang/Class;", null, null);
             mv.visitCode();
             Label l0 = new Label();
             Label l1 = new Label();
             Label l2 = new Label();
-            mv.visitTryCatchBlock(l0, l1, l2,
-                    "java/lang/ClassNotFoundException");
+            mv.visitTryCatchBlock(l0, l1, l2, "java/lang/ClassNotFoundException");
             mv.visitLabel(l0);
             mv.visitVarInsn(Opcodes.ALOAD, 0);
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/Class",
@@ -231,11 +214,9 @@ public class ClassOptimizer extends RemappingClassAdapter {
             mv.visitEnd();
 
             if (hasClinitMethod) {
-                mv = cv.visitMethod(Opcodes.ACC_STATIC | Opcodes.ACC_PRIVATE,
-                        "_clinit_", "()V", null, null);
+                mv = cv.visitMethod(Opcodes.ACC_STATIC | Opcodes.ACC_PRIVATE, "_clinit_", "()V", null, null);
             } else {
-                mv = cv.visitMethod(Opcodes.ACC_STATIC, "<clinit>", "()V",
-                        null, null);
+                mv = cv.visitMethod(Opcodes.ACC_STATIC, "<clinit>", "()V", null, null);
             }
             for (String ldcName : syntheticClassFields) {
                 String fieldName = "class$" + ldcName.replace('/', '$');

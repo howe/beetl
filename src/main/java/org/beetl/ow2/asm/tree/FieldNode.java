@@ -30,6 +30,7 @@
 package org.beetl.ow2.asm.tree;
 
 //asm5 改包名
+
 import org.beetl.ow2.asm.*;
 
 import java.util.ArrayList;
@@ -43,24 +44,18 @@ import java.util.List;
 public class FieldNode extends FieldVisitor {
 
     /**
-     * The field's access flags (see {@link Opcodes}). This
-     * field also indicates if the field is synthetic and/or deprecated.
+     * The field's access flags (see {@link Opcodes}).
+     * This field also indicates if the field is synthetic and/or deprecated.
      */
     public int access;
 
-    /**
-     * The field's className.
-     */
+    /** The field's className. */
     public String name;
 
-    /**
-     * The field's descriptor (see {@link Type}).
-     */
+    /** The field's descriptor (see {@link Type}). */
     public String desc;
 
-    /**
-     * The field's signature. May be <tt>null</tt>.
-     */
+    /** The field's signature. May be <tt>null</tt>. */
     public String signature;
 
     /**
@@ -73,35 +68,30 @@ public class FieldNode extends FieldVisitor {
     /**
      * The runtime visible annotations of this field. This list is a list of
      * {@link AnnotationNode} objects. May be <tt>null</tt>.
-     *
      */
     public List<AnnotationNode> visibleAnnotations;
 
     /**
      * The runtime invisible annotations of this field. This list is a list of
      * {@link AnnotationNode} objects. May be <tt>null</tt>.
-     *
      */
     public List<AnnotationNode> invisibleAnnotations;
 
     /**
      * The runtime visible type annotations of this field. This list is a list
      * of {@link TypeAnnotationNode} objects. May be <tt>null</tt>.
-     *
      */
     public List<TypeAnnotationNode> visibleTypeAnnotations;
 
     /**
      * The runtime invisible type annotations of this field. This list is a list
      * of {@link TypeAnnotationNode} objects. May be <tt>null</tt>.
-     *
      */
     public List<TypeAnnotationNode> invisibleTypeAnnotations;
 
     /**
      * The non standard attributes of this field. This list is a list of
      * {@link Attribute} objects. May be <tt>null</tt>.
-     *
      */
     public List<Attribute> attrs;
 
@@ -110,24 +100,18 @@ public class FieldNode extends FieldVisitor {
      * constructor</i>. Instead, they must use the
      * {@link #FieldNode(int, int, String, String, String, Object)} version.
      *
-     * @param access
-     *            the field's access flags (see
-     *            {@link Opcodes}). This parameter also
-     *            indicates if the field is synthetic and/or deprecated.
-     * @param name
-     *            the field's className.
-     * @param desc
-     *            the field's descriptor (see {@link Type
-     *            Type}).
-     * @param signature
-     *            the field's signature.
-     * @param value
-     *            the field's initial value. This parameter, which may be
-     *            <tt>null</tt> if the field does not have an initial value,
-     *            must be an {@link Integer}, a {@link Float}, a {@link Long}, a
-     *            {@link Double} or a {@link String}.
-     * @throws IllegalStateException
-     *             If a subclass calls this constructor.
+     * @param access    the field's access flags (see
+     *                  {@link Opcodes}). This parameter also
+     *                  indicates if the field is synthetic and/or deprecated.
+     * @param name      the field's className.
+     * @param desc      the field's descriptor (see {@link Type
+     *                  Type}).
+     * @param signature the field's signature.
+     * @param value     the field's initial value. This parameter, which may be
+     *                  <tt>null</tt> if the field does not have an initial value,
+     *                  must be an {@link Integer}, a {@link Float}, a {@link Long}, a
+     *                  {@link Double} or a {@link String}.
+     * @throws IllegalStateException If a subclass calls this constructor.
      */
     public FieldNode(final int access, final String name, final String desc,
                      final String signature, final Object value) {
@@ -141,25 +125,19 @@ public class FieldNode extends FieldVisitor {
      * Constructs a new {@link FieldNode}. <i>Subclasses must not use this
      * constructor</i>.
      *
-     * @param api
-     *            the ASM API version implemented by this visitor. Must be one
-     *            of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
-     * @param access
-     *            the field's access flags (see
-     *            {@link Opcodes}). This parameter also
-     *            indicates if the field is synthetic and/or deprecated.
-     * @param name
-     *            the field's className.
-     * @param desc
-     *            the field's descriptor (see {@link Type
-     *            Type}).
-     * @param signature
-     *            the field's signature.
-     * @param value
-     *            the field's initial value. This parameter, which may be
-     *            <tt>null</tt> if the field does not have an initial value,
-     *            must be an {@link Integer}, a {@link Float}, a {@link Long}, a
-     *            {@link Double} or a {@link String}.
+     * @param api       the ASM API version implemented by this visitor. Must be one
+     *                  of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
+     * @param access    the field's access flags (see
+     *                  {@link Opcodes}). This parameter also
+     *                  indicates if the field is synthetic and/or deprecated.
+     * @param name      the field's className.
+     * @param desc      the field's descriptor (see {@link Type
+     *                  Type}).
+     * @param signature the field's signature.
+     * @param value     the field's initial value. This parameter, which may be
+     *                  <tt>null</tt> if the field does not have an initial value,
+     *                  must be an {@link Integer}, a {@link Float}, a {@link Long}, a
+     *                  {@link Double} or a {@link String}.
      */
     public FieldNode(final int api, final int access, final String name,
                      final String desc, final String signature, final Object value) {
@@ -233,8 +211,7 @@ public class FieldNode extends FieldVisitor {
      * contain elements that were introduced in more recent versions of the ASM
      * API than the given version.
      *
-     * @param api
-     *            an ASM API version. Must be one of {@link Opcodes#ASM4} or
+     * @param api an ASM API version. Must be one of {@link Opcodes#ASM4} or
      *            {@link Opcodes#ASM5}.
      */
     public void check(final int api) {
@@ -253,8 +230,7 @@ public class FieldNode extends FieldVisitor {
     /**
      * Makes the given class visitor visit this field.
      *
-     * @param cv
-     *            a class visitor.
+     * @param cv a class visitor.
      */
     public void accept(final ClassVisitor cv) {
         FieldVisitor fv = cv.visitField(access, name, desc, signature, value);
