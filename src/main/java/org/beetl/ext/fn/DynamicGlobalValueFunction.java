@@ -12,7 +12,6 @@ public class DynamicGlobalValueFunction implements Function {
 
     @Override
     public Object call(Object[] paras, Context ctx) {
-
         String key = (String) paras[0];
         return ctx.globalVar.get(key);
     }

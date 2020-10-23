@@ -18,11 +18,9 @@ public class BeetlActionResult implements ActionResult {
     public BeetlActionResult() {
 
         try {
-
             Configuration cfg = Configuration.defaultConfiguration();
             WebAppResourceLoader resourceLoader = new WebAppResourceLoader();
             groupTemplate = new GroupTemplate(resourceLoader, cfg);
-
         } catch (IOException e) {
             throw new RuntimeException("加载GroupTemplate失败", e);
         }
@@ -35,18 +33,15 @@ public class BeetlActionResult implements ActionResult {
         WebRender render = new WebRender(groupTemplate);
         render.render((String) resultValue, actionRequest.getHttpServletRequest(),
                 actionRequest.getHttpServletResponse());
-
     }
 
     @Override
     public Class getResultValueType() {
-
         return String.class;
     }
 
     @Override
     public void init() {
-
     }
 
     @Override

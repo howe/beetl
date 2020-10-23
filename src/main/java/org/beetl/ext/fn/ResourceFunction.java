@@ -14,9 +14,7 @@ public class ResourceFunction implements Function {
 
     @Override
     public Object call(Object[] paras, Context ctx) {
-
         return ctx.getResourceId();
-
     }
 
 }

@@ -35,7 +35,6 @@ public class BaseSimulate {
             gt.registerFunctionPackage("jsonUtil", jsonUtil);
             gt.registerFunction("jsonBody", new ReuqestBodyFunction(jsonUtil));
         }
-
     }
 
     /**

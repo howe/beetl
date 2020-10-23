@@ -53,8 +53,9 @@ public class EmptyExpressionFunction implements Function {
 
     public Boolean call(Object[] paras, Context ctx) {
 
-        if (paras.length == 0)
+        if (paras.length == 0) {
             return true;
+        }
 
         if (paras.length == 1) {
             Object result = paras[0];
@@ -62,14 +63,12 @@ public class EmptyExpressionFunction implements Function {
         }
 
         for (Object result : paras) {
-
             boolean isEmpty = isEmpty(result);
             if (!isEmpty) {
                 return false;
             }
         }
         return true;
-
     }
 
     protected boolean isEmpty(Object result) {

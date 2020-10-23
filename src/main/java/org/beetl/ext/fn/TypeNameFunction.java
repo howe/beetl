@@ -16,7 +16,6 @@ public class TypeNameFunction implements Function {
     public Object call(Object[] paras, Context ctx) {
         Object key = (Object) paras[0];
         return key == null ? null : key.getClass().getSimpleName();
-
     }
 
 }

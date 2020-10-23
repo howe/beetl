@@ -56,10 +56,8 @@ public class DateFunction implements Function {
             } else {
                 throw new RuntimeException("Parse date Error, Arg Long ");
             }
-
         } else {
             if (paras.length == 2) {
-
                 if (paras[0] instanceof String && paras[1] instanceof String) {
                     SimpleDateFormat sdf = new SimpleDateFormat((String) paras[1]);
                     try {
@@ -68,7 +66,6 @@ public class DateFunction implements Function {
                         throw new RuntimeException("Parse date Error" + e.getMessage());
                     }
                 }
-
             }
             throw new RuntimeException("Parse date Error,Args String,Sting ");
         }

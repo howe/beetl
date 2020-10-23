@@ -64,17 +64,14 @@ public class DecodeFunction implements Function {
                 }
             }
         } catch (ArrayIndexOutOfBoundsException ex) {
-
             throw new RuntimeException("decode函数使用错误:DECODE(value, if1, then1, if2,then2, if3,then3, . . . else )");
         }
         return unwrap(ret, ctx);
-
     }
 
     private boolean same(Object a, Object b, Context ctx) {
         Object real = unwrap(b, ctx);
         return ALU.equals(a, real);
-
     }
 
     private Object unwrap(Object b, Context ctx) {
