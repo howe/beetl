@@ -52,16 +52,14 @@ public class StaticInitMerger extends ClassVisitor {
         this(Opcodes.ASM5, prefix, cv);
     }
 
-    protected StaticInitMerger(final int api, final String prefix,
-                               final ClassVisitor cv) {
+    protected StaticInitMerger(final int api, final String prefix, final ClassVisitor cv) {
         super(api, cv);
         this.prefix = prefix;
     }
 
     @Override
-    public void visit(final int version, final int access, final String name,
-                      final String signature, final String superName,
-                      final String[] interfaces) {
+    public void visit(final int version, final int access, final String name, final String signature,
+                      final String superName, final String[] interfaces) {
         cv.visit(version, access, name, signature, superName, interfaces);
         this.name = name;
     }

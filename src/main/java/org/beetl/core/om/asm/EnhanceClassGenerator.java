@@ -82,33 +82,21 @@ import org.beetl.ow2.asm.Opcodes;
  *
  * @author laozhaishaozuo@foxmail.com
  */
-class EnhanceClassGenerator implements Opcodes {
+class EnhanceClassGenerator implements Opcodes, TypeDescriptorConstants {
 
-    /**
-     * 实例方法this变量位置
-     */
+    /** 实例方法this变量位置 */
     private static final int VAR_THIS_INDEX = 0;
-    /**
-     * 方法中第一个参数的位置
-     */
+    /** 方法中第一个参数的位置 */
     private static final int VAR_BEAN_INDEX = 1;
-    /**
-     * 方法中第二个参数的位置
-     */
+    /** 方法中第二个参数的位置 */
     private static final int VAR_ATTR_INDEX = 2;
 
-    /**
-     * 本地变量对应attrName的toString变量
-     */
+    /** 本地变量对应attrName的toString变量 */
     private static final int LOCAL_VAR_ATTR_STRING_INDEX = 3;
 
-    /**
-     * 本地变量hashCode位置
-     */
+    /** 本地变量hashCode位置 */
     private static final int LOCAL_VAR_HASH_CODE_INDEX = 4;
-    /**
-     * 本地变量innerClass类型变量的位置
-     */
+    /** 本地变量innerClass类型变量的位置 */
     private static final int LOCAL_VAR_INTERNAL_CLASS_INDEX = 5;
 
     private EnhanceClassGenerator() {
@@ -142,8 +130,8 @@ class EnhanceClassGenerator implements Opcodes {
         String beanClassName = beanClass.getName();
         ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);// 自动计算maxStack
         String getterClassName = createGeneratedClassName(beanClassName);
-        cw.visit(V1_8, ACC_PUBLIC + ACC_SUPER, BeanEnhanceUtils.getInternalName(getterClassName), null, superName,
-                interfaces);
+        cw.visit(V1_8, ACC_PUBLIC + ACC_SUPER, BeanEnhanceUtils.getInternalName(getterClassName),
+                null, superName, interfaces);
         // 生成默认构造函数
         generateDefaultConstruct(cw, superName);
         // 生成GetterClass
@@ -165,7 +153,6 @@ class EnhanceClassGenerator implements Opcodes {
         mv.visitInsn(RETURN);
         mv.visitMaxs(1, 1);
         mv.visitEnd();
-
     }
 
     static String createGeneratedClassName(String className) {
@@ -400,35 +387,35 @@ class EnhanceClassGenerator implements Opcodes {
 
     private static void addInvokeValueOfToPrimitive(MethodVisitor mv, String returnTypeDesc) {
         switch (returnTypeDesc) {
-            case TypeDescriptorConstants.INT_:
+            case INT_:
                 mv.visitMethodInsn(INVOKESTATIC, "java/lang/Integer", BeanEnhanceConstants.METHOD_VALUE_OF,
                         "(I)Ljava/lang/Integer;", false);
                 break;
-            case TypeDescriptorConstants.BOOLEAN_:
+            case BOOLEAN_:
                 mv.visitMethodInsn(INVOKESTATIC, "java/lang/Boolean", BeanEnhanceConstants.METHOD_VALUE_OF,
                         "(Z)Ljava/lang/Boolean;", false);
                 break;
-            case TypeDescriptorConstants.BYTE_:
+            case BYTE_:
                 mv.visitMethodInsn(INVOKESTATIC, "java/lang/Byte", BeanEnhanceConstants.METHOD_VALUE_OF,
                         "(B)Ljava/lang/Byte;", false);
                 break;
-            case TypeDescriptorConstants.CHARACTER_:
+            case CHARACTER_:
                 mv.visitMethodInsn(INVOKESTATIC, "java/lang/Character", BeanEnhanceConstants.METHOD_VALUE_OF,
                         "(C)Ljava/lang/Character;", false);
                 break;
-            case TypeDescriptorConstants.SHORT_:
+            case SHORT_:
                 mv.visitMethodInsn(INVOKESTATIC, "java/lang/Short", BeanEnhanceConstants.METHOD_VALUE_OF,
                         "(S)Ljava/lang/Short;", false);
                 break;
-            case TypeDescriptorConstants.DOUBLE_:
+            case DOUBLE_:
                 mv.visitMethodInsn(INVOKESTATIC, "java/lang/Double", BeanEnhanceConstants.METHOD_VALUE_OF,
                         "(D)Ljava/lang/Double;", false);
                 break;
-            case TypeDescriptorConstants.FLOAT_:
+            case FLOAT_:
                 mv.visitMethodInsn(INVOKESTATIC, "java/lang/Float", BeanEnhanceConstants.METHOD_VALUE_OF,
                         "(F)Ljava/lang/Float;", false);
                 break;
-            case TypeDescriptorConstants.LONG_:
+            case LONG_:
                 mv.visitMethodInsn(INVOKESTATIC, "java/lang/Long", BeanEnhanceConstants.METHOD_VALUE_OF,
                         "(J)Ljava/lang/Long;", false);
                 break;

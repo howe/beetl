@@ -46,7 +46,6 @@ public class ParameterWrapper {
 
     public Object get(String key) {
         return request.getParameter(key);
-
     }
 
     public Map getMap() {

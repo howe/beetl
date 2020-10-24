@@ -20,7 +20,7 @@ public class VarVirtualAttribute extends VarAttribute {
 
     public Object evaluate(Context ctx, Object o) {
 
-        VirtualClassAttribute vae = ctx.gt.getVirtualAttributeEval(o.getClass(), name);
+        VirtualClassAttribute vae = ctx.groupTemplate.getVirtualAttributeEval(o.getClass(), name);
         if (vae == null) {
             BeetlException be = new BeetlException(BeetlException.VIRTUAL_NOT_FOUND);
             be.pushToken(token);

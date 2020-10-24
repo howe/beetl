@@ -30,6 +30,7 @@
 package org.beetl.ow2.asm.commons;
 
 //asm5 改包名
+
 import org.beetl.ow2.asm.*;
 
 import java.util.ArrayList;
@@ -78,17 +79,12 @@ public abstract class AdviceAdapter extends GeneratorAdapter implements Opcodes 
     /**
      * Creates a new {@link AdviceAdapter}.
      *
-     * @param api
-     *            the ASM API version implemented by this visitor. Must be one
-     *            of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
-     * @param mv
-     *            the method visitor to which this adapter delegates calls.
-     * @param access
-     *            the method's access flags (see {@link Opcodes}).
-     * @param name
-     *            the method's className.
-     * @param desc
-     *            the method's descriptor (see {@link Type Type}).
+     * @param api    the ASM API version implemented by this visitor. Must be one
+     *               of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
+     * @param mv     the method visitor to which this adapter delegates calls.
+     * @param access the method's access flags (see {@link Opcodes}).
+     * @param name   the method's className.
+     * @param desc   the method's descriptor (see {@link Type Type}).
      */
     protected AdviceAdapter(final int api, final MethodVisitor mv,
                             final int access, final String name, final String desc) {
@@ -631,10 +627,7 @@ public abstract class AdviceAdapter extends GeneratorAdapter implements Opcodes 
      * <i>Custom code can use or change all the local variables, but should not
      * change state of the stack.</i>
      *
-     * @param opcode
-     *            one of the RETURN, IRETURN, FRETURN, ARETURN, LRETURN, DRETURN
-     *            or ATHROW
-     *
+     * @param opcode one of the RETURN, IRETURN, FRETURN, ARETURN, LRETURN, DRETURN or ATHROW
      */
     protected void onMethodExit(int opcode) {
     }

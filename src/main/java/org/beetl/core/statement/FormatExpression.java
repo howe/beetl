@@ -58,10 +58,10 @@ public class FormatExpression extends Expression {
 
         Format format = null;
         if (name != null) {
-            format = ctx.gt.getFormat(name);
+            format = ctx.groupTemplate.getFormat(name);
         } else {
             if (o == null) return null;
-            format = ctx.gt.getDefaultFormat(o.getClass());
+            format = ctx.groupTemplate.getDefaultFormat(o.getClass());
         }
 
         if (format == null) {

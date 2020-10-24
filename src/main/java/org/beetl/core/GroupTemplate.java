@@ -405,7 +405,7 @@ public class GroupTemplate {
             return null;
         }
         Object ret = t.ctx.vars[t.ctx.vars.length - 1];
-        if (ret != Context.NOT_EXIST_OBJECT) {
+        if (ret != Context.EMPTY_VAR_VALUE) {
             result.put("return", ret);
         }
 

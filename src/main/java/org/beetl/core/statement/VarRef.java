@@ -135,7 +135,7 @@ public class VarRef extends Expression implements IVarIndex {
     protected Result getValue(Context ctx) {
 
         Object value = ctx.vars[varIndex];
-        if (value == Context.NOT_EXIST_OBJECT) {
+        if (value == Context.EMPTY_VAR_VALUE) {
 
             if (ctx.globalVar != null && ctx.globalVar.containsKey("_root")) {
                 // 如果有一个根对象

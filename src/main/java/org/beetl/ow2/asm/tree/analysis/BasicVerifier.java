@@ -56,8 +56,7 @@ public class BasicVerifier extends BasicInterpreter {
     }
 
     @Override
-    public BasicValue copyOperation(final AbstractInsnNode insn,
-                                    final BasicValue value) throws AnalyzerException {
+    public BasicValue copyOperation(final AbstractInsnNode insn, final BasicValue value) throws AnalyzerException {
         Value expected;
         switch (insn.getOpcode()) {
             case ILOAD:
@@ -78,15 +77,12 @@ public class BasicVerifier extends BasicInterpreter {
                 break;
             case ALOAD:
                 if (!value.isReference()) {
-                    throw new AnalyzerException(insn, null, "an object reference",
-                            value);
+                    throw new AnalyzerException(insn, null, "an object reference", value);
                 }
                 return value;
             case ASTORE:
-                if (!value.isReference()
-                        && !BasicValue.RETURNADDRESS_VALUE.equals(value)) {
-                    throw new AnalyzerException(insn, null,
-                            "an object reference or a return address", value);
+                if (!value.isReference() && !BasicValue.RETURNADDRESS_VALUE.equals(value)) {
+                    throw new AnalyzerException(insn, null, "an object reference or a return address", value);
                 }
                 return value;
             default:
@@ -99,8 +95,7 @@ public class BasicVerifier extends BasicInterpreter {
     }
 
     @Override
-    public BasicValue unaryOperation(final AbstractInsnNode insn,
-                                     final BasicValue value) throws AnalyzerException {
+    public BasicValue unaryOperation(final AbstractInsnNode insn, final BasicValue value) throws AnalyzerException {
         BasicValue expected;
         switch (insn.getOpcode()) {
             case INEG:
@@ -146,19 +141,16 @@ public class BasicVerifier extends BasicInterpreter {
                 expected = BasicValue.DOUBLE_VALUE;
                 break;
             case GETFIELD:
-                expected = newValue(Type
-                        .getObjectType(((FieldInsnNode) insn).owner));
+                expected = newValue(Type.getObjectType(((FieldInsnNode) insn).owner));
                 break;
             case CHECKCAST:
                 if (!value.isReference()) {
-                    throw new AnalyzerException(insn, null, "an object reference",
-                            value);
+                    throw new AnalyzerException(insn, null, "an object reference", value);
                 }
                 return super.unaryOperation(insn, value);
             case ARRAYLENGTH:
                 if (!isArrayValue(value)) {
-                    throw new AnalyzerException(insn, null, "an array reference",
-                            value);
+                    throw new AnalyzerException(insn, null, "an array reference", value);
                 }
                 return super.unaryOperation(insn, value);
             case ARETURN:
@@ -169,8 +161,7 @@ public class BasicVerifier extends BasicInterpreter {
             case IFNULL:
             case IFNONNULL:
                 if (!value.isReference()) {
-                    throw new AnalyzerException(insn, null, "an object reference",
-                            value);
+                    throw new AnalyzerException(insn, null, "an object reference", value);
                 }
                 return super.unaryOperation(insn, value);
             case PUTSTATIC:
@@ -186,8 +177,7 @@ public class BasicVerifier extends BasicInterpreter {
     }
 
     @Override
-    public BasicValue binaryOperation(final AbstractInsnNode insn,
-                                      final BasicValue value1, final BasicValue value2)
+    public BasicValue binaryOperation(final AbstractInsnNode insn, final BasicValue value1, final BasicValue value2)
             throws AnalyzerException {
         BasicValue expected1;
         BasicValue expected2;
@@ -197,11 +187,8 @@ public class BasicVerifier extends BasicInterpreter {
                 expected2 = BasicValue.INT_VALUE;
                 break;
             case BALOAD:
-                if (isSubTypeOf(value1, newValue(Type.getType("[Z")))) {
-                    expected1 = newValue(Type.getType("[Z"));
-                } else {
-                    expected1 = newValue(Type.getType("[B"));
-                }
+                expected1 = isSubTypeOf(value1, newValue(Type.getType("[Z")))
+                        ? newValue(Type.getType("[Z")) : newValue(Type.getType("[B"));
                 expected2 = BasicValue.INT_VALUE;
                 break;
             case CALOAD:
@@ -300,11 +287,9 @@ public class BasicVerifier extends BasicInterpreter {
                 throw new Error("Internal error.");
         }
         if (!isSubTypeOf(value1, expected1)) {
-            throw new AnalyzerException(insn, "First argument", expected1,
-                    value1);
+            throw new AnalyzerException(insn, "First argument", expected1, value1);
         } else if (!isSubTypeOf(value2, expected2)) {
-            throw new AnalyzerException(insn, "Second argument", expected2,
-                    value2);
+            throw new AnalyzerException(insn, "Second argument", expected2, value2);
         }
         if (insn.getOpcode() == AALOAD) {
             return getElementValue(value1);
@@ -360,14 +345,11 @@ public class BasicVerifier extends BasicInterpreter {
                 throw new Error("Internal error.");
         }
         if (!isSubTypeOf(value1, expected1)) {
-            throw new AnalyzerException(insn, "First argument", "a "
-                    + expected1 + " array reference", value1);
+            throw new AnalyzerException(insn, "First argument", "a " + expected1 + " array reference", value1);
         } else if (!BasicValue.INT_VALUE.equals(value2)) {
-            throw new AnalyzerException(insn, "Second argument",
-                    BasicValue.INT_VALUE, value2);
+            throw new AnalyzerException(insn, "Second argument", BasicValue.INT_VALUE, value2);
         } else if (!isSubTypeOf(value3, expected3)) {
-            throw new AnalyzerException(insn, "Third argument", expected3,
-                    value3);
+            throw new AnalyzerException(insn, "Third argument", expected3, value3);
         }
         return null;
     }
@@ -379,8 +361,7 @@ public class BasicVerifier extends BasicInterpreter {
         if (opcode == MULTIANEWARRAY) {
             for (int i = 0; i < values.size(); ++i) {
                 if (!BasicValue.INT_VALUE.equals(values.get(i))) {
-                    throw new AnalyzerException(insn, null,
-                            BasicValue.INT_VALUE, values.get(i));
+                    throw new AnalyzerException(insn, null, BasicValue.INT_VALUE, values.get(i));
                 }
             }
         } else {
@@ -389,8 +370,7 @@ public class BasicVerifier extends BasicInterpreter {
             if (opcode != INVOKESTATIC && opcode != INVOKEDYNAMIC) {
                 Type owner = Type.getObjectType(((MethodInsnNode) insn).owner);
                 if (!isSubTypeOf(values.get(i++), newValue(owner))) {
-                    throw new AnalyzerException(insn, "Method owner",
-                            newValue(owner), values.get(0));
+                    throw new AnalyzerException(insn, "Method owner", newValue(owner), values.get(0));
                 }
             }
             String desc = (opcode == INVOKEDYNAMIC) ? ((InvokeDynamicInsnNode) insn).desc
@@ -400,8 +380,7 @@ public class BasicVerifier extends BasicInterpreter {
                 BasicValue expected = newValue(args[j++]);
                 BasicValue encountered = values.get(i++);
                 if (!isSubTypeOf(encountered, expected)) {
-                    throw new AnalyzerException(insn, "Argument " + j,
-                            expected, encountered);
+                    throw new AnalyzerException(insn, "Argument " + j, expected, encountered);
                 }
             }
         }
@@ -409,12 +388,10 @@ public class BasicVerifier extends BasicInterpreter {
     }
 
     @Override
-    public void returnOperation(final AbstractInsnNode insn,
-                                final BasicValue value, final BasicValue expected)
+    public void returnOperation(final AbstractInsnNode insn, final BasicValue value, final BasicValue expected)
             throws AnalyzerException {
         if (!isSubTypeOf(value, expected)) {
-            throw new AnalyzerException(insn, "Incompatible return type",
-                    expected, value);
+            throw new AnalyzerException(insn, "Incompatible return type", expected, value);
         }
     }
 
@@ -422,13 +399,11 @@ public class BasicVerifier extends BasicInterpreter {
         return value.isReference();
     }
 
-    protected BasicValue getElementValue(final BasicValue objectArrayValue)
-            throws AnalyzerException {
+    protected BasicValue getElementValue(final BasicValue objectArrayValue) throws AnalyzerException {
         return BasicValue.REFERENCE_VALUE;
     }
 
-    protected boolean isSubTypeOf(final BasicValue value,
-                                  final BasicValue expected) {
+    protected boolean isSubTypeOf(final BasicValue value, final BasicValue expected) {
         return value.equals(expected);
     }
 }

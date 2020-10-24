@@ -145,11 +145,8 @@ public abstract class Remapper {
     }
 
     /**
-     *
-     * @param typeSignature
-     *            true if signature is a FieldTypeSignature, such as the
-     *            signature parameter of the ClassVisitor.visitField or
-     *            MethodVisitor.visitLocalVariable methods
+     * @param typeSignature true if signature is a FieldTypeSignature, such as the signature parameter of
+     *                      the ClassVisitor.visitField or MethodVisitor. visitLocalVariable methods
      */
     public String mapSignature(String signature, boolean typeSignature) {
         if (signature == null) {
@@ -166,20 +163,16 @@ public abstract class Remapper {
         return w.toString();
     }
 
-    protected SignatureVisitor createRemappingSignatureAdapter(
-            SignatureVisitor v) {
+    protected SignatureVisitor createRemappingSignatureAdapter(SignatureVisitor v) {
         return new RemappingSignatureAdapter(v, this);
     }
 
     /**
      * Map method className to the new className. Subclasses can override.
      *
-     * @param owner
-     *            owner of the method.
-     * @param name
-     *            className of the method.
-     * @param desc
-     *            descriptor of the method.
+     * @param owner owner of the method.
+     * @param name  className of the method.
+     * @param desc  descriptor of the method.
      * @return new className of the method
      */
     public String mapMethodName(String owner, String name, String desc) {
@@ -189,10 +182,8 @@ public abstract class Remapper {
     /**
      * Map invokedynamic method className to the new className. Subclasses can override.
      *
-     * @param name
-     *            className of the invokedynamic.
-     * @param desc
-     *            descriptor of the invokedynamic.
+     * @param name className of the invokedynamic.
+     * @param desc descriptor of the invokedynamic.
      * @return new invokdynamic className.
      */
     public String mapInvokeDynamicMethodName(String name, String desc) {
@@ -202,12 +193,9 @@ public abstract class Remapper {
     /**
      * Map field className to the new className. Subclasses can override.
      *
-     * @param owner
-     *            owner of the field.
-     * @param name
-     *            className of the field
-     * @param desc
-     *            descriptor of the field
+     * @param owner owner of the field.
+     * @param name  className of the field
+     * @param desc  descriptor of the field
      * @return new className of the field.
      */
     public String mapFieldName(String owner, String name, String desc) {

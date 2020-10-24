@@ -48,8 +48,9 @@ public class DebugFunction implements Function {
     public static boolean enable = true;
 
     public Object call(Object[] paras, Context ctx) {
-        if (!enable)
+        if (!enable) {
             return "";
+        }
         String[] expStrs = (String[]) paras[paras.length - 2];
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < paras.length - 2; i++) {

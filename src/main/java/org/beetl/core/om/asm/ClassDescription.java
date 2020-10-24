@@ -15,9 +15,7 @@ class ClassDescription {
 
     List<PropertyDescriptor> propertyDescriptors;
 
-    /**
-     * get(Object)或get(String)或null
-     */
+    /** get(Object)或get(String)或null */
     MethodDescription generalGetMethodDesc;
 
     Map<Integer, List<FieldDescription>> fieldDescMap;

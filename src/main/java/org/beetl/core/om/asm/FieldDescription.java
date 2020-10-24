@@ -2,19 +2,11 @@ package org.beetl.core.om.asm;
 
 class FieldDescription {
     String name;
-    /**
-     * The field's descriptor (see {@link org.objectweb.asm.Type}).
-     */
+    /** The field's descriptor (see {@link org.beetl.ow2.asm.Type}). */
     String desc;
-    /**
-     * getXXX
-     */
+    /** getXXX */
     String readMethodName;
-    /**
-     * 类似()I,(I)Ljava/lang/Integer;
-     *
-     * @see {@link org.objectweb.asm.Type}
-     */
+    /** 类似()I,(I)Ljava/lang/Integer; {@link org.beetl.ow2.asm.Type} */
     String readMethodDesc;
 
     public FieldDescription() {

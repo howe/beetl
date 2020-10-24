@@ -100,7 +100,7 @@ public class ProgramMetaData implements java.io.Serializable {
         ctx.tempVarStartIndex = tempVarStartIndex;
         // 分配变量空间,最后一个为模板的返回值
         ctx.vars = new Object[varIndexSize + 1];
-        ctx.vars[varIndexSize] = Context.NOT_EXIST_OBJECT;
+        ctx.vars[varIndexSize] = Context.EMPTY_VAR_VALUE;
 
         // 将全局变量放到数组
         putGlobaToArray(ctx);
@@ -114,7 +114,7 @@ public class ProgramMetaData implements java.io.Serializable {
         Map<String, Object> globalVar = ctx.globalVar;
         if (globalVar == null) {
             for (int i = 0; i < this.tempVarStartIndex; i++) {
-                ctx.vars[i] = Context.NOT_EXIST_OBJECT;
+                ctx.vars[i] = Context.EMPTY_VAR_VALUE;
             }
             return;
         }
@@ -126,7 +126,7 @@ public class ProgramMetaData implements java.io.Serializable {
                 ctx.vars[index] = globalVar.get(key);
             } else {
                 // 不存在
-                ctx.vars[index] = Context.NOT_EXIST_OBJECT;
+                ctx.vars[index] = Context.EMPTY_VAR_VALUE;
             }
         }
     }

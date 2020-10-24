@@ -39,26 +39,19 @@ import org.beetl.ow2.asm.Opcodes;
  */
 public class SignatureWriter extends SignatureVisitor {
 
-    /**
-     * Buffer used to construct the signature.
-     */
+    /** Buffer used to construct the signature. */
     private final StringBuffer buf = new StringBuffer();
 
-    /**
-     * Indicates if the signature contains formal type parameters.
-     */
+    /** Indicates if the signature contains formal type parameters. */
     private boolean hasFormals;
 
-    /**
-     * Indicates if the signature contains method parameter types.
-     */
+    /** Indicates if the signature contains method parameter types. */
     private boolean hasParameters;
 
     /**
-     * Stack used to keep track of class types that have arguments. Each element
-     * of this stack is a boolean encoded in one bit. The top of the stack is
-     * the lowest order bit. Pushing false = *2, pushing true = *2+1, popping =
-     * /2.
+     * Stack used to keep track of class types that have arguments.
+     * Each element of this stack is a boolean encoded in one bit.
+     * The top of the stack is the lowest order bit. Pushing false = *2, pushing true = *2+1, popping = /2.
      */
     private int argumentStack;
 

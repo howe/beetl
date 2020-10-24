@@ -14,20 +14,13 @@ package org.beetl.core.om.asm;
  * @author laozhaishaozuo@foxmail.com
  */
 class MethodDescription {
-
+    /** 方法名称 */
     String name;
-
-    /**
-     * 类似(Ljava/lang/Object;)Ljava/lang/Object;
-     */
+    /** 方法描述，类似(Ljava/lang/Object;)Ljava/lang/Object; */
     String desc;
-    /**
-     * 类似java/lang/Object
-     */
+    /** 参数，类似java/lang/Object */
     String parameterInternalName;
-    /**
-     * 类似java/lang/Object
-     */
+    /** 返回类型，类似java/lang/Object */
     String returnTypeInternalName;
 
 }

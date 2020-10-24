@@ -100,7 +100,7 @@ public abstract class Tag {
     protected void inintBase(Context ctx, Object[] args, Statement st) {
         this.ctx = ctx;
         this.bw = ctx.byteWriter;
-        this.gt = ctx.gt;
+        this.gt = ctx.groupTemplate;
         this.args = args;
         this.bs = st;
     }

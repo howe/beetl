@@ -127,7 +127,7 @@ public class Script<T> {
             return null;
         }
         Object ret = ctx.vars[ctx.vars.length - 1];
-        if (ret != Context.NOT_EXIST_OBJECT) {
+        if (ret != Context.EMPTY_VAR_VALUE) {
             result.put("return", ret);
         }
 
@@ -148,7 +148,7 @@ public class Script<T> {
         try {
             ctx.byteWriter = byteWriter;
             ctx.byteOutputMode = cf.directByteOutput;
-            ctx.gt = this.gt;
+            ctx.groupTemplate = this.gt;
 
             program.metaData.initContext(ctx);
             program.execute(ctx);
@@ -175,7 +175,7 @@ public class Script<T> {
      * @param o       模板变量
      */
     public void binding(String varName, Object o) {
-        ctx.set(varName, o);
+        ctx.setGlobal(varName, o);
     }
 
     /**

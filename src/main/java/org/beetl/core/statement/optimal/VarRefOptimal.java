@@ -89,7 +89,7 @@ public class VarRefOptimal extends VarRef {
     private Object getRefValue(Context ctx) {
 
         Object value = ctx.vars[varIndex];
-        if (value == Context.NOT_EXIST_OBJECT) {
+        if (value == Context.EMPTY_VAR_VALUE) {
             if (ctx.globalVar != null && ctx.globalVar.containsKey("_root")) {
                 // 如果有一个根对象
                 Object root = ctx.getGlobal("_root");

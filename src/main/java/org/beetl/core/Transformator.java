@@ -60,7 +60,7 @@ public class Transformator {
     String htmlTagEnd = "</#";
     String htmlTagBindingAttribute = "var";
 
-    Stack htmlTagStack = new Stack();
+    Stack<String> htmlTagStack = new Stack<>();
     boolean isSupportHtmlTag = false;
 
     String placeholderStart = "$";
@@ -70,7 +70,7 @@ public class Transformator {
     boolean appendCR = false;
     String vname = "";
     int vnamesuffix = 0;
-    Map<Integer, String> textMap = new TreeMap<Integer, String>();
+    Map<Integer, String> textMap = new TreeMap<>();
 
     // 1 解析在文本处，2 解析在控制语句处，3 解析在占位符号里 4文件结束 5,html tag begin 6 html tag end
     int status = 1;
@@ -96,7 +96,6 @@ public class Transformator {
     static char ESCAPE = '\\';
 
     public Transformator() {
-
     }
 
     public Map<Integer, String> getTextMap() {
@@ -167,7 +166,7 @@ public class Transformator {
         parser();
         if (this.isSupportHtmlTag && this.htmlTagStack.size() != 0) {
 
-            String tagName = (String) htmlTagStack.peek();
+            String tagName = htmlTagStack.peek();
             GrammarToken token = GrammarToken.createToken(tagName, this.totalLineCount + 1);
 
             HTMLTagParserException ex = new HTMLTagParserException("解析html tag 标签出错,未找到匹配结束标签 " + tagName);
@@ -211,7 +210,7 @@ public class Transformator {
         checkAppendCR();
         parser();
         if (this.isSupportHtmlTag && this.htmlTagStack.size() != 0) {
-            String tagName = (String) htmlTagStack.peek();
+            String tagName = htmlTagStack.peek();
             GrammarToken token = GrammarToken.createToken(tagName, this.totalLineCount + 1);
 
             HTMLTagParserException ex = new HTMLTagParserException("解析html tag 标签出错,未找到匹配结束标签 " + tagName);
@@ -259,19 +258,19 @@ public class Transformator {
         String tagName = null;
         try {
             StringBuilder script = new StringBuilder();
-            HTMLTagParser html = new HTMLTagParser(cs, index, htmlTagBindingAttribute, true);
+            HtmlTagParser html = new HtmlTagParser(cs, index, htmlTagBindingAttribute, true);
 
-            html.parser();
+            html.parse();
             script.append(html.hasVarBinding ? "htmltagvar" : "htmltag");
             tagName = html.getTagName();
             script.append("('").append(tagName).append("',");
 
-            Map<String, String> map = html.getExpMap();
-            Map<String, Character> quat = html.getQuatMap();
-            if (map.size() != 0) {
+            Map<String, String> expMap = html.getExpMap();
+            Map<String, Character> quatMap = html.getQuotMap();
+            if (expMap.size() != 0) {
                 script.append("{");
             }
-            for (Entry<String, String> entry : map.entrySet()) {
+            for (Entry<String, String> entry : expMap.entrySet()) {
 
                 String key = entry.getKey();
                 String value = entry.getValue();
@@ -280,19 +279,18 @@ public class Transformator {
                 }
                 // ThinkGem 2017-4-4  增加双引号，支持特殊符号的属性名
                 script.append("\"").append(key).append("\"").append(":");
-                String attrValue = this.parseAttr(quat.get(key), value);
-                script.append(attrValue);
+                script.append(parseAttr(quatMap.get(key), value));
 
                 script.append(",");
             }
 
             script.setLength(script.length() - 1);
-            if (map.size() != 0) {
+            if (expMap.size() != 0) {
                 script.append("}");
             }
 
             if (html.hasVarBinding) {
-                if (map.size() == 0) {
+                if (expMap.size() == 0) {
                     // 保持三个参数，第一个为标签函数名，第二个为属性，第三个为申明的变量
                     script.append(",{}");
                 }
@@ -337,14 +335,14 @@ public class Transformator {
     public void readHTMLTagEnd() throws HTMLTagParserException {
         String tagName = null;
         try {
-            HTMLTagParser html = new HTMLTagParser(cs, index, htmlTagBindingAttribute, false);
+            HtmlTagParser html = new HtmlTagParser(cs, index, htmlTagBindingAttribute, false);
 
-            html.parser();
+            html.parse();
             tagName = html.getTagName();
             if (htmlTagStack.empty()) {
                 throw new RuntimeException("解析html tag出错");
             }
-            String lastTag = (String) this.htmlTagStack.peek();
+            String lastTag = this.htmlTagStack.peek();
             if (tagName.equals(lastTag)) {
                 this.htmlTagStack.pop();
                 sb.append("}");

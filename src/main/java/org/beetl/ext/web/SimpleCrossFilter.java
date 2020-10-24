@@ -62,15 +62,13 @@ public abstract class SimpleCrossFilter implements Filter {
         // TODO Auto-generated method stub
     }
 
-    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException,
-            ServletException {
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+            throws IOException, ServletException {
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse rsp = (HttpServletResponse) response;
         if (canProcceed(req, response)) {
-
             simulate.execute(req, rsp);
         } else {
-
             chain.doFilter(request, response);
         }
 

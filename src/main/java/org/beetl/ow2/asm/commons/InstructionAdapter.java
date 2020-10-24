@@ -31,11 +31,11 @@
 package org.beetl.ow2.asm.commons;
 
 //asm5 改包名
+
 import org.beetl.ow2.asm.*;
 
 /**
- * A {@link MethodVisitor} providing a more detailed API to generate and
- * transform instructions.
+ * A {@link MethodVisitor} providing a more detailed API to generate and transform instructions.
  *
  * @author Eric Bruneton
  */
@@ -44,14 +44,11 @@ public class InstructionAdapter extends MethodVisitor {
     public final static Type OBJECT_TYPE = Type.getType("Ljava/lang/Object;");
 
     /**
-     * Creates a new {@link InstructionAdapter}. <i>Subclasses must not use this
-     * constructor</i>. Instead, they must use the
-     * {@link #InstructionAdapter(int, MethodVisitor)} version.
+     * Creates a new {@link InstructionAdapter}. <i>Subclasses must not use this constructor</i>.
+     * Instead, they must use the {@link #InstructionAdapter(int, MethodVisitor)} version.
      *
-     * @param mv
-     *            the method visitor to which this adapter delegates calls.
-     * @throws IllegalStateException
-     *             If a subclass calls this constructor.
+     * @param mv the method visitor to which this adapter delegates calls.
+     * @throws IllegalStateException If a subclass calls this constructor.
      */
     public InstructionAdapter(final MethodVisitor mv) {
         this(Opcodes.ASM5, mv);
@@ -63,11 +60,9 @@ public class InstructionAdapter extends MethodVisitor {
     /**
      * Creates a new {@link InstructionAdapter}.
      *
-     * @param api
-     *            the ASM API version implemented by this visitor. Must be one
-     *            of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
-     * @param mv
-     *            the method visitor to which this adapter delegates calls.
+     * @param api the ASM API version implemented by this visitor.
+     *            Must be one of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
+     * @param mv  the method visitor to which this adapter delegates calls.
      */
     protected InstructionAdapter(final int api, final MethodVisitor mv) {
         super(api, mv);
@@ -489,8 +484,7 @@ public class InstructionAdapter extends MethodVisitor {
     }
 
     @Override
-    public void visitFieldInsn(final int opcode, final String owner,
-                               final String name, final String desc) {
+    public void visitFieldInsn(final int opcode, final String owner, final String name, final String desc) {
         switch (opcode) {
             case Opcodes.GETSTATIC:
                 getstatic(owner, name, desc);
@@ -511,14 +505,12 @@ public class InstructionAdapter extends MethodVisitor {
 
     @Deprecated
     @Override
-    public void visitMethodInsn(final int opcode, final String owner,
-                                final String name, final String desc) {
+    public void visitMethodInsn(final int opcode, final String owner, final String name, final String desc) {
         if (api >= Opcodes.ASM5) {
             super.visitMethodInsn(opcode, owner, name, desc);
             return;
         }
-        doVisitMethodInsn(opcode, owner, name, desc,
-                opcode == Opcodes.INVOKEINTERFACE);
+        doVisitMethodInsn(opcode, owner, name, desc, opcode == Opcodes.INVOKEINTERFACE);
     }
 
     @Override
@@ -552,8 +544,7 @@ public class InstructionAdapter extends MethodVisitor {
     }
 
     @Override
-    public void visitInvokeDynamicInsn(String name, String desc, Handle bsm,
-                                       Object... bsmArgs) {
+    public void visitInvokeDynamicInsn(String name, String desc, Handle bsm, Object... bsmArgs) {
         invokedynamic(name, desc, bsm, bsmArgs);
     }
 
@@ -667,14 +658,12 @@ public class InstructionAdapter extends MethodVisitor {
     }
 
     @Override
-    public void visitTableSwitchInsn(final int min, final int max,
-                                     final Label dflt, final Label... labels) {
+    public void visitTableSwitchInsn(final int min, final int max, final Label dflt, final Label... labels) {
         tableswitch(min, max, dflt, labels);
     }
 
     @Override
-    public void visitLookupSwitchInsn(final Label dflt, final int[] keys,
-                                      final Label[] labels) {
+    public void visitLookupSwitchInsn(final Label dflt, final int[] keys, final Label[] labels) {
         lookupswitch(dflt, keys, labels);
     }
 
@@ -974,13 +963,11 @@ public class InstructionAdapter extends MethodVisitor {
         mv.visitVarInsn(Opcodes.RET, var);
     }
 
-    public void tableswitch(final int min, final int max, final Label dflt,
-                            final Label... labels) {
+    public void tableswitch(final int min, final int max, final Label dflt, final Label... labels) {
         mv.visitTableSwitchInsn(min, max, dflt, labels);
     }
 
-    public void lookupswitch(final Label dflt, final int[] keys,
-                             final Label[] labels) {
+    public void lookupswitch(final Label dflt, final int[] keys, final Label[] labels) {
         mv.visitLookupSwitchInsn(dflt, keys, labels);
     }
 
@@ -988,29 +975,24 @@ public class InstructionAdapter extends MethodVisitor {
         mv.visitInsn(t.getOpcode(Opcodes.IRETURN));
     }
 
-    public void getstatic(final String owner, final String name,
-                          final String desc) {
+    public void getstatic(final String owner, final String name, final String desc) {
         mv.visitFieldInsn(Opcodes.GETSTATIC, owner, name, desc);
     }
 
-    public void putstatic(final String owner, final String name,
-                          final String desc) {
+    public void putstatic(final String owner, final String name, final String desc) {
         mv.visitFieldInsn(Opcodes.PUTSTATIC, owner, name, desc);
     }
 
-    public void getfield(final String owner, final String name,
-                         final String desc) {
+    public void getfield(final String owner, final String name, final String desc) {
         mv.visitFieldInsn(Opcodes.GETFIELD, owner, name, desc);
     }
 
-    public void putfield(final String owner, final String name,
-                         final String desc) {
+    public void putfield(final String owner, final String name, final String desc) {
         mv.visitFieldInsn(Opcodes.PUTFIELD, owner, name, desc);
     }
 
     @Deprecated
-    public void invokevirtual(final String owner, final String name,
-                              final String desc) {
+    public void invokevirtual(final String owner, final String name, final String desc) {
         if (api >= Opcodes.ASM5) {
             invokevirtual(owner, name, desc, false);
             return;
@@ -1018,12 +1000,10 @@ public class InstructionAdapter extends MethodVisitor {
         mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, owner, name, desc);
     }
 
-    public void invokevirtual(final String owner, final String name,
-                              final String desc, final boolean itf) {
+    public void invokevirtual(final String owner, final String name, final String desc, final boolean itf) {
         if (api < Opcodes.ASM5) {
             if (itf) {
-                throw new IllegalArgumentException(
-                        "INVOKEVIRTUAL on interfaces require ASM 5");
+                throw new IllegalArgumentException("INVOKEVIRTUAL on interfaces require ASM 5");
             }
             invokevirtual(owner, name, desc);
             return;
@@ -1032,8 +1012,7 @@ public class InstructionAdapter extends MethodVisitor {
     }
 
     @Deprecated
-    public void invokespecial(final String owner, final String name,
-                              final String desc) {
+    public void invokespecial(final String owner, final String name, final String desc) {
         if (api >= Opcodes.ASM5) {
             invokespecial(owner, name, desc, false);
             return;
@@ -1041,12 +1020,10 @@ public class InstructionAdapter extends MethodVisitor {
         mv.visitMethodInsn(Opcodes.INVOKESPECIAL, owner, name, desc, false);
     }
 
-    public void invokespecial(final String owner, final String name,
-                              final String desc, final boolean itf) {
+    public void invokespecial(final String owner, final String name, final String desc, final boolean itf) {
         if (api < Opcodes.ASM5) {
             if (itf) {
-                throw new IllegalArgumentException(
-                        "INVOKESPECIAL on interfaces require ASM 5");
+                throw new IllegalArgumentException("INVOKESPECIAL on interfaces require ASM 5");
             }
             invokespecial(owner, name, desc);
             return;
@@ -1055,8 +1032,7 @@ public class InstructionAdapter extends MethodVisitor {
     }
 
     @Deprecated
-    public void invokestatic(final String owner, final String name,
-                             final String desc) {
+    public void invokestatic(final String owner, final String name, final String desc) {
         if (api >= Opcodes.ASM5) {
             invokestatic(owner, name, desc, false);
             return;
@@ -1064,12 +1040,10 @@ public class InstructionAdapter extends MethodVisitor {
         mv.visitMethodInsn(Opcodes.INVOKESTATIC, owner, name, desc, false);
     }
 
-    public void invokestatic(final String owner, final String name,
-                             final String desc, final boolean itf) {
+    public void invokestatic(final String owner, final String name, final String desc, final boolean itf) {
         if (api < Opcodes.ASM5) {
             if (itf) {
-                throw new IllegalArgumentException(
-                        "INVOKESTATIC on interfaces require ASM 5");
+                throw new IllegalArgumentException("INVOKESTATIC on interfaces require ASM 5");
             }
             invokestatic(owner, name, desc);
             return;
@@ -1077,13 +1051,11 @@ public class InstructionAdapter extends MethodVisitor {
         mv.visitMethodInsn(Opcodes.INVOKESTATIC, owner, name, desc, itf);
     }
 
-    public void invokeinterface(final String owner, final String name,
-                                final String desc) {
+    public void invokeinterface(final String owner, final String name, final String desc) {
         mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, owner, name, desc, true);
     }
 
-    public void invokedynamic(String name, String desc, Handle bsm,
-                              Object[] bsmArgs) {
+    public void invokedynamic(String name, String desc, Handle bsm, Object[] bsmArgs) {
         mv.visitInvokeDynamicInsn(name, desc, bsm, bsmArgs);
     }
 

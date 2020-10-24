@@ -30,6 +30,7 @@
 package org.beetl.ow2.asm.commons;
 
 //asm5 改包名
+
 import org.beetl.ow2.asm.*;
 
 /**
@@ -46,52 +47,37 @@ import org.beetl.ow2.asm.*;
  */
 public class LocalVariablesSorter extends MethodVisitor {
 
-    private static final Type OBJECT_TYPE = Type
-            .getObjectType("java/lang/Object");
+    private static final Type OBJECT_TYPE = Type.getObjectType("java/lang/Object");
 
     /**
-     * Mapping from old to new local variable indexes. A local variable at index
-     * i of size 1 is remapped to 'mapping[2*i]', while a local variable at
-     * index i of size 2 is remapped to 'mapping[2*i+1]'.
+     * Mapping from old to new local variable indexes.
+     * A local variable at index i of size 1 is remapped to 'mapping[2*i]',
+     * while a local variable at index i of size 2 is remapped to 'mapping[2*i+1]'.
      */
     private int[] mapping = new int[40];
 
-    /**
-     * Array used to store stack map local variable types after remapping.
-     */
+    /** Array used to store stack map local variable types after remapping. */
     private Object[] newLocals = new Object[20];
 
-    /**
-     * Index of the first local variable, after formal parameters.
-     */
+    /** Index of the first local variable, after formal parameters. */
     protected final int firstLocal;
 
-    /**
-     * Index of the next local variable to be created by {@link #newLocal}.
-     */
+    /** Index of the next local variable to be created by {@link #newLocal}. */
     protected int nextLocal;
 
-    /**
-     * Indicates if at least one local variable has moved due to remapping.
-     */
+    /** Indicates if at least one local variable has moved due to remapping. */
     private boolean changed;
 
     /**
-     * Creates a new {@link LocalVariablesSorter}. <i>Subclasses must not use
-     * this constructor</i>. Instead, they must use the
-     * {@link #LocalVariablesSorter(int, int, String, MethodVisitor)} version.
+     * Creates a new {@link LocalVariablesSorter}. <i>Subclasses must not use this constructor</i>.
+     * Instead, they must use the {@link #LocalVariablesSorter(int, int, String, MethodVisitor)} version.
      *
-     * @param access
-     *            access flags of the adapted method.
-     * @param desc
-     *            the method's descriptor (see {@link Type Type}).
-     * @param mv
-     *            the method visitor to which this adapter delegates calls.
-     * @throws IllegalStateException
-     *             If a subclass calls this constructor.
+     * @param access access flags of the adapted method.
+     * @param desc   the method's descriptor (see {@link Type Type}).
+     * @param mv     the method visitor to which this adapter delegates calls.
+     * @throws IllegalStateException If a subclass calls this constructor.
      */
-    public LocalVariablesSorter(final int access, final String desc,
-                                final MethodVisitor mv) {
+    public LocalVariablesSorter(final int access, final String desc, final MethodVisitor mv) {
         this(Opcodes.ASM5, access, desc, mv);
         if (getClass() != LocalVariablesSorter.class) {
             throw new IllegalStateException();
@@ -101,18 +87,13 @@ public class LocalVariablesSorter extends MethodVisitor {
     /**
      * Creates a new {@link LocalVariablesSorter}.
      *
-     * @param api
-     *            the ASM API version implemented by this visitor. Must be one
-     *            of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
-     * @param access
-     *            access flags of the adapted method.
-     * @param desc
-     *            the method's descriptor (see {@link Type Type}).
-     * @param mv
-     *            the method visitor to which this adapter delegates calls.
+     * @param api    the ASM API version implemented by this visitor.
+     *               Must be one of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
+     * @param access access flags of the adapted method.
+     * @param desc   the method's descriptor (see {@link Type Type}).
+     * @param mv     the method visitor to which this adapter delegates calls.
      */
-    protected LocalVariablesSorter(final int api, final int access,
-                                   final String desc, final MethodVisitor mv) {
+    protected LocalVariablesSorter(final int api, final int access, final String desc, final MethodVisitor mv) {
         super(api, mv);
         Type[] args = Type.getArgumentTypes(desc);
         nextLocal = (Opcodes.ACC_STATIC & access) == 0 ? 1 : 0;
@@ -168,8 +149,7 @@ public class LocalVariablesSorter extends MethodVisitor {
 
     @Override
     public void visitLocalVariable(final String name, final String desc,
-                                   final String signature, final Label start, final Label end,
-                                   final int index) {
+                                   final String signature, final Label start, final Label end, final int index) {
         int newIndex = remap(index, Type.getType(desc));
         mv.visitLocalVariable(name, desc, signature, start, end, newIndex);
     }
@@ -183,16 +163,14 @@ public class LocalVariablesSorter extends MethodVisitor {
         for (int i = 0; i < newIndex.length; ++i) {
             newIndex[i] = remap(index[i], t);
         }
-        return mv.visitLocalVariableAnnotation(typeRef, typePath, start, end,
-                newIndex, desc, visible);
+        return mv.visitLocalVariableAnnotation(typeRef, typePath, start, end, newIndex, desc, visible);
     }
 
     @Override
     public void visitFrame(final int type, final int nLocal,
                            final Object[] local, final int nStack, final Object[] stack) {
         if (type != Opcodes.F_NEW) { // uncompressed frame
-            throw new IllegalStateException(
-                    "ClassReader.accept() should be called with EXPAND_FRAMES flag");
+            throw new IllegalStateException("ClassReader.accept() should be called with EXPAND_FRAMES flag");
         }
 
         if (!changed) { // optimization for the case where mapping = identity
@@ -261,8 +239,7 @@ public class LocalVariablesSorter extends MethodVisitor {
     /**
      * Creates a new local variable of the given type.
      *
-     * @param type
-     *            the type of the local variable to be created.
+     * @param type the type of the local variable to be created.
      * @return the identifier of the newly created local variable.
      */
     public int newLocal(final Type type) {
@@ -310,13 +287,12 @@ public class LocalVariablesSorter extends MethodVisitor {
      * variable is added in the middle of a try/catch block: the frame for the
      * exception handler should have a TOP type for this new local.
      *
-     * @param newLocals
-     *            the stack map frame types corresponding to the local variables
-     *            added with {@link #newLocal} (and null for the others). The
-     *            format of this array is the same as in
-     *            {@link MethodVisitor#visitFrame}, except that long and double
-     *            types use two slots. The types for the current stack map frame
-     *            must be updated in place in this array.
+     * @param newLocals the stack map frame types corresponding to the local variables
+     *                  added with {@link #newLocal} (and null for the others). The
+     *                  format of this array is the same as in
+     *                  {@link MethodVisitor#visitFrame}, except that long and double
+     *                  types use two slots. The types for the current stack map frame
+     *                  must be updated in place in this array.
      */
     protected void updateNewLocals(Object[] newLocals) {
     }
@@ -325,11 +301,9 @@ public class LocalVariablesSorter extends MethodVisitor {
      * Notifies subclasses that a local variable has been added or remapped. The
      * default implementation of this method does nothing.
      *
-     * @param local
-     *            a local variable identifier, as returned by {@link #newLocal
-     *            newLocal()}.
-     * @param type
-     *            the type of the value being stored in the local variable.
+     * @param local a local variable identifier, as returned by {@link #newLocal
+     *              newLocal()}.
+     * @param type  the type of the value being stored in the local variable.
      */
     protected void setLocalType(final int local, final Type type) {
     }

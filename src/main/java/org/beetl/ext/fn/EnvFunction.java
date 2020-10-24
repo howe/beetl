@@ -1,7 +1,5 @@
 package org.beetl.ext.fn;
 
-import java.util.Set;
-
 import org.beetl.core.Configuration;
 import org.beetl.core.Context;
 import org.beetl.core.Function;
@@ -16,7 +14,7 @@ public class EnvFunction implements Function {
     @Override
     public String call(Object[] paras, Context ctx) {
         String cr = ctx.globalVar.containsKey("$page") ? "<br/>" : "\n";
-        Configuration cf = ctx.gt.getConf();
+        Configuration cf = ctx.groupTemplate.getConf();
         StringBuilder sb = new StringBuilder();
         sb.append("resource:").append(ctx.getResourceId())
                 .append(cr)

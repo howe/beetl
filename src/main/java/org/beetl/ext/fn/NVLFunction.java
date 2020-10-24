@@ -38,6 +38,7 @@ import org.beetl.core.Function;
  */
 public class NVLFunction implements Function {
 
+    @Override
     public Object call(Object[] paras, Context ctx) {
         if (paras.length != 2) {
             throw new RuntimeException("参数错误，期望Object,Object");

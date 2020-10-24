@@ -143,13 +143,11 @@ public class ObjectUtil {
         }
 
         // General Get
-        Method method = getGetMethod(c, "get", new Class[]
-                {Object.class});
+        Method method = getGetMethod(c, "get", Object.class);
         if (method != null) {
             invoker = new GeneralGetMethodInvoker(method, name);
         } else {
-            method = getGetMethod(c, "get", new Class[]
-                    {String.class});
+            method = getGetMethod(c, "get", String.class);
             if (method != null) {
                 invoker = new GeneralGetMethodInvoker(method, name);
             }
@@ -161,7 +159,7 @@ public class ObjectUtil {
         }
 
         if (map == null) {
-            map = new ConcurrentHashMap<String, MethodInvoker>();
+            map = new ConcurrentHashMap<>();
             map.putIfAbsent(name, invoker);
             methodInvokerCache.putIfAbsent(c, map);
         } else {
@@ -180,16 +178,12 @@ public class ObjectUtil {
      * @param paras      参数列表
      */
     protected static Method getGetMethod(Class c, String methodName, Class... paras) {
-
         //需要优化
         try {
-
             Method m = c.getMethod(methodName, paras);
             m.setAccessible(true);
             return m;
-        } catch (SecurityException e) {
-            return null;
-        } catch (NoSuchMethodException e) {
+        } catch (SecurityException | NoSuchMethodException e) {
             return null;
         }
     }
@@ -203,13 +197,12 @@ public class ObjectUtil {
     public static ObjectMethodMatchConf match(Method method, Class[] paras) {
         Class[] metodParaTypes = method.getParameterTypes();
         if (paras.length < metodParaTypes.length) {
-
             return null;
         } else if (paras.length == metodParaTypes.length) {
             //精确匹配或者可变参数
         } else if (paras.length > metodParaTypes.length && metodParaTypes.length != 0
                 && metodParaTypes[metodParaTypes.length - 1].isArray()) {
-            //可变参数，
+            //可变参数
         } else {
             //不匹配
             return null;
@@ -231,9 +224,7 @@ public class ObjectUtil {
             }
 
             if (metodParaTypes[j] == Object.class) {
-
                 convert[j] = NO_CONVERT;
-
                 continue;
             } else if (metodParaTypes[j].isAssignableFrom(paras[j])) {
                 convert[j] = NO_CONVERT;
@@ -394,24 +385,17 @@ public class ObjectUtil {
      * 试图考虑到带有原始类型或者wrap类型的参数
      */
     public static ObjectMethodMatchConf findMethod(Class target, String methodName, Class[] parameterType) {
-
         List<Method> ms = getObjectInfo(target).getMethods(methodName);
-
         if (ms == null || ms.size() == 0) {
             return null;
         }
 
-        Method temp = null;
         for (int i = 0; i < ms.size(); i++) {
-            temp = ms.get(i);
-
+            Method temp = ms.get(i);
             ObjectMethodMatchConf selfMc = match(temp, parameterType);
             if (selfMc != null) {
-
                 return selfMc;
-
             }
-
         }
 
         return null;
@@ -488,9 +472,7 @@ public class ObjectUtil {
      * @deprecated 并不遵循java规范
      */
     public static String getSetMethod(String attrName) {
-        StringBuilder mbuffer = new StringBuilder("set");
-        mbuffer.append(attrName.substring(0, 1).toUpperCase()).append(attrName.substring(1));
-        return mbuffer.toString();
+        return "set" + attrName.substring(0, 1).toUpperCase() + attrName.substring(1);
     }
 
     /**
@@ -500,9 +482,7 @@ public class ObjectUtil {
      * @deprecated 并不遵循java规范
      */
     public static String getIsMethod(String attrName) {
-        StringBuilder mbuffer = new StringBuilder("is");
-        mbuffer.append(attrName.substring(0, 1).toUpperCase()).append(attrName.substring(1));
-        return mbuffer.toString();
+        return "is" + attrName.substring(0, 1).toUpperCase() + attrName.substring(1);
     }
 
     /**
@@ -510,10 +490,7 @@ public class ObjectUtil {
      */
     public static ClassLoader getClassLoader() {
         ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-        if (classLoader == null) {
-            classLoader = ObjectUtil.class.getClassLoader();
-        }
-        return classLoader;
+        return classLoader == null ? ObjectUtil.class.getClassLoader() : classLoader;
     }
 
     /**

@@ -54,7 +54,7 @@ public class StringUtil {
     }
 
     public boolean endWith(String str, String key) {
-        if (str == null){
+        if (str == null) {
             throw new NullPointerException("Error:endWith(null)");
         }
         return str.endsWith(key);

@@ -2,7 +2,6 @@ package org.beetl.ext.fn;
 
 import org.beetl.core.Context;
 import org.beetl.core.Function;
-import org.beetl.core.misc.ClassSearch;
 
 /**
  * 新建对象tpye.new("User") or type.new(User)
@@ -14,9 +13,9 @@ public class TypeNewFunction implements Function {
     @Override
     public Object call(Object[] paras, Context ctx) {
         String clsName = (String) paras[0];
-        Class cls = ctx.gt.getClassSearch().getClassByName(clsName);
+        Class cls = ctx.groupTemplate.getClassSearch().getClassByName(clsName);
         if (cls == null) {
-            throw new RuntimeException("不能加载类：" + clsName + " classloader:" + ctx.gt.getClassLoader());
+            throw new RuntimeException("不能加载类：" + clsName + " classloader:" + ctx.groupTemplate.getClassLoader());
         }
         try {
             return cls.newInstance();

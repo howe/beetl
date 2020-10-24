@@ -56,7 +56,7 @@ public class VarAttribute extends Expression {
             AttributeAccess aa = AABuilder.buildFiledAccessor(o.getClass());
             return aa.value(o, name);
         } catch (ClassCastException ex) {
-            throw BeetlUtil.throwCastException(ex, ctx.gt);
+            throw BeetlUtil.throwCastException(ex, ctx.groupTemplate);
         }
 
     }

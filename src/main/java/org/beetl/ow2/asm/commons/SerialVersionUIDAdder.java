@@ -112,62 +112,39 @@ import java.util.Collection;
  */
 public class SerialVersionUIDAdder extends ClassVisitor {
 
-    /**
-     * Flag that indicates if we need to compute SVUID.
-     */
+    /** Flag that indicates if we need to compute SVUID. */
     private boolean computeSVUID;
 
-    /**
-     * Set to true if the class already has SVUID.
-     */
+    /** Set to true if the class already has SVUID. */
     private boolean hasSVUID;
 
-    /**
-     * Classes access flags.
-     */
+    /** Classes access flags. */
     private int access;
 
-    /**
-     * Internal className of the class
-     */
+    /** Internal className of the class */
     private String name;
 
-    /**
-     * Interfaces implemented by the class.
-     */
+    /** Interfaces implemented by the class. */
     private String[] interfaces;
 
-    /**
-     * Collection of fields. (except private static and private transient
-     * fields)
-     */
+    /** Collection of fields. (except private static and private transient fields) */
     private Collection<Item> svuidFields;
 
-    /**
-     * Set to true if the class has static initializer.
-     */
+    /** Set to true if the class has static initializer. */
     private boolean hasStaticInitializer;
 
-    /**
-     * Collection of non-private constructors.
-     */
+    /** Collection of non-private constructors. */
     private Collection<Item> svuidConstructors;
 
-    /**
-     * Collection of non-private methods.
-     */
+    /** Collection of non-private methods. */
     private Collection<Item> svuidMethods;
 
     /**
-     * Creates a new {@link SerialVersionUIDAdder}. <i>Subclasses must not use
-     * this constructor</i>. Instead, they must use the
-     * {@link #SerialVersionUIDAdder(int, ClassVisitor)} version.
+     * Creates a new {@link SerialVersionUIDAdder}. <i>Subclasses must not use this constructor</i>.
+     * Instead, they must use the {@link #SerialVersionUIDAdder(int, ClassVisitor)} version.
      *
-     * @param cv
-     *            a {@link ClassVisitor} to which this visitor will delegate
-     *            calls.
-     * @throws IllegalStateException
-     *             If a subclass calls this constructor.
+     * @param cv a {@link ClassVisitor} to which this visitor will delegate calls.
+     * @throws IllegalStateException If a subclass calls this constructor.
      */
     public SerialVersionUIDAdder(final ClassVisitor cv) {
         this(Opcodes.ASM5, cv);
@@ -179,12 +156,9 @@ public class SerialVersionUIDAdder extends ClassVisitor {
     /**
      * Creates a new {@link SerialVersionUIDAdder}.
      *
-     * @param api
-     *            the ASM API version implemented by this visitor. Must be one
-     *            of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
-     * @param cv
-     *            a {@link ClassVisitor} to which this visitor will delegate
-     *            calls.
+     * @param api the ASM API version implemented by this visitor.
+     *            Must be one of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
+     * @param cv  a {@link ClassVisitor} to which this visitor will delegate calls.
      */
     protected SerialVersionUIDAdder(final int api, final ClassVisitor cv) {
         super(api, cv);
@@ -202,25 +176,23 @@ public class SerialVersionUIDAdder extends ClassVisitor {
      * information (step 1,2, and 3) for SVUID computation.
      */
     @Override
-    public void visit(final int version, final int access, final String name,
-                      final String signature, final String superName,
-                      final String[] interfaces) {
+    public void visit(final int version, final int access, final String name, final String signature,
+                      final String superName, final String[] interfaces) {
         computeSVUID = (access & Opcodes.ACC_INTERFACE) == 0;
 
         if (computeSVUID) {
             this.name = name;
             this.access = access;
             this.interfaces = new String[interfaces.length];
-            System.arraycopy(interfaces, 0, this.interfaces, 0,
-                    interfaces.length);
+            System.arraycopy(interfaces, 0, this.interfaces, 0, interfaces.length);
         }
 
         super.visit(version, access, name, signature, superName, interfaces);
     }
 
     /*
-     * Visit the methods and get constructor and method information (step 5 and
-     * 7). Also determine if there is a class initializer (step 6).
+     * Visit the methods and get constructor and method information (step 5 and 7).
+     * Also determine if there is a class initializer (step 6).
      */
     @Override
     public MethodVisitor visitMethod(final int access, final String name,
@@ -274,11 +246,9 @@ public class SerialVersionUIDAdder extends ClassVisitor {
              * ACC_FINAL, ACC_VOLATILE, and ACC_TRANSIENT flags are used when
              * computing serialVersionUID values.
              */
-            if ((access & Opcodes.ACC_PRIVATE) == 0
-                    || (access & (Opcodes.ACC_STATIC | Opcodes.ACC_TRANSIENT)) == 0) {
+            if ((access & Opcodes.ACC_PRIVATE) == 0 || (access & (Opcodes.ACC_STATIC | Opcodes.ACC_TRANSIENT)) == 0) {
                 int mods = access
-                        & (Opcodes.ACC_PUBLIC | Opcodes.ACC_PRIVATE
-                        | Opcodes.ACC_PROTECTED | Opcodes.ACC_STATIC
+                        & (Opcodes.ACC_PUBLIC | Opcodes.ACC_PRIVATE | Opcodes.ACC_PROTECTED | Opcodes.ACC_STATIC
                         | Opcodes.ACC_FINAL | Opcodes.ACC_VOLATILE | Opcodes.ACC_TRANSIENT);
                 svuidFields.add(new Item(name, mods, desc));
             }
@@ -326,8 +296,8 @@ public class SerialVersionUIDAdder extends ClassVisitor {
     // ------------------------------------------------------------------------
 
     /**
-     * Returns true if the class already has a SVUID field. The result of this
-     * method is only valid when visitEnd is or has been called.
+     * Returns true if the class already has a SVUID field.
+     * The result of this method is only valid when visitEnd is or has been called.
      *
      * @return true if the class already has a SVUID field.
      */
@@ -336,9 +306,8 @@ public class SerialVersionUIDAdder extends ClassVisitor {
     }
 
     protected void addSVUID(long svuid) {
-        FieldVisitor fv = super.visitField(Opcodes.ACC_FINAL
-                + Opcodes.ACC_STATIC, "serialVersionUID", "J", null, new Long(
-                svuid));
+        FieldVisitor fv = super.visitField(Opcodes.ACC_FINAL + Opcodes.ACC_STATIC, "serialVersionUID", "J", null,
+                new Long(svuid));
         if (fv != null) {
             fv.visitEnd();
         }
@@ -348,8 +317,7 @@ public class SerialVersionUIDAdder extends ClassVisitor {
      * Computes and returns the value of SVUID.
      *
      * @return Returns the serial version UID
-     * @throws IOException
-     *             if an I/O error occurs
+     * @throws IOException if an I/O error occurs
      */
     protected long computeSVUID() throws IOException {
         ByteArrayOutputStream bos;
@@ -373,8 +341,7 @@ public class SerialVersionUIDAdder extends ClassVisitor {
                     | Opcodes.ACC_INTERFACE | Opcodes.ACC_ABSTRACT));
 
             /*
-             * 3. The className of each interface sorted by className written using UTF
-             * encoding.
+             * 3. The className of each interface sorted by className written using UTF encoding.
              */
             Arrays.sort(interfaces);
             for (int i = 0; i < interfaces.length; i++) {
@@ -461,8 +428,7 @@ public class SerialVersionUIDAdder extends ClassVisitor {
     /**
      * Returns the SHA-1 message digest of the given value.
      *
-     * @param value
-     *            the value whose SHA message digest must be computed.
+     * @param value the value whose SHA message digest must be computed.
      * @return the SHA-1 message digest of the given value.
      */
     protected byte[] computeSHAdigest(final byte[] value) {
@@ -476,14 +442,10 @@ public class SerialVersionUIDAdder extends ClassVisitor {
     /**
      * Sorts the items in the collection and writes it to the data output stream
      *
-     * @param itemCollection
-     *            collection of items
-     * @param dos
-     *            a <code>DataOutputStream</code> value
-     * @param dotted
-     *            a <code>boolean</code> value
-     * @exception IOException
-     *                if an error occurs
+     * @param itemCollection collection of items
+     * @param dos            a <code>DataOutputStream</code> value
+     * @param dotted         a <code>boolean</code> value
+     * @throws IOException if an error occurs
      */
     private static void writeItems(final Collection<Item> itemCollection,
                                    final DataOutput dos, final boolean dotted) throws IOException {
@@ -493,8 +455,7 @@ public class SerialVersionUIDAdder extends ClassVisitor {
         for (int i = 0; i < size; i++) {
             dos.writeUTF(items[i].name);
             dos.writeInt(items[i].access);
-            dos.writeUTF(dotted ? items[i].desc.replace('/', '.')
-                    : items[i].desc);
+            dos.writeUTF(dotted ? items[i].desc.replace('/', '.') : items[i].desc);
         }
     }
 

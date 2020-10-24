@@ -30,6 +30,7 @@
 package org.beetl.ow2.asm.optimizer;
 
 //asm5 改包名
+
 import org.beetl.ow2.asm.*;
 
 /**
@@ -72,8 +73,7 @@ public class MethodConstantsCollector extends MethodVisitor {
         } else {
             cp.newUTF8("RuntimeInvisibleAnnotations");
         }
-        return new AnnotationConstantsCollector(mv.visitAnnotation(desc,
-                visible), cp);
+        return new AnnotationConstantsCollector(mv.visitAnnotation(desc, visible), cp);
     }
 
     @Override
@@ -85,21 +85,18 @@ public class MethodConstantsCollector extends MethodVisitor {
         } else {
             cp.newUTF8("RuntimeInvisibleTypeAnnotations");
         }
-        return new AnnotationConstantsCollector(mv.visitAnnotation(desc,
-                visible), cp);
+        return new AnnotationConstantsCollector(mv.visitAnnotation(desc, visible), cp);
     }
 
     @Override
-    public AnnotationVisitor visitParameterAnnotation(final int parameter,
-                                                      final String desc, final boolean visible) {
+    public AnnotationVisitor visitParameterAnnotation(final int parameter, final String desc, final boolean visible) {
         cp.newUTF8(desc);
         if (visible) {
             cp.newUTF8("RuntimeVisibleParameterAnnotations");
         } else {
             cp.newUTF8("RuntimeInvisibleParameterAnnotations");
         }
-        return new AnnotationConstantsCollector(mv.visitParameterAnnotation(
-                parameter, desc, visible), cp);
+        return new AnnotationConstantsCollector(mv.visitParameterAnnotation(parameter, desc, visible), cp);
     }
 
     @Override
@@ -109,8 +106,7 @@ public class MethodConstantsCollector extends MethodVisitor {
     }
 
     @Override
-    public void visitFieldInsn(final int opcode, final String owner,
-                               final String name, final String desc) {
+    public void visitFieldInsn(final int opcode, final String owner, final String name, final String desc) {
         cp.newField(owner, name, desc);
         mv.visitFieldInsn(opcode, owner, name, desc);
     }
@@ -123,8 +119,7 @@ public class MethodConstantsCollector extends MethodVisitor {
     }
 
     @Override
-    public void visitInvokeDynamicInsn(String name, String desc, Handle bsm,
-                                       Object... bsmArgs) {
+    public void visitInvokeDynamicInsn(String name, String desc, Handle bsm, Object... bsmArgs) {
         cp.newInvokeDynamic(name, desc, bsm, bsmArgs);
         mv.visitInvokeDynamicInsn(name, desc, bsm, bsmArgs);
     }
@@ -142,21 +137,18 @@ public class MethodConstantsCollector extends MethodVisitor {
     }
 
     @Override
-    public AnnotationVisitor visitInsnAnnotation(int typeRef,
-                                                 TypePath typePath, String desc, boolean visible) {
+    public AnnotationVisitor visitInsnAnnotation(int typeRef, TypePath typePath, String desc, boolean visible) {
         cp.newUTF8(desc);
         if (visible) {
             cp.newUTF8("RuntimeVisibleTypeAnnotations");
         } else {
             cp.newUTF8("RuntimeInvisibleTypeAnnotations");
         }
-        return new AnnotationConstantsCollector(mv.visitInsnAnnotation(typeRef,
-                typePath, desc, visible), cp);
+        return new AnnotationConstantsCollector(mv.visitInsnAnnotation(typeRef, typePath, desc, visible), cp);
     }
 
     @Override
-    public void visitTryCatchBlock(final Label start, final Label end,
-                                   final Label handler, final String type) {
+    public void visitTryCatchBlock(final Label start, final Label end, final Label handler, final String type) {
         if (type != null) {
             cp.newClass(type);
         }
@@ -164,22 +156,19 @@ public class MethodConstantsCollector extends MethodVisitor {
     }
 
     @Override
-    public AnnotationVisitor visitTryCatchAnnotation(int typeRef,
-                                                     TypePath typePath, String desc, boolean visible) {
+    public AnnotationVisitor visitTryCatchAnnotation(int typeRef, TypePath typePath, String desc, boolean visible) {
         cp.newUTF8(desc);
         if (visible) {
             cp.newUTF8("RuntimeVisibleTypeAnnotations");
         } else {
             cp.newUTF8("RuntimeInvisibleTypeAnnotations");
         }
-        return new AnnotationConstantsCollector(mv.visitTryCatchAnnotation(
-                typeRef, typePath, desc, visible), cp);
+        return new AnnotationConstantsCollector(mv.visitTryCatchAnnotation(typeRef, typePath, desc, visible), cp);
     }
 
     @Override
-    public void visitLocalVariable(final String name, final String desc,
-                                   final String signature, final Label start, final Label end,
-                                   final int index) {
+    public void visitLocalVariable(final String name, final String desc, final String signature,
+                                   final Label start, final Label end, final int index) {
         if (signature != null) {
             cp.newUTF8("LocalVariableTypeTable");
             cp.newUTF8(name);
@@ -192,18 +181,16 @@ public class MethodConstantsCollector extends MethodVisitor {
     }
 
     @Override
-    public AnnotationVisitor visitLocalVariableAnnotation(int typeRef,
-                                                          TypePath typePath, Label[] start, Label[] end, int[] index,
-                                                          String desc, boolean visible) {
+    public AnnotationVisitor visitLocalVariableAnnotation(int typeRef, TypePath typePath, Label[] start, Label[] end,
+                                                          int[] index, String desc, boolean visible) {
         cp.newUTF8(desc);
         if (visible) {
             cp.newUTF8("RuntimeVisibleTypeAnnotations");
         } else {
             cp.newUTF8("RuntimeInvisibleTypeAnnotations");
         }
-        return new AnnotationConstantsCollector(
-                mv.visitLocalVariableAnnotation(typeRef, typePath, start, end,
-                        index, desc, visible), cp);
+        return new AnnotationConstantsCollector(mv.visitLocalVariableAnnotation(typeRef, typePath, start, end,
+                index, desc, visible), cp);
     }
 
     @Override

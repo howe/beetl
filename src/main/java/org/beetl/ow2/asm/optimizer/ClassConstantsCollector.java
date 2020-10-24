@@ -32,8 +32,7 @@ package org.beetl.ow2.asm.optimizer;
 import org.beetl.ow2.asm.*;
 
 /**
- * A {@link ClassVisitor} that collects the {@link Constant}s of the classes it
- * visits.
+ * A {@link ClassVisitor} that collects the {@link Constant}s of the classes it visits.
  *
  * @author Eric Bruneton
  */
@@ -48,8 +47,7 @@ public class ClassConstantsCollector extends ClassVisitor {
 
     @Override
     public void visit(final int version, final int access, final String name,
-                      final String signature, final String superName,
-                      final String[] interfaces) {
+                      final String signature, final String superName, final String[] interfaces) {
         if ((access & Opcodes.ACC_DEPRECATED) != 0) {
             cp.newUTF8("Deprecated");
         }
@@ -85,8 +83,7 @@ public class ClassConstantsCollector extends ClassVisitor {
     }
 
     @Override
-    public void visitOuterClass(final String owner, final String name,
-                                final String desc) {
+    public void visitOuterClass(final String owner, final String name, final String desc) {
         cp.newUTF8("EnclosingMethod");
         cp.newClass(owner);
         if (name != null && desc != null) {
@@ -96,29 +93,25 @@ public class ClassConstantsCollector extends ClassVisitor {
     }
 
     @Override
-    public AnnotationVisitor visitAnnotation(final String desc,
-                                             final boolean visible) {
+    public AnnotationVisitor visitAnnotation(final String desc, final boolean visible) {
         cp.newUTF8(desc);
         if (visible) {
             cp.newUTF8("RuntimeVisibleAnnotations");
         } else {
             cp.newUTF8("RuntimeInvisibleAnnotations");
         }
-        return new AnnotationConstantsCollector(cv.visitAnnotation(desc,
-                visible), cp);
+        return new AnnotationConstantsCollector(cv.visitAnnotation(desc, visible), cp);
     }
 
     @Override
-    public AnnotationVisitor visitTypeAnnotation(int typeRef,
-                                                 TypePath typePath, String desc, boolean visible) {
+    public AnnotationVisitor visitTypeAnnotation(int typeRef, TypePath typePath, String desc, boolean visible) {
         cp.newUTF8(desc);
         if (visible) {
             cp.newUTF8("RuntimeVisibleTypeAnnotations");
         } else {
             cp.newUTF8("RuntimeInvisibleTypeAnnotations");
         }
-        return new AnnotationConstantsCollector(cv.visitAnnotation(desc,
-                visible), cp);
+        return new AnnotationConstantsCollector(cv.visitAnnotation(desc, visible), cp);
     }
 
     @Override
@@ -186,7 +179,6 @@ public class ClassConstantsCollector extends ClassVisitor {
                 cp.newClass(exceptions[i]);
             }
         }
-        return new MethodConstantsCollector(cv.visitMethod(access, name, desc,
-                signature, exceptions), cp);
+        return new MethodConstantsCollector(cv.visitMethod(access, name, desc, signature, exceptions), cp);
     }
 }

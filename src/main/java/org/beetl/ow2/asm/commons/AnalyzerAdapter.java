@@ -30,6 +30,7 @@
 package org.beetl.ow2.asm.commons;
 
 //asm5 改包名
+
 import org.beetl.ow2.asm.*;
 
 import java.util.ArrayList;
@@ -122,19 +123,13 @@ public class AnalyzerAdapter extends MethodVisitor {
      * {@link #AnalyzerAdapter(int, String, int, String, String, MethodVisitor)}
      * version.
      *
-     * @param owner
-     *            the owner's class className.
-     * @param access
-     *            the method's access flags (see {@link Opcodes}).
-     * @param name
-     *            the method's className.
-     * @param desc
-     *            the method's descriptor (see {@link Type Type}).
-     * @param mv
-     *            the method visitor to which this adapter delegates calls. May
-     *            be <tt>null</tt>.
-     * @throws IllegalStateException
-     *             If a subclass calls this constructor.
+     * @param owner  the owner's class className.
+     * @param access the method's access flags (see {@link Opcodes}).
+     * @param name   the method's className.
+     * @param desc   the method's descriptor (see {@link Type Type}).
+     * @param mv     the method visitor to which this adapter delegates calls. May
+     *               be <tt>null</tt>.
+     * @throws IllegalStateException If a subclass calls this constructor.
      */
     public AnalyzerAdapter(final String owner, final int access,
                            final String name, final String desc, final MethodVisitor mv) {
@@ -147,20 +142,14 @@ public class AnalyzerAdapter extends MethodVisitor {
     /**
      * Creates a new {@link AnalyzerAdapter}.
      *
-     * @param api
-     *            the ASM API version implemented by this visitor. Must be one
-     *            of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
-     * @param owner
-     *            the owner's class className.
-     * @param access
-     *            the method's access flags (see {@link Opcodes}).
-     * @param name
-     *            the method's className.
-     * @param desc
-     *            the method's descriptor (see {@link Type Type}).
-     * @param mv
-     *            the method visitor to which this adapter delegates calls. May
-     *            be <tt>null</tt>.
+     * @param api    the ASM API version implemented by this visitor. Must be one
+     *               of {@link Opcodes#ASM4} or {@link Opcodes#ASM5}.
+     * @param owner  the owner's class className.
+     * @param access the method's access flags (see {@link Opcodes}).
+     * @param name   the method's className.
+     * @param desc   the method's descriptor (see {@link Type Type}).
+     * @param mv     the method visitor to which this adapter delegates calls. May
+     *               be <tt>null</tt>.
      */
     protected AnalyzerAdapter(final int api, final String owner,
                               final int access, final String name, final String desc,
