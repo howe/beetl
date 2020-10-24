@@ -59,10 +59,10 @@ public class FunctionExpression extends Expression {
     }
 
     public Object evaluate(Context ctx) {
-        Function fn = ctx.gt.getFunction(name);
+        Function fn = ctx.groupTemplate.getFunction(name);
         if (fn == null) {
             // 检查html实现
-            Resource resource = getResource(ctx.gt, name);
+            Resource resource = getResource(ctx.groupTemplate, name);
 
             if (resource!=null&&resource.getResourceLoader().exist(resource.getId())) {
                 fn = new FileFunctionWrapper(resource.getId().toString());

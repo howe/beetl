@@ -1,5 +1,7 @@
 package org.beetl.core;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.concurrent.ArrayBlockingQueue;
 
 /**
@@ -19,6 +21,7 @@ public class ContextLocalBuffers {
         }
     }
 
+    @NotNull
     public ContextBuffer getContextLocalBuffer() {
         ContextBuffer buffer = queue.poll();
         if (buffer != null) {

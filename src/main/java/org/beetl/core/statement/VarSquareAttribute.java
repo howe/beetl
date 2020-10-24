@@ -57,7 +57,7 @@ public class VarSquareAttribute extends VarAttribute {
             AttributeAccess aa = AABuilder.buildFiledAccessor(o.getClass());
             return aa.value(o, value);
         } catch (ClassCastException ex) {
-            throw BeetlUtil.throwCastException(ex, ctx.gt);
+            throw BeetlUtil.throwCastException(ex, ctx.groupTemplate);
         }
 
     }

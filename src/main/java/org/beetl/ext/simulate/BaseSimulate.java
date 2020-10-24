@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -201,7 +200,7 @@ public class BaseSimulate {
         @Override
         public Object call(Object[] paras, Context ctx) {
             HttpServletRequest req = (HttpServletRequest) ctx.getGlobal(WebVariable.REQUEST);
-            GroupTemplate gt = ctx.gt;
+            GroupTemplate gt = ctx.groupTemplate;
             String name = (String) paras[0];
             ClassSearch search = gt.getClassSearch();
             Class cls = search.getClassByName(name);

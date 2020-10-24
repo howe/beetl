@@ -61,7 +61,7 @@ public class TagStatement extends Statement {
     public void execute(Context ctx) {
         Tag tag = null;
         try {
-            TagFactory tagFactory = ctx.gt.getTagFactory(this.tagName);
+            TagFactory tagFactory = ctx.groupTemplate.getTagFactory(this.tagName);
             tag = tagFactory.createTag();
             Object[] args = null;
             if (paras.length == 0) {

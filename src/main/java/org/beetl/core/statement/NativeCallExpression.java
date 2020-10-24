@@ -53,7 +53,7 @@ public class NativeCallExpression extends Expression {
 
             lastNode = insNode;
         } else {
-            targetCls = ctx.gt.loadClassBySimpleName(this.clsNode.clazz);
+            targetCls = ctx.groupTemplate.loadClassBySimpleName(this.clsNode.clazz);
 
             if (targetCls == null) {
                 BeetlException be = new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "该类不存在");
@@ -192,7 +192,7 @@ public class NativeCallExpression extends Expression {
 
     private void checkPermit(Context ctx, Class targetCls, Object targetObj, String method) {
         if (targetCls == null) return;
-        if (!ctx.gt.getNativeSecurity().permit(ctx.template.program.res.getId(), targetCls, targetObj, method)) {
+        if (!ctx.groupTemplate.getNativeSecurity().permit(ctx.template.program.res.getId(), targetCls, targetObj, method)) {
             BeetlException be = new BeetlException(BeetlException.NATIVE_SECUARITY_EXCEPTION);
             be.pushToken(GrammarToken.createToken(method, token.line));
             throw be;

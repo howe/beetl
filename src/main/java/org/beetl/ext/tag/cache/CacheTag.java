@@ -93,7 +93,7 @@ public class CacheTag extends Tag {
 
             }
         } catch (IOException ex) {
-            if (!ctx.gt.getConf().isIgnoreClientIOError()) {
+            if (!ctx.groupTemplate.getConf().isIgnoreClientIOError()) {
                 throw new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, "IO Error", ex);
             }
         }

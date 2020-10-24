@@ -23,8 +23,8 @@ public class HTMLTagSupportWrapper extends Tag {
     public void init(Context ctx, Object[] args, Statement st) {
         super.inintBase(ctx, args, st);
         //Parent tag 不在这里设置，而在正真的Tag里设置
-        tagRoot = ctx.gt.getConf().getResourceMap().get("tagRoot");
-        tagSuffix = ctx.gt.getConf().getResourceMap().get("tagSuffix");
+        tagRoot = ctx.groupTemplate.getConf().getResourceMap().get("tagRoot");
+        tagSuffix = ctx.groupTemplate.getConf().getResourceMap().get("tagSuffix");
     }
 
     @Override

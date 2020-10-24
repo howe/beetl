@@ -52,7 +52,7 @@ public class FileFunctionWrapper implements Function {
     public Object call(Object[] paras, Context ctx) {
         try {
 
-            Template template = ctx.gt.getTemplate(this.resourceId);
+            Template template = ctx.groupTemplate.getTemplate(this.resourceId);
             // 能显示异常
             template.isRoot = false;
             template.binding(ctx.globalVar);
@@ -63,7 +63,7 @@ public class FileFunctionWrapper implements Function {
             template.renderTo(ctx.byteWriter);
             Object[] vars = template.getCtx().vars;
             Object o = vars[vars.length - 1];
-            if (o != Context.NOT_EXIST_OBJECT) {
+            if (o != Context.EMPTY_VAR_VALUE) {
                 return o;
             } else {
                 return null;

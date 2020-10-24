@@ -104,11 +104,11 @@ public class Template {
         try {
             ctx.byteWriter = byteWriter;
             ctx.byteOutputMode = cf.directByteOutput;
-            ctx.gt = this.gt;
+            ctx.groupTemplate = this.gt;
             ctx.template = this;
             if (gt.sharedVars != null) {
                 for (Entry<String, Object> entry : gt.sharedVars.entrySet()) {
-                    ctx.set(entry.getKey(), entry.getValue());
+                    ctx.setGlobal(entry.getKey(), entry.getValue());
                 }
             }
 
@@ -150,7 +150,7 @@ public class Template {
             // 是否打印异常，只有根模板才能打印异常
             if (!isRoot) throw e;
 
-            if (e.detailCode == BeetlException.CLIENT_IO_ERROR_ERROR && ctx.gt.conf.isIgnoreClientIOError) {
+            if (e.detailCode == BeetlException.CLIENT_IO_ERROR_ERROR && ctx.groupTemplate.conf.isIgnoreClientIOError) {
                 return;
             }
 
@@ -171,7 +171,7 @@ public class Template {
             }
 
         } catch (IOException e) {
-            if (!ctx.gt.conf.isIgnoreClientIOError) {
+            if (!ctx.groupTemplate.conf.isIgnoreClientIOError) {
 
                 BeetlException be = new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
                 be.pushResource(this.program.res);
@@ -191,7 +191,7 @@ public class Template {
             }  // do nothing ,just ignore
         } finally {
             if (isRoot) {
-                this.ctx.destory();
+                this.ctx.destroy();
             }
 
         }
@@ -207,7 +207,7 @@ public class Template {
      */
     @Deprecated
     public void binding(String varName, Object o, boolean dynamic) {
-        ctx.set(varName, o);
+        ctx.setGlobal(varName, o);
 
     }
 
@@ -218,7 +218,7 @@ public class Template {
      * @param o       模板变量
      */
     public void binding(String varName, Object o) {
-        ctx.set(varName, o);
+        ctx.setGlobal(varName, o);
     }
 
     /**

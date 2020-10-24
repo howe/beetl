@@ -28,13 +28,11 @@
 package org.beetl.ext.fn;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.Reader;
 
 import org.beetl.core.Context;
 import org.beetl.core.Function;
 import org.beetl.core.Resource;
-import org.beetl.core.exception.BeetlException;
 
 /**
  * ${includeStatic(file)}
@@ -46,7 +44,7 @@ public class PrintFile implements Function {
     public String call(Object[] paras, Context ctx) {
         String path = (String) paras[0];
 
-        Resource resource = ctx.gt.getResourceLoader().getResource(path);
+        Resource resource = ctx.groupTemplate.getResourceLoader().getResource(path);
         Reader reader = resource.openReader();
         char[] buff = new char[100];
         int rc = 0;
