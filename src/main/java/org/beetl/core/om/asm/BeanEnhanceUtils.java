@@ -6,13 +6,7 @@ import java.beans.PropertyDescriptor;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 import org.beetl.core.exception.BeetlException;
 import org.beetl.ow2.asm.ClassReader;
@@ -25,7 +19,22 @@ import org.beetl.ow2.asm.tree.FieldNode;
  *
  * @author laozhaishaozuo@foxmail.com
  */
-final class BeanEnhanceUtils {
+final class BeanEnhanceUtils implements TypeDescriptorConstants {
+
+    /** 英文逗号：, */
+    public static final String COMMA = ",";
+    /** 英文百分号：% */
+    public static final String PERCENT = "%";
+    /** 英文连字符：- */
+    public static final String HYPHEN = "-";
+    /** 英文句点：. */
+    public static final String PERIOD = ".";
+    /** 英文句点：. */
+    public static final char PERIOD_CHAR = '.';
+    /** 英文斜杆：/ */
+    public static final char SLASH_CHAR = '/';
+    /** 英文左括号：( */
+    public static final char LEFT_BRACKET = '(';
 
     private BeanEnhanceUtils() {
 
@@ -123,7 +132,7 @@ final class BeanEnhanceUtils {
 
     private static void buildFieldDescMap(ClassDescription classDescription, List<FieldDescription> allFieldDescs) {
         // 先对其按照hashCode进行排序，方便后续生产代码
-        allFieldDescs.sort((p1, p2) -> Integer.compare(p1.name.hashCode(), p2.name.hashCode()));
+        allFieldDescs.sort(Comparator.comparingInt(p -> p.name.hashCode()));
 
         Map<Integer, List<FieldDescription>> filedDescMap = new LinkedHashMap<>();
         int hashCode = 0;
@@ -142,7 +151,7 @@ final class BeanEnhanceUtils {
 
     private static String getMethodDesc(Method readMethod) {
         String descriptor = Type.getMethodDescriptor(readMethod);
-        return descriptor.substring(descriptor.indexOf(PunctuationConstants.LEFT_BRACKET));
+        return descriptor.substring(descriptor.indexOf(LEFT_BRACKET));
     }
 
     private static void buildFieldDescMapByAsm(ClassDescription classDescription, ClassNode cn) {
@@ -161,7 +170,7 @@ final class BeanEnhanceUtils {
             filedDesc = new FieldDescription(fieldNode.name, fieldNode.desc,
                     createGetterMethodName(classDescription, fieldNode.name), "()" + fieldNode.desc);
             fieldDescs.add(filedDesc);
-            if (TypeDescriptorConstants.BOOLEAN_.equals(filedDesc.desc) && filedDesc.name.startsWith("is")) {
+            if (BOOLEAN_.equals(filedDesc.desc) && filedDesc.name.startsWith("is")) {
                 fieldDescs.add(getBooleanFieldDescription(filedDesc));
             }
         }
@@ -221,11 +230,11 @@ final class BeanEnhanceUtils {
     }
 
     static String getSimpleClassName(String className) {
-        return className.substring(className.lastIndexOf(PunctuationConstants.PERIOD) + 1);
+        return className.substring(className.lastIndexOf(PERIOD) + 1);
     }
 
     static String getInternalName(final String className) {
-        return className.replace(PunctuationConstants.PERIOD_CHAR, PunctuationConstants.SLASH_CHAR);
+        return className.replace(PERIOD_CHAR, SLASH_CHAR);
     }
 
     static int[] convertIntegerToPrimitiveType(Integer[] source) {

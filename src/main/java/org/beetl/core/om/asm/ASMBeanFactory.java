@@ -29,6 +29,7 @@ public class ASMBeanFactory {
     private static final String TAG = "ASMBeanFactory";
 
     private final Map<Class<?>, AttributeAccess> beanMap = new ConcurrentHashMap<>();
+
     private final Map<ClassLoader, ByteClassLoader> classLoaders = new ConcurrentHashMap<>();
 
     ClassLoader classLoader = Thread.currentThread().getContextClassLoader() != null
@@ -37,12 +38,20 @@ public class ASMBeanFactory {
 
     ByteClassLoader byteContextLoader = new ByteClassLoader(classLoader);
 
-    boolean usePropertyDescriptor;
+    /** 是否使用属性描述符， {@link BeanEnhanceUtils#buildFieldDescMap} */
+    private boolean usePropertyDescriptor;
 
+    /**
+     * 构造方法
+     */
     public ASMBeanFactory() {
         usePropertyDescriptor = false;
     }
 
+    /**
+     * 构造方法
+     * @param usePropertyDescriptor 是否使用属性描述符符
+     */
     public ASMBeanFactory(boolean usePropertyDescriptor) {
         this.usePropertyDescriptor = usePropertyDescriptor;
     }
@@ -61,13 +70,19 @@ public class ASMBeanFactory {
         this.usePropertyDescriptor = usePropertyDescriptor;
     }
 
+    /**
+     * 生成字节流
+     * @param beanClass 类型
+     * @return 封装了一个获取对象的属性的值的方法
+     */
     public synchronized AttributeAccess generateBean(Class<?> beanClass) {
         if (beanMap.containsKey(beanClass)) {
             return beanMap.get(beanClass);
         }
         try {
+            // 获取bean的类加载器
             ClassLoader beanClassLoader = beanClass.getClassLoader();
-            if (beanClassLoader == null) { // java自带类或者没有classloader的类
+            if (beanClassLoader == null) { // 如果未获取到，则是java自带类或者没有classloader的类
                 beanMap.put(beanClass, ReflectBeanAA.INSTANCE);
                 return ReflectBeanAA.INSTANCE;
             }
@@ -77,8 +92,9 @@ public class ASMBeanFactory {
 
             Object obj = loadContextClassLoader(code, generatedBeanName);
             if (obj != null) {
-                beanMap.put(beanClass, (AttributeAccess) obj);
-                return beanMap.get(beanClass);
+                AttributeAccess value = (AttributeAccess) obj;
+                beanMap.put(beanClass, value);
+                return value;
             }
             //使用加载Bean的classloader，https://gitee.com/xiandafu/beetl/issues/IWLSS
             ByteClassLoader byteLoader = classLoaders.get(beanClassLoader);
