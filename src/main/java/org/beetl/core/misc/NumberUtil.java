@@ -33,7 +33,8 @@ package org.beetl.core.misc;
  * @author xiandafu
  */
 public class NumberUtil {
-    static Integer[] INTEGER = new Integer[256];
+    /** 缓存 */
+    private static final Integer[] INTEGER = new Integer[256];
 
     static {
         for (int i = 0; i < INTEGER.length; i++) {
