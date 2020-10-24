@@ -37,63 +37,90 @@ import java.util.*;
  *
  * @author xiandafu
  */
-class HTMLTagParser {
+class HtmlTagParser {
 
     /** DEBUG flag */
     private static final boolean DEBUG = BeetlConfig.DEBUG;
     /** Log TAG */
     private static final String TAG = "HTMLTagParser";
 
-    int index = 0;
-    char[] cs = null;
-    boolean isStart;
-    String tagName = null;
-    boolean isEmptyTag = false;
-    Map<String, String> expMap = new LinkedHashMap<String, String>();
-    Map<String, Character> quatMap = new LinkedHashMap<String, Character>();
-    //支持换行，记录属性后是否有换行。
-    List<String> crKey = new ArrayList<String>(1);
-    //记录了所有的转化后的属性名字和原来的html标签属性名字
-    Map<String, String> htmlAttributeNameMap = new HashMap<String, String>();
-    boolean hasVarBinding = false;
-    String varBidingStr = null;
-    // -1非期望
-    int status = 0;
-    //token 起始索引
-    int ts;
-    int te;
-    String lastKey = null;
-    //默认是var
-    String bindingAttr = null;
-    static char ENT_TAG = '>';
-    static char[] ENT_TAGS = new char[]
-            {'/', '>'};
-//	char[] cr = new char[]	{ '\n' };
+    /** 结束标签 > */
+    private static final char END_TAG = '>';
+    /** 结束标签 /> */
+    private static final char[] END_TAGS = new char[]{'/', '>'};
+    /** crKey 的初始容量 */
+    private static final int DEFAULT_CR_KEY_INITIAL_CAPACITY = 1;
 
-    public HTMLTagParser(char[] cs, int index, String bindingAttr, boolean isStart) {
-        this.cs = cs;
+    /** 解析过程中的状态，true表示解析成功，false表示解析失败 */
+    boolean parseSuccess = true;
+    /** 是否开始标签 */
+    boolean beginTag;
+    /** 是否空标签 */
+    boolean emptyTag = false;
+    /** 标签名称 */
+    String tagName = null;
+    /** 输入的字符数组 */
+    char[] inputChars;
+    /** 输入的字符数组的索引 */
+    int index = 0;
+    /** 扩展 */
+    Map<String, String> expMap = new LinkedHashMap<>();
+    /** 引号 */
+    Map<String, Character> quotMap = new LinkedHashMap<>();
+    /** 支持换行，记录属性后是否有换行 */
+    List<String> crKey = new ArrayList<>(DEFAULT_CR_KEY_INITIAL_CAPACITY);
+    /** 记录了所有的转化后的属性名字和原来的html标签属性名字 */
+    Map<String, String> htmlAttributeNameMap = new HashMap<>();
+    /** 是否有变量绑定 */
+    boolean hasVarBinding = false;
+    /** 绑定的变量的字符串表示 */
+    String varBidingStr = null;
+
+    /** token 起始索引 */
+    int tokenBeginIndex;
+    /** token 结束索引 */
+    int tokenEndIndex;
+    String lastKey = null;
+    /** 默认是"var" */
+    String bindingAttr;
+
+    /**
+     * 构造方法
+     *
+     * @param inputChars
+     * @param index
+     * @param bindingAttr 绑定属性
+     * @param beginTag    是否开始标签
+     */
+    public HtmlTagParser(char[] inputChars, int index, String bindingAttr, boolean beginTag) {
+        this.inputChars = inputChars;
         this.bindingAttr = bindingAttr;
         this.index = index;
-        this.isStart = isStart;
-        this.ts = index;
-        this.te = index;
+        this.beginTag = beginTag;
+        this.tokenBeginIndex = index;
+        this.tokenEndIndex = index;
     }
 
-    public void parser() {
-        if (isStart) {
-            parserStart();
+    /**
+     * 解析HTML标签
+     */
+    public void parse() {
+        if (beginTag) {
+            parseBeginTag();
         } else {
-            parserEnd();
+            parseEndTag();
         }
-
     }
 
-    public void parserStart() {
+    /**
+     * 解析开始标签
+     */
+    private void parseBeginTag() {
         findTagName();
 
         findAttrs();
         findBindingFlag();
-        if (status != -1) {
+        if (parseSuccess) {
             findVars();
         }
 
@@ -101,44 +128,63 @@ class HTMLTagParser {
 
     }
 
-    public void findTagName() {
-
+    /**
+     * 查找标签名称
+     */
+    private void findTagName() {
         idToken();
-        if (status == -1) {
+        if (!parseSuccess) {
             throw new RuntimeException("非法标签名");
         }
         StringBuilder tagSb = new StringBuilder();
-        tagSb.append(this.convertAttr(this.subString()));
-        this.t_consume();
+        tagSb.append(this.convertAttr(this.newSubTokenString()));
+        this.tokenConsume();
         while (match(':')) {
-            this.move(1);
+            this.tokenMove(1);
             idToken();
-            if (status == -1) {
+            if (!parseSuccess) {
                 throw new RuntimeException("非法标签名");
             }
 
-            tagSb.append(":").append(this.subString());
+            tagSb.append(":").append(this.newSubTokenString());
 
-            this.t_consume();
+            this.tokenConsume();
         }
 
         this.tagName = tagSb.toString();
-
     }
 
-    public boolean match(char c) {
-        return cs[index] == c;
+    /**
+     * 从输入的字符数组中匹配输入字符是否与当前字符相同
+     *
+     * @param key 待匹配的字符
+     * @return true表示匹配，false表示不匹配
+     */
+    public boolean match(char key) {
+        return inputChars[index] == key;
     }
 
+    /**
+     * 匹配当前字符是否为换行符
+     *
+     * @return true表示是换行符，false表示不是换行符
+     */
     protected boolean matchCR() {
-        return index < cs.length && (cs[index] == '\r' || cs[index] == '\n');
+        return index < inputChars.length && (inputChars[index] == '\r' || inputChars[index] == '\n');
     }
 
+    /**
+     * 从输入字符数组中的当前位置开始，匹配一系列字符
+     *
+     * @param expected 期望的字符数组
+     * @return 全部匹配返回true，否则返回false
+     */
     public boolean match(char[] expected) {
         int i = 0;
-        while (index + i < cs.length && i < expected.length) {
-            if (cs[index + i] != expected[i])
+        while (index + i < inputChars.length && i < expected.length) {
+            if (inputChars[index + i] != expected[i]) {
                 return false;
+            }
             i++;
         }
         return i == expected.length;
@@ -146,7 +192,7 @@ class HTMLTagParser {
 
     protected void findAttrs() {
         findAttr();
-        while (status != -1) {
+        while (parseSuccess) {
             if (match(' ') || matchCR()) {
                 findAttr();
             } else {
@@ -154,34 +200,33 @@ class HTMLTagParser {
             }
 
         }
-        t_recover();
+        tokenRecover();
     }
 
     protected void findAttr() {
         boolean findCR = this.stripSpaceAndCR();
         idToken();
-        if (status == -1) {
-
+        if (!parseSuccess) {
             return;
         }
 
-        String colName = this.subString();
+        String colName = this.newSubTokenString();
         lastKey = convertAttr(colName);
         this.htmlAttributeNameMap.put(lastKey, colName);
-        this.t_consume();
+        this.tokenConsume();
         this.stripSpace();
         if (match('=')) {
-            this.move(1);
+            this.tokenMove(1);
             boolean isSingleQuat = strToken();
-            String value = this.subString();
-            this.t_consume();
-            this.move(1);
+            String value = this.newSubTokenString();
+            this.tokenConsume();
+            this.tokenMove(1);
             if (lastKey.equals(this.bindingAttr)) {
                 this.hasVarBinding = true;
                 this.varBidingStr = value;
                 return;
             }
-            this.quatMap.put(lastKey, isSingleQuat ? '\'' : '\"');
+            this.quotMap.put(lastKey, isSingleQuat ? '\'' : '\"');
             this.expMap.put(lastKey, value);
             if (findCR) {
                 this.crKey.add(lastKey);
@@ -220,10 +265,10 @@ class HTMLTagParser {
     protected void findBindingFlag() {
         this.stripSpace();
         if (!this.match(';')) {
-            status = -1;
+            parseSuccess = false;
             return;
         }
-        this.move(1);
+        this.tokenMove(1);
         this.hasVarBinding = true;
     }
 
@@ -231,13 +276,13 @@ class HTMLTagParser {
         this.stripSpace();
         this.idToken();
         StringBuilder sb = new StringBuilder();
-        while (status != -1) {
-            sb.append(this.subString());
-            this.t_consume();
+        while (parseSuccess) {
+            sb.append(this.newSubTokenString());
+            this.tokenConsume();
             this.stripSpace();
             if (match(',')) {
 
-                this.move(1);
+                this.tokenMove(1);
                 this.stripSpace();
                 this.idToken();
                 sb.append(",");
@@ -247,7 +292,7 @@ class HTMLTagParser {
             }
 
         }
-        this.t_consume();
+        this.tokenConsume();
         if (sb.length() != 0) {
             sb.setLength(sb.length());
             varBidingStr = sb.toString();
@@ -257,37 +302,36 @@ class HTMLTagParser {
 
     protected void endTag() {
         this.stripSpace();
-        if (match(ENT_TAG)) {
-            this.move(1);
-            this.isEmptyTag = false;
-        } else if (this.match(ENT_TAGS)) {
-            this.isEmptyTag = true;
-            this.move(2);
-
+        if (match(END_TAG)) {
+            this.tokenMove(1);
+            this.emptyTag = false;
+        } else if (this.match(END_TAGS)) {
+            this.emptyTag = true;
+            this.tokenMove(2);
         } else {
-            char illegal = cs[index];
+            char illegal = inputChars[index];
             throw new RuntimeException((illegal == '\r' || illegal == '\n')
                     ? "标签未正确结束:" + this.tagName + ",碰到换行符号"
-                    : "标签未正确结束:" + this.tagName + ",碰到非法符号'" + cs[index] + "'");
+                    : "标签未正确结束:" + this.tagName + ",碰到非法符号'" + inputChars[index] + "'");
         }
     }
 
     protected boolean strToken() {
         this.stripSpace();
         if (match('\'')) {
-            this.move(1);
+            this.tokenMove(1);
             this.findOneChar('\'');
 
-            if (status == -1) {
+            if (!parseSuccess) {
                 throw new RuntimeException("错误的属性，缺少'");
             }
 
             return true;
 
         } else if (match('\"')) {
-            this.move(1);
+            this.tokenMove(1);
             this.findOneChar('\"');
-            if (status == -1) {
+            if (!parseSuccess) {
                 throw new RuntimeException("错误的属性,缺少'");
             }
 
@@ -300,18 +344,18 @@ class HTMLTagParser {
 
     protected void idToken() {
 
-        if (ts > cs.length) {
+        if (tokenBeginIndex > inputChars.length) {
             throw new RuntimeException("解析错");
         }
 
-        char c = cs[ts];
+        char c = inputChars[tokenBeginIndex];
 
-        if (this.isID(c)) {
+        if (this.isIdentifier(c)) {
             int i = 1;
-            while (ts < cs.length) {
-                c = cs[ts + i];
+            while (tokenBeginIndex < inputChars.length) {
+                c = inputChars[tokenBeginIndex + i];
 
-                if (isID(c) || isDigit(c)) {
+                if (isIdentifier(c) || isDigit(c)) {
                     i++;
                 } else {
                     break;
@@ -319,21 +363,21 @@ class HTMLTagParser {
 
             }
 
-            t_forword(i);
+            tokenForword(i);
 
         } else {
-            status = -1;
+            parseSuccess = false;
         }
 
     }
 
     protected boolean stripSpaceAndCR() {
-        ts = index;
+        tokenBeginIndex = index;
         int i = 0;
         boolean findCR = false;
 
-        while (ts < cs.length) {
-            char c = cs[ts + i];
+        while (tokenBeginIndex < inputChars.length) {
+            char c = inputChars[tokenBeginIndex + i];
 
             if (c == ' ' || c == '\t') {
                 i++;
@@ -345,17 +389,17 @@ class HTMLTagParser {
             }
 
         }
-        ts = ts + i;
-        te = ts;
-        index = te;
+        tokenBeginIndex = tokenBeginIndex + i;
+        tokenEndIndex = tokenBeginIndex;
+        index = tokenEndIndex;
         return findCR;
     }
 
     protected void stripSpace() {
-        ts = index;
+        tokenBeginIndex = index;
         int i = 0;
-        while (ts < cs.length) {
-            char c = cs[ts + i];
+        while (tokenBeginIndex < inputChars.length) {
+            char c = inputChars[tokenBeginIndex + i];
 
             if (c == ' ' || c == '\t' || c == '\n' || c == '\r') {
                 i++;
@@ -364,87 +408,83 @@ class HTMLTagParser {
             }
 
         }
-        ts = ts + i;
-        te = ts;
-        index = te;
+        tokenBeginIndex = tokenBeginIndex + i;
+        tokenEndIndex = tokenBeginIndex;
+        index = tokenEndIndex;
     }
 
     /**
      * 前移token指针
      */
-    protected void t_forword(int forward) {
-        te = ts + forward;
-
+    protected void tokenForword(int forward) {
+        tokenEndIndex = tokenBeginIndex + forward;
     }
 
     /**
      * token指针生效
      */
-    protected void t_consume() {
-        index = te;
-        ts = te;
-        status = 0;
+    protected void tokenConsume() {
+        index = tokenEndIndex;
+        tokenBeginIndex = tokenEndIndex;
+        parseSuccess = true;
     }
 
     /**
      * token指针前移后生效
      */
-    protected void t_recover() {
-        te = ts = index;
-
+    protected void tokenRecover() {
+        tokenEndIndex = tokenBeginIndex = index;
     }
 
     /**
      * 索引前移
      */
-    protected void move(int i) {
+    protected void tokenMove(int i) {
         index = index + i;
-        ts = te = index;
-        status = 0;
+        tokenBeginIndex = tokenEndIndex = index;
+        parseSuccess = true;
     }
 
-    protected String subString() {
-        return new String(cs, ts, te - ts);
+    protected String newSubTokenString() {
+        return new String(inputChars, tokenBeginIndex, tokenEndIndex - tokenBeginIndex);
     }
 
     protected void findOneChar(char c) {
         int i = 0;
-        while ((this.ts + i) < this.cs.length) {
-            char ch = this.cs[this.ts + i];
+        while ((this.tokenBeginIndex + i) < this.inputChars.length) {
+            char ch = this.inputChars[this.tokenBeginIndex + i];
 
             if (ch != c) {
                 i++;
                 if (ch == '\n' || ch == '\r') {
-                    status = -1;
-                    this.t_recover();
+                    parseSuccess = false;
+                    this.tokenRecover();
                     return;
                 }
             } else {
-                this.t_forword(i);
+                this.tokenForword(i);
                 return;
             }
 
         }
-        status = -1;
-        this.t_recover();
+        parseSuccess = false;
+        this.tokenRecover();
 
     }
 
-    public void parserEnd() {
+    private void parseEndTag() {
         this.findTagName();
         if (match('>')) {
-            move(1);
-
+            tokenMove(1);
         } else {
-            throw new RuntimeException(this.tagName + "结束标签格式错");
+            throw new RuntimeException(this.tagName + "结束标签格式错误");
         }
-
     }
 
     /**
      * 判断是否是id joelli
      */
-    private boolean isID(char c) {
+    private boolean isIdentifier(char c) {
         return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' | c == '-';
     }
 
@@ -453,14 +493,14 @@ class HTMLTagParser {
             return "$cols:{}";
         }
         StringBuilder sb = new StringBuilder("$cols:{");
+        String sep = "";
         for (Map.Entry<String, String> entry : this.htmlAttributeNameMap.entrySet()) {
             String varName = entry.getKey();
             String colName = entry.getValue();
-            sb.append("'").append(entry.getKey()).append("':'").append(colName).append("',");
-
+            sb.append(sep).append("'").append(varName).append("':'").append(colName).append("'");
+            sep = ",";
         }
-
-        sb.setCharAt(sb.length() - 1, '}');
+        sb.append('}');
         return sb.toString();
     }
 
@@ -469,7 +509,7 @@ class HTMLTagParser {
     }
 
     public boolean isEmptyTag() {
-        return this.isEmptyTag;
+        return emptyTag;
     }
 
     public int getIndex() {
@@ -484,8 +524,8 @@ class HTMLTagParser {
         return expMap;
     }
 
-    public Map<String, Character> getQuatMap() {
-        return this.quatMap;
+    public Map<String, Character> getQuotMap() {
+        return this.quotMap;
     }
 
     public void setExpMap(Map<String, String> expMap) {
@@ -494,8 +534,8 @@ class HTMLTagParser {
 
     public static void main(String[] args) {
         String input = "<#bbsListTag  >hello ${a}</#bbsListTag>";
-        HTMLTagParser htmltag = new HTMLTagParser(input.toCharArray(), 2, "var", true);
-        htmltag.parser();
+        HtmlTagParser htmltag = new HtmlTagParser(input.toCharArray(), 2, "var", true);
+        htmltag.parse();
         Log.i(TAG, htmltag.getTagName());
         Log.i(TAG, htmltag.getExpMap().toString());
         Log.i(TAG, "" + htmltag.isEmptyTag());
