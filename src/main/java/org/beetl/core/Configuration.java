@@ -294,6 +294,7 @@ public class Configuration {
             ps.clear();
             ps.load(ins);
             parseProperties(ps);
+            ins.close();
         }
     }
 
@@ -328,6 +329,12 @@ public class Configuration {
         }
     }
 
+    /**
+     * 为配置类中相应的配置项(key) 设置值
+     *
+     * @param key   配置项的名称
+     * @param value 配置项的值
+     */
     protected void setValue(String key, String value) {
         if (key.equalsIgnoreCase(TEMPLATE_CHARSET)) {
             this.charset = value;

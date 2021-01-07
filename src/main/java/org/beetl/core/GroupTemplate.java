@@ -55,6 +55,8 @@ import org.beetl.core.misc.ClassSearch;
 import org.beetl.core.misc.PrimitiveArrayUtil;
 import org.beetl.core.om.AABuilder;
 import org.beetl.core.resource.ClasspathResourceLoader;
+import org.beetl.core.runtime.BeetlRuntime;
+import org.beetl.core.runtime.IBeetlMemoryManager;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
 import org.beetl.core.tag.TagFactory;
@@ -67,6 +69,8 @@ import org.beetl.core.text.TextParser;
  * @author xiangdafu
  */
 public class GroupTemplate {
+
+    private static final IBeetlMemoryManager MEMORY_MANAGER = BeetlRuntime.getMemoryManager();
 
     /* 模板在运行过程中,class方法，accessory调用等需要的classLoader */
     ClassLoader classLoader = Thread.currentThread().getContextClassLoader() != null
@@ -147,12 +151,11 @@ public class GroupTemplate {
         this(loader, conf, null);
     }
 
-	/**
-	 *  beetl加载类都通过classloader加载，在某些框架，需要显示设置一个classloader
-	 * @param loader
-	 * @param conf
-	 * @param classLoader  默认是 Thread.currentThread().getContextClassLoader() 或者GroupTemplate的加载类
-	 */
+    /**
+     * beetl加载类都通过classloader加载，在某些框架，需要显示设置一个classloader
+     *
+     * @param classLoader 默认是 Thread.currentThread().getContextClassLoader() 或者GroupTemplate的加载类
+     */
     public GroupTemplate(ResourceLoader loader, Configuration conf, ClassLoader classLoader) {
         try {
             this.resourceLoader = loader;
@@ -311,14 +314,12 @@ public class GroupTemplate {
     }
 
 
-
     /**
      * 执行某个脚本，参数是paras，返回的是顶级变量 ,如果script有输出，则输出到writer里
      */
     public Map runScript(Object key, Map<String, Object> paras, Writer w) throws BeetlException {
         return this.runScript(key, paras, w, this.resourceLoader);
     }
-
 
 
     /**
@@ -346,7 +347,6 @@ public class GroupTemplate {
     }
 
 
-
     public BeetlException validateTemplate(Object key) {
         Template t = getTemplate(key, this.resourceLoader);
         return t.validate();
@@ -356,7 +356,6 @@ public class GroupTemplate {
     public BeetlException validateScript(Object key, ResourceLoader loader) {
         return loadScriptTemplate(key, loader).validate();
     }
-
 
 
     public BeetlException validateScript(Object key) {
@@ -623,21 +622,25 @@ public class GroupTemplate {
         if (packageName.equals("_root")) {
             registerFunctionPackageAsRoot(target, o);
         } else {
-            List<FunctionWrapper> list = FunctionWrapper.getFunctionWrapper(packageName, target, o);
-            for (FunctionWrapper fw : list) {
+            List<FunctionWrapper> fwList = MEMORY_MANAGER.takeList();
+            FunctionWrapper.fillFunctionWrapper(fwList, packageName, target, o);
+            for (FunctionWrapper fw : fwList) {
                 this.registerFunction(fw.functionName, fw);
             }
+            MEMORY_MANAGER.recoveryList(fwList);
         }
     }
 
     protected void registerFunctionPackageAsRoot(Class target, Object o) {
         String packageName = "_root";
-        List<FunctionWrapper> list = FunctionWrapper.getFunctionWrapper(packageName, target, o);
-        for (FunctionWrapper fw : list) {
+        List<FunctionWrapper> fwList = MEMORY_MANAGER.takeList();
+        FunctionWrapper.fillFunctionWrapper(fwList, packageName, target, o);
+        for (FunctionWrapper fw : fwList) {
             //去掉前缀
             String functionName = fw.functionName.replace("_root.", "");
             this.registerFunction(functionName, fw);
         }
+        MEMORY_MANAGER.recoveryList(fwList);
     }
 
     /**
@@ -720,9 +723,9 @@ public class GroupTemplate {
         return nativeSecurity;
     }
 
-    public void setNativeSecurity(NativeSecurityManager nativeSecurity){
-    	this.nativeSecurity = nativeSecurity;
-	}
+    public void setNativeSecurity(NativeSecurityManager nativeSecurity) {
+        this.nativeSecurity = nativeSecurity;
+    }
 
     public ErrorHandler getErrorHandler() {
         return errorHandler;
