@@ -69,7 +69,7 @@ import org.beetl.core.text.TextParser;
  * @author xiangdafu
  */
 public class GroupTemplate {
-
+    /** 内存管理器-对象池 */
     private static final IBeetlMemoryManager MEMORY_MANAGER = BeetlRuntime.getMemoryManager();
 
     /* 模板在运行过程中,class方法，accessory调用等需要的classLoader */

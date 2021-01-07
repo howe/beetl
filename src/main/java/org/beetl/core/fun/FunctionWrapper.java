@@ -63,7 +63,6 @@ public abstract class FunctionWrapper implements Function {
         System.arraycopy(paras, 0, newParas, 0, paras.length);
         newParas[paras.length] = ctx;
         return newParas;
-
     }
 
     /**
@@ -72,24 +71,20 @@ public abstract class FunctionWrapper implements Function {
      * @param res 结果会添加到 {@param res} 中，必须保证不能为 null 且为 empty
      */
     public static void fillFunctionWrapper(@NotNull List<FunctionWrapper> res, String ns, Class c, Object o) {
-
         ObjectInfo info = ObjectUtil.getObjectInfo(c);
         Map<String, List<Method>> map = info.getMap();
         for (Entry<String, List<Method>> entry : map.entrySet()) {
-
             if (entry.getValue().size() == 1) {
-
                 Method method = entry.getValue().get(0);
                 FunctionWrapper fw = new SingleFunctionWrapper(ns.concat(".").concat(method.getName()), c, o, method);
                 res.add(fw);
             } else {
                 Method method = entry.getValue().get(0);
                 String name = method.getName();
-                FunctionWrapper fw = new MutipleFunctionWrapper(ns.concat(".").concat(name), c, o, entry.getValue()
-                        .toArray(new Method[0]));
+                FunctionWrapper fw = new MutipleFunctionWrapper(ns.concat(".").concat(name), c, o,
+                        entry.getValue().toArray(new Method[0]));
                 res.add(fw);
             }
-
         }
     }
 }

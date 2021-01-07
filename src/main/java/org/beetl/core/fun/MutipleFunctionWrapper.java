@@ -29,13 +29,14 @@ package org.beetl.core.fun;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.ArrayList;
 import java.util.List;
 
 import org.beetl.core.Context;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.om.ObjectMethodMatchConf;
+import org.beetl.core.runtime.BeetlRuntime;
+import org.beetl.core.runtime.IBeetlMemoryManager;
 
 /**
  * 此Function代表了一个类有多个同名方法。当模板调用的时候，自动寻找最合适的Native方法调用，
@@ -43,6 +44,9 @@ import org.beetl.core.om.ObjectMethodMatchConf;
  * @author joeli
  */
 public class MutipleFunctionWrapper extends FunctionWrapper {
+
+    /** 内存管理器-对象池 */
+    private static final IBeetlMemoryManager MEMORY_MANAGER = BeetlRuntime.getMemoryManager();
 
     Method[] ms = null;
     String methodName = null;
@@ -54,28 +58,14 @@ public class MutipleFunctionWrapper extends FunctionWrapper {
         this.target = target;
         this.cls = cls;
         int index = this.functionName.lastIndexOf(".");
-        if (index != -1) {
-            methodName = functionName.substring(index + 1);
-        } else {
-            methodName = functionName;
-        }
-        List<MethodContext> list = new ArrayList<MethodContext>();
+        methodName = (index != -1) ? functionName.substring(index + 1) : functionName;
+
+        List<MethodContext> list = MEMORY_MANAGER.takeList(); // 申请
         for (Method m : ms) {
-            Class[] paraType = m.getParameterTypes();
-            MethodContext mc = new MethodContext();
-            mc.m = m;
-            mc.parasType = paraType;
-
-            if (paraType.length != 0 && paraType[paraType.length - 1] == Context.class) {
-                mc.contextRequired = true;
-
-            }
-
-            list.add(mc);
-
+            list.add(new MethodContext(m));
         }
         mcs = (MethodContext[]) list.toArray(new MethodContext[0]);
-
+        MEMORY_MANAGER.recoveryList(list); // 回收
     }
 
     @Override
@@ -175,9 +165,15 @@ public class MutipleFunctionWrapper extends FunctionWrapper {
     }
 
     class MethodContext {
-        public Method m;
-        public boolean contextRequired;
-        public Class[] parasType;
+        final Method m;
+        final boolean contextRequired;
+        final Class[] parasType;
+
+        MethodContext(Method method) {
+            m = method;
+            parasType = m.getParameterTypes();
+            contextRequired = (parasType.length != 0 && parasType[parasType.length - 1] == Context.class);
+        }
     }
 
 }
