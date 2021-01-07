@@ -214,9 +214,9 @@ public class GrammarCreator implements IGrammarConstants {
         return new ArthExpression(a, b, mode, token);
     }
 
-    public JsonArrayExpression createJasonArray(List<Expression> list, GrammarToken token) {
+    public JsonArrayExpression createJasonArray(Expression[] expressions, GrammarToken token) {
         disableSyntaxCheck(JsonArray);
-        return new JsonArrayExpression(list, token);
+        return new JsonArrayExpression(expressions, token);
     }
 
     public JsonMapExpression createJsonMap(Map<String, Expression> map, GrammarToken token) {

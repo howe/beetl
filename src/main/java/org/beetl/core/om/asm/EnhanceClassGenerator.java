@@ -153,7 +153,7 @@ class EnhanceClassGenerator implements Opcodes, Constants {
     }
 
     /**
-     * 生成方法 方法
+     * 生成类方法
      */
     private static void generateMethod(ClassWriter cw, Class<?> beanClass, boolean usePropertyDescriptor) {
         String internalClassName = BeanEnhanceUtils.getInternalName(beanClass.getName());
