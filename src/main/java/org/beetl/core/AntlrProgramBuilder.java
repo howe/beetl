@@ -33,7 +33,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -128,6 +127,8 @@ import org.beetl.core.parser.BeetlParser.VarRefContext;
 import org.beetl.core.parser.BeetlParser.VarRefExpContext;
 import org.beetl.core.parser.BeetlParser.VarStContext;
 import org.beetl.core.parser.BeetlParser.WhileStContext;
+import org.beetl.core.runtime.BeetlRuntime;
+import org.beetl.core.runtime.IBeetlMemoryManager;
 import org.beetl.core.statement.ASTNode;
 import org.beetl.core.statement.AjaxStatement;
 import org.beetl.core.statement.AndExpression;
@@ -190,6 +191,9 @@ import org.beetl.core.tag.TagFactory;
  */
 public class AntlrProgramBuilder {
 
+    /** 内存管理器-对象池 */
+    private static final IBeetlMemoryManager MEMORY_MANAGER = BeetlRuntime.getMemoryManager();
+
     protected ProgramMetaData data = new ProgramMetaData();
     protected ProgramBuilderContext pbCtx = new ProgramBuilderContext();
 
@@ -219,14 +223,15 @@ public class AntlrProgramBuilder {
     public ProgramMetaData build(ParseTree tree) {
 
         int size = tree.getChildCount() - 1;
-        List<Statement> ls = new ArrayList<Statement>(size);
+        List<Statement> ls = MEMORY_MANAGER.takeList();
         for (int i = 0; i < size; i++) {
             Statement st = parseStatment((ParserRuleContext) tree.getChild(i));
             if (st != null) {
                 ls.add(st);
             }
-
         }
+        Statement[] statements = ls.toArray(new Statement[0]);
+        MEMORY_MANAGER.recoveryList(ls);
 
         if (pbCtx.current.gotoValue == IGoto.RETURN || pbCtx.current.gotoValue == IGoto.BREAK) {
             // 如果顶级scope也有return 和break，则检测
@@ -237,7 +242,7 @@ public class AntlrProgramBuilder {
         pbCtx.anzlyszeLocal();
         data.varIndexSize = pbCtx.varIndexSize;
         data.tempVarStartIndex = pbCtx.globalIndexMap.size();
-        data.statements = ls.toArray(new Statement[0]);
+        data.statements = statements;
         data.globalIndexMap = pbCtx.globalIndexMap;
         data.setTemplateRootScopeIndexMap(pbCtx.rootIndexMap);
 
@@ -358,8 +363,8 @@ public class AntlrProgramBuilder {
         ExpressionContext exp = ctx.expression();
         Expression base = exp != null ? this.parseExpress(exp) : null;
         List<G_caseStatmentContext> caseCtxList = ctx.g_caseStatment();
-        List<Expression> condtionList = new LinkedList<Expression>();
-        List<BlockStatement> blockList = new LinkedList<BlockStatement>();
+        final List<Expression> conditionList = MEMORY_MANAGER.takeList();
+        final List<BlockStatement> blockList = MEMORY_MANAGER.takeList();
         for (G_caseStatmentContext caseCtx : caseCtxList) {
             List<ExpressionContext> expCtxList = caseCtx.expression();
             List<StatementContext> statCtxList = caseCtx.statement();
@@ -367,11 +372,14 @@ public class AntlrProgramBuilder {
             for (ExpressionContext expCtx : expCtxList) {
                 Expression condition = this.parseExpress(expCtx);
                 // select case 的条件是||的关系，只要任何一个条件满足，都可以执行block
-                condtionList.add(condition);
+                conditionList.add(condition);
                 blockList.add(block);
             }
-
         }
+        Expression[] expressions = conditionList.toArray(new Expression[0]);
+        BlockStatement[] blockStatements = blockList.toArray(new BlockStatement[0]);
+        MEMORY_MANAGER.recoveryList(conditionList); // 回收
+        MEMORY_MANAGER.recoveryList(blockList); // 回收
 
         BlockStatement defaultStatement = null;
         G_defaultStatmentContext defaultCtx = ctx.g_defaultStatment();
@@ -379,8 +387,7 @@ public class AntlrProgramBuilder {
             List<StatementContext> defaultCtxList = ctx.g_defaultStatment().statement();
             defaultStatement = this.parseBlock(defaultCtxList, ctx);
         }
-        return gc.createSelect(base, condtionList.toArray(new Expression[0]),
-                blockList.toArray(new BlockStatement[0]), defaultStatement,
+        return gc.createSelect(base, expressions, blockStatements, defaultStatement,
                 this.getBTToken(selectCtx.Select().getSymbol()));
     }
 
@@ -442,8 +449,7 @@ public class AntlrProgramBuilder {
         ExpressionContext ect = sctx.parExpression().expression();
         Expression exp = this.parseExpress(ect);
         List<SwitchBlockStatementGroupContext> list = sctx.switchBlock().switchBlockStatementGroup();
-        LinkedHashMap<Expression, BlockStatement> condtionsStatementsMap = new LinkedHashMap<Expression, BlockStatement>();
-        List<Expression> conditionList = new ArrayList<Expression>();
+        LinkedHashMap<Expression, BlockStatement> conditionStatementsMap = new LinkedHashMap<>();
         BlockStatement defaultBlock = null;
         for (SwitchBlockStatementGroupContext group : list) {
             List<SwitchLabelContext> labels = group.switchLabel();
@@ -455,16 +461,14 @@ public class AntlrProgramBuilder {
                     // default
                     defaultBlock = block;
                     break;
-
                 } else {
-                    conditionList.add(caseExp);
-                    condtionsStatementsMap.put(caseExp, block);
+                    conditionStatementsMap.put(caseExp, block);
                 }
 
             }
 
         }
-        return gc.createSwitch(exp, condtionsStatementsMap, defaultBlock, this.getBTToken(sctx.getStart()));
+        return gc.createSwitch(exp, conditionStatementsMap, defaultBlock, this.getBTToken(sctx.getStart()));
     }
 
     /**
@@ -1105,7 +1109,7 @@ public class AntlrProgramBuilder {
 
     private VarAssignSeqStatement parseVarDeclareList(VarDeclareListContext ctx) {
         List<AssignMentContext> list = ctx.assignMent();
-        List<VarAssignStatement> listNode = new ArrayList<VarAssignStatement>();
+        List<VarAssignStatement> listNode = MEMORY_MANAGER.takeList();
         for (AssignMentContext amc : list) {
             VarAssignStatement vas = this.parseAssign(amc);
             listNode.add(vas);
@@ -1113,11 +1117,10 @@ public class AntlrProgramBuilder {
                 // 如果是临时变量定义
                 this.registerNewVar(vas);
             }
-
         }
-
-        VarAssignSeqStatement seq = this.gc.createVarAssignSeq(listNode.toArray(new VarAssignStatement[0]));
-        return seq;
+        VarAssignStatement[] varAssignStatements = listNode.toArray(new VarAssignStatement[0]);
+        MEMORY_MANAGER.recoveryList(listNode);
+        return this.gc.createVarAssignSeq(varAssignStatements);
     }
 
     protected Expression parseExpress(ExpressionContext ctx) {
@@ -1301,7 +1304,7 @@ public class AntlrProgramBuilder {
             insNode = new InstanceNode(ref);
             i = 1;
         }
-        List<NativeNode> nativeList = new ArrayList<NativeNode>();
+        List<NativeNode> nativeList = MEMORY_MANAGER.takeList();
 
         for (int j = i; j < ids.size(); j++) {
             // 剩下的是属性
@@ -1356,6 +1359,7 @@ public class AntlrProgramBuilder {
         }
 
         NativeNode[] chain = nativeList.toArray(new NativeNode[0]);
+        MEMORY_MANAGER.recoveryList(nativeList);
         if (clsNode != null) {
             nativeExp = gc.createClassNativeCall(clsNode, chain, this.getBTToken(ncc.start));
         } else {
@@ -1369,12 +1373,13 @@ public class AntlrProgramBuilder {
         if (list == null || list.size() == 0) {
             return new Expression[0];
         }
-        List<Expression> expList = new ArrayList<Expression>(list.size());
+        List<Expression> expList = MEMORY_MANAGER.takeList();
         for (ExpressionContext ec : list) {
             expList.add(this.parseExpress(ec));
         }
-        return expList.toArray(new Expression[0]);
-
+        Expression[] res = expList.toArray(new Expression[0]);
+        MEMORY_MANAGER.recoveryList(expList);
+        return res;
     }
 
     protected Expression parseJson(JsonContext ctx) {
@@ -1383,15 +1388,13 @@ public class AntlrProgramBuilder {
             // array
             JsonArrayExpression json = null;
             List<ExpressionContext> listCtx = ctx.expression();
-            if (listCtx.size() == 0) {
-                json = gc.createJasonArray(Collections.EMPTY_LIST, this.getBTToken(ctx.LEFT_SQBR().getSymbol()));
-            } else {
-                List<Expression> list = new ArrayList<Expression>(listCtx.size());
-                for (ExpressionContext expCtx : listCtx) {
-                    list.add(this.parseExpress(expCtx));
-                }
-                json = gc.createJasonArray(list, this.getBTToken(ctx.LEFT_SQBR().getSymbol()));
+            List<Expression> list = MEMORY_MANAGER.takeList();
+            for (ExpressionContext expCtx : listCtx) {
+                list.add(this.parseExpress(expCtx));
             }
+            Expression[] expressions = list.toArray(new Expression[0]);
+            MEMORY_MANAGER.recoveryList(list);
+            json = gc.createJasonArray(expressions, this.getBTToken(ctx.LEFT_SQBR().getSymbol()));
             return json;
         } else {
             // map
@@ -1572,7 +1575,7 @@ public class AntlrProgramBuilder {
     }
 
     protected VarAttribute[] parseVarAttribute(List<VarAttributeContext> list) {
-        List<VarAttribute> listVarAttr = new ArrayList<VarAttribute>();
+        List<VarAttribute> listVarAttr = MEMORY_MANAGER.takeList();
 
         for (VarAttributeContext vac : list) {
             if (vac instanceof VarAttributeGeneralContext) {
@@ -1593,9 +1596,9 @@ public class AntlrProgramBuilder {
                 listVarAttr.add(attr);
             }
         }
-
-        return listVarAttr.toArray(new VarAttribute[0]);
-
+        VarAttribute[] res = listVarAttr.toArray(new VarAttribute[0]);
+        MEMORY_MANAGER.recoveryList(listVarAttr);
+        return res;
     }
 
     protected Expression parseLiteralExpress(LiteralContext ctx) {
@@ -1721,14 +1724,14 @@ public class AntlrProgramBuilder {
     protected BlockStatement parseBlock(List list, ParserRuleContext ctx) {
         pbCtx.enterBlock();
         ASTNode[] statements = new ASTNode[list.size()];
-        List<Statement> nodes = new ArrayList<Statement>();
+        List<Statement> nodeList = MEMORY_MANAGER.takeList();
         boolean hasGoto = false;
         for (int i = 0; i < statements.length; i++) {
-            nodes.add(parseStatment((ParserRuleContext) list.get(i)));
-
+            nodeList.add(parseStatment((ParserRuleContext) list.get(i)));
         }
-
-        BlockStatement block = this.gc.createBlock(nodes.toArray(new Statement[0]), this.getBTToken(ctx.getStart()));
+        Statement[] nodes = nodeList.toArray(new Statement[0]);
+        MEMORY_MANAGER.recoveryList(nodeList);
+        BlockStatement block = this.gc.createBlock(nodes, this.getBTToken(ctx.getStart()));
 
         this.checkGoto(block);
         pbCtx.exitBlock();
@@ -1736,19 +1739,11 @@ public class AntlrProgramBuilder {
     }
 
     public GrammarToken getBTToken(Token t) {
-        org.beetl.core.statement.GrammarToken token = new org.beetl.core.statement.GrammarToken(t.getText(),
-                t.getLine(), t.getCharPositionInLine());
-        return token;
+        return new GrammarToken(t.getText(), t.getLine(), t.getCharPositionInLine());
     }
 
     public GrammarToken getBTToken(String text, int line) {
-        org.beetl.core.statement.GrammarToken token = org.beetl.core.statement.GrammarToken.createToken(text, line);
-        return token;
+        return GrammarToken.createToken(text, line);
     }
-
-    // protected boolean isMVCStrictNode(ASTNode node)
-    // {
-    //
-    // }
 
 }

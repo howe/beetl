@@ -41,9 +41,9 @@ public class JsonArrayExpression extends Expression {
 
     public Expression[] array;
 
-    public JsonArrayExpression(List<Expression> list, GrammarToken token) {
+    public JsonArrayExpression(Expression[] expressions, GrammarToken token) {
         super(token);
-        this.array = list.toArray(new Expression[0]);
+        this.array = expressions;
     }
 
     public Object evaluate(Context ctx) {
@@ -55,7 +55,6 @@ public class JsonArrayExpression extends Expression {
                 values.add(exp.evaluate(ctx));
             }
             return values;
-
         }
     }
 
