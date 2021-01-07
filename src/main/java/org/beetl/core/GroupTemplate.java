@@ -223,7 +223,9 @@ public class GroupTemplate {
         }
 
         Map<String, String> defaultFormatMap = this.conf.defaultFormatMap;
-        Map<String, Format> temp = new HashMap<String, Format>();
+
+
+        Map<String, Format> temp = MEMORY_MANAGER.takeMap();
         for (Entry<String, String> entry : defaultFormatMap.entrySet()) {
             String defaultType = entry.getKey();
             String formatClass = entry.getValue();
@@ -237,6 +239,8 @@ public class GroupTemplate {
 
         // 原始类型无法通过反射获取，因此不再配置文件里
         Format numberFormat = temp.get("org.beetl.ext.format.NumberFormat");
+        MEMORY_MANAGER.recoveryMap(temp);
+
         this.registerDefaultFormat(short.class, numberFormat);
         this.registerDefaultFormat(long.class, numberFormat);
         this.registerDefaultFormat(int.class, numberFormat);
