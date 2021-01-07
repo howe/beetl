@@ -106,6 +106,15 @@ public class DefaultBeetlMemoryManager implements IBeetlMemoryManager {
         mListPool = new CopyOnWriteArrayList<>();
         mSetPool = new CopyOnWriteArrayList<>();
         mTypeObjectPoolMap = new ConcurrentHashMap<>();
+        for (int i = 0; i < sMapPoolMaxSize; i++) {
+            mMapPool.add(new HashMap());
+        }
+        for (int i = 0; i < sListPoolMaxSize; i++) {
+            mListPool.add(new ArrayList());
+        }
+        for (int i = 0; i < sSetPoolMaxSize; i++) {
+            mSetPool.add(new HashSet());
+        }
     }
 
     @Override
