@@ -33,7 +33,6 @@ package org.beetl.core.misc;
  * @author xiandafu
  */
 public class ByteClassLoader extends ClassLoader {
-
     public ByteClassLoader(ClassLoader parent) {
         super(parent);
     }
@@ -45,8 +44,7 @@ public class ByteClassLoader extends ClassLoader {
     public Class<?> findClassByName(String clazzName) {
         try {
             return getParent().loadClass(clazzName);
-        } catch (ClassNotFoundException e) {
-            // ignore
+        } catch (ClassNotFoundException ignored) {
         }
         return null;
     }

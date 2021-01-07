@@ -16,7 +16,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * 当 Collection 的容量较大时，MemoryManager的优势开始凸显，减少了 Collection 扩容的开销
  *
  * <pre>
- *     // 以下例子演示了如何通过 DefaultBeetlMemoryManager 使代码性能提升了 45% (1058ms → 578ms)
+ *     // 以下例子演示了如何通过 DefaultBeetlMemoryManager 使代码性能提升了 38.73% (351ms → 253ms)
  *     public void testRecoveryList() {
  *         String tag = "recoveryList#";
  *         int id = 1;
@@ -33,6 +33,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  *         for (int i = 0; i < size; i++) { // 耗时: 578ms
  *             List list = BeetlRuntime.getMemoryManager().takeList(); // 获取引用，没有则创建
  *             opList(list); // List 的数据操作
+ *             BeetlRuntime.getMemoryManager().recoveryList(list); // 回收引用
  *         }
  *         long time2 = System.nanoTime();
  *         for (int i = 0; i < size; i++) { // 耗时: 1058ms
