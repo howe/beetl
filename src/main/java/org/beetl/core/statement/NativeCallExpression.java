@@ -5,7 +5,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Modifier;
 
 import org.beetl.core.Context;
-import org.beetl.core.NativeSecurityManager;
+import org.beetl.core.runtime.INativeSecurityManager;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.BeetlParserException;
 import org.beetl.core.misc.BeetlUtil;
@@ -164,7 +164,7 @@ public class NativeCallExpression extends Expression {
         if (targetCls == null) {
             return;
         }
-        NativeSecurityManager securityManager = ctx.gt.getNativeSecurity();
+        INativeSecurityManager securityManager = ctx.gt.getNativeSecurity();
         if (securityManager == null) {
             return;
         }

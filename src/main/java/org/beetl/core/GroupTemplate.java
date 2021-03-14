@@ -55,6 +55,7 @@ import org.beetl.core.misc.ClassSearch;
 import org.beetl.core.misc.PrimitiveArrayUtil;
 import org.beetl.core.om.AABuilder;
 import org.beetl.core.resource.ClasspathResourceLoader;
+import org.beetl.core.runtime.INativeSecurityManager;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
 import org.beetl.core.tag.TagFactory;
@@ -97,7 +98,7 @@ public class GroupTemplate {
     /** 用于查找类的工具 */
     ClassSearch classSearch = null;
     /** 本地调用(这里就是Java)安全管理器 */
-    NativeSecurityManager nativeSecurity = null;
+    INativeSecurityManager nativeSecurity = null;
     /** 错误处理类 */
     ErrorHandler errorHandler = null;
     /** 共享变量 */
@@ -183,7 +184,7 @@ public class GroupTemplate {
         this.initBuffers();
 
         classSearch = new ClassSearch(conf.getPkgList(), this);
-        nativeSecurity = (NativeSecurityManager) ObjectUtil.instance(conf.getNativeSecurity(), this.classLoader);
+        nativeSecurity = (INativeSecurityManager) ObjectUtil.instance(conf.getNativeSecurity(), this.classLoader);
         if (conf.errorHandlerClass == null) {
             errorHandler = null;
         } else {
@@ -714,11 +715,11 @@ public class GroupTemplate {
         return this.classSearch.getClassByName(simpleName);
     }
 
-    public NativeSecurityManager getNativeSecurity() {
+    public INativeSecurityManager getNativeSecurity() {
         return nativeSecurity;
     }
 
-    public void setNativeSecurity(NativeSecurityManager nativeSecurity){
+    public void setNativeSecurity(INativeSecurityManager nativeSecurity){
     	this.nativeSecurity = nativeSecurity;
 	}
 

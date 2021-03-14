@@ -117,7 +117,7 @@ public class Configuration {
 
     /** {@code String engine = "org.beetl.core.DefaultTemplateEngine";} */
     String engine = "org.beetl.core.FastRuntimeEngine";
-    String nativeSecurity = "org.beetl.core.DefaultNativeSecurityManager";
+    String nativeSecurity = "org.beetl.core.impl.security.DefaultNativeSecurityManager";
     String resourceLoader = "org.beetl.core.resource.ClasspathResourceLoader";
 
     // 扩展资源
