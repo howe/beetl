@@ -38,28 +38,11 @@ import org.beetl.core.statement.GrammarToken;
 import org.intellij.lang.annotations.MagicConstant;
 
 /**
- * 用于算数表达式，对于加法，允许null值，但其他则不允许，将抛出异常
- * 参考了webit
+ * 用于算数表达式，对于加法，允许null值，但其他则不允许，将抛出异常 参考了webit
  *
  * @author xiandafu
  */
 public class ALU {
-
-    public static final int NULL = 0;
-    public static final int OBJECT = 1;
-    public static final int STRING = 2;
-    public static final int DOUBLE = 3;
-    public static final int FLOAT = 4;
-    public static final int LONG = 5;
-    public static final int INTEGER = 6;
-    public static final int SHORT = 7;
-    public static final int CHAR = 8;
-    public static final int BIG_DECIMAL = 9;
-
-    @MagicConstant(intValues = {NULL, OBJECT, STRING, DOUBLE, FLOAT, LONG, INTEGER, SHORT, CHAR, BIG_DECIMAL})
-    @Retention(RetentionPolicy.SOURCE)
-    public @interface AluType {
-    }
 
     public static int scale = 12;
     public static int round = BigDecimal.ROUND_HALF_DOWN;
@@ -74,30 +57,30 @@ public class ALU {
     @AluType
     public static int getAluType(final Object left, final Object right) {
         if (left == null || right == null) {
-            return NULL;
+            return AluType.NULL;
         }
 
         final Class<?> cls1 = left.getClass();
         final Class<?> cls2 = right.getClass();
 
         if (cls1 == Character.class && cls2 == Character.class) {
-            return CHAR;
+            return AluType.CHAR;
         } else if (left instanceof Number && right instanceof Number) {
             if (cls1 == BigDecimal.class || cls2 == BigDecimal.class) {
-                return BIG_DECIMAL;
+                return AluType.BIG_DECIMAL;
             } else if (cls1 == Double.class || cls2 == Double.class) {
-                return DOUBLE;
+                return AluType.DOUBLE;
             } else if (cls1 == Float.class || cls2 == Float.class) {
-                return FLOAT;
+                return AluType.FLOAT;
             } else if (cls1 == Long.class || cls2 == Long.class) {
-                return LONG;
+                return AluType.LONG;
             } else if (cls1 == Integer.class || cls2 == Integer.class) {
-                return INTEGER;
+                return AluType.INTEGER;
             } else if (cls1 == Short.class || cls2 == Short.class) {
-                return SHORT;
+                return AluType.SHORT;
             }
         }
-        return STRING;
+        return AluType.STRING;
     }
 
     /**
@@ -110,27 +93,27 @@ public class ALU {
     @AluType
     public static int getAluType(Class<?> cls1, Class<?> cls2) {
         if (cls1 == String.class || cls2 == String.class) {
-            return STRING;
+            return AluType.STRING;
         }
         if (cls1 == Character.class && cls2 == Character.class) {
-            return CHAR;
+            return AluType.CHAR;
         }
         if (Number.class.isAssignableFrom(cls1) && Number.class.isAssignableFrom(cls2)) {
             if (cls1 == BigDecimal.class || cls2 == BigDecimal.class) {
-                return BIG_DECIMAL;
+                return AluType.BIG_DECIMAL;
             } else if (cls1 == Double.class || cls2 == Double.class) {
-                return DOUBLE;
+                return AluType.DOUBLE;
             } else if (cls1 == Float.class || cls2 == Float.class) {
-                return FLOAT;
+                return AluType.FLOAT;
             } else if (cls1 == Long.class || cls2 == Long.class) {
-                return LONG;
+                return AluType.LONG;
             } else if (cls1 == Integer.class || cls2 == Integer.class) {
-                return INTEGER;
+                return AluType.INTEGER;
             } else if (cls1 == Short.class || cls2 == Short.class) {
-                return SHORT;
+                return AluType.SHORT;
             }
         }
-        return OBJECT;
+        return AluType.OBJECT;
     }
 
     /**
@@ -144,19 +127,19 @@ public class ALU {
     public static Class<?> getBaseTypeClass(Class<?> cls1, Class<?> cls2) {
         int type = getAluType(cls1, cls2);
         switch (type) {
-            case INTEGER:
+            case AluType.INTEGER:
                 return Integer.class;
-            case STRING:
+            case AluType.STRING:
                 return String.class;
-            case LONG:
+            case AluType.LONG:
                 return Long.class;
-            case DOUBLE:
+            case AluType.DOUBLE:
                 return Double.class;
-            case FLOAT:
+            case AluType.FLOAT:
                 return Float.class;
-            case SHORT:
+            case AluType.SHORT:
                 return Short.class;
-            case BIG_DECIMAL:
+            case AluType.BIG_DECIMAL:
                 return BigDecimal.class;
             default:
                 return Object.class;
@@ -171,23 +154,23 @@ public class ALU {
      */
     public static int getNumberType(final Number num) {
         if (num == null) {
-            return NULL;
+            return AluType.NULL;
         }
         final Class<?> cls = num.getClass();
         if (cls == Integer.class) {
-            return INTEGER;
+            return AluType.INTEGER;
         } else if (cls == Long.class) {
-            return LONG;
+            return AluType.LONG;
         } else if (cls == Short.class) {
-            return SHORT;
+            return AluType.SHORT;
         } else if (cls == Float.class) {
-            return FLOAT;
+            return AluType.FLOAT;
         } else if (cls == Double.class) {
-            return DOUBLE;
+            return AluType.DOUBLE;
         } else if (cls == BigDecimal.class) {
-            return BIG_DECIMAL;
+            return AluType.BIG_DECIMAL;
         }
-        return NULL;
+        return AluType.NULL;
     }
 
     /**
@@ -198,27 +181,27 @@ public class ALU {
      */
     public static int getAluType(final Object obj) {
         if (obj == null) {
-            return NULL;
+            return AluType.NULL;
         }
         final Class<?> cls = obj.getClass();
         if (cls == String.class) {
-            return STRING;
+            return AluType.STRING;
         } else if (cls == Integer.class) {
-            return INTEGER;
+            return AluType.INTEGER;
         } else if (cls == Long.class) {
-            return LONG;
+            return AluType.LONG;
         } else if (cls == Short.class) {
-            return SHORT;
+            return AluType.SHORT;
         } else if (cls == Float.class) {
-            return FLOAT;
+            return AluType.FLOAT;
         } else if (cls == Double.class) {
-            return DOUBLE;
+            return AluType.DOUBLE;
         } else if (cls == Character.class) {
-            return CHAR;
+            return AluType.CHAR;
         } else if (cls == BigDecimal.class) {
-            return BIG_DECIMAL;
+            return AluType.BIG_DECIMAL;
         }
-        return OBJECT;
+        return AluType.OBJECT;
     }
 
     /**
@@ -233,17 +216,17 @@ public class ALU {
             if (obj instanceof Number) {
                 final Number num = (Number) obj;
                 switch (getNumberType(num)) {
-                    case INTEGER:
+                    case AluType.INTEGER:
                         return Integer.valueOf(num.intValue() + 1);
-                    case LONG:
+                    case AluType.LONG:
                         return Long.valueOf(num.longValue() + 1L);
-                    case DOUBLE:
+                    case AluType.DOUBLE:
                         return Double.valueOf(num.doubleValue() + 1D);
-                    case FLOAT:
+                    case AluType.FLOAT:
                         return Float.valueOf(num.floatValue() + 1F);
-                    case SHORT:
+                    case AluType.SHORT:
                         return Short.valueOf((short) (num.intValue() + 1));
-                    case BIG_DECIMAL:
+                    case AluType.BIG_DECIMAL:
                         BigDecimal bd = (BigDecimal) obj;
                         return bd.add(BigDecimal.ONE);
                 }
@@ -266,17 +249,17 @@ public class ALU {
             if (obj instanceof Number) {
                 final Number num = (Number) obj;
                 switch (getNumberType(num)) {
-                    case INTEGER:
+                    case AluType.INTEGER:
                         return Integer.valueOf(num.intValue() - 1);
-                    case LONG:
+                    case AluType.LONG:
                         return Long.valueOf(num.longValue() - 1l);
-                    case DOUBLE:
+                    case AluType.DOUBLE:
                         return Double.valueOf(num.doubleValue() - 1d);
-                    case FLOAT:
+                    case AluType.FLOAT:
                         return Float.valueOf(num.floatValue() - 1f);
-                    case SHORT:
+                    case AluType.SHORT:
                         return Short.valueOf((short) (num.intValue() - 1));
-                    case BIG_DECIMAL:
+                    case AluType.BIG_DECIMAL:
                         BigDecimal bd = (BigDecimal) obj;
                         return bd.min(BigDecimal.ONE);
                 }
@@ -299,21 +282,21 @@ public class ALU {
     public static Object plus(final Object o1, final Object o2, final ASTNode node1, final ASTNode node2) {
         if (o1 != null && o2 != null) {
             switch (getAluType(o1, o2)) {
-                case STRING:
+                case AluType.STRING:
                     return String.valueOf(o1).concat(String.valueOf(o2));
-                case INTEGER:
+                case AluType.INTEGER:
                     return Integer.valueOf(((Number) o1).intValue() + ((Number) o2).intValue());
-                case LONG:
+                case AluType.LONG:
                     return Long.valueOf(((Number) o1).longValue() + ((Number) o2).longValue());
-                case DOUBLE:
+                case AluType.DOUBLE:
                     return Double.valueOf(((Number) o1).doubleValue() + ((Number) o2).doubleValue());
-                case FLOAT:
+                case AluType.FLOAT:
                     return Float.valueOf(((Number) o1).floatValue() + ((Number) o2).floatValue());
-                case SHORT:
+                case AluType.SHORT:
                     return Short.valueOf((short) (((Number) o1).intValue() + ((Number) o2).intValue()));
-                case CHAR:
+                case AluType.CHAR:
                     return Character.valueOf((char) (((Number) o1).intValue() + ((Number) o2).intValue()));
-                case BIG_DECIMAL:
+                case AluType.BIG_DECIMAL:
                     BigDecimal b1 = getBigDecimal(o1);
                     BigDecimal b2 = getBigDecimal(o2);
                     return b1.add(b2);
@@ -321,12 +304,12 @@ public class ALU {
                     throw UnsupportedTypeException(o1, o2, node1, node2, "+");
             }
         } else if (o1 != null) {
-            if (getAluType(o1) == STRING) {
+            if (getAluType(o1) == AluType.STRING) {
                 return o1;
             }
             throw valueIsNullException(o1, o2, node1, node2);
         } else if (o2 != null) {
-            if (getAluType(o2) == STRING) {
+            if (getAluType(o2) == AluType.STRING) {
                 return o2;
             }
             throw valueIsNullException(o1, o2, node1, node2);
@@ -349,19 +332,19 @@ public class ALU {
             switch (getAluType(o1, o2)) {
                 // case STRING:
                 // return String.valueOf(o1) + String.valueOf(o2);
-                case INTEGER:
+                case AluType.INTEGER:
                     return Integer.valueOf(((Number) o1).intValue() - ((Number) o2).intValue());
-                case LONG:
+                case AluType.LONG:
                     return Long.valueOf(((Number) o1).longValue() - ((Number) o2).longValue());
-                case DOUBLE:
+                case AluType.DOUBLE:
                     return Double.valueOf(((Number) o1).doubleValue() - ((Number) o2).doubleValue());
-                case FLOAT:
+                case AluType.FLOAT:
                     return Float.valueOf(((Number) o1).floatValue() - ((Number) o2).floatValue());
-                case SHORT:
+                case AluType.SHORT:
                     return Short.valueOf((short) (((Number) o1).intValue() - ((Number) o2).intValue()));
-                case CHAR:
+                case AluType.CHAR:
                     return Character.valueOf((char) (((Number) o1).intValue() - ((Number) o2).intValue()));
-                case BIG_DECIMAL:
+                case AluType.BIG_DECIMAL:
                     BigDecimal b1 = getBigDecimal(o1);
                     BigDecimal b2 = getBigDecimal(o2);
                     return b1.subtract(b2);
@@ -385,17 +368,17 @@ public class ALU {
             switch (getAluType(o1)) {
                 // case STRING:
                 // return String.valueOf(o1) + String.valueOf(o2);
-                case INTEGER:
+                case AluType.INTEGER:
                     return -((Number) o1).intValue();
-                case LONG:
+                case AluType.LONG:
                     return -((Number) o1).longValue();
-                case DOUBLE:
+                case AluType.DOUBLE:
                     return -((Number) o1).doubleValue();
-                case FLOAT:
+                case AluType.FLOAT:
                     return -((Number) o1).floatValue();
-                case SHORT:
+                case AluType.SHORT:
                     return -((Number) o1).shortValue();
-                case BIG_DECIMAL:
+                case AluType.BIG_DECIMAL:
                     return ((BigDecimal) o1).negate();
                 default:
                     throw new RuntimeException("value not a number");
@@ -419,17 +402,17 @@ public class ALU {
             switch (getAluType(o1, o2)) {
                 // case STRING:
                 // return String.valueOf(o1) + String.valueOf(o2);
-                case INTEGER:
+                case AluType.INTEGER:
                     return Integer.valueOf(((Number) o1).intValue() * ((Number) o2).intValue());
-                case LONG:
+                case AluType.LONG:
                     return Long.valueOf(((Number) o1).longValue() * ((Number) o2).longValue());
-                case DOUBLE:
+                case AluType.DOUBLE:
                     return Double.valueOf(((Number) o1).doubleValue() * ((Number) o2).doubleValue());
-                case FLOAT:
+                case AluType.FLOAT:
                     return Float.valueOf(((Number) o1).floatValue() * ((Number) o2).floatValue());
-                case SHORT:
+                case AluType.SHORT:
                     return Short.valueOf((short) (((Number) o1).intValue() * ((Number) o2).intValue()));
-                case BIG_DECIMAL:
+                case AluType.BIG_DECIMAL:
                     BigDecimal b1 = getBigDecimal(o1);
                     BigDecimal b2 = getBigDecimal(o2);
                     return b1.multiply(b2);
@@ -453,18 +436,18 @@ public class ALU {
     public static Object div(final Object o1, final Object o2, final ASTNode node1, final ASTNode node2) {
         if (o1 != null && o2 != null) {
             switch (getAluType(o1, o2)) {
-                case INTEGER:
-                case LONG:
-                case DOUBLE:
-                case FLOAT:
-                case SHORT:
+                case AluType.INTEGER:
+                case AluType.LONG:
+                case AluType.DOUBLE:
+                case AluType.FLOAT:
+                case AluType.SHORT:
                     double c = ((Number) o2).doubleValue();
                     if (c == 0) {
                         throw new BeetlException(BeetlErrorCode.Default.DIV_ZERO_ERROR).pushToken(node2.token);
                     }
                     double a = ((Number) o1).doubleValue() / ((Number) o2).doubleValue();
                     return trim(a, (Number) o1, (Number) o2);
-                case BIG_DECIMAL:
+                case AluType.BIG_DECIMAL:
                     BigDecimal b1 = getBigDecimal(o1),
                             b2 = getBigDecimal(o2);
                     BigDecimal b = b1.divide(b2, scale, round);
@@ -518,17 +501,17 @@ public class ALU {
             switch (getAluType(o1, o2)) {
                 // case STRING:
                 // return String.valueOf(o1) + String.valueOf(o2);
-                case INTEGER:
+                case AluType.INTEGER:
                     return Integer.valueOf(((Number) o1).intValue() % ((Number) o2).intValue());
-                case LONG:
+                case AluType.LONG:
                     return Long.valueOf(((Number) o1).longValue() % ((Number) o2).longValue());
-                case DOUBLE:
+                case AluType.DOUBLE:
                     return Double.valueOf(((Number) o1).doubleValue() % ((Number) o2).doubleValue());
-                case FLOAT:
+                case AluType.FLOAT:
                     return Float.valueOf(((Number) o1).floatValue() % ((Number) o2).floatValue());
-                case SHORT:
+                case AluType.SHORT:
                     return Short.valueOf((short) (((Number) o1).intValue() % ((Number) o2).intValue()));
-                case BIG_DECIMAL:
+                case AluType.BIG_DECIMAL:
                     BigDecimal b1 = getBigDecimal(o1),
                             b2 = getBigDecimal(o2);
                     return b1.divide(b2);
@@ -555,17 +538,17 @@ public class ALU {
                 // case STRING:
                 // case CHAR:
 
-                case SHORT:
-                case INTEGER:
+                case AluType.SHORT:
+                case AluType.INTEGER:
                     return ((Number) o1).intValue() == ((Number) o2).intValue();
-                case LONG:
+                case AluType.LONG:
                     return ((Number) o1).longValue() == ((Number) o2).longValue();
-                case DOUBLE:
+                case AluType.DOUBLE:
                     return ((Number) o1).doubleValue() == ((Number) o2).doubleValue();
-                case FLOAT:
+                case AluType.FLOAT:
                     return ((Number) o1).floatValue() == ((Number) o2).floatValue();
 
-                case BIG_DECIMAL:
+                case AluType.BIG_DECIMAL:
                     BigDecimal b1 = getBigDecimal(o1),
                             b2 = getBigDecimal(o2);
                     return b1.compareTo(b2) == 0;
@@ -590,20 +573,20 @@ public class ALU {
         if (o1 != null && o2 != null) {
             switch (getAluType(o1, o2)) {
                 // case STRING:
-                case CHAR:
+                case AluType.CHAR:
                     return (o1 instanceof Number ? ((Number) o1).intValue() : (int) ((Character) o1).charValue()) > (o2 instanceof Number ? ((Number) o2)
                             .intValue() : (int) ((Character) o2).charValue());
 
-                case SHORT:
-                case INTEGER:
+                case AluType.SHORT:
+                case AluType.INTEGER:
                     return ((Number) o1).intValue() > ((Number) o2).intValue();
-                case LONG:
+                case AluType.LONG:
                     return ((Number) o1).longValue() > ((Number) o2).longValue();
-                case DOUBLE:
+                case AluType.DOUBLE:
                     return ((Number) o1).doubleValue() > ((Number) o2).doubleValue();
-                case FLOAT:
+                case AluType.FLOAT:
                     return ((Number) o1).floatValue() > ((Number) o2).floatValue();
-                case BIG_DECIMAL:
+                case AluType.BIG_DECIMAL:
                     BigDecimal b1 = getBigDecimal(o1),
                             b2 = getBigDecimal(o2);
                     return b1.compareTo(b2) > 0;
@@ -626,20 +609,20 @@ public class ALU {
         if (o1 != null && o2 != null) {
             switch (getAluType(o1, o2)) {
                 // case STRING:
-                case CHAR:
+                case AluType.CHAR:
                     return (o1 instanceof Number ? ((Number) o1).intValue() : (int) ((Character) o1).charValue()) >= (o2 instanceof Number ? ((Number) o2)
                             .intValue() : (int) ((Character) o2).charValue());
 
-                case SHORT:
-                case INTEGER:
+                case AluType.SHORT:
+                case AluType.INTEGER:
                     return ((Number) o1).intValue() >= ((Number) o2).intValue();
-                case LONG:
+                case AluType.LONG:
                     return ((Number) o1).longValue() >= ((Number) o2).longValue();
-                case DOUBLE:
+                case AluType.DOUBLE:
                     return ((Number) o1).doubleValue() >= ((Number) o2).doubleValue();
-                case FLOAT:
+                case AluType.FLOAT:
                     return ((Number) o1).floatValue() >= ((Number) o2).floatValue();
-                case BIG_DECIMAL:
+                case AluType.BIG_DECIMAL:
                     BigDecimal b1 = getBigDecimal(o1),
                             b2 = getBigDecimal(o2);
                     return b1.compareTo(b2) >= 0;
@@ -662,20 +645,20 @@ public class ALU {
         if (o1 != null && o2 != null) {
             switch (getAluType(o1, o2)) {
                 // case STRING:
-                case CHAR:
+                case AluType.CHAR:
                     return (o1 instanceof Number ? ((Number) o1).intValue() : (int) ((Character) o1).charValue()) < (o2 instanceof Number ? ((Number) o2)
                             .intValue() : (int) ((Character) o2).charValue());
 
-                case SHORT:
-                case INTEGER:
+                case AluType.SHORT:
+                case AluType.INTEGER:
                     return ((Number) o1).intValue() < ((Number) o2).intValue();
-                case LONG:
+                case AluType.LONG:
                     return ((Number) o1).longValue() < ((Number) o2).longValue();
-                case DOUBLE:
+                case AluType.DOUBLE:
                     return ((Number) o1).doubleValue() < ((Number) o2).doubleValue();
-                case FLOAT:
+                case AluType.FLOAT:
                     return ((Number) o1).floatValue() < ((Number) o2).floatValue();
-                case BIG_DECIMAL:
+                case AluType.BIG_DECIMAL:
                     BigDecimal b1 = getBigDecimal(o1),
                             b2 = getBigDecimal(o2);
                     return b1.compareTo(b2) < 0;
@@ -698,20 +681,20 @@ public class ALU {
         if (o1 != null && o2 != null) {
             switch (getAluType(o1, o2)) {
                 // case STRING:
-                case CHAR:
+                case AluType.CHAR:
                     return (o1 instanceof Number ? ((Number) o1).intValue() : (int) ((Character) o1).charValue()) <= (o2 instanceof Number ? ((Number) o2)
                             .intValue() : (int) ((Character) o2).charValue());
 
-                case SHORT:
-                case INTEGER:
+                case AluType.SHORT:
+                case AluType.INTEGER:
                     return ((Number) o1).intValue() <= ((Number) o2).intValue();
-                case LONG:
+                case AluType.LONG:
                     return ((Number) o1).longValue() <= ((Number) o2).longValue();
-                case DOUBLE:
+                case AluType.DOUBLE:
                     return ((Number) o1).doubleValue() <= ((Number) o2).doubleValue();
-                case FLOAT:
+                case AluType.FLOAT:
                     return ((Number) o1).floatValue() <= ((Number) o2).floatValue();
-                case BIG_DECIMAL:
+                case AluType.BIG_DECIMAL:
                     BigDecimal b1 = getBigDecimal(o1),
                             b2 = getBigDecimal(o2);
                     return b1.compareTo(b2) <= 0;
@@ -795,5 +778,31 @@ public class ALU {
             throw new BeetlException(BeetlErrorCode.Type.BOOLEAN_EXPECTED_ERROR, o.getClass().toString())
                     .pushToken(node.token);
         }
+    }
+
+    @MagicConstant(intValues = {
+            AluType.NULL,
+            AluType.OBJECT,
+            AluType.STRING,
+            AluType.DOUBLE,
+            AluType.FLOAT,
+            AluType.LONG,
+            AluType.INTEGER,
+            AluType.SHORT,
+            AluType.CHAR,
+            AluType.BIG_DECIMAL
+    })
+    @Retention(RetentionPolicy.SOURCE)
+    @interface AluType {
+        int NULL = 0;
+        int OBJECT = 1;
+        int STRING = 2;
+        int DOUBLE = 3;
+        int FLOAT = 4;
+        int LONG = 5;
+        int INTEGER = 6;
+        int SHORT = 7;
+        int CHAR = 8;
+        int BIG_DECIMAL = 9;
     }
 }
