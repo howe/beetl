@@ -41,6 +41,7 @@ import java.util.Properties;
 import java.util.Set;
 
 import org.beetl.android.text.TextUtils;
+import org.beetl.core.impl.text.DefaultAttributeNameConvert;
 import org.beetl.core.text.HtmlTagConfig;
 import org.beetl.core.text.PlaceHolderDelimeter;
 import org.beetl.core.text.ScriptDelimeter;
@@ -99,8 +100,8 @@ public class Configuration {
 
     /** html 绑定的属性，如&lt;aa var="customer"> */
     String htmlTagBindingAttribute = "var";
-    /** {@link org.beetl.core.text.DefaultAttributeNameConvert} */
-    String htmlTagAttributeConvert = "org.beetl.core.text.DefaultAttributeNameConvert";
+    /** {@link DefaultAttributeNameConvert} */
+    String htmlTagAttributeConvert = "org.beetl.core.impl.text.DefaultAttributeNameConvert";
 
     /** 类搜索的包名列表 */
     Set<String> pkgList = new HashSet<>();

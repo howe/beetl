@@ -1,11 +1,13 @@
-package org.beetl.core.text;
+package org.beetl.core.impl.text;
+
+import org.beetl.core.runtime.IAttributeNameConvert;
 
 /**
  * html标签的属性名转为为变量名字 ，user-provider 转化userProvider
  *
  * @author xiandafu
  */
-public class DefaultAttributeNameConvert implements AttributeNameConvert {
+public class DefaultAttributeNameConvert implements IAttributeNameConvert {
 
     @Override
     public String convert(String orginal) {

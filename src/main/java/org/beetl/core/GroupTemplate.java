@@ -62,7 +62,7 @@ import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
 import org.beetl.core.runtime.ITagFactory;
-import org.beetl.core.text.AttributeNameConvert;
+import org.beetl.core.runtime.IAttributeNameConvert;
 import org.beetl.core.text.TextParser;
 
 /**
@@ -109,7 +109,7 @@ public class GroupTemplate {
     /** 缓冲区 */
     ContextLocalBuffers buffers = null;
     /** 用于解析html tag得属性，转化为符合js变量名字 */
-    AttributeNameConvert htmlTagAttrNameConvert = null;
+    IAttributeNameConvert htmlTagAttrNameConvert = null;
 
     /**
      * 使用默认的配置和默认的模板资源加载器{@link ClasspathResourceLoader}，
@@ -194,7 +194,7 @@ public class GroupTemplate {
             errorHandler = (ErrorHandler) ObjectUtil.instance(conf.errorHandlerClass, classLoader);
         }
 
-        htmlTagAttrNameConvert = (AttributeNameConvert) ObjectUtil.instance(conf.htmlTagAttributeConvert, classLoader);
+        htmlTagAttrNameConvert = (IAttributeNameConvert) ObjectUtil.instance(conf.htmlTagAttributeConvert, classLoader);
     }
 
     protected void initFunction() {
@@ -810,7 +810,7 @@ public class GroupTemplate {
         }
     }
 
-    public AttributeNameConvert getHtmlTagAttrNameConvert() {
+    public IAttributeNameConvert getHtmlTagAttrNameConvert() {
         return htmlTagAttrNameConvert;
     }
 }
