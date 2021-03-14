@@ -14,7 +14,7 @@ public class SimpleHtmlTag extends Tag
 		String value = (String) map.get("attr");
 		try
 		{
-			this.ctx.byteWriter.writeString(value);
+			this.ctx.beetlWriter.writeString(value);
 		}
 		catch (IOException e)
 		{

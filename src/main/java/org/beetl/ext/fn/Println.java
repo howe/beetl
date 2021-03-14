@@ -29,7 +29,7 @@ package org.beetl.ext.fn;
 
 import java.io.IOException;
 
-import org.beetl.core.ByteWriter;
+import org.beetl.core.BeetlWriter;
 import org.beetl.core.Context;
 import org.beetl.core.Function;
 import org.beetl.core.exception.BeetlException;
@@ -43,7 +43,7 @@ public class Println implements Function {
 
     public String call(Object[] paras, Context ctx) {
         try {
-            ByteWriter w = ctx.byteWriter;
+            BeetlWriter w = ctx.beetlWriter;
             if (paras.length == 0) {
                 w.writeString(ctx.template.program.metaData.lineSeparator);
                 return "";

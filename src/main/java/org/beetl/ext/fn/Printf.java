@@ -48,7 +48,7 @@ public class Printf implements Function {
         f.format(template, args);
 
         try {
-            ctx.byteWriter.writeString(sb.toString());
+            ctx.beetlWriter.writeString(sb.toString());
         } catch (IOException e) {
             throw new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR);
         }

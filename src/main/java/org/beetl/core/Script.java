@@ -35,7 +35,7 @@ import java.util.Map.Entry;
 
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
-import org.beetl.core.io.ByteWriter_Char;
+import org.beetl.core.io.BeetlCharWriter;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
@@ -133,15 +133,15 @@ public class Script<T>  extends Template{
      * 获取模板输出的文本,输出到Writer里
      */
     public void renderTo(Writer writer) throws BeetlException {
-        ByteWriter_Char byteWriter = new ByteWriter_Char(writer, cf.charset, ctx);
+        BeetlCharWriter byteWriter = new BeetlCharWriter(writer, cf.charset, ctx);
         this.renderTo(byteWriter);
 
     }
 
-    public void renderTo(ByteWriter byteWriter) {
+    public void renderTo(BeetlWriter beetlWriter) {
 
         try {
-            ctx.byteWriter = byteWriter;
+            ctx.beetlWriter = beetlWriter;
             ctx.byteOutputMode = cf.directByteOutput;
             ctx.gt = this.gt;
 
@@ -153,7 +153,7 @@ public class Script<T>  extends Template{
             if (!(program instanceof ErrorGrammarProgram)) {
                 e.pushResource(this.program.res);
             }
-            Writer w = BeetlUtil.getWriterByByteWriter(ctx.byteWriter);
+            Writer w = BeetlUtil.getWriterByByteWriter(ctx.beetlWriter);
 
             e.gt = this.program.gt;
             e.cr = this.program.metaData.lineSeparator;

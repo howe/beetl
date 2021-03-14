@@ -32,16 +32,14 @@ import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.net.URISyntaxException;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
-import org.beetl.core.ByteWriter;
+import org.beetl.core.BeetlWriter;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.fun.FileFunctionWrapper;
-import org.beetl.core.io.ByteWriter_Byte;
-import org.beetl.core.io.ByteWriter_Char;
+import org.beetl.core.io.BeetlByteWriter;
+import org.beetl.core.io.BeetlCharWriter;
 
 /**
  * Beetl使用方法
@@ -176,19 +174,19 @@ public class BeetlUtil {
 
     }
 
-    public static Writer getWriterByByteWriter(ByteWriter byteWriter) {
+    public static Writer getWriterByByteWriter(BeetlWriter beetlWriter) {
 
-        ByteWriter temp = null;
-        while ((temp = byteWriter.getParent()) != null) {
-            byteWriter = temp;
+        BeetlWriter temp = null;
+        while ((temp = beetlWriter.getParent()) != null) {
+            beetlWriter = temp;
         }
 
         Writer w = null;
-        if (byteWriter instanceof ByteWriter_Char) {
-            ByteWriter_Char bw = (ByteWriter_Char) byteWriter;
+        if (beetlWriter instanceof BeetlCharWriter) {
+            BeetlCharWriter bw = (BeetlCharWriter) beetlWriter;
             w = bw.getW();
         } else {
-            ByteWriter_Byte bw = (ByteWriter_Byte) byteWriter;
+            BeetlByteWriter bw = (BeetlByteWriter) beetlWriter;
             try {
                 w = new OutputStreamWriter(bw.getOs(), bw.getCs());
             } catch (Exception ex) {

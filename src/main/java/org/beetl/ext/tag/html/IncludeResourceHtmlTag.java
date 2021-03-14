@@ -30,7 +30,7 @@ package org.beetl.ext.tag.html;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import org.beetl.core.ByteWriter;
+import org.beetl.core.BeetlWriter;
 import org.beetl.core.Resource;
 import org.beetl.core.Template;
 import org.beetl.core.exception.BeetlException;
@@ -66,7 +66,7 @@ public class IncludeResourceHtmlTag extends Tag {
 
         }
 
-        ByteWriter bw = ctx.byteWriter;
+        BeetlWriter bw = ctx.beetlWriter;
         t.renderTo(bw);
 
     }

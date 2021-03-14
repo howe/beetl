@@ -68,7 +68,7 @@ public class LayoutResourceHtmlTag extends Tag {
 
         BodyContent content = this.getBodyContent();
         t.binding(layoutName, content);
-        t.renderTo(ctx.byteWriter);
+        t.renderTo(ctx.beetlWriter);
 
     }
 

@@ -99,6 +99,6 @@ public class HTMLTagSupportWrapper extends Tag {
             }
         });
 
-        t.renderTo(ctx.byteWriter);
+        t.renderTo(ctx.beetlWriter);
     }
 }

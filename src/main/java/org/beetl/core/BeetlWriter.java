@@ -38,13 +38,13 @@ import org.beetl.core.io.IntIOWriter;
  *
  * @author xiandafu
  */
-public abstract class ByteWriter {
+public abstract class BeetlWriter {
 
     protected ContextBuffer localBuffer = null;
     protected Context ctx = null;
-    protected ByteWriter parent;
+    protected BeetlWriter parent;
 
-    public ByteWriter(Context ctx) {
+    public BeetlWriter(Context ctx) {
         this.ctx = ctx;
         this.localBuffer = ctx.localBuffer;
     }
@@ -66,14 +66,14 @@ public abstract class ByteWriter {
 
     //	public abstract void write(BodyContent bc) throws IOException;
 
-    public abstract ByteWriter getTempWriter(ByteWriter parent);
+    public abstract BeetlWriter getTempWriter(BeetlWriter parent);
 
     public abstract BodyContent getTempContent();
 
     /**
      * 将内容填充到bw里
      */
-    public abstract void fill(ByteWriter bw) throws IOException;
+    public abstract void fill(BeetlWriter bw) throws IOException;
 
     public abstract void flush() throws IOException;
 
@@ -114,7 +114,7 @@ public abstract class ByteWriter {
         return localBuffer;
     }
 
-    public ByteWriter getParent() {
+    public BeetlWriter getParent() {
         return parent;
     }
 

@@ -61,7 +61,7 @@ public class FileFunctionWrapper implements Function {
                 template.binding("para".concat(String.valueOf(i)), paras[i]);
             }
 
-            template.renderTo(ctx.byteWriter);
+            template.renderTo(ctx.beetlWriter);
             Object[] vars = template.getCtx().vars;
             Object o = vars[vars.length - 1];
             return o != Context.NOT_EXIST_OBJECT ? o : null;

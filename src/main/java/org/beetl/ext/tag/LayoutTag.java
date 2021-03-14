@@ -102,7 +102,7 @@ public class LayoutTag extends Tag {
         } else {
             t.binding(defaultLayoutName, content);
         }
-        t.renderTo(ctx.byteWriter);
+        t.renderTo(ctx.beetlWriter);
 
     }
 

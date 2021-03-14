@@ -6,7 +6,7 @@ public class SampleFunctionPackage
 {
 	public void test1(Context ctx) throws Exception
 	{
-		ctx.byteWriter.writeString("hi");
+		ctx.beetlWriter.writeString("hi");
 		//ctx.byteWriter.write(ctx.template.program.metaData.lineSeparator);
 
 	}

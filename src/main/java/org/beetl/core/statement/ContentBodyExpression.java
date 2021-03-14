@@ -27,7 +27,7 @@
  */
 package org.beetl.core.statement;
 
-import org.beetl.core.ByteWriter;
+import org.beetl.core.BeetlWriter;
 import org.beetl.core.Context;
 
 /**
@@ -45,11 +45,11 @@ public class ContentBodyExpression extends Expression {
     }
 
     public Object evaluate(Context ctx) {
-        ByteWriter real = ctx.byteWriter;
-        ByteWriter temp = real.getTempWriter(real);
-        ctx.byteWriter = temp;
+        BeetlWriter real = ctx.beetlWriter;
+        BeetlWriter temp = real.getTempWriter(real);
+        ctx.beetlWriter = temp;
         block.execute(ctx);
-        ctx.byteWriter = real;
+        ctx.beetlWriter = real;
         return temp.getTempContent();
 
     }

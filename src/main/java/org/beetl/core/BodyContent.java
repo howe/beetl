@@ -46,6 +46,6 @@ public interface BodyContent {
     /**
      * 通过 {@param out} 写出暂存的内容
      */
-    void fill(ByteWriter out) throws IOException;
+    void fill(BeetlWriter out) throws IOException;
 
 }

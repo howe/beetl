@@ -44,7 +44,7 @@ public class Print implements Function {
         Object o = paras[0];
         if (o != null) {
             try {
-                ctx.byteWriter.writeString(o.toString());
+                ctx.beetlWriter.writeString(o.toString());
             } catch (IOException e) {
                 throw new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR);
             }

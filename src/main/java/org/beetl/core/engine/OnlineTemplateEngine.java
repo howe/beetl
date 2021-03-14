@@ -124,8 +124,8 @@ public class OnlineTemplateEngine extends DefaultTemplateEngine {
 
             if (i >= sMaxNumLoop) {
                 try {
-                    ctx.byteWriter.writeString(sMaxNumLoopError);
-                    ctx.byteWriter.flush();
+                    ctx.beetlWriter.writeString(sMaxNumLoopError);
+                    ctx.beetlWriter.flush();
                 } catch (IOException ignored) {
                 }
             }
@@ -158,7 +158,7 @@ public class OnlineTemplateEngine extends DefaultTemplateEngine {
 
             if (i >= sMaxNumLoop) {
                 try {
-                    ctx.byteWriter.writeString(sMaxNumLoopError);
+                    ctx.beetlWriter.writeString(sMaxNumLoopError);
                 } catch (IOException ignored) {
                 }
             }

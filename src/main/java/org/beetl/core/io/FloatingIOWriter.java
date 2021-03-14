@@ -3,7 +3,7 @@ package org.beetl.core.io;
 import java.io.IOException;
 import java.util.regex.Pattern;
 
-import org.beetl.core.ByteWriter;
+import org.beetl.core.BeetlWriter;
 
 public class FloatingIOWriter {
     boolean isExceptional;
@@ -861,7 +861,7 @@ public class FloatingIOWriter {
         return new String(result);
     }
 
-    public void write(ByteWriter bw, char[] buffer) throws IOException {
+    public void write(BeetlWriter bw, char[] buffer) throws IOException {
 
         int i = getChars(buffer);
         bw.writeNumberChars(buffer, i);

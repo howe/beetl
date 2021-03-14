@@ -22,21 +22,21 @@ import java.io.IOException;
 import java.io.Writer;
 
 import org.beetl.core.BodyContent;
-import org.beetl.core.ByteWriter;
+import org.beetl.core.BeetlWriter;
 import org.beetl.core.Context;
 
-public final class ByteWriter_Char extends ByteWriter {
+public final class BeetlCharWriter extends BeetlWriter {
 
     Writer w;
     String cs;
 
-    public ByteWriter_Char(Writer w, String cs, Context ctx) {
+    public BeetlCharWriter(Writer w, String cs, Context ctx) {
         super(ctx);
         this.w = w;
         this.cs = cs;
     }
 
-    public ByteWriter_Char(Writer w, String cs, Context ctx, ByteWriter parent) {
+    public BeetlCharWriter(Writer w, String cs, Context ctx, BeetlWriter parent) {
         this(w, cs, ctx);
         this.parent = parent;
     }
@@ -76,8 +76,8 @@ public final class ByteWriter_Char extends ByteWriter {
     }
 
     @Override
-    public ByteWriter getTempWriter(ByteWriter parent) {
-        return new ByteWriter_Char(new NoLockStringWriter(), cs, ctx, parent);
+    public BeetlWriter getTempWriter(BeetlWriter parent) {
+        return new BeetlCharWriter(new NoLockStringWriter(), cs, ctx, parent);
     }
 
     @Override
@@ -95,8 +95,8 @@ public final class ByteWriter_Char extends ByteWriter {
     }
 
     @Override
-    public void fill(ByteWriter bw) throws IOException {
-        NoLockStringWriter blw = ((NoLockStringWriter) ((ByteWriter_Char) bw).w);
+    public void fill(BeetlWriter bw) throws IOException {
+        NoLockStringWriter blw = ((NoLockStringWriter) ((BeetlCharWriter) bw).w);
         char[] buf = blw.buf;
         this.write(buf, blw.pos);
     }

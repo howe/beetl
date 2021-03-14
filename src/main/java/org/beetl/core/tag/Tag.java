@@ -28,7 +28,7 @@
 package org.beetl.core.tag;
 
 import org.beetl.core.BodyContent;
-import org.beetl.core.ByteWriter;
+import org.beetl.core.BeetlWriter;
 import org.beetl.core.Context;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.statement.Statement;
@@ -58,7 +58,7 @@ public abstract class Tag {
     protected Object[] args = null;
     protected GroupTemplate gt;
     protected Context ctx;
-    protected ByteWriter bw;
+    protected BeetlWriter bw;
     //标签体
     protected Statement bs;
     //父标签
@@ -77,11 +77,11 @@ public abstract class Tag {
      * 得到内容暂时保存在BodyContent。如果不需要保存直接输出，可以调用doBodyRender
      */
     protected BodyContent getBodyContent() {
-        ByteWriter writer = ctx.byteWriter;
-        ByteWriter tempWriter = ctx.byteWriter.getTempWriter(writer);
-        ctx.byteWriter = tempWriter;
+        BeetlWriter writer = ctx.beetlWriter;
+        BeetlWriter tempWriter = ctx.beetlWriter.getTempWriter(writer);
+        ctx.beetlWriter = tempWriter;
         doBodyRender();
-        ctx.byteWriter = writer;
+        ctx.beetlWriter = writer;
         return tempWriter.getTempContent();
     }
 
@@ -99,7 +99,7 @@ public abstract class Tag {
 
     protected void inintBase(Context ctx, Object[] args, Statement st) {
         this.ctx = ctx;
-        this.bw = ctx.byteWriter;
+        this.bw = ctx.beetlWriter;
         this.gt = ctx.gt;
         this.args = args;
         this.bs = st;
