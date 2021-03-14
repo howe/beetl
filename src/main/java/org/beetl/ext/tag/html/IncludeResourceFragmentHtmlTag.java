@@ -30,6 +30,7 @@ package org.beetl.ext.tag.html;
 import org.beetl.core.BeetlWriter;
 import org.beetl.core.Resource;
 import org.beetl.core.Template;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.tag.Tag;
 
@@ -78,7 +79,7 @@ public class IncludeResourceFragmentHtmlTag extends Tag {
         @SuppressWarnings("unchecked")
         String targetResourceId = (String) ((Map<String, Object>) this.args[1]).get("file");
         if (targetResourceId == null || targetResourceId.trim().length() == 0) {
-            throw new BeetlException(BeetlException.ERROR, "缺少 file属性 ");
+            throw new BeetlException(BeetlErrorCode.Default.ERROR, "缺少 file属性 ");
         }
         return targetResourceId;
     }

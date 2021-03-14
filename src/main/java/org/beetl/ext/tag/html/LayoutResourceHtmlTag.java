@@ -33,6 +33,7 @@ import java.util.Map.Entry;
 import org.beetl.core.BodyContent;
 import org.beetl.core.Resource;
 import org.beetl.core.Template;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.tag.Tag;
 
@@ -81,7 +82,7 @@ public class LayoutResourceHtmlTag extends Tag {
         @SuppressWarnings("unchecked")
         String targetResourceId = (String) ((Map<String, Object>) this.args[1]).get("parent");
         if (targetResourceId == null || targetResourceId.trim().length() == 0) {
-            throw new BeetlException(BeetlException.ERROR, "缺少 parent 属性 ");
+            throw new BeetlException(BeetlErrorCode.Default.ERROR, "缺少 parent 属性 ");
         }
         return targetResourceId;
     }

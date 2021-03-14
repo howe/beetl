@@ -28,6 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.misc.ALU;
 
@@ -58,7 +59,7 @@ public class SelectStatement extends Statement {
         if (value != null) {
             base = value.evaluate(ctx);
             if (base == null) {
-                BeetlException ex = new BeetlException(BeetlException.NULL);
+                BeetlException ex = new BeetlException(BeetlErrorCode.Default.NULL);
                 ex.pushToken(value.token);
                 throw ex;
             }
@@ -74,7 +75,7 @@ public class SelectStatement extends Statement {
                 if (condValue instanceof Boolean) {
                     isMatch = (Boolean) condValue;
                 } else {
-                    BeetlException be = new BeetlException(BeetlException.BOOLEAN_EXPECTED_ERROR);
+                    BeetlException be = new BeetlException(BeetlErrorCode.Type.BOOLEAN_EXPECTED_ERROR);
                     be.pushToken(exp.token);
                     throw be;
                 }

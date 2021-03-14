@@ -28,6 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.fun.ObjectUtil;
 import org.beetl.core.tag.Tag;
@@ -82,7 +83,7 @@ public class TagStatement extends Statement {
             }
             throw ex;
         } catch (RuntimeException ex) {
-            BeetlException bex = new BeetlException(BeetlException.TAG_INSTANCE_ERROR, ex.getMessage(), ex);
+            BeetlException bex = new BeetlException(BeetlErrorCode.Tag.TAG_INSTANCE_ERROR, ex.getMessage(), ex);
             bex.pushToken(token);
             throw bex;
         }
@@ -98,7 +99,7 @@ public class TagStatement extends Statement {
             // BeetlException异常时不要设置token，因为抛出的地方已经设置了
             throw ex;
         } catch (RuntimeException ex) {
-            BeetlException be = new BeetlException(BeetlException.ERROR, "tag执行抛错", ex);
+            BeetlException be = new BeetlException(BeetlErrorCode.Default.ERROR, "tag执行抛错", ex);
             be.pushToken(token);
             throw be;
         }

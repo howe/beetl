@@ -41,11 +41,6 @@ import static org.beetl.core.om.ObjectMethodMatchConf.VARIABLE_ARRAY;
 import java.beans.IntrospectionException;
 import java.beans.Introspector;
 import java.beans.PropertyDescriptor;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.beans.BeanInfo;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -55,6 +50,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.BeetlParserException;
 import org.beetl.core.misc.BeetlUtil;
@@ -120,7 +116,7 @@ public class ObjectUtil {
             pd = propertyDescriptors(c);
             property = find(pd, name);
         } catch (IntrospectionException e) {
-            throw new BeetlException(BeetlException.ERROR, "获取类属性错", e);
+            throw new BeetlException(BeetlErrorCode.Default.ERROR, "获取类属性错", e);
         }
 
         if (property != null) {
@@ -349,7 +345,7 @@ public class ObjectUtil {
         }
         ObjectMethodMatchConf mf = findMethod(target, methodName, parameterType);
         if (mf == null) {
-            throw new BeetlParserException(BeetlParserException.NATIVE_CALL_INVALID, "根据参数未找到匹配的方法" + methodName + BeetlUtil.getParameterDescription(parameterType));
+            throw new BeetlParserException(BeetlErrorCode.NativeCall.NATIVE_CALL_INVALID, "根据参数未找到匹配的方法" + methodName + BeetlUtil.getParameterDescription(parameterType));
         }
         return invoke(o, mf, paras);
     }
@@ -378,7 +374,7 @@ public class ObjectUtil {
         if (o == null) {
             //check static
             if (!Modifier.isStatic(conf.method.getModifiers())) {
-                throw new BeetlException(BeetlException.NULL, "该方法是非静态方法，不能静态形式调用");
+                throw new BeetlException(BeetlErrorCode.Default.NULL, "该方法是非静态方法，不能静态形式调用");
             }
         }
         conf.method.setAccessible(true);

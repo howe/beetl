@@ -31,6 +31,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 /**
@@ -78,12 +79,12 @@ public class SingleFunctionWrapper extends FunctionWrapper {
             if (t instanceof BeetlException) {
                 throw (BeetlException) t;
             } else {
-                throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "调用方法出错 " + this.functionName, t);
+                throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "调用方法出错 " + this.functionName, t);
             }
         } catch (BeetlException ex) {
             throw ex;
         } catch (Exception ex) {
-            throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "调用方法出错 " + this.functionName, ex);
+            throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "调用方法出错 " + this.functionName, ex);
         }
 
     }

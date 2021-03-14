@@ -27,10 +27,10 @@
  */
 package org.beetl.core.om;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import org.beetl.android.util.Pair;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 /**
@@ -46,7 +46,7 @@ public class ListAA extends AttributeAccess {
         if (indexCheckResult.first) {
             return ((List) o).get(indexCheckResult.second);
         }
-        throw new BeetlException(BeetlException.ARRAY_INDEX_ERROR, "期望是整型或者是BigDecimal类型");
+        throw new BeetlException(BeetlErrorCode.Array.ARRAY_INDEX_ERROR, "期望是整型或者是BigDecimal类型");
     }
 
 }

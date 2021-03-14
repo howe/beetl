@@ -9,6 +9,7 @@ import java.io.Reader;
 import java.io.UnsupportedEncodingException;
 
 import org.beetl.core.Resource;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.exception.BeetlException;
 
@@ -34,7 +35,7 @@ public class FileResource extends Resource {
             return null;
         } catch (FileNotFoundException e) {
             FileResourceLoader loader = (FileResourceLoader) this.resourceLoader;
-            BeetlException be = new BeetlException(BeetlException.TEMPLATE_LOAD_ERROR, " 模板根目录为 " + loader.getRoot());
+            BeetlException be = new BeetlException(BeetlErrorCode.Template.TEMPLATE_LOAD_ERROR, " 模板根目录为 " + loader.getRoot());
             be.pushResource(this);
             throw be;
 

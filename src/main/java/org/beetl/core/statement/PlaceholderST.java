@@ -3,6 +3,7 @@ package org.beetl.core.statement;
 import java.io.IOException;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 /**
@@ -66,7 +67,7 @@ public class PlaceholderST extends Statement {
             }
             // ctx.byteWriter.writeObject(value);
         } catch (IOException e) {
-            BeetlException be = new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
+            BeetlException be = new BeetlException(BeetlErrorCode.IO.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
             be.pushToken(this.token);
             throw be;
         }

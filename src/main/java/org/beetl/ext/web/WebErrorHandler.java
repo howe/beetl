@@ -32,9 +32,10 @@ import java.io.Writer;
 
 import org.beetl.core.ConsoleErrorHandler;
 import org.beetl.core.Resource;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.exception.ErrorInfo;
+import org.beetl.core.exception.BeetlErrorInfo;
 
 /**
  * 把错误信息渲染到视图 异常处理器
@@ -56,11 +57,11 @@ public class WebErrorHandler extends ConsoleErrorHandler {
         if (!Boolean.parseBoolean(e.gt.getConf().getProperty("RESOURCE.autoCheck"))) {
             super.processExcption(e, writer);
         }
-        ErrorInfo error = new ErrorInfo(e);
+        BeetlErrorInfo error = new BeetlErrorInfo(e);
         StringBuilder title = new StringBuilder();
         StringBuilder msg = new StringBuilder();
 
-        if (error.errorCode.equals(BeetlException.CLIENT_IO_ERROR_ERROR)) {
+        if (error.errorCode.equals(BeetlErrorCode.IO.CLIENT_IO_ERROR_ERROR)) {
             //不输出详细提示信息
             title = new StringBuilder(">>").append("客户端IO异常:").append(e.resource.getId());
             if (e.getCause() != null) {
@@ -75,7 +76,7 @@ public class WebErrorHandler extends ConsoleErrorHandler {
         title = new StringBuilder(">>").append(error.type).append(":").append(error.errorTokenText)
                 .append(" 位于").append(line).append("行").append(" 资源:").append(e.resource.getId());
 
-        if (error.errorCode.equals(BeetlException.TEMPLATE_LOAD_ERROR)) {
+        if (error.errorCode.equals(BeetlErrorCode.Template.TEMPLATE_LOAD_ERROR)) {
             if (error.msg != null)
                 msg.append(error.msg);
             render(writer, title.toString(), msg.toString());

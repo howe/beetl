@@ -7,7 +7,7 @@ import java.util.Map;
 
 import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.exception.ErrorInfo;
+import org.beetl.core.exception.BeetlErrorInfo;
 import org.beetl.android.util.Log;
 import org.beetl.core.impl.resource.StringTemplateResourceLoader;
 
@@ -99,7 +99,7 @@ public class BeetlKit {
             BeetlKit.execute(json);
         } catch (BeetlException e) {
             if (DEBUG) {
-                ErrorInfo info = new ErrorInfo(e);
+                BeetlErrorInfo info = new BeetlErrorInfo(e);
                 Log.e(TAG, "error=" + info.toString());
             }
         }

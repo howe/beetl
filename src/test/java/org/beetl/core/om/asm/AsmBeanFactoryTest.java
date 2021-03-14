@@ -3,6 +3,7 @@ package org.beetl.core.om.asm;
 import java.util.List;
 
 import org.beetl.core.BasicTestCase;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.fun.ObjectUtil;
 import org.testng.AssertJUnit;
@@ -89,7 +90,7 @@ public class AsmBeanFactoryTest extends BasicTestCase {
 			asmBeanFactory.value(empty, "ss");
 			AssertJUnit.fail();
 		} catch (BeetlException e) {
-			AssertJUnit.assertEquals(BeetlException.ATTRIBUTE_NOT_FOUND, e.detailCode);
+			AssertJUnit.assertEquals(BeetlErrorCode.Attribute.ATTRIBUTE_NOT_FOUND, e.detailCode);
 			AssertJUnit.assertTrue(e.getMessage().contains("ss"));
 		}
 		AssertJUnit.assertEquals(name, asmBeanFactory.value(empty, "name"));

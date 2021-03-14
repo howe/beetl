@@ -6,6 +6,7 @@ import java.util.HashMap;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.exception.BeetlException;
 
@@ -41,7 +42,7 @@ public class MapResourceLoader extends HashMap<String, String> implements IResou
             public Reader openReader() {
                 String val = get(key);
                 if (val == null) {
-                    throw new BeetlException(BeetlException.TEMPLATE_LOAD_ERROR).pushResource(this);
+                    throw new BeetlException(BeetlErrorCode.Template.TEMPLATE_LOAD_ERROR).pushResource(this);
                 }
                 return new StringReader(val);
             }

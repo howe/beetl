@@ -30,6 +30,7 @@ package org.beetl.core.fun;
 import org.beetl.core.Context;
 import org.beetl.core.Function;
 import org.beetl.core.Template;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 /**
@@ -68,7 +69,7 @@ public class FileFunctionWrapper implements Function {
         } catch (BeetlException ex) {
             throw ex;
         } catch (Exception ex) {
-            throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "调用方法出错 " + this.resourceId, ex);
+            throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "调用方法出错 " + this.resourceId, ex);
         }
 
     }

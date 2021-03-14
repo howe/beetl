@@ -34,6 +34,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.beetl.core.cache.ContextBuffer;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.io.BeetlByteWriter;
 import org.beetl.core.io.BeetlCharWriter;
@@ -117,7 +118,7 @@ public class Template {
                 if (!(program instanceof ErrorGrammarProgram)) {
                     AjaxStatement ajax = program.metaData.getAjax(ajaxId);
                     if (ajax == null) {
-                        BeetlException be = new BeetlException(BeetlException.AJAX_NOT_FOUND);
+                        BeetlException be = new BeetlException(BeetlErrorCode.Ajax.AJAX_NOT_FOUND);
                         be.pushToken(new GrammarToken(ajaxId, 0, 0));
                         throw be;
                     }
@@ -151,7 +152,7 @@ public class Template {
             // 是否打印异常，只有根模板才能打印异常
             if (!isRoot) throw e;
 
-            if (e.detailCode == BeetlException.CLIENT_IO_ERROR_ERROR && ctx.gt.conf.isIgnoreClientIOError) {
+            if (e.detailCode == BeetlErrorCode.IO.CLIENT_IO_ERROR_ERROR && ctx.gt.conf.isIgnoreClientIOError) {
                 return;
             }
 
@@ -174,7 +175,7 @@ public class Template {
         } catch (IOException e) {
             if (!ctx.gt.conf.isIgnoreClientIOError) {
 
-                BeetlException be = new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
+                BeetlException be = new BeetlException(BeetlErrorCode.IO.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
                 be.pushResource(this.program.res);
                 be.pushToken(new GrammarToken(this.program.res.id.toString(), 0, 0));
                 ErrorHandler errorHandler = this.gt.getErrorHandler();

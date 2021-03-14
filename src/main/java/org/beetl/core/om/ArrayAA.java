@@ -28,6 +28,7 @@
 package org.beetl.core.om;
 
 import org.beetl.android.util.Pair;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.misc.PrimitiveArrayUtil;
 
@@ -46,7 +47,7 @@ public class ArrayAA extends AttributeAccess {
                     ? PrimitiveArrayUtil.getObject(o, indexCheckResult.second)
                     : ((Object[]) o)[indexCheckResult.second];
         }
-        throw new BeetlException(BeetlException.ARRAY_INDEX_ERROR,
+        throw new BeetlException(BeetlErrorCode.Array.ARRAY_INDEX_ERROR,
                 "该对象是数组，期望是整型或者BigDecimal类型, 如果对象是动态的，需要directive dynamic ");
     }
 

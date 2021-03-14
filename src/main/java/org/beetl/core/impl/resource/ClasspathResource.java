@@ -37,6 +37,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URL;
 
 import org.beetl.core.Resource;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.exception.BeetlException;
 
@@ -71,17 +72,17 @@ public class ClasspathResource extends Resource<String> {
         }
 
         if (url == null) {
-            throw new BeetlException(BeetlException.TEMPLATE_LOAD_ERROR).pushResource(this);
+            throw new BeetlException(BeetlErrorCode.Template.TEMPLATE_LOAD_ERROR).pushResource(this);
         }
         InputStream is;
         try {
             is = url.openStream();
         } catch (IOException e1) {
-            throw new BeetlException(BeetlException.TEMPLATE_LOAD_ERROR).pushResource(this);
+            throw new BeetlException(BeetlErrorCode.Template.TEMPLATE_LOAD_ERROR).pushResource(this);
         }
 
         if (is == null) {
-            throw new BeetlException(BeetlException.TEMPLATE_LOAD_ERROR).pushResource(this);
+            throw new BeetlException(BeetlErrorCode.Template.TEMPLATE_LOAD_ERROR).pushResource(this);
         }
 
         if (url.getProtocol().equals("file")) {

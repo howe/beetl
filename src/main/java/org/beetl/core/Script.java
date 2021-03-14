@@ -34,7 +34,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.exception.ErrorInfo;
+import org.beetl.core.exception.BeetlErrorInfo;
 import org.beetl.core.io.BeetlCharWriter;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.statement.ErrorGrammarProgram;
@@ -49,7 +49,7 @@ public class Script<T>  extends Template{
 
     protected boolean success = false;
     protected Map result = null;
-    protected ErrorInfo errorInfo = null;
+    protected BeetlErrorInfo errorInfo = null;
     protected BeetlException ex = null;
     private boolean done = false;
 
@@ -72,7 +72,7 @@ public class Script<T>  extends Template{
         } catch (BeetlException ex) {
             success = false;
             this.ex = ex;
-            this.errorInfo = new ErrorInfo(ex);
+            this.errorInfo = new BeetlErrorInfo(ex);
         }
         done = true;
 
@@ -101,7 +101,7 @@ public class Script<T>  extends Template{
         return (T) ret.get("return");
     }
 
-    public ErrorInfo getErrorInfo() {
+    public BeetlErrorInfo getErrorInfo() {
         if (isSuccess()) {
             throw new IllegalStateException("脚本运行成功");
         }

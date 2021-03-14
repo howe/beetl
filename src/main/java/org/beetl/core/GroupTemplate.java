@@ -40,6 +40,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.runtime.BeetlRuntime;
 import org.beetl.core.runtime.IBeetlCache;
 import org.beetl.core.cache.ContextBuffer;
@@ -513,7 +514,7 @@ public class GroupTemplate {
             return ep;
         } catch (IOException e) {
             ErrorGrammarProgram ep = new ErrorGrammarProgram(res, this, String.valueOf(text.cr1));
-            ep.setException(new BeetlException(BeetlException.TEMPLATE_LOAD_ERROR).pushResource(res));
+            ep.setException(new BeetlException(BeetlErrorCode.Template.TEMPLATE_LOAD_ERROR).pushResource(res));
             return ep;
         } catch (BeetlException ex) {
             ErrorGrammarProgram ep = new ErrorGrammarProgram(res, this, text.systemCrStr);

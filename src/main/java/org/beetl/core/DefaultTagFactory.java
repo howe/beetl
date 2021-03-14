@@ -27,6 +27,7 @@
  */
 package org.beetl.core;
 
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.tag.Tag;
 import org.beetl.core.tag.TagFactory;
@@ -48,9 +49,9 @@ public class DefaultTagFactory implements TagFactory {
         try {
             return (Tag) tagCls.newInstance();
         } catch (InstantiationException e) {
-            throw new BeetlException(BeetlException.TAG_INSTANCE_ERROR, "实例化 " + tagCls + " 出错");
+            throw new BeetlException(BeetlErrorCode.Tag.TAG_INSTANCE_ERROR, "实例化 " + tagCls + " 出错");
         } catch (IllegalAccessException e) {
-            throw new BeetlException(BeetlException.TAG_INSTANCE_ERROR, "不能实例化 " + tagCls);
+            throw new BeetlException(BeetlErrorCode.Tag.TAG_INSTANCE_ERROR, "不能实例化 " + tagCls);
         }
     }
 }

@@ -43,7 +43,7 @@ public class HTMLTagParserException extends BeetlException {
      * @param message 错误信息
      */
     public HTMLTagParserException(String message) {
-        super(BeetlException.PARSER_HTML_TAG_ERROR, message);
+        super(BeetlErrorCode.Parser.PARSER_HTML_TAG_ERROR, message);
     }
 
     /**

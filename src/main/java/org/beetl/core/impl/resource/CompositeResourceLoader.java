@@ -36,6 +36,7 @@ import java.util.Map;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.runtime.IMatcher;
@@ -172,7 +173,7 @@ public class CompositeResourceLoader implements IResourceLoader<String> {
 
         @Override
         public Reader openReader() {
-            throw new BeetlException(BeetlException.TEMPLATE_LOAD_ERROR, "复合资源加载器未匹配路径:" + this.id)
+            throw new BeetlException(BeetlErrorCode.Template.TEMPLATE_LOAD_ERROR, "复合资源加载器未匹配路径:" + this.id)
                     .pushResource(this);
         }
 

@@ -28,6 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 /**
@@ -55,11 +56,11 @@ public class TernaryExpression extends Expression {
 
         Object value = condtion.evaluate(ctx);
         if (value == null) {
-            BeetlException be = new BeetlException(BeetlException.NULL);
+            BeetlException be = new BeetlException(BeetlErrorCode.Default.NULL);
             be.pushToken(condtion.token);
             throw be;
         } else if (!(value instanceof Boolean)) {
-            BeetlException be = new BeetlException(BeetlException.BOOLEAN_EXPECTED_ERROR);
+            BeetlException be = new BeetlException(BeetlErrorCode.Type.BOOLEAN_EXPECTED_ERROR);
             be.pushToken(condtion.token);
             throw be;
         }

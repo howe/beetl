@@ -31,6 +31,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.math.BigDecimal;
 
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.statement.ASTNode;
 import org.beetl.core.statement.GrammarToken;
@@ -459,7 +460,7 @@ public class ALU {
                 case SHORT:
                     double c = ((Number) o2).doubleValue();
                     if (c == 0) {
-                        throw new BeetlException(BeetlException.DIV_ZERO_ERROR).pushToken(node2.token);
+                        throw new BeetlException(BeetlErrorCode.Default.DIV_ZERO_ERROR).pushToken(node2.token);
                     }
                     double a = ((Number) o1).doubleValue() / ((Number) o2).doubleValue();
                     return trim(a, (Number) o1, (Number) o2);
@@ -741,7 +742,7 @@ public class ALU {
                 }
                 return result;
             } catch (RuntimeException e) {
-                throw new BeetlException(BeetlException.EXPRESSION_NOT_COMPATIBLE, e)
+                throw new BeetlException(BeetlErrorCode.Type.EXPRESSION_NOT_COMPATIBLE, e)
                         .pushToken(GrammarToken.createToken(node1.token.text + " " + node2.token.text,
                                 node1.token.line));
             }
@@ -753,23 +754,23 @@ public class ALU {
     private static RuntimeException UnsupportedTypeException(final Object o1, final Object o2, final ASTNode node1,
                                                              final ASTNode node2, String type) {
         String tagName = node1.token.text + type + node2.token.text;
-        throw new BeetlException(BeetlException.EXPRESSION_NOT_COMPATIBLE, o1.getClass() + type + o2.getClass())
+        throw new BeetlException(BeetlErrorCode.Type.EXPRESSION_NOT_COMPATIBLE, o1.getClass() + type + o2.getClass())
                 .pushToken(GrammarToken.createToken(tagName, node1.token.line));
     }
 
     private static RuntimeException numberExpectedException(final Object o1, ASTNode node1) {
-        throw new BeetlException(BeetlException.NUMBER_EXPECTED_ERROR).pushToken(node1.token);
+        throw new BeetlException(BeetlErrorCode.Type.NUMBER_EXPECTED_ERROR).pushToken(node1.token);
     }
 
     private static RuntimeException valueIsNullException(final Object o1, ASTNode node1) {
-        throw new BeetlException(BeetlException.NULL).pushToken(node1.token);
+        throw new BeetlException(BeetlErrorCode.Default.NULL).pushToken(node1.token);
     }
 
     private static BeetlException valueIsNullException(final Object o1, final Object o2,
                                                        final ASTNode node1, final ASTNode node2) {
         throw o1 == null
-                ? new BeetlException(BeetlException.NULL).pushToken(node1.token)
-                : new BeetlException(BeetlException.NULL).pushToken(node2.token);
+                ? new BeetlException(BeetlErrorCode.Default.NULL).pushToken(node1.token)
+                : new BeetlException(BeetlErrorCode.Default.NULL).pushToken(node2.token);
     }
 
     private static BigDecimal getBigDecimal(Object o) {
@@ -781,7 +782,7 @@ public class ALU {
      */
     public static Boolean isTrue(final Object o, ASTNode node) {
         if (o == null) {
-            throw new BeetlException(BeetlException.NULL).pushToken(node.token);
+            throw new BeetlException(BeetlErrorCode.Default.NULL).pushToken(node.token);
         }
 
         if (Boolean.TRUE == o) {
@@ -791,7 +792,7 @@ public class ALU {
         } else if (o instanceof Boolean) {
             return ((Boolean) o);
         } else {
-            throw new BeetlException(BeetlException.BOOLEAN_EXPECTED_ERROR, o.getClass().toString())
+            throw new BeetlException(BeetlErrorCode.Type.BOOLEAN_EXPECTED_ERROR, o.getClass().toString())
                     .pushToken(node.token);
         }
     }
