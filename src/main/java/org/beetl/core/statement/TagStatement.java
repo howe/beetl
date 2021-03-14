@@ -32,7 +32,7 @@ import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.fun.ObjectUtil;
 import org.beetl.core.tag.Tag;
-import org.beetl.core.tag.TagFactory;
+import org.beetl.core.runtime.ITagFactory;
 
 /**
  * 标签，如:
@@ -62,7 +62,7 @@ public class TagStatement extends Statement {
     public void execute(Context ctx) {
         Tag tag = null;
         try {
-            TagFactory tagFactory = ctx.gt.getTagFactory(this.tagName);
+            ITagFactory tagFactory = ctx.gt.getTagFactory(this.tagName);
             tag = tagFactory.createTag();
             Object[] args = null;
             if (paras.length == 0) {

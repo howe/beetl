@@ -38,39 +38,33 @@ import java.util.Map;
 /**
  * 标签函数，用于处理一段模板快
  *
- * <p></p>;
- * &lt;% cache(key){ %&gt;
- * <p></p>
- * ip=10.1.1.1
- * <p></p>
- * port=9090
- * <p></p>
- * &lt;%}&gt;
- *
- * <p></p>
+ * <pre>
+ *     <% cache(key) { %>
+ *         ip=10.1.1.1
+ *         port=9090
+ *     <% } %>
+ * </pre>
  *
  * Beetl的标签函数可以转化HTML标签风格，参考{@link HTMLTagSupportWrapper}
  *
- * @author joeli
+ * @author xiandafu
  */
-public abstract class Tag {
-    //标签函数参数，同Function，如果是HTML标签，则参数0是html标签内容，参数1是Map，所有的html属性
+public abstract class Tag implements ITagConstants {
+    /** 标签函数参数，同Function，如果是HTML标签，则参数0是html标签内容，参数1是Map，所有的html属性 */
     protected Object[] args = null;
     protected GroupTemplate gt;
     protected Context ctx;
     protected BeetlWriter bw;
-    //标签体
+    /** 标签体 */
     protected Statement bs;
-    //父标签
+    /** 父标签 */
     protected Tag parent;
 
     /**
      * 主要方法：渲染标签体
      */
     protected void doBodyRender() {
-
         bs.execute(ctx);
-
     }
 
     /**
@@ -94,7 +88,6 @@ public abstract class Tag {
     public void init(Context ctx, Object[] args, Statement st) {
         inintBase(ctx, args, st);
         setTagParent();
-
     }
 
     protected void inintBase(Context ctx, Object[] args, Statement st) {
@@ -126,7 +119,7 @@ public abstract class Tag {
 
         Object obj = (Object) args[1];
         if (!(obj instanceof Map)) {
-            throw new IllegalStateException("非html标签");
+            throw new IllegalStateException(ERROR_MSG_NOT_HTML_TAG);
         }
 
         return ((Map) obj).get(attrName);
@@ -135,7 +128,7 @@ public abstract class Tag {
     public boolean containHtmlAttribute(String attrName) {
         Object obj = (Object) args[1];
         if (!(obj instanceof Map)) {
-            throw new IllegalStateException("非html标签");
+            throw new IllegalStateException(ERROR_MSG_NOT_HTML_TAG);
         }
         return ((Map) obj).containsKey(attrName);
 

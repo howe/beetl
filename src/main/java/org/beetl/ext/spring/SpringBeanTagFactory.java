@@ -1,7 +1,7 @@
 package org.beetl.ext.spring;
 
 import org.beetl.core.tag.Tag;
-import org.beetl.core.tag.TagFactory;
+import org.beetl.core.runtime.ITagFactory;
 import org.springframework.beans.factory.annotation.Required;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
@@ -11,7 +11,7 @@ import org.springframework.context.ApplicationContextAware;
  *
  * @author Chen Rui
  */
-public class SpringBeanTagFactory implements TagFactory, ApplicationContextAware {
+public class SpringBeanTagFactory implements ITagFactory, ApplicationContextAware {
     /* ----- ----- ----- ----- 属性 ----- ----- ----- ----- */
     /**
      * 目标Bean名

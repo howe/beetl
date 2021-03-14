@@ -41,6 +41,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.beetl.core.exception.BeetlErrorCode;
+import org.beetl.core.impl.tag.DefaultTagFactory;
 import org.beetl.core.runtime.BeetlRuntime;
 import org.beetl.core.runtime.IBeetlCache;
 import org.beetl.core.cache.ContextBuffer;
@@ -60,7 +61,7 @@ import org.beetl.core.runtime.INativeSecurityManager;
 import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
-import org.beetl.core.tag.TagFactory;
+import org.beetl.core.runtime.ITagFactory;
 import org.beetl.core.text.AttributeNameConvert;
 import org.beetl.core.text.TextParser;
 
@@ -96,7 +97,7 @@ public class GroupTemplate {
     /** 虚类与虚类属性的映射 */
     Map<Class, VirtualClassAttribute> virtualClass = new HashMap<>();
     /** 标签函数 */
-    Map<String, TagFactory> tagFactoryMap = new HashMap<>();
+    Map<String, ITagFactory> tagFactoryMap = new HashMap<>();
     /** 用于查找类的工具 */
     ClassSearch classSearch = null;
     /** 本地调用(这里就是Java)安全管理器 */
@@ -258,7 +259,7 @@ public class GroupTemplate {
         for (Entry<String, String> entry : tagFactoryMap.entrySet()) {
             String name = entry.getKey();
             String clsName = entry.getValue();
-            this.registerTagFactory(name, (TagFactory) ObjectUtil.instance(clsName, classLoader));
+            this.registerTagFactory(name, (ITagFactory) ObjectUtil.instance(clsName, classLoader));
         }
 
     }
@@ -657,7 +658,7 @@ public class GroupTemplate {
         this.tagFactoryMap.put(name, new DefaultTagFactory(tagCls));
     }
 
-    public void registerTagFactory(String name, TagFactory tagFactory) {
+    public void registerTagFactory(String name, ITagFactory tagFactory) {
         checkTagName(name);
         this.tagFactoryMap.put(name, tagFactory);
     }
@@ -674,7 +675,7 @@ public class GroupTemplate {
         }
     }
 
-    public TagFactory getTagFactory(String name) {
+    public ITagFactory getTagFactory(String name) {
         return this.tagFactoryMap.get(name);
     }
 

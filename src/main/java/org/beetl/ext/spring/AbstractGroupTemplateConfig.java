@@ -37,7 +37,7 @@ import org.beetl.core.Function;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.VirtualAttributeEval;
 import org.beetl.core.VirtualClassAttribute;
-import org.beetl.core.tag.TagFactory;
+import org.beetl.core.runtime.ITagFactory;
 
 /**
  * GroupTemplate对象配置类的抽象基类
@@ -61,7 +61,7 @@ public abstract class AbstractGroupTemplateConfig {
     /**
      * 自定义标签
      */
-    private Map<String, TagFactory> tagFactorys = Collections.emptyMap();
+    private Map<String, ITagFactory> tagFactorys = Collections.emptyMap();
     /**
      * 自定义函数包
      */
@@ -99,7 +99,7 @@ public abstract class AbstractGroupTemplateConfig {
     /**
      * 自定义标签
      */
-    public void setTagFactorys(Map<String, TagFactory> tagFactorys) {
+    public void setTagFactorys(Map<String, ITagFactory> tagFactorys) {
         this.tagFactorys = tagFactorys;
     }
 
@@ -145,7 +145,7 @@ public abstract class AbstractGroupTemplateConfig {
         }
 
         // 注册自定义标签
-        for (Entry<String, TagFactory> entry : tagFactorys.entrySet()) {
+        for (Entry<String, ITagFactory> entry : tagFactorys.entrySet()) {
             groupTemplate.registerTagFactory(entry.getKey(), entry.getValue());
         }
 

@@ -182,7 +182,7 @@ import org.beetl.core.statement.nat.NativeArrayNode;
 import org.beetl.core.statement.nat.NativeAttributeNode;
 import org.beetl.core.statement.nat.NativeMethodNode;
 import org.beetl.core.statement.nat.NativeNode;
-import org.beetl.core.tag.TagFactory;
+import org.beetl.core.runtime.ITagFactory;
 
 /**
  * 通过antlr来生成Program
@@ -703,7 +703,7 @@ public class AntlrProgramBuilder {
                 }
             }
 
-            TagFactory tf = this.gt.getTagFactory(id);
+            ITagFactory tf = this.gt.getTagFactory(id);
             if (tf == null) {
                 throw new BeetlException(BeetlErrorCode.Tag.TAG_NOT_FOUND)
                         .pushToken(this.getBTToken(id, fc.functionNs().getStart().getLine()));
@@ -712,7 +712,7 @@ public class AntlrProgramBuilder {
         } else {
             BlockContext blockCtx = fc.block();
             Statement block = parseBlock(blockCtx.statement(), blockCtx);
-            TagFactory tf = this.gt.getTagFactory(id);
+            ITagFactory tf = this.gt.getTagFactory(id);
             if (tf == null) {
                 throw new BeetlException(BeetlErrorCode.Tag.TAG_NOT_FOUND)
                         .pushToken(this.getBTToken(id, fc.functionNs().getStart().getLine()));

@@ -7,6 +7,7 @@ import java.util.Map.Entry;
 import org.beetl.core.Context;
 import org.beetl.core.Template;
 import org.beetl.core.exception.BeetlException;
+import org.beetl.core.runtime.ITagFactory;
 import org.beetl.core.statement.Statement;
 
 /**
@@ -22,20 +23,20 @@ public class HTMLTagSupportWrapper extends Tag {
     @Override
     public void init(Context ctx, Object[] args, Statement st) {
         super.inintBase(ctx, args, st);
-        //Parent tag 不在这里设置，而在正真的Tag里设置
-        tagRoot = ctx.gt.getConf().getResourceMap().get("tagRoot");
-        tagSuffix = ctx.gt.getConf().getResourceMap().get("tagSuffix");
+        // Parent tag 不在这里设置，而在真正的Tag里设置
+        tagRoot = ctx.gt.getConf().getResourceMap().get(KEY_TAG_ROOT);
+        tagSuffix = ctx.gt.getConf().getResourceMap().get(KEY_TAG_SUFFIX);
     }
 
     @Override
     public void render() {
         if (args.length == 0 || args.length > 2) {
-            throw new RuntimeException("参数错误，期望child,Map .....");
+            throw new IllegalArgumentException(ERROR_MSG_ILLEGAL_ARGUMENT);
         }
         //标签名称
         String child = (String) args[0];
         // 首先查找 已经注册的Tag
-        TagFactory tagFactory = null;
+        ITagFactory tagFactory = null;
         String functionTagName = child.replace(':', '.');
         tagFactory = this.gt.getTagFactory(functionTagName);
         if (tagFactory == null) {
@@ -55,7 +56,7 @@ public class HTMLTagSupportWrapper extends Tag {
         return "/" + this.tagRoot + "/" + path + "." + this.tagSuffix;
     }
 
-    protected void callTag(TagFactory tagFactory) {
+    protected void callTag(ITagFactory tagFactory) {
 
         Tag tag = tagFactory.createTag();
         tag.init(ctx, args, bs);
@@ -86,7 +87,7 @@ public class HTMLTagSupportWrapper extends Tag {
          * 模板需要调用方法 与默认实现不同，并没有先渲染body体，而是延迟处理， 等待调用的时候在获取tag体内容
          *
          */
-        t.binding("tagBody", new Object() {
+        t.binding(KEY_TAG_BODY, new Object() {
             @Override
             public String toString() {
                 try {
