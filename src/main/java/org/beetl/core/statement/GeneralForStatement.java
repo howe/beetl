@@ -28,6 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 /**
@@ -87,7 +88,7 @@ public class GeneralForStatement extends Statement implements IGoto {
             if (val instanceof Boolean) {
                 bool = ((Boolean) val).booleanValue();
             } else {
-                BeetlException be = new BeetlException(BeetlException.BOOLEAN_EXPECTED_ERROR);
+                BeetlException be = new BeetlException(BeetlErrorCode.Type.BOOLEAN_EXPECTED_ERROR);
                 be.pushToken(condition.token);
                 throw be;
             }

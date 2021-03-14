@@ -31,7 +31,7 @@ import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 
 import org.beetl.core.BodyContent;
-import org.beetl.core.ByteWriter;
+import org.beetl.core.BeetlWriter;
 
 /**
  * 模板变量对应的类型，其内容是字节
@@ -64,7 +64,7 @@ public class ByteBodyContent implements BodyContent {
     }
 
     @Override
-    public void fill(ByteWriter bw) throws IOException {
+    public void fill(BeetlWriter bw) throws IOException {
         bw.write(bs, count);
     }
 }

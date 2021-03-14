@@ -2,6 +2,7 @@ package org.beetl.ext.nutz;
 
 import org.beetl.core.Context;
 import org.beetl.core.Function;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.nutz.json.Json;
 import org.nutz.json.JsonFormat;
@@ -37,7 +38,7 @@ public class NutJsonFunction implements Function {
                     }
                 }
         }
-        throw new BeetlException(BeetlException.FUNCTION_INVALID);
+        throw new BeetlException(BeetlErrorCode.Function.FUNCTION_INVALID);
     }
 
 }

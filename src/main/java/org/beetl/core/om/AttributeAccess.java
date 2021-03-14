@@ -28,6 +28,7 @@
 package org.beetl.core.om;
 
 import org.beetl.android.util.Pair;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.fun.MethodInvoker;
 import org.beetl.core.fun.ObjectUtil;
@@ -67,7 +68,7 @@ public abstract class AttributeAccess implements java.io.Serializable {
             try {
                 ((List) o).set(((Number) k).intValue(), v);
             } catch (IndexOutOfBoundsException ex) {
-                throw new BeetlException(BeetlException.ATTRIBUTE_INVALID, ex);
+                throw new BeetlException(BeetlErrorCode.Attribute.ATTRIBUTE_INVALID, ex);
             } catch (ClassCastException ex) {
                 throw new ClassCastException("目标无法强转成 java.util.List，无法设置属性:" + k);
             }
@@ -89,8 +90,8 @@ public abstract class AttributeAccess implements java.io.Serializable {
                 invoker.set(o, v);
             } else {
                 throw new BeetlException(ObjectUtil.hasPrivateAttribute(objType, keyStr)
-                        ? BeetlException.ATTRIBUTE_NOT_FOUND_PRIVATE
-                        : BeetlException.ATTRIBUTE_NOT_FOUND, keyStr);
+                        ? BeetlErrorCode.Attribute.ATTRIBUTE_NOT_FOUND_PRIVATE
+                        : BeetlErrorCode.Attribute.ATTRIBUTE_NOT_FOUND, keyStr);
             }
         }
     }
@@ -111,7 +112,7 @@ public abstract class AttributeAccess implements java.io.Serializable {
                 || attr instanceof BigDecimal) {
             int index = ((Number) attr).intValue();
             if (index < 0) {
-                throw new BeetlException(BeetlException.ARRAY_INDEX_ERROR, "索引必须大于或者等于");
+                throw new BeetlException(BeetlErrorCode.Array.ARRAY_INDEX_ERROR, "索引必须大于或者等于");
             }
             return new Pair<>(true, index);
         }

@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.om.ObjectMethodMatchConf;
@@ -132,18 +133,18 @@ public class MutipleFunctionWrapper extends FunctionWrapper {
             }
 
         } catch (IllegalArgumentException e) {
-            throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "参数不匹配 " + this.functionName, e);
+            throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "参数不匹配 " + this.functionName, e);
         } catch (IllegalAccessException e) {
-            throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "非法访问方法 " + this.functionName, e);
+            throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "非法访问方法 " + this.functionName, e);
         } catch (InvocationTargetException e) {
             Throwable t = e.getTargetException();
             if (t instanceof BeetlException) {
                 throw (BeetlException) t;
             } else {
-                throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "调用方法出错 " + this.functionName, t);
+                throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "调用方法出错 " + this.functionName, t);
             }
         }
-        throw new BeetlException(BeetlException.NATIVE_CALL_INVALID,
+        throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_INVALID,
                 "找不到方法 " + this.functionName + BeetlUtil.getParameterDescription(parameterType));
     }
 

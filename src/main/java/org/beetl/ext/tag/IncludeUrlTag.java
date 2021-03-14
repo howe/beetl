@@ -51,7 +51,7 @@ public class IncludeUrlTag extends Tag {
             }
             BeetlServletResponseWrapper rspWrapper = new BeetlServletResponseWrapper(response);
             request.getRequestDispatcher(child).include(request, rspWrapper);
-            ctx.byteWriter.writeString(rspWrapper.getRealWriter().toString());
+            ctx.beetlWriter.writeString(rspWrapper.getRealWriter().toString());
 
         } catch (IOException e) {
             e.printStackTrace();

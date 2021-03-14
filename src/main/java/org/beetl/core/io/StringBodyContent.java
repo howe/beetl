@@ -30,7 +30,7 @@ package org.beetl.core.io;
 import java.io.IOException;
 
 import org.beetl.core.BodyContent;
-import org.beetl.core.ByteWriter;
+import org.beetl.core.BeetlWriter;
 
 /**
  * 模板变量对应的类型，其内容是字符
@@ -66,7 +66,7 @@ public class StringBodyContent implements BodyContent {
     }
 
     @Override
-    public void fill(ByteWriter bw) throws IOException {
+    public void fill(BeetlWriter bw) throws IOException {
         bw.write(this.buf, count);
     }
 }

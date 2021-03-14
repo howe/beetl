@@ -35,11 +35,11 @@ import org.antlr.v4.runtime.DefaultErrorStrategy;
 import org.antlr.v4.runtime.FailedPredicateException;
 import org.antlr.v4.runtime.InputMismatchException;
 import org.antlr.v4.runtime.NoViableAltException;
-import org.antlr.v4.runtime.Parser;
 import org.antlr.v4.runtime.RecognitionException;
 import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.TokenStream;
 import org.antlr.v4.runtime.misc.IntervalSet;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.BeetlParserException;
 import org.beetl.core.statement.GrammarToken;
@@ -81,13 +81,13 @@ public class BeetlAntlrErrorStrategy extends DefaultErrorStrategy {
     }
 
     @Override
-    public void recover(Parser recognizer, RecognitionException e) {
+    public void recover(org.antlr.v4.runtime.Parser recognizer, RecognitionException e) {
         //不会执行到此处，因为在report部分就抛出异常了
         super.recover(recognizer, e);
     }
 
     @Override
-    public void reportError(Parser recognizer, RecognitionException e) {
+    public void reportError(org.antlr.v4.runtime.Parser recognizer, RecognitionException e) {
         // if we've already reported an error and have not matched a token
         // yet successfully, don't report any errors.
         if (inErrorRecoveryMode(recognizer)) {
@@ -102,13 +102,13 @@ public class BeetlAntlrErrorStrategy extends DefaultErrorStrategy {
         } else if (e instanceof FailedPredicateException) {
             reportFailedPredicate(recognizer, (FailedPredicateException) e);
         } else {
-            throw new BeetlException(BeetlException.PARSER_UNKNOW_ERROR, e.getClass().getName(), e)
+            throw new BeetlException(BeetlErrorCode.Parser.PARSER_UNKNOW_ERROR, e.getClass().getName(), e)
                     .pushToken(this.getGrammarToken(e.getOffendingToken()));
         }
 
     }
 
-    protected void reportNoViableAlternative(Parser recognizer, NoViableAltException e) {
+    protected void reportNoViableAlternative(org.antlr.v4.runtime.Parser recognizer, NoViableAltException e) {
         TokenStream tokens = recognizer.getInputStream();
         String input = tokens == null ? "<未知输入>"
                 : e.getStartToken().getType() == Token.EOF ? "<文件尾>"
@@ -116,28 +116,28 @@ public class BeetlAntlrErrorStrategy extends DefaultErrorStrategy {
         String msg = keys.contains(e.getOffendingToken().getText())
                 ? "不允许" + e.getOffendingToken().getText() + "关键出现在这里" + ":" + escapeWSAndQuote(input)
                 : escapeWSAndQuote(input);
-        throw new BeetlParserException(BeetlException.PARSER_VIABLE_ERROR, msg, e)
+        throw new BeetlParserException(BeetlErrorCode.Parser.PARSER_VIABLE_ERROR, msg, e)
                 .pushToken(this.getGrammarToken(e.getOffendingToken()));
     }
 
-    protected void reportInputMismatch(Parser recognizer, InputMismatchException e) {
+    protected void reportInputMismatch(org.antlr.v4.runtime.Parser recognizer, InputMismatchException e) {
         Token t1 = recognizer.getInputStream().LT(-1);
         String msg = "缺少输入在 " + getTokenErrorDisplay(t1) + " 后面， 期望 "
                 + e.getExpectedTokens().toString(recognizer.getVocabulary());
-        throw new BeetlParserException(BeetlException.PARSER_MISS_ERROR, msg, e)
+        throw new BeetlParserException(BeetlErrorCode.Parser.PARSER_MISS_ERROR, msg, e)
                 .pushToken(this.getGrammarToken(t1));
 
     }
 
-    protected void reportFailedPredicate(Parser recognizer, FailedPredicateException e) {
+    protected void reportFailedPredicate(org.antlr.v4.runtime.Parser recognizer, FailedPredicateException e) {
         String ruleName = recognizer.getRuleNames()[recognizer.getContext().getRuleIndex()];
-        throw new BeetlParserException(BeetlException.PARSER_PREDICATE_ERROR, ruleName, e)
+        throw new BeetlParserException(BeetlErrorCode.Parser.PARSER_PREDICATE_ERROR, ruleName, e)
                 .pushToken(this.getGrammarToken(e.getOffendingToken()));
     }
 
     /** Make sure we don't attempt to recover from problems in subrules. */
     @Override
-    public void sync(Parser recognizer) {
+    public void sync(org.antlr.v4.runtime.Parser recognizer) {
     }
 
     /**
@@ -145,7 +145,7 @@ public class BeetlAntlrErrorStrategy extends DefaultErrorStrategy {
      * successfully recovers, it won't throw an exception.
      */
     @Override
-    public Token recoverInline(Parser recognizer) throws RecognitionException {
+    public Token recoverInline(org.antlr.v4.runtime.Parser recognizer) throws RecognitionException {
         // SINGLE TOKEN DELETION
         Token matchedSymbol = singleTokenDeletion(recognizer);
         if (matchedSymbol != null) {
@@ -166,7 +166,7 @@ public class BeetlAntlrErrorStrategy extends DefaultErrorStrategy {
         throw new InputMismatchException(recognizer);
     }
 
-    protected void reportMissingToken(Parser recognizer) {
+    protected void reportMissingToken(org.antlr.v4.runtime.Parser recognizer) {
         if (inErrorRecoveryMode(recognizer)) {
             return;
         }
@@ -191,10 +191,10 @@ public class BeetlAntlrErrorStrategy extends DefaultErrorStrategy {
             //常规情况
             msg = "缺少输入 " + expect + " 在 " + tokenStr + " 后面";
         }
-        throw new BeetlParserException(BeetlException.PARSER_MISS_ERROR, msg).pushToken(this.getGrammarToken(t));
+        throw new BeetlParserException(BeetlErrorCode.Parser.PARSER_MISS_ERROR, msg).pushToken(this.getGrammarToken(t));
     }
 
-    protected void reportUnwantedToken(Parser recognizer) {
+    protected void reportUnwantedToken(org.antlr.v4.runtime.Parser recognizer) {
         if (inErrorRecoveryMode(recognizer)) {
             return;
         }
@@ -206,7 +206,7 @@ public class BeetlAntlrErrorStrategy extends DefaultErrorStrategy {
         IntervalSet expecting = getExpectedTokens(recognizer);
         String key = getErrorKey(expecting.toString(recognizer.getVocabulary()));
         String msg = "多余输入 " + tokenName + " 期望 " + key;
-        throw new BeetlParserException(BeetlException.PARSER_MISS_ERROR, msg).pushToken(this.getGrammarToken(t));
+        throw new BeetlParserException(BeetlErrorCode.Parser.PARSER_MISS_ERROR, msg).pushToken(this.getGrammarToken(t));
     }
 
     protected String getErrorKey(String key) {

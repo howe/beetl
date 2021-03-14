@@ -30,6 +30,7 @@ package org.beetl.core.tag;
 import java.util.LinkedHashMap;
 
 import org.beetl.core.Context;
+import org.beetl.core.runtime.ITagFactory;
 import org.beetl.core.statement.Statement;
 
 /**
@@ -55,22 +56,22 @@ public class HTMLTagVarBindingWrapper extends Tag {
     public void init(Context ctx, Object[] args, Statement st) {
         super.init(ctx, args, st);
         if (args.length == 0 || args.length > 3) {
-            throw new RuntimeException("参数错误，期望child,Map .....");
+            throw new IllegalArgumentException(ERROR_MSG_ILLEGAL_ARGUMENT);
         }
         String child = (String) args[0];
         // 已经注册的Tag
-        TagFactory tagFactory = null;
+        ITagFactory tagFactory = null;
         String functionTagName = child.replace(':', '.');
         tagFactory = this.gt.getTagFactory(functionTagName);
         if (tagFactory == null) {
-            throw new RuntimeException("标签初始化错误，未找到指定的标签实现类" + functionTagName);
+            throw new IllegalStateException(ERROR_MSG_NOT_TAG_IMPL_CLASS + functionTagName);
         }
         Tag temp = tagFactory.createTag();
         if (temp == null) {
-            throw new RuntimeException("找不到注册的Tag");
+            throw new IllegalStateException(ERROR_MSG_NOT_TAG_REGISTER);
 
         } else if (!(temp instanceof GeneralVarTagBinding)) {
-            throw new RuntimeException(tag.getClass() + " 必须是TagVarBinding的实现类");
+            throw new RuntimeException(tag.getClass() + ERROR_MSG_MUST_BE_TAG_VAR_BINDING_IMPL_CLASS);
         }
 
         this.tag = ((GeneralVarTagBinding) temp);

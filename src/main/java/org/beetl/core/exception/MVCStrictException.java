@@ -42,7 +42,7 @@ public class MVCStrictException extends BeetlException {
      * @param token 语法单词
      */
     public MVCStrictException(GrammarToken token) {
-        super(BeetlException.STRICK_MVC);
+        super(BeetlErrorCode.Grammar.STRICT_MVC);
         this.token = token;
     }
 

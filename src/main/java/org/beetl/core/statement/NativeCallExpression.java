@@ -5,9 +5,9 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Modifier;
 
 import org.beetl.core.Context;
-import org.beetl.core.NativeSecurityManager;
+import org.beetl.core.exception.BeetlErrorCode;
+import org.beetl.core.runtime.INativeSecurityManager;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.exception.BeetlParserException;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.om.ObjectMethodMatchConf;
 import org.beetl.core.fun.ObjectUtil;
@@ -56,7 +56,7 @@ public class NativeCallExpression extends Expression {
         } else {
             targetCls = ctx.gt.loadClassBySimpleName(this.clsNode.clazz);
             if (targetCls == null) {
-                throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "该类不存在")
+                throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "该类不存在")
                         .pushToken(GrammarToken.createToken(clsNode.clazz, token.line));
             }
             lastNode = clsNode;
@@ -76,13 +76,13 @@ public class NativeCallExpression extends Expression {
                     targetObj = f.get(targetObj);
                     targetCls = f.getType();
                 } catch (SecurityException e) {
-                    throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "不能调用属性", e)
+                    throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "不能调用属性", e)
                             .pushToken(GrammarToken.createToken(attr, token.line));
                 } catch (NoSuchFieldException e) {
-                    throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "无此属性", e)
+                    throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "无此属性", e)
                             .pushToken(GrammarToken.createToken(attr, token.line));
                 } catch (IllegalArgumentException | IllegalAccessException e) {
-                    throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "访问属性出错", e)
+                    throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "访问属性出错", e)
                             .pushToken(GrammarToken.createToken(attr, token.line));
                 }
 
@@ -90,7 +90,7 @@ public class NativeCallExpression extends Expression {
                 checkNull(targetCls, lastNode);
                 if (!targetCls.isArray()) {
                     // 最好是把上一个字符显示出来
-                    throw new BeetlException(BeetlException.ARRAY_TYPE_ERROR)
+                    throw new BeetlException(BeetlErrorCode.Array.ARRAY_TYPE_ERROR)
                             .pushToken(GrammarToken.createToken("[]", token.line));
                 }
                 Expression exp = ((NativeArrayNode) node).exp;
@@ -100,7 +100,7 @@ public class NativeCallExpression extends Expression {
                     targetObj = ((Object[]) targetObj)[index];
                     targetCls = targetObj == null ? null : targetObj.getClass(); // todo or component of array
                 } else {
-                    throw new BeetlException(BeetlException.ARRAY_INDEX_ERROR, "数组指针必须是Number类型")
+                    throw new BeetlException(BeetlErrorCode.Array.ARRAY_INDEX_ERROR, "数组指针必须是Number类型")
                             .pushToken(GrammarToken.createToken("[]", token.line));
                 }
             } else if (node instanceof NativeMethodNode) {
@@ -118,13 +118,13 @@ public class NativeCallExpression extends Expression {
                 this.checkNull(targetCls, lastNode);
                 ObjectMethodMatchConf mf = ObjectUtil.findMethod(targetCls, method, parameterType);
                 if (mf == null) {
-                    throw new BeetlException(BeetlParserException.NATIVE_CALL_INVALID,
+                    throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_INVALID,
                             "根据参数未找到匹配的方法" + method + BeetlUtil.getParameterDescription(parameterType))
                             .pushToken(GrammarToken.createToken(token.text, token.line));
                 }
 
                 if (targetObj == null && !Modifier.isStatic(mf.method.getModifiers())) {
-                    throw new BeetlException(BeetlException.NULL)
+                    throw new BeetlException(BeetlErrorCode.Default.NULL)
                             .pushToken(GrammarToken.createToken(token.text, token.line));
                 }
 
@@ -132,16 +132,16 @@ public class NativeCallExpression extends Expression {
                     targetObj = ObjectUtil.invoke(targetObj, mf, args);
                     targetCls = targetObj == null ? null : targetObj.getClass();
                 } catch (SecurityException e) {
-                    throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "不能调用方法", e)
+                    throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "不能调用方法", e)
                             .pushToken(GrammarToken.createToken(method, token.line));
                 } catch (IllegalArgumentException e) {
-                    throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "错误的参数", e)
+                    throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "错误的参数", e)
                             .pushToken(GrammarToken.createToken(method, token.line));
                 } catch (IllegalAccessException e) {
-                    throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "无法访问方法", e)
+                    throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "无法访问方法", e)
                             .pushToken(GrammarToken.createToken(method, token.line));
                 } catch (InvocationTargetException e) {
-                    throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "内部调用报错", e.getTargetException())
+                    throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "内部调用报错", e.getTargetException())
                             .pushToken(GrammarToken.createToken(method, token.line));
                 }
 
@@ -155,7 +155,7 @@ public class NativeCallExpression extends Expression {
 
     private void checkNull(Object o, NativeNode node) {
         if (o == null) {
-            throw new BeetlException(BeetlException.NULL)
+            throw new BeetlException(BeetlErrorCode.Default.NULL)
                     .pushToken(GrammarToken.createToken(node.getName(), token.line));
         }
     }
@@ -164,12 +164,12 @@ public class NativeCallExpression extends Expression {
         if (targetCls == null) {
             return;
         }
-        NativeSecurityManager securityManager = ctx.gt.getNativeSecurity();
+        INativeSecurityManager securityManager = ctx.gt.getNativeSecurity();
         if (securityManager == null) {
             return;
         }
         if (!securityManager.permit(ctx.template.program.res.getId(), targetCls, targetObj, method)) {
-            throw new BeetlException(BeetlException.NATIVE_SECUARITY_EXCEPTION)
+            throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_SECURITY_EXCEPTION)
                     .pushToken(GrammarToken.createToken(method, token.line));
         }
     }

@@ -33,6 +33,7 @@ import org.beetl.core.Context;
 import org.beetl.core.Function;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.fun.FileFunctionWrapper;
 
@@ -67,7 +68,7 @@ public class FunctionExpression extends Expression {
             if (resource != null && resource.getResourceLoader().exist(resource.getId())) {
                 fn = new FileFunctionWrapper(resource.getId().toString());
             } else {
-                throw new BeetlException(BeetlException.FUNCTION_NOT_FOUND).pushToken(token);
+                throw new BeetlException(BeetlErrorCode.Function.FUNCTION_NOT_FOUND).pushToken(token);
             }
         }
 
@@ -81,7 +82,7 @@ public class FunctionExpression extends Expression {
         } catch (BeetlException ex) {
             throw ex.pushToken(token);
         } catch (RuntimeException ex) {
-            throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "调用方法出错 " + name, ex)
+            throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "调用方法出错 " + name, ex)
                     .pushToken(this.token);
         }
 
@@ -93,14 +94,14 @@ public class FunctionExpression extends Expression {
                 } catch (BeetlException ex) {
                     throw ex.pushToken(attr.token);
                 } catch (RuntimeException ex) {
-                    throw new BeetlException(BeetlException.ATTRIBUTE_INVALID, "属性访问出错", ex).pushToken(attr.token);
+                    throw new BeetlException(BeetlErrorCode.Attribute.ATTRIBUTE_INVALID, "属性访问出错", ex).pushToken(attr.token);
                 }
 
                 if (value == null) {
                     if (hasSafe) {
                         return safeExp == null ? null : safeExp.evaluate(ctx);
                     } else {
-                        throw new BeetlException(BeetlException.ERROR, "空指针 ").pushToken(attr.token);
+                        throw new BeetlException(BeetlErrorCode.Default.ERROR, "空指针 ").pushToken(attr.token);
                     }
                 }
 

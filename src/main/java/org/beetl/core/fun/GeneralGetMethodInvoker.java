@@ -3,6 +3,7 @@ package org.beetl.core.fun;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 public class GeneralGetMethodInvoker implements MethodInvoker {
@@ -20,15 +21,15 @@ public class GeneralGetMethodInvoker implements MethodInvoker {
         try {
             return method.invoke(o, name);
         } catch (IllegalArgumentException e) {
-            throw new BeetlException(BeetlException.ATTRIBUTE_INVALID, "错误参数", e);
+            throw new BeetlException(BeetlErrorCode.Attribute.ATTRIBUTE_INVALID, "错误参数", e);
         } catch (IllegalAccessException e) {
-            throw new BeetlException(BeetlException.ATTRIBUTE_INVALID, "无法访问", e);
+            throw new BeetlException(BeetlErrorCode.Attribute.ATTRIBUTE_INVALID, "无法访问", e);
         } catch (InvocationTargetException e) {
             Throwable target = e.getTargetException();
             if (target instanceof BeetlException) {
                 throw (BeetlException) target;
             }
-            throw new BeetlException(BeetlException.ATTRIBUTE_INVALID, "属性访问异常", e.getTargetException());
+            throw new BeetlException(BeetlErrorCode.Attribute.ATTRIBUTE_INVALID, "属性访问异常", e.getTargetException());
         }
     }
 

@@ -28,6 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.om.AttributeAccess;
 import org.beetl.core.om.AABuilder;
@@ -82,7 +83,7 @@ public class VarRef extends Expression implements IVarIndex {
                 if (hasSafe || ctx.safeOutput) {
                     return safe == null ? null : safe.evaluate(ctx);
                 } else {
-                    throw new BeetlException(BeetlException.NULL, "空指针")
+                    throw new BeetlException(BeetlErrorCode.Default.NULL, "空指针")
                             .pushToken(i == 0 ? this.firstToken : attributes[i - 1].token);
                 }
             }
@@ -92,7 +93,7 @@ public class VarRef extends Expression implements IVarIndex {
             } catch (BeetlException ex) {
                 throw ex.pushToken(attr.token);
             } catch (RuntimeException ex) {
-                throw new BeetlException(BeetlException.ATTRIBUTE_INVALID, "属性访问出错", ex).pushToken(attr.token);
+                throw new BeetlException(BeetlErrorCode.Attribute.ATTRIBUTE_INVALID, "属性访问出错", ex).pushToken(attr.token);
             }
 
         }
@@ -133,7 +134,7 @@ public class VarRef extends Expression implements IVarIndex {
                     if (hasSafe || ctx.safeOutput) {
                         return new Result(safe == null ? null : safe.evaluate(ctx), true);
                     } else {
-                        throw new BeetlException(BeetlException.NULL, "_root为空指针，无" + this.firstToken.text + "值")
+                        throw new BeetlException(BeetlErrorCode.Default.NULL, "_root为空指针，无" + this.firstToken.text + "值")
                                 .pushToken(this.firstToken);
                     }
 
@@ -143,7 +144,7 @@ public class VarRef extends Expression implements IVarIndex {
                 try {
                     value = aa.value(root, attr);
                 } catch (RuntimeException e) {
-                    throw new BeetlException(BeetlException.ATTRIBUTE_INVALID,
+                    throw new BeetlException(BeetlErrorCode.Attribute.ATTRIBUTE_INVALID,
                             "访问 _root " + root.getClass() + "." + attr + " 属性访问错误")
                             .pushToken(this.firstToken);
                 }
@@ -153,7 +154,7 @@ public class VarRef extends Expression implements IVarIndex {
             } else if (hasSafe || ctx.safeOutput) {
                 return new Result(safe == null ? null : safe.evaluate(ctx), true);
             } else {
-                BeetlException ex = new BeetlException(BeetlException.VAR_NOT_DEFINED);
+                BeetlException ex = new BeetlException(BeetlErrorCode.Var.VAR_NOT_DEFINED);
                 ex.pushToken(this.firstToken);
                 throw ex;
             }
@@ -195,13 +196,13 @@ public class VarRef extends Expression implements IVarIndex {
         Result ret = this.getValue(ctx);
         Object value = ret.value;
         if (value == null) {
-            throw new BeetlException(BeetlException.NULL).pushToken(this.firstToken);
+            throw new BeetlException(BeetlErrorCode.Default.NULL).pushToken(this.firstToken);
         }
 
         for (int i = 0; i < attributes.length - 1; i++) {
             VarAttribute attr = attributes[i];
             if (value == null) {
-                throw new BeetlException(BeetlException.NULL, "空指针")
+                throw new BeetlException(BeetlErrorCode.Default.NULL, "空指针")
                         .pushToken(i == 0 ? this.firstToken : attributes[i - 1].token);
             }
             try {
@@ -209,7 +210,7 @@ public class VarRef extends Expression implements IVarIndex {
             } catch (BeetlException ex) {
                 throw ex.pushToken(attr.token);
             } catch (RuntimeException ex) {
-                throw new BeetlException(BeetlException.ATTRIBUTE_INVALID, "属性访问出错", ex).pushToken(attr.token);
+                throw new BeetlException(BeetlErrorCode.Attribute.ATTRIBUTE_INVALID, "属性访问出错", ex).pushToken(attr.token);
             }
 
         }

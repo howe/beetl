@@ -34,9 +34,10 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.beetl.core.cache.ContextBuffer;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.io.ByteWriter_Byte;
-import org.beetl.core.io.ByteWriter_Char;
+import org.beetl.core.io.BeetlByteWriter;
+import org.beetl.core.io.BeetlCharWriter;
 import org.beetl.core.io.NoLockStringWriter;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.statement.*;
@@ -87,7 +88,7 @@ public class Template {
      * 获取模板输出的文本,输出到Writer里.可以使用{@code CachedStringWriter}来提高极限性能
      */
     public void renderTo(Writer writer) throws BeetlException {
-        ByteWriter_Char byteWriter = new ByteWriter_Char(writer, cf.charset, ctx);
+        BeetlCharWriter byteWriter = new BeetlCharWriter(writer, cf.charset, ctx);
         this.renderTo(byteWriter);
 
     }
@@ -96,14 +97,14 @@ public class Template {
      * 获取模板输出的文本,输出到OutputStream里,tempalte必须在二进制输出模式下才能使用
      */
     public void renderTo(OutputStream os) throws BeetlException {
-        ByteWriter_Byte byteWriter = new ByteWriter_Byte(os, cf.charset, ctx);
+        BeetlByteWriter byteWriter = new BeetlByteWriter(os, cf.charset, ctx);
         this.renderTo(byteWriter);
     }
 
-    public void renderTo(ByteWriter byteWriter) {
+    public void renderTo(BeetlWriter beetlWriter) {
 
         try {
-            ctx.byteWriter = byteWriter;
+            ctx.beetlWriter = beetlWriter;
             ctx.byteOutputMode = cf.directByteOutput;
             ctx.gt = this.gt;
             ctx.template = this;
@@ -117,7 +118,7 @@ public class Template {
                 if (!(program instanceof ErrorGrammarProgram)) {
                     AjaxStatement ajax = program.metaData.getAjax(ajaxId);
                     if (ajax == null) {
-                        BeetlException be = new BeetlException(BeetlException.AJAX_NOT_FOUND);
+                        BeetlException be = new BeetlException(BeetlErrorCode.Ajax.AJAX_NOT_FOUND);
                         be.pushToken(new GrammarToken(ajaxId, 0, 0));
                         throw be;
                     }
@@ -141,7 +142,7 @@ public class Template {
             }
 
             if (isRoot) {
-                byteWriter.flush();
+                beetlWriter.flush();
             }
         } catch (BeetlException e) {
             if (!(program instanceof ErrorGrammarProgram)) {
@@ -151,11 +152,11 @@ public class Template {
             // 是否打印异常，只有根模板才能打印异常
             if (!isRoot) throw e;
 
-            if (e.detailCode == BeetlException.CLIENT_IO_ERROR_ERROR && ctx.gt.conf.isIgnoreClientIOError) {
+            if (e.detailCode == BeetlErrorCode.IO.CLIENT_IO_ERROR_ERROR && ctx.gt.conf.isIgnoreClientIOError) {
                 return;
             }
 
-            Writer w = BeetlUtil.getWriterByByteWriter(ctx.byteWriter);
+            Writer w = BeetlUtil.getWriterByByteWriter(ctx.beetlWriter);
 
             e.gt = this.program.gt;
             e.cr = this.program.metaData.lineSeparator;
@@ -166,7 +167,7 @@ public class Template {
             }
             errorHandler.processExcption(e, w);
             try {
-                ctx.byteWriter.flush();
+                ctx.beetlWriter.flush();
             } catch (IOException e1) {
                 // 输出到客户端
             }
@@ -174,7 +175,7 @@ public class Template {
         } catch (IOException e) {
             if (!ctx.gt.conf.isIgnoreClientIOError) {
 
-                BeetlException be = new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
+                BeetlException be = new BeetlException(BeetlErrorCode.IO.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
                 be.pushResource(this.program.res);
                 be.pushToken(new GrammarToken(this.program.res.id.toString(), 0, 0));
                 ErrorHandler errorHandler = this.gt.getErrorHandler();
@@ -182,10 +183,10 @@ public class Template {
                 if (errorHandler == null) {
                     throw be;
                 }
-                Writer w = BeetlUtil.getWriterByByteWriter(ctx.byteWriter);
+                Writer w = BeetlUtil.getWriterByByteWriter(ctx.beetlWriter);
                 errorHandler.processExcption(be, w);
                 try {
-                    ctx.byteWriter.flush();
+                    ctx.beetlWriter.flush();
                 } catch (IOException e1) {
                     // 输出到客户端
                 }

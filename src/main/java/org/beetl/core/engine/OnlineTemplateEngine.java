@@ -7,6 +7,7 @@ import java.util.Map;
 import org.beetl.core.Context;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.statement.Expression;
 import org.beetl.core.statement.GeneralForStatement;
@@ -124,8 +125,8 @@ public class OnlineTemplateEngine extends DefaultTemplateEngine {
 
             if (i >= sMaxNumLoop) {
                 try {
-                    ctx.byteWriter.writeString(sMaxNumLoopError);
-                    ctx.byteWriter.flush();
+                    ctx.beetlWriter.writeString(sMaxNumLoopError);
+                    ctx.beetlWriter.flush();
                 } catch (IOException ignored) {
                 }
             }
@@ -151,14 +152,14 @@ public class OnlineTemplateEngine extends DefaultTemplateEngine {
                         break;
                     }
                 } else {
-                    throw new BeetlException(BeetlException.BOOLEAN_EXPECTED_ERROR).setToken(exp.token);
+                    throw new BeetlException(BeetlErrorCode.Type.BOOLEAN_EXPECTED_ERROR).setToken(exp.token);
                 }
                 i++;
             }
 
             if (i >= sMaxNumLoop) {
                 try {
-                    ctx.byteWriter.writeString(sMaxNumLoopError);
+                    ctx.beetlWriter.writeString(sMaxNumLoopError);
                 } catch (IOException ignored) {
                 }
             }

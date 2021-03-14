@@ -4,10 +4,10 @@ import java.util.Map;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
-import org.beetl.core.resource.StringTemplateResource;
+import org.beetl.core.runtime.IResourceLoader;
+import org.beetl.core.impl.resource.StringTemplateResource;
 
-public class MapResourceLoader implements ResourceLoader<String>
+public class MapResourceLoader implements IResourceLoader<String>
 {
 	Map data;
 

@@ -30,9 +30,10 @@ package org.beetl.ext.tag.html;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import org.beetl.core.ByteWriter;
+import org.beetl.core.BeetlWriter;
 import org.beetl.core.Resource;
 import org.beetl.core.Template;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.tag.Tag;
 
@@ -66,7 +67,7 @@ public class IncludeResourceHtmlTag extends Tag {
 
         }
 
-        ByteWriter bw = ctx.byteWriter;
+        BeetlWriter bw = ctx.beetlWriter;
         t.renderTo(bw);
 
     }
@@ -80,7 +81,7 @@ public class IncludeResourceHtmlTag extends Tag {
         @SuppressWarnings("unchecked")
         String targetResourceId = (String) ((Map<String, Object>) this.args[1]).get("file");
         if (targetResourceId == null || targetResourceId.trim().length() == 0) {
-            throw new BeetlException(BeetlException.ERROR, "缺少 file属性 ");
+            throw new BeetlException(BeetlErrorCode.Default.ERROR, "缺少 file属性 ");
         }
         return targetResourceId;
     }

@@ -7,7 +7,7 @@ import jodd.madvoc.result.ActionResult;
 
 import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
-import org.beetl.core.resource.WebAppResourceLoader;
+import org.beetl.core.impl.resource.WebAppResourceLoader;
 import org.beetl.ext.web.WebRender;
 
 public class BeetlActionResult implements ActionResult {

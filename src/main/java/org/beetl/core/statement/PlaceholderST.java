@@ -3,6 +3,7 @@ package org.beetl.core.statement;
 import java.io.IOException;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 /**
@@ -38,35 +39,35 @@ public class PlaceholderST extends Statement {
             }
             if (value != null) {
                 if (value instanceof String) {
-                    ctx.byteWriter.writeString((String) value);
+                    ctx.beetlWriter.writeString((String) value);
                     return;
                 } else {
                     if (value instanceof Number) {
                         Class c = value.getClass();
                         if (c == Integer.class) {
-                            ctx.byteWriter.writeInteger((Integer) value);
+                            ctx.beetlWriter.writeInteger((Integer) value);
                             return;
                         } else if (c == Long.class) {
-                            ctx.byteWriter.writeLong((Long) value);
+                            ctx.beetlWriter.writeLong((Long) value);
                             return;
                         } else if (c == Double.class) {
-                            ctx.byteWriter.writeDouble((Double) value);
+                            ctx.beetlWriter.writeDouble((Double) value);
                             return;
                         } else if (c == Float.class) {
-                            ctx.byteWriter.writeFloat((Float) value);
+                            ctx.beetlWriter.writeFloat((Float) value);
                             return;
                         } else if (c == Short.class) {
-                            ctx.byteWriter.writeShort((Short) value);
+                            ctx.beetlWriter.writeShort((Short) value);
                             return;
                         }
                     }
 
                 }
-                ctx.byteWriter.writeString(value.toString());
+                ctx.beetlWriter.writeString(value.toString());
             }
             // ctx.byteWriter.writeObject(value);
         } catch (IOException e) {
-            BeetlException be = new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
+            BeetlException be = new BeetlException(BeetlErrorCode.IO.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
             be.pushToken(this.token);
             throw be;
         }

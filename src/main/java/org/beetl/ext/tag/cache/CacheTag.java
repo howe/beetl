@@ -30,6 +30,7 @@ package org.beetl.ext.tag.cache;
 import java.io.IOException;
 
 import org.beetl.core.BodyContent;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.tag.Tag;
 
@@ -94,7 +95,7 @@ public class CacheTag extends Tag {
             }
         } catch (IOException ex) {
             if (!ctx.gt.getConf().isIgnoreClientIOError()) {
-                throw new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, "IO Error", ex);
+                throw new BeetlException(BeetlErrorCode.IO.CLIENT_IO_ERROR_ERROR, "IO Error", ex);
             }
         }
 

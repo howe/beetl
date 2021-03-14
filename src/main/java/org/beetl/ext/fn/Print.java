@@ -31,6 +31,7 @@ import java.io.IOException;
 
 import org.beetl.core.Context;
 import org.beetl.core.Function;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 /**
@@ -44,9 +45,9 @@ public class Print implements Function {
         Object o = paras[0];
         if (o != null) {
             try {
-                ctx.byteWriter.writeString(o.toString());
+                ctx.beetlWriter.writeString(o.toString());
             } catch (IOException e) {
-                throw new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR);
+                throw new BeetlException(BeetlErrorCode.IO.CLIENT_IO_ERROR_ERROR);
             }
         }
         return "";

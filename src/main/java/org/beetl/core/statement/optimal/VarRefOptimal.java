@@ -28,6 +28,7 @@
 package org.beetl.core.statement.optimal;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.fun.ObjectUtil;
 import org.beetl.core.om.AABuilder;
@@ -57,23 +58,23 @@ public class VarRefOptimal extends VarRef {
             if (this.hasSafe || ctx.safeOutput) {
                 return null;
             }
-            throw new BeetlException(BeetlException.NULL, "空指针").pushToken(this.token);
+            throw new BeetlException(BeetlErrorCode.Default.NULL, "空指针").pushToken(this.token);
         }
 
         try {
             value = attribute.evaluate(ctx, value);
         } catch (BeetlException ex) {
             ex.pushToken(attribute.token);
-            if (ex.detailCode == BeetlException.ATTRIBUTE_NOT_FOUND) {
+            if (ex.detailCode == BeetlErrorCode.Attribute.ATTRIBUTE_NOT_FOUND) {
                 //进一步可出可能友好的提示
                 if (ObjectUtil.hasPrivateAttribute(value.getClass(), attribute.token.text)) {
-                    ex.detailCode = BeetlException.ATTRIBUTE_NOT_FOUND_PRIVATE;
+                    ex.detailCode = BeetlErrorCode.Attribute.ATTRIBUTE_NOT_FOUND_PRIVATE;
                 }
             }
             throw ex;
 
         } catch (RuntimeException ex) {
-            throw new BeetlException(BeetlException.ATTRIBUTE_INVALID, "属性访问出错", ex).pushToken(attribute.token);
+            throw new BeetlException(BeetlErrorCode.Attribute.ATTRIBUTE_INVALID, "属性访问出错", ex).pushToken(attribute.token);
         }
 
         return value;
@@ -101,7 +102,7 @@ public class VarRefOptimal extends VarRef {
         try {
             value = aa.value(root, attr);
         } catch (RuntimeException e) {
-            throw new BeetlException(BeetlException.ATTRIBUTE_INVALID, "_root " + root.getClass() + " 属性访问错误")
+            throw new BeetlException(BeetlErrorCode.Attribute.ATTRIBUTE_INVALID, "_root " + root.getClass() + " 属性访问错误")
                     .pushToken(this.firstToken);
         }
 

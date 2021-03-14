@@ -40,6 +40,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import org.beetl.core.exception.BeetlErrorCode;
+import org.beetl.core.impl.tag.DefaultTagFactory;
 import org.beetl.core.runtime.BeetlRuntime;
 import org.beetl.core.runtime.IBeetlCache;
 import org.beetl.core.cache.ContextBuffer;
@@ -54,11 +56,13 @@ import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.misc.ClassSearch;
 import org.beetl.core.misc.PrimitiveArrayUtil;
 import org.beetl.core.om.AABuilder;
-import org.beetl.core.resource.ClasspathResourceLoader;
+import org.beetl.core.impl.resource.ClasspathResourceLoader;
+import org.beetl.core.runtime.INativeSecurityManager;
+import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
-import org.beetl.core.tag.TagFactory;
-import org.beetl.core.text.AttributeNameConvert;
+import org.beetl.core.runtime.ITagFactory;
+import org.beetl.core.runtime.IAttributeNameConvert;
 import org.beetl.core.text.TextParser;
 
 /**
@@ -74,7 +78,7 @@ public class GroupTemplate {
             : GroupTemplate.class.getClassLoader();
 
     AABuilder attributeAccessFactory = new AABuilder();
-    ResourceLoader resourceLoader = null;
+    IResourceLoader resourceLoader = null;
     Configuration conf = null;
     TemplateEngine engine = null;
     IBeetlCache programCache = BeetlRuntime.getCache();
@@ -93,11 +97,11 @@ public class GroupTemplate {
     /** 虚类与虚类属性的映射 */
     Map<Class, VirtualClassAttribute> virtualClass = new HashMap<>();
     /** 标签函数 */
-    Map<String, TagFactory> tagFactoryMap = new HashMap<>();
+    Map<String, ITagFactory> tagFactoryMap = new HashMap<>();
     /** 用于查找类的工具 */
     ClassSearch classSearch = null;
     /** 本地调用(这里就是Java)安全管理器 */
-    NativeSecurityManager nativeSecurity = null;
+    INativeSecurityManager nativeSecurity = null;
     /** 错误处理类 */
     ErrorHandler errorHandler = null;
     /** 共享变量 */
@@ -105,7 +109,7 @@ public class GroupTemplate {
     /** 缓冲区 */
     ContextLocalBuffers buffers = null;
     /** 用于解析html tag得属性，转化为符合js变量名字 */
-    AttributeNameConvert htmlTagAttrNameConvert = null;
+    IAttributeNameConvert htmlTagAttrNameConvert = null;
 
     /**
      * 使用默认的配置和默认的模板资源加载器{@link ClasspathResourceLoader}，
@@ -143,7 +147,7 @@ public class GroupTemplate {
      * @param conf   模板引擎配置
      */
 
-    public GroupTemplate(ResourceLoader loader, Configuration conf) {
+    public GroupTemplate(IResourceLoader loader, Configuration conf) {
         this(loader, conf, null);
     }
 
@@ -153,7 +157,7 @@ public class GroupTemplate {
 	 * @param conf
 	 * @param classLoader  默认是 Thread.currentThread().getContextClassLoader() 或者GroupTemplate的加载类
 	 */
-    public GroupTemplate(ResourceLoader loader, Configuration conf, ClassLoader classLoader) {
+    public GroupTemplate(IResourceLoader loader, Configuration conf, ClassLoader classLoader) {
         try {
             this.resourceLoader = loader;
             this.classLoader = classLoader == null ? this.classLoader : classLoader;
@@ -168,7 +172,7 @@ public class GroupTemplate {
 
     protected void initResourceLoader() {
         if (this.resourceLoader == null) {
-            this.resourceLoader = (ResourceLoader) ObjectUtil.instance(conf.resourceLoader, classLoader);
+            this.resourceLoader = (IResourceLoader) ObjectUtil.instance(conf.resourceLoader, classLoader);
         }
         resourceLoader.init(this);
     }
@@ -183,14 +187,14 @@ public class GroupTemplate {
         this.initBuffers();
 
         classSearch = new ClassSearch(conf.getPkgList(), this);
-        nativeSecurity = (NativeSecurityManager) ObjectUtil.instance(conf.getNativeSecurity(), this.classLoader);
+        nativeSecurity = (INativeSecurityManager) ObjectUtil.instance(conf.getNativeSecurity(), this.classLoader);
         if (conf.errorHandlerClass == null) {
             errorHandler = null;
         } else {
             errorHandler = (ErrorHandler) ObjectUtil.instance(conf.errorHandlerClass, classLoader);
         }
 
-        htmlTagAttrNameConvert = (AttributeNameConvert) ObjectUtil.instance(conf.htmlTagAttributeConvert, classLoader);
+        htmlTagAttrNameConvert = (IAttributeNameConvert) ObjectUtil.instance(conf.htmlTagAttributeConvert, classLoader);
     }
 
     protected void initFunction() {
@@ -255,7 +259,7 @@ public class GroupTemplate {
         for (Entry<String, String> entry : tagFactoryMap.entrySet()) {
             String name = entry.getKey();
             String clsName = entry.getValue();
-            this.registerTagFactory(name, (TagFactory) ObjectUtil.instance(clsName, classLoader));
+            this.registerTagFactory(name, (ITagFactory) ObjectUtil.instance(clsName, classLoader));
         }
 
     }
@@ -296,7 +300,7 @@ public class GroupTemplate {
     /**
      * 获得脚本
      */
-    public Script getScript(Object key, ResourceLoader loader) {
+    public Script getScript(Object key, IResourceLoader loader) {
         return loadScriptTemplate(key, loader);
     }
 
@@ -324,7 +328,7 @@ public class GroupTemplate {
     /**
      * 执行某个脚本，参数是paras，返回的是顶级变量
      */
-    public Map runScript(Object key, Map<String, Object> paras, Writer w, ResourceLoader loader)
+    public Map runScript(Object key, Map<String, Object> paras, Writer w, IResourceLoader loader)
             throws BeetlException {
         Script t = loadScriptTemplate(key, loader);
         t.fastBinding(paras);
@@ -340,7 +344,7 @@ public class GroupTemplate {
     }
 
 
-    public BeetlException validateTemplate(Object key, ResourceLoader loader) {
+    public BeetlException validateTemplate(Object key, IResourceLoader loader) {
         Template t = getTemplate(key, loader);
         return t.validate();
     }
@@ -353,7 +357,7 @@ public class GroupTemplate {
     }
 
 
-    public BeetlException validateScript(Object key, ResourceLoader loader) {
+    public BeetlException validateScript(Object key, IResourceLoader loader) {
         return loadScriptTemplate(key, loader).validate();
     }
 
@@ -385,7 +389,7 @@ public class GroupTemplate {
         return result;
     }
 
-    private Script loadScriptTemplate(Object key, ResourceLoader loader) {
+    private Script loadScriptTemplate(Object key, IResourceLoader loader) {
         Program program = (Program) this.programCache.get(key, k -> this.loadScript(loader.getResource(key)));
 
         if (resourceLoader.isModified(program.res)) {
@@ -399,7 +403,7 @@ public class GroupTemplate {
     /**
      * 使用额外的资源加载器加载模板
      */
-    public Template getTemplate(Object key, ResourceLoader loader) {
+    public Template getTemplate(Object key, IResourceLoader loader) {
         return this.getTemplateByLoader(key, loader, null);
     }
 
@@ -407,7 +411,7 @@ public class GroupTemplate {
     /**
      * 获取模板key的标有ajaxId的模板片段。
      */
-    public Template getAjaxTemplate(Object key, String ajaxId, ResourceLoader loader) {
+    public Template getAjaxTemplate(Object key, String ajaxId, IResourceLoader loader) {
         Template template = this.getTemplateByLoader(key, loader, null);
         template.ajaxId = ajaxId;
         return template;
@@ -417,7 +421,7 @@ public class GroupTemplate {
     /**
      * 得到模板，并指明父模板
      */
-    public Template getTemplate(Object key, String parent, ResourceLoader loader) {
+    public Template getTemplate(Object key, String parent, IResourceLoader loader) {
         Template template = this.getTemplate(key, loader);
         template.isRoot = false;
         return template;
@@ -459,7 +463,7 @@ public class GroupTemplate {
         return new TemplateProxy(t);
     }
 
-    private Template getTemplateByLoader(Object key, ResourceLoader loader, ContextBuffer buffers) {
+    private Template getTemplateByLoader(Object key, IResourceLoader loader, ContextBuffer buffers) {
         Program program = (Program) this.programCache.get(key, k -> this.loadTemplate(loader.getResource(key)));
 
         if (resourceLoader.isModified(program.res)) {
@@ -511,7 +515,7 @@ public class GroupTemplate {
             return ep;
         } catch (IOException e) {
             ErrorGrammarProgram ep = new ErrorGrammarProgram(res, this, String.valueOf(text.cr1));
-            ep.setException(new BeetlException(BeetlException.TEMPLATE_LOAD_ERROR).pushResource(res));
+            ep.setException(new BeetlException(BeetlErrorCode.Template.TEMPLATE_LOAD_ERROR).pushResource(res));
             return ep;
         } catch (BeetlException ex) {
             ErrorGrammarProgram ep = new ErrorGrammarProgram(res, this, text.systemCrStr);
@@ -545,11 +549,11 @@ public class GroupTemplate {
 
     }
 
-    public ResourceLoader getResourceLoader() {
+    public IResourceLoader getResourceLoader() {
         return resourceLoader;
     }
 
-    public void setResourceLoader(ResourceLoader resourceLoader) {
+    public void setResourceLoader(IResourceLoader resourceLoader) {
         this.resourceLoader = resourceLoader;
     }
 
@@ -654,7 +658,7 @@ public class GroupTemplate {
         this.tagFactoryMap.put(name, new DefaultTagFactory(tagCls));
     }
 
-    public void registerTagFactory(String name, TagFactory tagFactory) {
+    public void registerTagFactory(String name, ITagFactory tagFactory) {
         checkTagName(name);
         this.tagFactoryMap.put(name, tagFactory);
     }
@@ -671,7 +675,7 @@ public class GroupTemplate {
         }
     }
 
-    public TagFactory getTagFactory(String name) {
+    public ITagFactory getTagFactory(String name) {
         return this.tagFactoryMap.get(name);
     }
 
@@ -714,11 +718,11 @@ public class GroupTemplate {
         return this.classSearch.getClassByName(simpleName);
     }
 
-    public NativeSecurityManager getNativeSecurity() {
+    public INativeSecurityManager getNativeSecurity() {
         return nativeSecurity;
     }
 
-    public void setNativeSecurity(NativeSecurityManager nativeSecurity){
+    public void setNativeSecurity(INativeSecurityManager nativeSecurity){
     	this.nativeSecurity = nativeSecurity;
 	}
 
@@ -806,7 +810,7 @@ public class GroupTemplate {
         }
     }
 
-    public AttributeNameConvert getHtmlTagAttrNameConvert() {
+    public IAttributeNameConvert getHtmlTagAttrNameConvert() {
         return htmlTagAttrNameConvert;
     }
 }

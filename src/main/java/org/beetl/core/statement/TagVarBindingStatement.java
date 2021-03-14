@@ -3,6 +3,7 @@ package org.beetl.core.statement;
 import java.util.LinkedHashMap;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.tag.HTMLTagVarBindingWrapper;
 import org.beetl.core.tag.Tag;
@@ -22,7 +23,7 @@ public class TagVarBindingStatement extends TagStatement {
         try {
             if (!(tag instanceof HTMLTagVarBindingWrapper)) {
 
-                BeetlException be = new BeetlException(BeetlException.ERROR, "tag必须是HTMLTagVarBindingWrapper");
+                BeetlException be = new BeetlException(BeetlErrorCode.Default.ERROR, "tag必须是HTMLTagVarBindingWrapper");
                 be.pushToken(this.token);
                 throw be;
             }
@@ -40,7 +41,7 @@ public class TagVarBindingStatement extends TagStatement {
             // BeetlException异常时不要设置token，因为抛出的地方已经设置了
             throw ex;
         } catch (RuntimeException ex) {
-            BeetlException be = new BeetlException(BeetlException.ERROR, "tag执行抛错", ex);
+            BeetlException be = new BeetlException(BeetlErrorCode.Default.ERROR, "tag执行抛错", ex);
             be.pushToken(token);
             throw be;
         }

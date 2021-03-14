@@ -30,6 +30,7 @@ package org.beetl.core.statement;
 import java.util.LinkedHashMap;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.misc.ALU;
 
@@ -61,7 +62,7 @@ public class SwitchStatement extends Statement {
     public void execute(Context ctx) {
         Object o = value.evaluate(ctx);
         if (o == null) {
-            BeetlException ex = new BeetlException(BeetlException.NULL);
+            BeetlException ex = new BeetlException(BeetlErrorCode.Default.NULL);
             ex.pushToken(value.token);
             throw ex;
         }

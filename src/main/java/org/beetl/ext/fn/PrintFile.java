@@ -28,13 +28,11 @@
 package org.beetl.ext.fn;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.Reader;
 
 import org.beetl.core.Context;
 import org.beetl.core.Function;
 import org.beetl.core.Resource;
-import org.beetl.core.exception.BeetlException;
 
 /**
  * ${includeStatic(file)}
@@ -52,7 +50,7 @@ public class PrintFile implements Function {
         int rc = 0;
         try {
             while ((rc = reader.read(buff)) != -1) {
-                ctx.byteWriter.write(buff, rc);
+                ctx.beetlWriter.write(buff, rc);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);

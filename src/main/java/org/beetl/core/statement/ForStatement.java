@@ -32,6 +32,7 @@ import java.util.Collections;
 import org.beetl.core.Context;
 import org.beetl.core.GeneralLoopStatus;
 import org.beetl.core.ILoopStatus;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.BeetlParserException;
 
@@ -70,7 +71,7 @@ public final class ForStatement extends Statement implements IGoto {
         ILoopStatus it = null;
         if (collection == null) {
             if (!(this.hasSafe || ctx.safeOutput)) {
-                throw new BeetlException(BeetlException.NULL).pushToken(exp.token);
+                throw new BeetlException(BeetlErrorCode.Default.NULL).pushToken(exp.token);
             } else {
                 it = new GeneralLoopStatus(Collections.EMPTY_LIST);
             }
@@ -78,7 +79,7 @@ public final class ForStatement extends Statement implements IGoto {
         } else {
             it = GeneralLoopStatus.getIteratorStatus(collection);
             if (it == null) {
-                throw new BeetlParserException(BeetlParserException.COLLECTION_EXPECTED_ERROR,
+                throw new BeetlParserException(BeetlErrorCode.Type.COLLECTION_EXPECTED_ERROR,
                         "实际类型是:" + collection.getClass())
                         .pushToken(exp.token);
             }

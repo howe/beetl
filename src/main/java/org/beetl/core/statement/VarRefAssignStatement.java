@@ -28,6 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.om.AttributeAccess;
 import org.beetl.core.om.AABuilder;
@@ -63,7 +64,7 @@ public class VarRefAssignStatement extends VarAssignStatement {
         }
 
         if (obj == null) {
-            BeetlException bx = new BeetlException(BeetlException.NULL);
+            BeetlException bx = new BeetlException(BeetlErrorCode.Default.NULL);
             bx.pushToken(varRef.token);
             throw bx;
         }
@@ -72,7 +73,7 @@ public class VarRefAssignStatement extends VarAssignStatement {
             aa.setValue(obj, key, value);
 
         } catch (ClassCastException ex) {
-            BeetlException bx = new BeetlException(BeetlException.ATTRIBUTE_INVALID, ex);
+            BeetlException bx = new BeetlException(BeetlErrorCode.Attribute.ATTRIBUTE_INVALID, ex);
             bx.pushToken(lastVarAttribute.token);
             throw bx;
         } catch (BeetlException be) {

@@ -28,7 +28,7 @@
 package org.beetl.core.tag;
 
 import org.beetl.core.BodyContent;
-import org.beetl.core.ByteWriter;
+import org.beetl.core.BeetlWriter;
 import org.beetl.core.Context;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.statement.Statement;
@@ -38,50 +38,44 @@ import java.util.Map;
 /**
  * 标签函数，用于处理一段模板快
  *
- * <p></p>;
- * &lt;% cache(key){ %&gt;
- * <p></p>
- * ip=10.1.1.1
- * <p></p>
- * port=9090
- * <p></p>
- * &lt;%}&gt;
- *
- * <p></p>
+ * <pre>
+ *     <% cache(key) { %>
+ *         ip=10.1.1.1
+ *         port=9090
+ *     <% } %>
+ * </pre>
  *
  * Beetl的标签函数可以转化HTML标签风格，参考{@link HTMLTagSupportWrapper}
  *
- * @author joeli
+ * @author xiandafu
  */
-public abstract class Tag {
-    //标签函数参数，同Function，如果是HTML标签，则参数0是html标签内容，参数1是Map，所有的html属性
+public abstract class Tag implements ITagConstants {
+    /** 标签函数参数，同Function，如果是HTML标签，则参数0是html标签内容，参数1是Map，所有的html属性 */
     protected Object[] args = null;
     protected GroupTemplate gt;
     protected Context ctx;
-    protected ByteWriter bw;
-    //标签体
+    protected BeetlWriter bw;
+    /** 标签体 */
     protected Statement bs;
-    //父标签
+    /** 父标签 */
     protected Tag parent;
 
     /**
      * 主要方法：渲染标签体
      */
     protected void doBodyRender() {
-
         bs.execute(ctx);
-
     }
 
     /**
      * 得到内容暂时保存在BodyContent。如果不需要保存直接输出，可以调用doBodyRender
      */
     protected BodyContent getBodyContent() {
-        ByteWriter writer = ctx.byteWriter;
-        ByteWriter tempWriter = ctx.byteWriter.getTempWriter(writer);
-        ctx.byteWriter = tempWriter;
+        BeetlWriter writer = ctx.beetlWriter;
+        BeetlWriter tempWriter = ctx.beetlWriter.getTempWriter(writer);
+        ctx.beetlWriter = tempWriter;
         doBodyRender();
-        ctx.byteWriter = writer;
+        ctx.beetlWriter = writer;
         return tempWriter.getTempContent();
     }
 
@@ -94,12 +88,11 @@ public abstract class Tag {
     public void init(Context ctx, Object[] args, Statement st) {
         inintBase(ctx, args, st);
         setTagParent();
-
     }
 
     protected void inintBase(Context ctx, Object[] args, Statement st) {
         this.ctx = ctx;
-        this.bw = ctx.byteWriter;
+        this.bw = ctx.beetlWriter;
         this.gt = ctx.gt;
         this.args = args;
         this.bs = st;
@@ -126,7 +119,7 @@ public abstract class Tag {
 
         Object obj = (Object) args[1];
         if (!(obj instanceof Map)) {
-            throw new IllegalStateException("非html标签");
+            throw new IllegalStateException(ERROR_MSG_NOT_HTML_TAG);
         }
 
         return ((Map) obj).get(attrName);
@@ -135,7 +128,7 @@ public abstract class Tag {
     public boolean containHtmlAttribute(String attrName) {
         Object obj = (Object) args[1];
         if (!(obj instanceof Map)) {
-            throw new IllegalStateException("非html标签");
+            throw new IllegalStateException(ERROR_MSG_NOT_HTML_TAG);
         }
         return ((Map) obj).containsKey(attrName);
 

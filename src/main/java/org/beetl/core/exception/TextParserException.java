@@ -43,7 +43,7 @@ public class TextParserException extends BeetlException {
      * @param message 错误信息
      */
     public TextParserException(String message) {
-        super(BeetlException.ERROR, message);
+        super(BeetlErrorCode.Default.ERROR, message);
     }
 
 }

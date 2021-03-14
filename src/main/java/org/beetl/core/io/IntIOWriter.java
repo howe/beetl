@@ -1,7 +1,7 @@
 package org.beetl.core.io;
 
 
-import org.beetl.core.ByteWriter;
+import org.beetl.core.BeetlWriter;
 import org.jetbrains.annotations.Range;
 
 import java.io.IOException;
@@ -77,9 +77,9 @@ public class IntIOWriter {
      *
      * @param out   混合了字节和字符的Writer
      * @param value 即将写入到 {@param bw} 中的 Integer 类型
-     * @throws IOException {@link ByteWriter#writeNumberChars} 或 {@link ByteWriter#writeString}
+     * @throws IOException {@link BeetlWriter#writeNumberChars} 或 {@link BeetlWriter#writeString}
      */
-    public static void writeInt(ByteWriter out, int value) throws IOException {
+    public static void writeInt(BeetlWriter out, int value) throws IOException {
         // 命中预置的缓存
         if (0 <= value && value < DEFAULT_INT_CHAR_ARRAY_CACHE_CAPACITY) {
             char[] buf = (char[]) INT_CHAR_ARRAY_CACHE[value];
@@ -105,9 +105,9 @@ public class IntIOWriter {
      *
      * @param out   混合了字节和字符的Writer
      * @param value 即将写入到 {@param bw} 中的 Long 类型
-     * @throws IOException {@link ByteWriter#writeNumberChars} 或 {@link ByteWriter#writeString}
+     * @throws IOException {@link BeetlWriter#writeNumberChars} 或 {@link BeetlWriter#writeString}
      */
-    public static void writeLong(ByteWriter out, long value) throws IOException {
+    public static void writeLong(BeetlWriter out, long value) throws IOException {
         // TODO: 类似 {@link #writeInteger} 加入缓存机制
 
         if (value == Long.MIN_VALUE) {

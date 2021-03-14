@@ -28,6 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 /**
@@ -62,7 +63,7 @@ public class TryCatchStatement extends Statement {
                     if (ex instanceof BeetlException) {
                         ctx.vars[error.varIndex] = ex;
                     } else {
-                        ctx.vars[error.varIndex] = new BeetlException(BeetlException.ERROR, ex.getMessage(), ex);
+                        ctx.vars[error.varIndex] = new BeetlException(BeetlErrorCode.Default.ERROR, ex.getMessage(), ex);
                     }
 
                 }
@@ -73,7 +74,7 @@ public class TryCatchStatement extends Statement {
                 if (ex instanceof BeetlException) {
                     throw (BeetlException) ex;
                 } else {
-                    throw new BeetlException(BeetlException.ERROR, ex.getMessage(), ex).pushToken(tryPart.token);
+                    throw new BeetlException(BeetlErrorCode.Default.ERROR, ex.getMessage(), ex).pushToken(tryPart.token);
                 }
             }
         }

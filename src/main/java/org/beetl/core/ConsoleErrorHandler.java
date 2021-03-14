@@ -32,9 +32,10 @@ import java.io.Writer;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import org.beetl.core.config.BeetlConfig;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.exception.ErrorInfo;
+import org.beetl.core.exception.BeetlErrorInfo;
+import org.beetl.core.runtime.IResourceLoader;
 
 /**
  * 向控制台输出错误，并不抛出异常
@@ -46,9 +47,9 @@ public class ConsoleErrorHandler implements ErrorHandler {
     @Override
     public void processExcption(BeetlException ex, Writer writer) {
 
-        ErrorInfo error = new ErrorInfo(ex);
+        BeetlErrorInfo error = new BeetlErrorInfo(ex);
 
-        if (error.errorCode.equals(BeetlException.CLIENT_IO_ERROR_ERROR)) {
+        if (error.errorCode.equals(BeetlErrorCode.IO.CLIENT_IO_ERROR_ERROR)) {
             //不输出详细提示信息
             if (!ex.gt.conf.isIgnoreClientIOError) {
                 println(writer, "客户端IO异常:" + getResourceName(ex.resource.id) + ":" + error.msg);
@@ -67,7 +68,7 @@ public class ConsoleErrorHandler implements ErrorHandler {
                 .append(":").append(error.errorTokenText).append(" 位于").append(line != 0 ? line + "行" : "").append(" 资源:")
                 .append(getResourceName(ex.resource.id));
 
-        if (error.errorCode.equals(BeetlException.TEMPLATE_LOAD_ERROR)) {
+        if (error.errorCode.equals(BeetlErrorCode.Template.TEMPLATE_LOAD_ERROR)) {
             if (error.msg != null)
                 sb.append(error.msg);
             println(writer, sb.toString());
@@ -80,7 +81,7 @@ public class ConsoleErrorHandler implements ErrorHandler {
             println(writer, ex.getMessage());
         }
 
-        ResourceLoader resLoader = ex.gt.getResourceLoader();
+        IResourceLoader resLoader = ex.gt.getResourceLoader();
         //潜在问题，此时可能得到是一个新的模板（开发模式下），不过可能性很小，忽略！
 
         String content = null;
@@ -124,7 +125,7 @@ public class ConsoleErrorHandler implements ErrorHandler {
 
     }
 
-    protected void printCause(ErrorInfo error, Writer writer) {
+    protected void printCause(BeetlErrorInfo error, Writer writer) {
         Throwable t = error.cause;
         if (t != null) {
             printThrowable(writer, t);

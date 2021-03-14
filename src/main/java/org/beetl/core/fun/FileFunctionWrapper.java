@@ -30,6 +30,7 @@ package org.beetl.core.fun;
 import org.beetl.core.Context;
 import org.beetl.core.Function;
 import org.beetl.core.Template;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 /**
@@ -61,14 +62,14 @@ public class FileFunctionWrapper implements Function {
                 template.binding("para".concat(String.valueOf(i)), paras[i]);
             }
 
-            template.renderTo(ctx.byteWriter);
+            template.renderTo(ctx.beetlWriter);
             Object[] vars = template.getCtx().vars;
             Object o = vars[vars.length - 1];
             return o != Context.NOT_EXIST_OBJECT ? o : null;
         } catch (BeetlException ex) {
             throw ex;
         } catch (Exception ex) {
-            throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "调用方法出错 " + this.resourceId, ex);
+            throw new BeetlException(BeetlErrorCode.NativeCall.NATIVE_CALL_EXCEPTION, "调用方法出错 " + this.resourceId, ex);
         }
 
     }

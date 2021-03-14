@@ -30,6 +30,7 @@ package org.beetl.core.statement;
 import java.io.IOException;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 /**
@@ -49,10 +50,10 @@ public final class StaticTextASTNode extends Statement {
     @Override
     public void execute(Context ctx) {
         try {
-            ctx.byteWriter.write((char[]) ctx.staticTextArray[textIndex]);
+            ctx.beetlWriter.write((char[]) ctx.staticTextArray[textIndex]);
 
         } catch (IOException ex) {
-            BeetlException be = new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, "Client IO Error", ex);
+            BeetlException be = new BeetlException(BeetlErrorCode.IO.CLIENT_IO_ERROR_ERROR, "Client IO Error", ex);
             be.pushToken(this.token);
             throw be;
         }

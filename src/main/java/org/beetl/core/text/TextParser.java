@@ -4,6 +4,8 @@ import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.config.BeetlConfig;
 import org.beetl.android.util.Log;
+import org.beetl.core.impl.text.DefaultAttributeNameConvert;
+import org.beetl.core.runtime.IAttributeNameConvert;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -40,7 +42,7 @@ public class TextParser {
     //文本里的回车
     String textCr = null;
 
-    AttributeNameConvert attributeNameConvert;
+    IAttributeNameConvert attributeNameConvert;
 
     public TextParser(GroupTemplate groupTemplate,
                       Configuration.DelimeterHolder pdConfig,

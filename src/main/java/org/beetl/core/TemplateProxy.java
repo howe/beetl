@@ -1,15 +1,7 @@
 package org.beetl.core;
 
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.io.ByteWriter_Byte;
-import org.beetl.core.io.ByteWriter_Char;
-import org.beetl.core.io.NoLockStringWriter;
-import org.beetl.core.misc.BeetlUtil;
-import org.beetl.core.statement.*;
 
-import java.io.IOException;
-import java.io.OutputStream;
-import java.io.Writer;
 import java.util.Map;
 
 /**
@@ -29,8 +21,8 @@ public class TemplateProxy extends Template {
 
     }
 
-    public void renderTo(ByteWriter byteWriter) {
-        current().renderTo(byteWriter);
+    public void renderTo(BeetlWriter beetlWriter) {
+        current().renderTo(beetlWriter);
         clear();
     }
 

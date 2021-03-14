@@ -42,7 +42,7 @@ public class NativeNotAllowedException extends BeetlException {
      * @param token 语法单词
      */
     public NativeNotAllowedException(GrammarToken token) {
-        super(BeetlException.NATIVE_NOT_ALLOWED);
+        super(BeetlErrorCode.NativeCall.NATIVE_NOT_ALLOWED);
         this.token = token;
     }
 

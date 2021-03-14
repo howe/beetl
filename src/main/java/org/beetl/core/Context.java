@@ -60,7 +60,7 @@ public class Context {
     /**
      * 采用的输出流
      */
-    public ByteWriter byteWriter;
+    public BeetlWriter beetlWriter;
 
     /**
      * 当前模板

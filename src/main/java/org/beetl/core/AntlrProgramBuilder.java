@@ -43,6 +43,7 @@ import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
 import org.beetl.core.engine.GrammarCreator;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.MVCStrictException;
 import org.beetl.core.exception.NativeNotAllowedException;
@@ -181,7 +182,7 @@ import org.beetl.core.statement.nat.NativeArrayNode;
 import org.beetl.core.statement.nat.NativeAttributeNode;
 import org.beetl.core.statement.nat.NativeMethodNode;
 import org.beetl.core.statement.nat.NativeNode;
-import org.beetl.core.tag.TagFactory;
+import org.beetl.core.runtime.ITagFactory;
 
 /**
  * 通过antlr来生成Program
@@ -394,7 +395,7 @@ public class AntlrProgramBuilder {
             token = this.getBTToken(nodes.get(1).getSymbol());
             flag = nodes.get(0).getSymbol().getText();
             if (!(flag.equals("render") || flag.equals("norender"))) {
-                BeetlException be = new BeetlException(BeetlException.AJAX_PROPERTY_ERROR,
+                BeetlException be = new BeetlException(BeetlErrorCode.Ajax.AJAX_PROPERTY_ERROR,
                         "expect render or norender ,but " + flag);
                 be.pushToken(token);
                 throw be;
@@ -413,7 +414,7 @@ public class AntlrProgramBuilder {
         String anchor = ajaxStat.token.text;
         if (this.data.ajaxs.containsKey(anchor)) {
             GrammarToken lastToken = this.data.ajaxs.get(anchor).token;
-            BeetlException ex = new BeetlException(BeetlException.AJAX_ALREADY_DEFINED,
+            BeetlException ex = new BeetlException(BeetlErrorCode.Ajax.AJAX_ALREADY_DEFINED,
                     "已经在第" + lastToken.line + "行定义");
             ex.pushToken(token);
             throw ex;
@@ -486,7 +487,7 @@ public class AntlrProgramBuilder {
                 registerVar(vas);
                 return vas;
             } else {
-                throw new BeetlException(BeetlException.VAR_NOT_DEFINED).pushToken(this.getBTToken(token));
+                throw new BeetlException(BeetlErrorCode.Var.VAR_NOT_DEFINED).pushToken(this.getBTToken(token));
             }
 
         }
@@ -524,7 +525,7 @@ public class AntlrProgramBuilder {
                 registerVar(vas);
                 return vas;
             } else {
-                throw new BeetlException(BeetlException.VAR_NOT_DEFINED).pushToken(this.getBTToken(token));
+                throw new BeetlException(BeetlErrorCode.Var.VAR_NOT_DEFINED).pushToken(this.getBTToken(token));
             }
 
         }
@@ -536,7 +537,7 @@ public class AntlrProgramBuilder {
     protected void registerNewVar(ASTNode vas) {
         if (pbCtx.hasDefined(vas.token.text) != null) {
             GrammarToken token = pbCtx.hasDefined(vas.token.text);
-            throw new BeetlException(BeetlException.VAR_ALREADY_DEFINED, "已经在第" + token.line + "行定义")
+            throw new BeetlException(BeetlErrorCode.Var.VAR_ALREADY_DEFINED, "已经在第" + token.line + "行定义")
                     .pushToken(vas.token);
         }
         pbCtx.addVar(vas.token.text);
@@ -666,7 +667,7 @@ public class AntlrProgramBuilder {
                         ASTNode astNode = varDescrption.where.get(0);
                         if (!(astNode instanceof VarDefineNode)) {
                             //不可能发生，先保留
-                            BeetlException ex = new BeetlException(BeetlException.PARSER_HTML_TAG_ERROR,
+                            BeetlException ex = new BeetlException(BeetlErrorCode.Parser.PARSER_HTML_TAG_ERROR,
                                     "标签定义了一个全局变量 " + varName + " 但是此变量名在 " + astNode.token.line + " 使用了");
                             ex.pushToken(this.getBTToken(id, fc.functionNs().getStart().getLine()));
                         }
@@ -702,18 +703,18 @@ public class AntlrProgramBuilder {
                 }
             }
 
-            TagFactory tf = this.gt.getTagFactory(id);
+            ITagFactory tf = this.gt.getTagFactory(id);
             if (tf == null) {
-                throw new BeetlException(BeetlException.TAG_NOT_FOUND)
+                throw new BeetlException(BeetlErrorCode.Tag.TAG_NOT_FOUND)
                         .pushToken(this.getBTToken(id, fc.functionNs().getStart().getLine()));
             }
             return gc.createVarTag(id, expList, block, varDefine, this.getBTToken(id, line));
         } else {
             BlockContext blockCtx = fc.block();
             Statement block = parseBlock(blockCtx.statement(), blockCtx);
-            TagFactory tf = this.gt.getTagFactory(id);
+            ITagFactory tf = this.gt.getTagFactory(id);
             if (tf == null) {
-                throw new BeetlException(BeetlException.TAG_NOT_FOUND)
+                throw new BeetlException(BeetlErrorCode.Tag.TAG_NOT_FOUND)
                         .pushToken(this.getBTToken(id, fc.functionNs().getStart().getLine()));
             }
 
@@ -811,7 +812,7 @@ public class AntlrProgramBuilder {
                     if (one instanceof VarRef) {
                         VarRef ref = (VarRef) one;
                         if (ref.attributes.length != 0) {
-                            BeetlException ex = new BeetlException(BeetlException.HAS_CALL_ILLEGAL,
+                            BeetlException ex = new BeetlException(BeetlErrorCode.Function.HAS_CALL_ILLEGAL,
                                     "has函数用于判断全局变量是否存在，不能判断其属性是否有值，可以使用安全输出符号或者isEmpty函数");
                             ex.pushToken(ref.token);
                             throw ex;
@@ -821,7 +822,7 @@ public class AntlrProgramBuilder {
                         // 将变量名引用转化为字符串
                         exps[i] = newExp;
                     } else {
-                        BeetlException ex = new BeetlException(BeetlException.HAS_CALL_ILLEGAL,
+                        BeetlException ex = new BeetlException(BeetlErrorCode.Function.HAS_CALL_ILLEGAL,
                                 "has函数用于判断全局变量是否存在,请传入一个全局变量名");
                         ex.pushToken(exps[i].token);
                         throw ex;
@@ -936,7 +937,7 @@ public class AntlrProgramBuilder {
 
             if (pbCtx.hasDefined(forVar.token.text) != null) {
                 GrammarToken token = pbCtx.hasDefined(forVar.token.text);
-                BeetlException ex = new BeetlException(BeetlException.VAR_ALREADY_DEFINED, "已经在第" + token.line + "行定义");
+                BeetlException ex = new BeetlException(BeetlErrorCode.Var.VAR_ALREADY_DEFINED, "已经在第" + token.line + "行定义");
                 ex.pushToken(forVar.token);
                 throw ex;
             }
@@ -946,7 +947,7 @@ public class AntlrProgramBuilder {
 
             if (pbCtx.hasDefined(loopStatusVar.token.text) != null) {
                 GrammarToken token = pbCtx.hasDefined(loopStatusVar.token.text);
-                BeetlException ex = new BeetlException(BeetlException.VAR_ALREADY_DEFINED,
+                BeetlException ex = new BeetlException(BeetlErrorCode.Var.VAR_ALREADY_DEFINED,
                         "For循环隐含变量，已经在第" + token.line + "行定义");
                 ex.pushToken(loopStatusVar.token);
                 throw ex;
@@ -1323,7 +1324,7 @@ public class AntlrProgramBuilder {
                     } else {
                         msg = "()()";
                     }
-                    BeetlException ex = new BeetlException(BeetlException.PARSER_NATIVE_ERROR, msg);
+                    BeetlException ex = new BeetlException(BeetlErrorCode.Parser.PARSER_NATIVE_ERROR, msg);
                     ex.pushToken(this.getBTToken(methodCtx.getStart()));
                     throw ex;
                 }
@@ -1543,7 +1544,7 @@ public class AntlrProgramBuilder {
         Expression safeExp = null;
         Safe_outputContext soctx = varRef.safe_output();
         if (soctx != null) {
-            throw new BeetlException(BeetlException.ERROR, "语法错,赋值表达式不能使用安全输出");
+            throw new BeetlException(BeetlErrorCode.Default.ERROR, "语法错,赋值表达式不能使用安全输出");
         }
 
         List<VarAttributeContext> list = varRef.varAttribute();

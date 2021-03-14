@@ -7,7 +7,7 @@ import java.util.Properties;
 import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.misc.BeetlUtil;
-import org.beetl.core.resource.WebAppResourceLoader;
+import org.beetl.core.impl.resource.WebAppResourceLoader;
 import org.beetl.ext.web.WebRender;
 import org.nutz.ioc.Ioc;
 import org.nutz.lang.Streams;
@@ -28,7 +28,7 @@ import org.nutz.mvc.ViewMaker;
  * </code><p/>
  * <b>本实现的默认配置</b><p></p>
  * <code>
- * RESOURCE_LOADER=org.beetl.core.resource.WebAppResourceLoader <p></p>
+ * RESOURCE_LOADER=org.beetl.core.impl.resource.WebAppResourceLoader <p></p>
  * DIRECT_BYTE_OUTPUT=true <p></p>
  * ERROR_HANDLER=org.beetl.ext.nutz.LogErrorHandler <p></p>
  * </code><p></p>

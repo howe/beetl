@@ -9,9 +9,9 @@ import java.util.Map.Entry;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.misc.BeetlUtil;
-import org.beetl.core.resource.FileResourceLoader;
+import org.beetl.core.impl.resource.FileResourceLoader;
 import org.beetl.core.tag.Tag;
 import org.beetl.ext.web.WebVariable;
 
@@ -57,7 +57,7 @@ public class IncludeJSPTag extends Tag {
             String realJspPath = getJSPPath(prefix, child);
             request.getRequestDispatcher(realJspPath).include(request, rspWrapper);
 
-            ctx.byteWriter.writeString(rspWrapper.getRealWriter().toString());
+            ctx.beetlWriter.writeString(rspWrapper.getRealWriter().toString());
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -77,7 +77,7 @@ public class IncludeJSPTag extends Tag {
     }
 
     protected String getPrefix(File root) {
-        ResourceLoader rs = ctx.gt.getResourceLoader();
+        IResourceLoader rs = ctx.gt.getResourceLoader();
         if(!(rs instanceof FileResourceLoader)) {
             return "";
         }

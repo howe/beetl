@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.statement.AjaxStatement;
 import org.beetl.core.statement.AndExpression;
@@ -290,7 +291,7 @@ public class GrammarCreator implements IGrammarConstants {
     protected void disableSyntaxCheck(String ast) {
         // 禁用的语法列表
         if (this.disableGrammarSet.contains(ast)) {
-            throw new BeetlException(BeetlException.GRAMMAR_NOT_ALLOWED, "语法 " + ast + "不允许");
+            throw new BeetlException(BeetlErrorCode.Grammar.GRAMMAR_NOT_ALLOWED, "语法 " + ast + "不允许");
         }
     }
 

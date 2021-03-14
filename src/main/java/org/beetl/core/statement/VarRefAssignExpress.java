@@ -28,6 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 import org.beetl.core.om.AABuilder;
@@ -73,7 +74,7 @@ public class VarRefAssignExpress extends Expression implements IVarIndex {
         }
 
         if (obj == null) {
-            throw new BeetlException(BeetlException.NULL).pushToken(varRef.token);
+            throw new BeetlException(BeetlErrorCode.Default.NULL).pushToken(varRef.token);
         }
 
         try {
@@ -81,7 +82,7 @@ public class VarRefAssignExpress extends Expression implements IVarIndex {
             aa.setValue(obj, key, value);
             return value;
         } catch (ClassCastException ex) {
-            throw new BeetlException(BeetlException.ATTRIBUTE_INVALID, ex).pushToken(lastVarAttribute.token);
+            throw new BeetlException(BeetlErrorCode.Attribute.ATTRIBUTE_INVALID, ex).pushToken(lastVarAttribute.token);
         } catch (BeetlException be) {
             throw be.pushToken(lastVarAttribute.token);
         }

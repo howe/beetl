@@ -75,7 +75,7 @@ public abstract class GeneralVarTagBinding extends Tag {
      */
     protected void binds(Object... array) {
         if (name2Index == null) {
-            throw new RuntimeException("html标签没有定义绑定变量,但标签实现中试图绑定" + Arrays.asList(array));
+            throw new IllegalStateException(ERROR_MSG_NOT_DEFINED + Arrays.asList(array));
         }
 
         Iterator<Integer> it = name2Index.values().iterator();

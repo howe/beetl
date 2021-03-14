@@ -1,5 +1,6 @@
 package org.beetl.core.om;
 
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.fun.MethodInvoker;
 import org.beetl.core.fun.ObjectUtil;
@@ -25,7 +26,7 @@ public class ReflectBeanAA extends AttributeAccess {
         MethodInvoker mi = ObjectUtil.getInvokder(c, key);
         if (mi == null) {
             throw new BeetlException(ObjectUtil.hasPrivateAttribute(c, key)
-                    ? BeetlException.ATTRIBUTE_NOT_FOUND_PRIVATE : BeetlException.ATTRIBUTE_NOT_FOUND, key);
+                    ? BeetlErrorCode.Attribute.ATTRIBUTE_NOT_FOUND_PRIVATE : BeetlErrorCode.Attribute.ATTRIBUTE_NOT_FOUND, key);
         }
         return mi.get(o);
     }

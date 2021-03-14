@@ -39,7 +39,7 @@ import org.apache.struts2.views.util.ResourceUtil;
 import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Template;
-import org.beetl.core.resource.WebAppResourceLoader;
+import org.beetl.core.impl.resource.WebAppResourceLoader;
 import org.beetl.ext.web.WebRender;
 
 import com.opensymphony.xwork2.ActionContext;

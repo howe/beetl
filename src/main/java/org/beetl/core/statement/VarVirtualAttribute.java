@@ -2,6 +2,7 @@ package org.beetl.core.statement;
 
 import org.beetl.core.Context;
 import org.beetl.core.VirtualClassAttribute;
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 
 /**
@@ -22,7 +23,7 @@ public class VarVirtualAttribute extends VarAttribute {
 
         VirtualClassAttribute vae = ctx.gt.getVirtualAttributeEval(o.getClass(), name);
         if (vae == null) {
-            BeetlException be = new BeetlException(BeetlException.VIRTUAL_NOT_FOUND);
+            BeetlException be = new BeetlException(BeetlErrorCode.Attribute.VIRTUAL_NOT_FOUND);
             be.pushToken(token);
             throw be;
         }

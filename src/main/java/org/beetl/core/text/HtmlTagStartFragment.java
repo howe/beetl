@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Stack;
 
+import org.beetl.core.exception.BeetlErrorCode;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.statement.GrammarToken;
@@ -123,7 +124,7 @@ public class HtmlTagStartFragment extends ScriptFragment {
             html.parser();
         } catch (RuntimeException ex) {
             String tagName = html.tagName == null ? "<>" : "<" + html.tagName + ">";
-            throw new BeetlException(BeetlException.PARSER_HTML_TAG_ERROR, ex.getMessage(), ex)
+            throw new BeetlException(BeetlErrorCode.Parser.PARSER_HTML_TAG_ERROR, ex.getMessage(), ex)
                     .pushToken(GrammarToken.createToken(tagName, source.curLine + 1));
         }
 
