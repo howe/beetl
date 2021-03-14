@@ -25,64 +25,32 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.resource;
+package org.beetl.core.impl.resource;
 
-import org.beetl.core.GroupTemplate;
+import java.io.Reader;
+import java.io.StringReader;
+
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.IResourceLoader;
 
 /**
- * 字符串模板加载器
- *
- * @author xiandafu
+ * 字符模板资源
  */
-public class StringTemplateResourceLoader implements ResourceLoader<String> {
+public class StringTemplateResource extends Resource<String> {
 
-    public StringTemplateResourceLoader() {
-
-    }
-
-    /**
-     * 返回一个template作为模板内容的模板
-     */
-    @Override
-    public Resource getResource(String template) {
-        return new StringTemplateResource(template, this);
-
+    public StringTemplateResource(String template, IResourceLoader resourceLoader) {
+        super(template, resourceLoader);
     }
 
     @Override
-    public void close() {
+    public Reader openReader() {
+        return new StringReader(this.id);
+    }
+
+    @Override
+    public boolean isModified() {
         // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public boolean isModified(Resource key) {
         return false;
-    }
-
-    @Override
-    public void init(GroupTemplate gt) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public boolean exist(String key) {
-        // TODO Auto-generated method stub
-        return true;
-    }
-
-    @Override
-    public String getResourceId(Resource resource, String id) {
-        return id;
-    }
-
-    @Override
-    public String getInfo() {
-        // TODO Auto-generated method stub
-        return "StringTemplateResourceLoader ";
     }
 
 }

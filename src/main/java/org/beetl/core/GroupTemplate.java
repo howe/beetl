@@ -54,8 +54,9 @@ import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.misc.ClassSearch;
 import org.beetl.core.misc.PrimitiveArrayUtil;
 import org.beetl.core.om.AABuilder;
-import org.beetl.core.resource.ClasspathResourceLoader;
+import org.beetl.core.impl.resource.ClasspathResourceLoader;
 import org.beetl.core.runtime.INativeSecurityManager;
+import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
 import org.beetl.core.tag.TagFactory;
@@ -75,7 +76,7 @@ public class GroupTemplate {
             : GroupTemplate.class.getClassLoader();
 
     AABuilder attributeAccessFactory = new AABuilder();
-    ResourceLoader resourceLoader = null;
+    IResourceLoader resourceLoader = null;
     Configuration conf = null;
     TemplateEngine engine = null;
     IBeetlCache programCache = BeetlRuntime.getCache();
@@ -144,7 +145,7 @@ public class GroupTemplate {
      * @param conf   模板引擎配置
      */
 
-    public GroupTemplate(ResourceLoader loader, Configuration conf) {
+    public GroupTemplate(IResourceLoader loader, Configuration conf) {
         this(loader, conf, null);
     }
 
@@ -154,7 +155,7 @@ public class GroupTemplate {
 	 * @param conf
 	 * @param classLoader  默认是 Thread.currentThread().getContextClassLoader() 或者GroupTemplate的加载类
 	 */
-    public GroupTemplate(ResourceLoader loader, Configuration conf, ClassLoader classLoader) {
+    public GroupTemplate(IResourceLoader loader, Configuration conf, ClassLoader classLoader) {
         try {
             this.resourceLoader = loader;
             this.classLoader = classLoader == null ? this.classLoader : classLoader;
@@ -169,7 +170,7 @@ public class GroupTemplate {
 
     protected void initResourceLoader() {
         if (this.resourceLoader == null) {
-            this.resourceLoader = (ResourceLoader) ObjectUtil.instance(conf.resourceLoader, classLoader);
+            this.resourceLoader = (IResourceLoader) ObjectUtil.instance(conf.resourceLoader, classLoader);
         }
         resourceLoader.init(this);
     }
@@ -297,7 +298,7 @@ public class GroupTemplate {
     /**
      * 获得脚本
      */
-    public Script getScript(Object key, ResourceLoader loader) {
+    public Script getScript(Object key, IResourceLoader loader) {
         return loadScriptTemplate(key, loader);
     }
 
@@ -325,7 +326,7 @@ public class GroupTemplate {
     /**
      * 执行某个脚本，参数是paras，返回的是顶级变量
      */
-    public Map runScript(Object key, Map<String, Object> paras, Writer w, ResourceLoader loader)
+    public Map runScript(Object key, Map<String, Object> paras, Writer w, IResourceLoader loader)
             throws BeetlException {
         Script t = loadScriptTemplate(key, loader);
         t.fastBinding(paras);
@@ -341,7 +342,7 @@ public class GroupTemplate {
     }
 
 
-    public BeetlException validateTemplate(Object key, ResourceLoader loader) {
+    public BeetlException validateTemplate(Object key, IResourceLoader loader) {
         Template t = getTemplate(key, loader);
         return t.validate();
     }
@@ -354,7 +355,7 @@ public class GroupTemplate {
     }
 
 
-    public BeetlException validateScript(Object key, ResourceLoader loader) {
+    public BeetlException validateScript(Object key, IResourceLoader loader) {
         return loadScriptTemplate(key, loader).validate();
     }
 
@@ -386,7 +387,7 @@ public class GroupTemplate {
         return result;
     }
 
-    private Script loadScriptTemplate(Object key, ResourceLoader loader) {
+    private Script loadScriptTemplate(Object key, IResourceLoader loader) {
         Program program = (Program) this.programCache.get(key, k -> this.loadScript(loader.getResource(key)));
 
         if (resourceLoader.isModified(program.res)) {
@@ -400,7 +401,7 @@ public class GroupTemplate {
     /**
      * 使用额外的资源加载器加载模板
      */
-    public Template getTemplate(Object key, ResourceLoader loader) {
+    public Template getTemplate(Object key, IResourceLoader loader) {
         return this.getTemplateByLoader(key, loader, null);
     }
 
@@ -408,7 +409,7 @@ public class GroupTemplate {
     /**
      * 获取模板key的标有ajaxId的模板片段。
      */
-    public Template getAjaxTemplate(Object key, String ajaxId, ResourceLoader loader) {
+    public Template getAjaxTemplate(Object key, String ajaxId, IResourceLoader loader) {
         Template template = this.getTemplateByLoader(key, loader, null);
         template.ajaxId = ajaxId;
         return template;
@@ -418,7 +419,7 @@ public class GroupTemplate {
     /**
      * 得到模板，并指明父模板
      */
-    public Template getTemplate(Object key, String parent, ResourceLoader loader) {
+    public Template getTemplate(Object key, String parent, IResourceLoader loader) {
         Template template = this.getTemplate(key, loader);
         template.isRoot = false;
         return template;
@@ -460,7 +461,7 @@ public class GroupTemplate {
         return new TemplateProxy(t);
     }
 
-    private Template getTemplateByLoader(Object key, ResourceLoader loader, ContextBuffer buffers) {
+    private Template getTemplateByLoader(Object key, IResourceLoader loader, ContextBuffer buffers) {
         Program program = (Program) this.programCache.get(key, k -> this.loadTemplate(loader.getResource(key)));
 
         if (resourceLoader.isModified(program.res)) {
@@ -546,11 +547,11 @@ public class GroupTemplate {
 
     }
 
-    public ResourceLoader getResourceLoader() {
+    public IResourceLoader getResourceLoader() {
         return resourceLoader;
     }
 
-    public void setResourceLoader(ResourceLoader resourceLoader) {
+    public void setResourceLoader(IResourceLoader resourceLoader) {
         this.resourceLoader = resourceLoader;
     }
 

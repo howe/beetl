@@ -1,4 +1,4 @@
-package org.beetl.core.resource;
+package org.beetl.core.impl.resource;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -9,7 +9,7 @@ import java.io.Reader;
 import java.io.UnsupportedEncodingException;
 
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.exception.BeetlException;
 
 public class FileResource extends Resource {
@@ -17,7 +17,7 @@ public class FileResource extends Resource {
     File file = null;
     long lastModified = 0;
 
-    public FileResource(File file, String id, ResourceLoader loader) {
+    public FileResource(File file, String id, IResourceLoader loader) {
         super(id, loader);
         this.file = file;
         lastModified = file.lastModified();

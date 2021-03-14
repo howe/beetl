@@ -27,6 +27,8 @@
  */
 package org.beetl.core;
 
+import org.beetl.core.runtime.IResourceLoader;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
@@ -38,10 +40,10 @@ import java.io.Reader;
  */
 public abstract class Resource<T> {
 
-    protected ResourceLoader resourceLoader = null;
+    protected IResourceLoader resourceLoader = null;
     protected T id = null;
 
-    public Resource(T id, ResourceLoader loader) {
+    public Resource(T id, IResourceLoader loader) {
         this.id = id;
         this.resourceLoader = loader;
     }
@@ -59,11 +61,11 @@ public abstract class Resource<T> {
     /**
      * 得到Resource对应的ResourceLoader
      */
-    public ResourceLoader getResourceLoader() {
+    public IResourceLoader getResourceLoader() {
         return this.resourceLoader;
     }
 
-    public void setResourceLoader(ResourceLoader resourceLoader) {
+    public void setResourceLoader(IResourceLoader resourceLoader) {
         this.resourceLoader = resourceLoader;
     }
 

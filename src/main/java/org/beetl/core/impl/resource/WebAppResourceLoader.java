@@ -25,20 +25,62 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.resource;
+package org.beetl.core.impl.resource;
+
+import java.io.File;
+
+import org.beetl.core.Resource;
+import org.beetl.core.misc.BeetlUtil;
 
 /**
- * 匹配一切的匹配器，始终返回true  ,通常用于默认的匹配，放在最后
+ * Web应用加载器
  *
- * @author 李飞 (lifei@wellbole.com)
+ * @author xiandafu
  */
-public class AllowAllMatcher implements Matcher {
-    @Override
-    public String match(String key) {
-        return key;
+public class WebAppResourceLoader extends FileResourceLoader {
+
+    public WebAppResourceLoader() {
+
+        this.root = BeetlUtil.getWebRoot() + File.separator;
+
     }
 
-    public String toString() {
-        return "All Matcher";
+    /**
+     *
+     */
+    public WebAppResourceLoader(String root) {
+
+        if (root != null)
+            this.root = root;
+        else {
+            this.root = BeetlUtil.getWebRoot() + File.separator;
+        }
+
     }
+
+    public WebAppResourceLoader(String root, String charset) {
+
+        this();
+        this.root = root;
+        this.charset = charset;
+    }
+
+    @Override
+    public Resource getResource(String key) {
+
+        return super.getResource(key);
+    }
+
+    @Override
+    public void close() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public String getInfo() {
+        // TODO Auto-generated method stub
+        return "WebAppResourceLoader,Root=" + this.root;
+    }
+
 }

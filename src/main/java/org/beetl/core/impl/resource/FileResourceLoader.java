@@ -25,15 +25,14 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.resource;
+package org.beetl.core.impl.resource;
 
 import java.io.File;
 import java.util.Map;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
-import org.beetl.core.fun.FileFunctionWrapper;
+import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.misc.BeetlUtil;
 
 /**
@@ -41,7 +40,7 @@ import org.beetl.core.misc.BeetlUtil;
  *
  * @author xiandafu
  */
-public class FileResourceLoader implements ResourceLoader<String> {
+public class FileResourceLoader implements IResourceLoader<String> {
 
     String root = null;
     String charset = "UTF-8";

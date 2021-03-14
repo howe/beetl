@@ -118,7 +118,7 @@ public class Configuration {
     /** {@code String engine = "org.beetl.core.DefaultTemplateEngine";} */
     String engine = "org.beetl.core.FastRuntimeEngine";
     String nativeSecurity = "org.beetl.core.impl.security.DefaultNativeSecurityManager";
-    String resourceLoader = "org.beetl.core.resource.ClasspathResourceLoader";
+    String resourceLoader = "org.beetl.core.impl.resource.ClasspathResourceLoader";
 
     // 扩展资源
     Map<String, String> fnMap = new HashMap<>();

@@ -25,19 +25,64 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.resource;
+package org.beetl.core.impl.resource;
+
+import org.beetl.core.GroupTemplate;
+import org.beetl.core.Resource;
+import org.beetl.core.runtime.IResourceLoader;
 
 /**
- * 匹配器接口,实现类必须实现equals和hashCode接口
+ * 字符串模板加载器
  *
- * @author 李飞 (lifei@wellbole.com)
+ * @author xiandafu
  */
-public interface Matcher {
+public class StringTemplateResourceLoader implements IResourceLoader<String> {
+
+    public StringTemplateResourceLoader() {
+
+    }
+
     /**
-     * 检查key是否匹配(满足)某种规则
-     *
-     * @param key view路径
-     * @return 如果匹配该规则，则返回一个新的 key ，否则返回 null
+     * 返回一个template作为模板内容的模板
      */
-    String match(String key);
+    @Override
+    public Resource getResource(String template) {
+        return new StringTemplateResource(template, this);
+
+    }
+
+    @Override
+    public void close() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public boolean isModified(Resource key) {
+        return false;
+    }
+
+    @Override
+    public void init(GroupTemplate gt) {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public boolean exist(String key) {
+        // TODO Auto-generated method stub
+        return true;
+    }
+
+    @Override
+    public String getResourceId(Resource resource, String id) {
+        return id;
+    }
+
+    @Override
+    public String getInfo() {
+        // TODO Auto-generated method stub
+        return "StringTemplateResourceLoader ";
+    }
+
 }

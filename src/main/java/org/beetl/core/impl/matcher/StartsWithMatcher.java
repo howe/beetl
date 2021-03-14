@@ -25,16 +25,17 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.resource;
+package org.beetl.core.impl.matcher;
 
 import org.beetl.android.util.Log;
+import org.beetl.core.runtime.IMatcher;
 
 /**
  * 检查key以给定的字符串开头的匹配器
  *
  * @author 李飞 (lifei@wellbole.com)
  */
-public class StartsWithMatcher implements Matcher {
+public class StartsWithMatcher implements IMatcher {
 
     /** Log TAG */
     private static final String TAG = "org.beetl.core.lab.StartsWithMatcher";

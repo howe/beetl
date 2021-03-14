@@ -32,7 +32,7 @@ import java.io.Writer;
 
 import org.beetl.core.ConsoleErrorHandler;
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
 
@@ -86,7 +86,7 @@ public class WebErrorHandler extends ConsoleErrorHandler {
             msg.append(e.getMessage()).append("\n");
         }
 
-        ResourceLoader resLoader = e.gt.getResourceLoader();
+        IResourceLoader resLoader = e.gt.getResourceLoader();
         //潜在问题，此时可能得到是一个新的模板，不过可能性很小，忽略！
         String content = null;
         Resource res = e.resource;

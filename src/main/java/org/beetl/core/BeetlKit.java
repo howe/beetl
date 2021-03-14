@@ -9,7 +9,7 @@ import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
 import org.beetl.android.util.Log;
-import org.beetl.core.resource.StringTemplateResourceLoader;
+import org.beetl.core.impl.resource.StringTemplateResourceLoader;
 
 /**
  * 一个综合展示Beetl功能代码

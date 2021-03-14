@@ -29,7 +29,6 @@ package org.beetl.ext.spring;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Enumeration;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Properties;
@@ -39,8 +38,8 @@ import javax.servlet.ServletContext;
 import org.beetl.core.Configuration;
 import org.beetl.core.ErrorHandler;
 import org.beetl.core.GroupTemplate;
-import org.beetl.core.ResourceLoader;
-import org.beetl.core.resource.WebAppResourceLoader;
+import org.beetl.core.runtime.IResourceLoader;
+import org.beetl.core.impl.resource.WebAppResourceLoader;
 import org.springframework.core.io.Resource;
 import org.springframework.web.context.ServletContextAware;
 
@@ -74,7 +73,7 @@ public class BeetlGroupUtilConfiguration extends AbstractGroupTemplateConfig imp
     /**
      * Beetl资源加载器，如果未指定，会自动依据ApplicationContext和配置文件识别
      */
-    protected ResourceLoader resourceLoader = null;
+    protected IResourceLoader resourceLoader = null;
     /**
      * 异常处理器
      */
@@ -114,7 +113,7 @@ public class BeetlGroupUtilConfiguration extends AbstractGroupTemplateConfig imp
     /**
      * Beetl资源加载器，如果未指定，会自动依据ApplicationContext和配置文件识别
      */
-    public void setResourceLoader(ResourceLoader resourceLoader) {
+    public void setResourceLoader(IResourceLoader resourceLoader) {
         this.resourceLoader = resourceLoader;
     }
 

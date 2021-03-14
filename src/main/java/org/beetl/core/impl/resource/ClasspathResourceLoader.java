@@ -25,16 +25,14 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.resource;
+package org.beetl.core.impl.resource;
 
-import java.io.File;
 import java.net.URL;
 import java.util.Map;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
-import org.beetl.core.fun.FileFunctionWrapper;
+import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.misc.BeetlUtil;
 
 /**
@@ -45,7 +43,7 @@ import org.beetl.core.misc.BeetlUtil;
  *
  * @author xiandafu
  */
-public class ClasspathResourceLoader implements ResourceLoader<String> {
+public class ClasspathResourceLoader implements IResourceLoader<String> {
     private String root = null;
     boolean autoCheck = false;
     protected String charset = "UTF-8";
@@ -114,7 +112,7 @@ public class ClasspathResourceLoader implements ResourceLoader<String> {
     /*
      * (non-Javadoc)
      *
-     * @see org.beetl.core.ResourceLoader#getResource(java.lang.String)
+     * @see org.beetl.core.runtime.ResourceLoader#getResource(java.lang.String)
      */
     @Override
     public Resource getResource(String key) {
@@ -124,7 +122,7 @@ public class ClasspathResourceLoader implements ResourceLoader<String> {
     /*
      * (non-Javadoc)
      *
-     * @see org.beetl.core.ResourceLoader#close()
+     * @see org.beetl.core.runtime.ResourceLoader#close()
      */
     @Override
     public void close() {

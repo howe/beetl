@@ -16,7 +16,7 @@ import javax.servlet.ServletOutputStream;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.beetl.core.resource.MapResourceLoader;
+import org.beetl.core.impl.resource.MapResourceLoader;
 import org.nutz.lang.util.NutMap;
 import org.nutz.mvc.View;
 

@@ -25,7 +25,7 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.resource;
+package org.beetl.core.impl.resource;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -37,19 +37,25 @@ import java.io.UnsupportedEncodingException;
 import java.net.URL;
 
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.IResourceLoader;
 import org.beetl.core.exception.BeetlException;
 
 /**
  * @author xiandafu
  */
 public class ClasspathResource extends Resource<String> {
-    String path = null;
 
+    String path = null;
     File file = null;
     long lastModified = 0;
 
-    public ClasspathResource(String key, String path, ResourceLoader resourceLoader) {
+    /**
+     * 构造方法
+     * @param key
+     * @param path
+     * @param resourceLoader
+     */
+    public ClasspathResource(String key, String path, IResourceLoader resourceLoader) {
         super(key, resourceLoader);
         this.path = path;
     }

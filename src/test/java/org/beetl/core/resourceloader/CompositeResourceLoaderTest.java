@@ -7,10 +7,10 @@ import org.beetl.core.BasicTestCase;
 import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Template;
-import org.beetl.core.resource.AllowAllMatcher;
-import org.beetl.core.resource.CompositeResourceLoader;
-import org.beetl.core.resource.FileResourceLoader;
-import org.beetl.core.resource.StartsWithMatcher;
+import org.beetl.core.impl.matcher.AllowAllMatcher;
+import org.beetl.core.impl.resource.CompositeResourceLoader;
+import org.beetl.core.impl.resource.FileResourceLoader;
+import org.beetl.core.impl.matcher.StartsWithMatcher;
 import org.testng.AssertJUnit;
 import org.testng.annotations.Test;
 

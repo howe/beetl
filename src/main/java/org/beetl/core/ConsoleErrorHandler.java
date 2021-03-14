@@ -32,9 +32,9 @@ import java.io.Writer;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
+import org.beetl.core.runtime.IResourceLoader;
 
 /**
  * 向控制台输出错误，并不抛出异常
@@ -80,7 +80,7 @@ public class ConsoleErrorHandler implements ErrorHandler {
             println(writer, ex.getMessage());
         }
 
-        ResourceLoader resLoader = ex.gt.getResourceLoader();
+        IResourceLoader resLoader = ex.gt.getResourceLoader();
         //潜在问题，此时可能得到是一个新的模板（开发模式下），不过可能性很小，忽略！
 
         String content = null;

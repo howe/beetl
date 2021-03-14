@@ -5,8 +5,8 @@ import java.util.Map;
 
 import org.beetl.core.BasicTestCase;
 import org.beetl.core.Template;
-import org.beetl.core.resource.ClasspathResourceLoader;
-import org.beetl.core.resource.FileResourceLoader;
+import org.beetl.core.impl.resource.ClasspathResourceLoader;
+import org.beetl.core.impl.resource.FileResourceLoader;
 import org.testng.AssertJUnit;
 import org.testng.annotations.Test;
 
