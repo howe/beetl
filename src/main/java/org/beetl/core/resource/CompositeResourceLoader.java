@@ -49,12 +49,12 @@ public class CompositeResourceLoader implements ResourceLoader<String> {
     /**
      * 匹配器列表
      */
-    private List<Matcher> matchers = new ArrayList<Matcher>();
+    private List<Matcher> matchers = new ArrayList<>();
 
     /**
      * 匹配器-加载器映射表
      */
-    private Map<Matcher, ResourceLoader> matcherResourceLoaderMap = new HashMap<Matcher, ResourceLoader>();
+    private Map<Matcher, ResourceLoader<String>> matcherResourceLoaderMap = new HashMap<>();
 
     /**
      * 是否自动检查文件是否变动
@@ -67,11 +67,9 @@ public class CompositeResourceLoader implements ResourceLoader<String> {
      * @param matcher        匹配器
      * @param resourceLoader 匹配时对应的资源加载器
      */
-    public void addResourceLoader(Matcher matcher, ResourceLoader resourceLoader) {
-        //检查是否存在该匹配器
-        if (this.matcherResourceLoaderMap.containsKey(matcher)) {
-            //已经添加了。
-            return;
+    public void addResourceLoader(Matcher matcher, ResourceLoader<String> resourceLoader) {
+        if (this.matcherResourceLoaderMap.containsKey(matcher)) { // 检查是否存在该匹配器
+            return; // 已经添加了
         }
         this.matcherResourceLoaderMap.put(matcher, resourceLoader);
         this.matchers.add(matcher);
@@ -80,14 +78,14 @@ public class CompositeResourceLoader implements ResourceLoader<String> {
     /**
      * 一次性设置资源加载器,方便配置使用
      */
-    public void setResourceLoaderMap(Map<Matcher, ResourceLoader> map) {
+    public void setResourceLoaderMap(Map<Matcher, ResourceLoader<String>> map) {
         this.matcherResourceLoaderMap = map;
     }
 
     @Override
     public void close() {
-        Iterator<ResourceLoader> it = matcherResourceLoaderMap.values().iterator();
-        ResourceLoader rl = null;
+        Iterator<ResourceLoader<String>> it = matcherResourceLoaderMap.values().iterator();
+        ResourceLoader<String> rl = null;
         while (it.hasNext()) {
             rl = it.next();
             rl.close();
@@ -104,7 +102,7 @@ public class CompositeResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public Resource getResource(String key) {
+    public Resource<String> getResource(String key) {
         ResourceLoaderKeyEntry rlke = this.match(key);
         if (rlke == null) {
             return new UnReachableResource(key, this);
@@ -115,7 +113,7 @@ public class CompositeResourceLoader implements ResourceLoader<String> {
     @Override
     public void init(GroupTemplate gt) {
         //逐个初始化
-        for (ResourceLoader rl : this.matcherResourceLoaderMap.values()) {
+        for (ResourceLoader<String> rl : this.matcherResourceLoaderMap.values()) {
             rl.init(gt);
         }
         Map<String, String> resourceMap = gt.getConf().getResourceMap();
@@ -123,7 +121,7 @@ public class CompositeResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public boolean isModified(Resource key) {
+    public boolean isModified(Resource<String> key) {
         return autoCheck && key.isModified();
     }
 
@@ -147,9 +145,9 @@ public class CompositeResourceLoader implements ResourceLoader<String> {
      */
     private final static class ResourceLoaderKeyEntry {
         private final String newKey;
-        private final ResourceLoader resourceLoader;
+        private final ResourceLoader<String> resourceLoader;
 
-        public ResourceLoaderKeyEntry(String newKey, ResourceLoader resourceLoader) {
+        public ResourceLoaderKeyEntry(String newKey, ResourceLoader<String> resourceLoader) {
             this.newKey = newKey;
             this.resourceLoader = resourceLoader;
         }
@@ -158,14 +156,14 @@ public class CompositeResourceLoader implements ResourceLoader<String> {
             return newKey;
         }
 
-        public final ResourceLoader getResourceLoader() {
+        public final ResourceLoader<String> getResourceLoader() {
             return resourceLoader;
         }
     }
 
-    private final static class UnReachableResource extends Resource {
+    private static final class UnReachableResource extends Resource<String> {
 
-        UnReachableResource(String key, ResourceLoader loader) {
+        UnReachableResource(String key, ResourceLoader<String> loader) {
             super(key, loader);
         }
 
@@ -182,7 +180,7 @@ public class CompositeResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public String getResourceId(Resource resource, String id) {
+    public String getResourceId(Resource<String> resource, String id) {
         if (resource == null) {
             return id;
         }

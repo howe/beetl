@@ -20,18 +20,18 @@ public class MapResourceLoader extends HashMap<String, String> implements Resour
 
     protected boolean autoCheck;
 
-    public boolean isModified(Resource key) {
+    public boolean isModified(Resource<String> key) {
         return !autoCheck;
     }
 
     public void init(GroupTemplate gt) {
     }
 
-    public String getResourceId(Resource resource, String key) {
+    public String getResourceId(Resource<String> resource, String key) {
         return key;
     }
 
-    public Resource getResource(final String key) {
+    public Resource<String> getResource(final String key) {
         return new Resource(key, this) {
             public Reader openReader() {
                 String val = get(key);

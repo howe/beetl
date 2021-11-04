@@ -29,6 +29,7 @@ package org.beetl.core;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.LineNumberReader;
 import java.io.Reader;
 
 /**
@@ -38,10 +39,10 @@ import java.io.Reader;
  */
 public abstract class Resource<T>  {
 
-    protected ResourceLoader resourceLoader = null;
-    protected T id = null;
+    protected ResourceLoader<T> resourceLoader;
+    protected T id;
 
-    public Resource(T id, ResourceLoader loader) {
+    public Resource(T id, ResourceLoader<T> loader) {
         this.id = id;
         this.resourceLoader = loader;
     }
@@ -59,11 +60,11 @@ public abstract class Resource<T>  {
     /**
      * 得到Resource对应的ResourceLoader
      */
-    public ResourceLoader getResourceLoader() {
+    public ResourceLoader<T> getResourceLoader() {
         return this.resourceLoader;
     }
 
-    public void setResourceLoader(ResourceLoader resourceLoader) {
+    public void setResourceLoader(ResourceLoader<T> resourceLoader) {
         this.resourceLoader = resourceLoader;
     }
 
@@ -78,7 +79,7 @@ public abstract class Resource<T>  {
         // bug, 混合回车符号也许定位不到准确行数？
         String lineSeparator = System.getProperty("line.separator");
         Reader br = openReader();
-        BufferedReader reader = new BufferedReader(br);
+        BufferedReader reader = new BufferedReader(br); // TODO: 替换为 LineNumberReader
         String line = null;
         StringBuilder sb = new StringBuilder();
         int index = 0;

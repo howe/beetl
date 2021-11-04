@@ -60,7 +60,7 @@ public interface ResourceLoader<T> extends Closeable {
      * @param key 根据 key 可以查找到对应的资源
      * @return {@param key} 所对应的资源
      */
-    Resource getResource(T key);
+    Resource<String> getResource(T key);
 
     /**
      * 检测模板是否更改，每次渲染模板前，都需要调用此方法，所以此方法不能占用太多时间，否则会影响渲染功能
@@ -68,7 +68,7 @@ public interface ResourceLoader<T> extends Closeable {
      * @param key 根据 key 可以查找到对应的资源
      * @return true 表示已更改，false 表示未更改
      */
-    boolean isModified(Resource key);
+    boolean isModified(Resource<String> key);
 
     /**
      * 返回是否存在 {@param key} 所对应的资源
@@ -95,7 +95,7 @@ public interface ResourceLoader<T> extends Closeable {
      * @param key      目标资源所对应的键
      * @return 计算出来的目标资源的位置
      */
-    T getResourceId(Resource resource, T key);
+    T getResourceId(Resource<String> resource, T key);
 
     /**
      * 获取资源加载器的信息，用于获取不到资源的时候输出提示信息

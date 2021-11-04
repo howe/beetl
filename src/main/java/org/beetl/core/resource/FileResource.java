@@ -12,12 +12,12 @@ import org.beetl.core.Resource;
 import org.beetl.core.ResourceLoader;
 import org.beetl.core.exception.BeetlException;
 
-public class FileResource extends Resource {
+public class FileResource extends Resource<String> {
 
     File file = null;
     long lastModified = 0;
 
-    public FileResource(File file, String id, ResourceLoader loader) {
+    public FileResource(File file, String id, ResourceLoader<String> loader) {
         super(id, loader);
         this.file = file;
         lastModified = file.lastModified();
