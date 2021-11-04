@@ -14,7 +14,7 @@ public class DefaultBeetlConfigManager implements IBeetlConfigManager {
     /** 单例模式 - 通过内部类初始化，保证实例的线程安全 */
     private static class Holder {
         /** 单例模式 - DefaultBeetlConfigManager 的实例 */
-        private static IBeetlConfigManager sInstance = new DefaultBeetlConfigManager();
+        private static final IBeetlConfigManager BEETL_CONFIG_MANAGER = new DefaultBeetlConfigManager();
     }
 
     /**
@@ -23,7 +23,7 @@ public class DefaultBeetlConfigManager implements IBeetlConfigManager {
      * @return 进程内唯一的实例
      */
     public static IBeetlConfigManager get() {
-        return Holder.sInstance;
+        return Holder.BEETL_CONFIG_MANAGER;
     }
 
     @Override
@@ -37,8 +37,13 @@ public class DefaultBeetlConfigManager implements IBeetlConfigManager {
         return false;
     }
 
+    /**
+     * v3.8.3 代码缺陷检查修复
+     *
+     * @return 版本号
+     */
     @Override
     public String getBeetlVersion() {
-        return "3.8.0";
+        return "3.8.3";
     }
 }

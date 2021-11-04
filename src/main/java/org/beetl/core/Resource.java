@@ -29,7 +29,6 @@ package org.beetl.core;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.LineNumberReader;
 import java.io.Reader;
 
 /**
@@ -37,7 +36,10 @@ import java.io.Reader;
  *
  * @author xiandafu
  */
-public abstract class Resource<T>  {
+public abstract class Resource<T> {
+
+    /** 系统行分隔符 */
+    private static final String SYSTEM_LINE_SEPARATOR = System.getProperty("line.separator");
 
     protected ResourceLoader<T> resourceLoader;
     protected T id;
@@ -77,16 +79,15 @@ public abstract class Resource<T>  {
      */
     public String getContent(int start, int end) throws IOException {
         // bug, 混合回车符号也许定位不到准确行数？
-        String lineSeparator = System.getProperty("line.separator");
         Reader br = openReader();
         BufferedReader reader = new BufferedReader(br); // TODO: 替换为 LineNumberReader
-        String line = null;
+        String line;
         StringBuilder sb = new StringBuilder();
         int index = 0;
         while ((line = reader.readLine()) != null) {
             index++;
             if (index >= start && index <= end) {
-                sb.append(line).append(lineSeparator);
+                sb.append(line).append(SYSTEM_LINE_SEPARATOR);
                 if (index == end) {
                     break;
                 }

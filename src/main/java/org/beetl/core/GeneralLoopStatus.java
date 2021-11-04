@@ -115,8 +115,9 @@ public class GeneralLoopStatus implements ILoopStatus {
 
     public final Object next() {
         index++;
-        if (!hasData)
+        if (!hasData) {
             hasData = true;
+        }
         return this.it.next();
     }
 
@@ -162,7 +163,7 @@ public class GeneralLoopStatus implements ILoopStatus {
     }
 
     static class ArrayIterator implements Iterator {
-        Object[] array = null;
+        Object[] array;
         int i = 0;
 
         ArrayIterator(Object[] array) {
@@ -180,15 +181,14 @@ public class GeneralLoopStatus implements ILoopStatus {
 
         public void remove() {
             // TODO Auto-generated method stub
-
         }
 
     }
 
     static class PrimitiveIterator implements Iterator {
-        Object o = null;
+        Object o;
         int i = 0;
-        int length = 0;
+        int length;
 
         PrimitiveIterator(Object o) {
             this.o = o;
@@ -206,7 +206,6 @@ public class GeneralLoopStatus implements ILoopStatus {
 
         public void remove() {
             // TODO Auto-generated method stub
-
         }
 
     }

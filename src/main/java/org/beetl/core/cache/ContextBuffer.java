@@ -1,7 +1,6 @@
 package org.beetl.core.cache;
 
 import org.beetl.core.annotation.NonThreadSafety;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * 一个缓存的字节和字符数组，用于减少beetl渲染各个过程中渲染字符数组
@@ -59,7 +58,6 @@ public class ContextBuffer {
      *
      * @return 上下文中缓存的字符数组
      */
-    @NotNull
     public char[] getCharBuffer() {
         return this.charBuffer;
     }
@@ -69,7 +67,6 @@ public class ContextBuffer {
      *
      * @return 上下文中缓存的字节数组
      */
-    @NotNull
     public byte[] getByteBuffer() {
         return this.byteBuffer;
     }
@@ -77,7 +74,6 @@ public class ContextBuffer {
     /**
      * 得到一个期望长度的buffer,调用者应该检测是否返回null，表示
      */
-    @NotNull
     public char[] getCharBuffer(int expected) {
         if (this.charBuffer.length >= expected) {
             return charBuffer;
@@ -91,7 +87,6 @@ public class ContextBuffer {
     /**
      * 得到期望字节数组大小
      */
-    @NotNull
     public byte[] getByteBuffer(int expected) {
         if (this.byteBuffer.length >= expected) {
             return byteBuffer;

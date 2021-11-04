@@ -68,7 +68,7 @@ public class Script<T> extends Template {
      * @param resource 资源
      * @param cf       配置信息
      */
-    protected Script(GroupTemplate gt, Program program, Resource resource, Configuration cf) {
+    protected Script(GroupTemplate gt, Program program, Resource<String> resource, Configuration cf) {
         super(gt, program, resource, cf);
         this.ctx.template = this;
     }

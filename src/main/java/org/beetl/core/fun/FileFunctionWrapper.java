@@ -25,6 +25,7 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
+
 package org.beetl.core.fun;
 
 import org.beetl.core.Context;
@@ -33,7 +34,7 @@ import org.beetl.core.Template;
 import org.beetl.core.exception.BeetlException;
 
 /**
- * Beetl允许注册模板文件为一个方法
+ * Beetl允许注册模板文件为一个方法.
  *
  * @author xiandafu
  */
@@ -43,14 +44,16 @@ public class FileFunctionWrapper implements Function {
     private final String resourceId;
 
     /**
-     * 模板文件的资源标示
+     * 模板文件的资源标示.
+     *
+     * @param resourceId 资源标识
      */
-    public FileFunctionWrapper(String resourceId) {
+    public FileFunctionWrapper(final String resourceId) {
         this.resourceId = resourceId;
     }
 
     @Override
-    public Object call(Object[] paras, Context ctx) {
+    public Object call(final Object[] paras, final Context ctx) {
         try {
 
             Template template = ctx.gt.getTemplate(this.resourceId);

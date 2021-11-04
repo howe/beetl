@@ -28,10 +28,10 @@ public class HtmlTagStartFragment extends ScriptFragment {
                 script.append("htmltagvar");
 
             } else if (html.hasExportBinding) {
-                //AntlrProgramBuilder 遇到此htmltagexport 会认为是htmltagvar，但变量作用域不限制
+                // AntlrProgramBuilder 遇到此htmltagexport 会认为是htmltagvar，但变量作用域不限制
                 script.append("htmltagexport");
             } else if (html.hasRootExportBinding) {
-                //AntlrProgramBuilder 遇到此htmltagRootexport 会认为是htmltagvar，变量作用域在整个模板，相当于在模板最开始定义了一个变量
+                // AntlrProgramBuilder 遇到此htmltagRootexport 会认为是htmltagvar，变量作用域在整个模板，相当于在模板最开始定义了一个变量
                 script.append("htmltagRootExport");
             } else {
                 script.append("htmltag");
@@ -74,13 +74,8 @@ public class HtmlTagStartFragment extends ScriptFragment {
                     script.append(",{}");
                 }
                 if (html.varBidingStr.trim().length() == 0) {
-                    String defaultVarName = null;
                     int index = tagName.lastIndexOf(":");
-                    if (index == -1) {
-                        defaultVarName = tagName;
-                    } else {
-                        defaultVarName = tagName.substring(index + 1);
-                    }
+                    String defaultVarName = index == -1 ? tagName : tagName.substring(index + 1);
                     script.append(",").append("'").append(defaultVarName).append("'");
                 } else {
                     script.append(",").append("'").append(html.varBidingStr).append("'");
@@ -140,8 +135,8 @@ public class HtmlTagStartFragment extends ScriptFragment {
         // 太难看了，会有很多潜在问题，需要一个专门的解析器，类似字符串模版,或者正则表达式
         StringBuilder sb = new StringBuilder(attr.length() + 10);
         int start = 0;
-        int end = 0;
-        int index = -1;
+        int end;
+        int index;
         while ((index = attr.indexOf(phStart, start)) != -1) {
             int holdStart = index;
             while ((end = attr.indexOf(phEnd, holdStart)) != -1) {
@@ -159,7 +154,7 @@ public class HtmlTagStartFragment extends ScriptFragment {
 
             if (index != 0) {
                 // 字符串
-                sb.append(q).append(attr.substring(start, index)).append(q).append("+");
+                sb.append(q).append(attr, start, index).append(q).append("+");
             }
             // 占位符号
             String value = attr.substring(index + phStart.length(), end);
@@ -175,7 +170,7 @@ public class HtmlTagStartFragment extends ScriptFragment {
 
         if (start != attr.length()) {
             // 最后一个是字符串
-            sb.append(q).append(attr.substring(start, attr.length())).append(q);
+            sb.append(q).append(attr.substring(start)).append(q);
         } else {
             // 删除“＋”
             sb.setLength(sb.length() - 1);

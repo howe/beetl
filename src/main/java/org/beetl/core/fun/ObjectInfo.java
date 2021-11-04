@@ -64,7 +64,7 @@ public class ObjectInfo {
     private void init() {
         Method[] ms = c.getMethods();
         for (Method m : ms) {
-            //仅仅获取public
+            // 仅仅获取public
             if (Modifier.isPublic(m.getModifiers())) {
                 if (m.getDeclaringClass() == Object.class) {
                     continue;

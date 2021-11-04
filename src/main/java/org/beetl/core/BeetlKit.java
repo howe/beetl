@@ -25,7 +25,7 @@ public class BeetlKit {
     /**
      * BeetlKit 默认使用的GroupTemplate，用户可以设置新的
      */
-    public static GroupTemplate gt = null;
+    public static GroupTemplate gt;
 
     static {
         StringTemplateResourceLoader resourceLoader = new StringTemplateResourceLoader();
@@ -41,7 +41,7 @@ public class BeetlKit {
 
     }
 
-    private static Map<String, Object> emptyMap = new HashMap<String, Object>();
+    private static final Map<String, Object> EMPTY_RESULT = new HashMap<>();
 
     /* 模板部分 */
 
@@ -70,15 +70,15 @@ public class BeetlKit {
     /**
      * @param paras 返回map，包含的"return" 是返回值，其他均为顶级变量
      */
-    public static Map execute(String script, Map<String, Object> paras) throws BeetlException {
-        return gt.runScript(script, emptyMap);
+    public static Map<String, Object> execute(String script, Map<String, Object> paras) throws BeetlException {
+        return gt.runScript(script, EMPTY_RESULT);
     }
 
     /**
      * 执行脚本，和参数，返回脚本里的Root scope的变量
      */
-    public static Map execute(String script) throws BeetlException {
-        return gt.runScript(script, new HashMap<String, Object>());
+    public static Map<String, Object> execute(String script) throws BeetlException {
+        return gt.runScript(script, new HashMap<>());
 
     }
 

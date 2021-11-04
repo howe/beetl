@@ -41,37 +41,37 @@ class HTMLTagContentParser {
     /** Log TAG */
     private static final String TAG = "HTMLTagContentParser";
 
-    int index = 0;
-    char[] cs = null;
+    int index;
+    char[] cs;
     boolean isStart;
     String tagName = null;
     boolean isEmptyTag = false;
-    Map<String, String> expMap = new LinkedHashMap<String, String>();
-    Map<String, Character> quatMap = new LinkedHashMap<String, Character>();
-    //支持换行，记录属性后是否有换行。
-    List<String> crKey = new ArrayList<String>(1);
+    Map<String, String> expMap = new LinkedHashMap<>();
+    Map<String, Character> quatMap = new LinkedHashMap<>();
+    /** 支持换行，记录属性后是否有换行 */
+    List<String> crKey = new ArrayList<>(1);
     boolean hasVarBinding = false;
     boolean hasExportBinding = false;
     boolean hasRootExportBinding = false;
-    Map<String, String> htmlAttributeNameMap = new HashMap<String, String>();
+    Map<String, String> htmlAttributeNameMap = new HashMap<>();
     String varBidingStr = null;
-    // -1非期望
+    /** -1非期望 */
     int status = 0;
-    //token 起始索引
+    /** token 起始索引 */
     int ts;
     int te;
     String lastKey = null;
-    //默认是var
+    /** 默认是var */
     String _var = null;
     String _export = null;
     String _rootExport = null;
     static char ENT_TAG = '>';
-    static char[] ENT_TAGS = new char[]
-            {'/', '>'};
+    static char[] ENT_TAGS = new char[]{'/', '>'};
 
-    AttributeNameConvert attributeNameConvert = null;
+    AttributeNameConvert attributeNameConvert;
 
-    public HTMLTagContentParser(AttributeNameConvert attributeNameConvert, char[] cs, int index, String bindingAttr, boolean isStart) {
+    public HTMLTagContentParser(AttributeNameConvert attributeNameConvert, char[] cs,
+                                int index, String bindingAttr, boolean isStart) {
         this.attributeNameConvert = attributeNameConvert;
         this.cs = cs;
         parseBindingAttr(bindingAttr);
@@ -176,7 +176,6 @@ class HTMLTagContentParser {
         boolean findCR = this.stripSpaceAndCR();
         idToken();
         if (status == -1) {
-
             return;
         }
 
@@ -207,9 +206,9 @@ class HTMLTagContentParser {
             }
             this.quatMap.put(lastKey, isSingleQuat ? '\'' : '\"');
             this.expMap.put(lastKey, value);
-            if (findCR)
+            if (findCR) {
                 this.crKey.add(lastKey);
-
+            }
         } else {
             throw new RuntimeException("没有找到属性");
         }
@@ -316,7 +315,6 @@ class HTMLTagContentParser {
 
                 if (isID(c) || isDigit(c)) {
                     i++;
-                    continue;
                 } else {
                     break;
                 }
@@ -341,7 +339,6 @@ class HTMLTagContentParser {
 
             if (c == ' ' || c == '\t') {
                 i++;
-                continue;
             } else if (c == '\n' || c == '\r') {
                 i++;
                 findCR = true;
@@ -364,7 +361,6 @@ class HTMLTagContentParser {
 
             if (c == ' ' || c == '\t' || c == '\n' || c == '\r') {
                 i++;
-                continue;
             } else {
                 break;
             }
@@ -465,10 +461,8 @@ class HTMLTagContentParser {
         for (Map.Entry<String, String> entry : this.htmlAttributeNameMap.entrySet()) {
             String varName = entry.getKey();
             String colName = entry.getValue();
-            sb.append("'").append(entry.getKey()).append("':'").append(colName).append("',");
-
+            sb.append("'").append(varName).append("':'").append(colName).append("',");
         }
-
         sb.setCharAt(sb.length() - 1, '}');
         return sb.toString();
     }

@@ -54,23 +54,21 @@ import java.util.Map;
  * @author joeli
  */
 public abstract class Tag {
-    //标签函数参数，同Function，如果是HTML标签，则参数0是html标签内容，参数1是Map，所有的html属性
+    /** 标签函数参数，同Function，如果是HTML标签，则参数0是html标签内容，参数1是Map，所有的html属性 */
     protected Object[] args = null;
     protected GroupTemplate gt;
     protected Context ctx;
     protected ByteWriter bw;
-    //标签体
+    /** 标签体 */
     protected Statement bs;
-    //父标签
+    /** 父标签 */
     protected Tag parent;
 
     /**
      * 主要方法：渲染标签体
      */
     protected void doBodyRender() {
-
         bs.execute(ctx);
-
     }
 
     /**
@@ -94,7 +92,6 @@ public abstract class Tag {
     public void init(Context ctx, Object[] args, Statement st) {
         inintBase(ctx, args, st);
         setTagParent();
-
     }
 
     protected void inintBase(Context ctx, Object[] args, Statement st) {
@@ -122,9 +119,8 @@ public abstract class Tag {
      * 获取html属性，注意，html属性中“-”符号会去掉转为下一个首字母大写
      */
     public Object getHtmlAttribute(String attrName) {
-        //html 标签 第一个参数是标签名字，第二个是所有属性,第三个是所有列，第四个有可能是绑定的变量列表
-
-        Object obj = (Object) args[1];
+        // html 标签 第一个参数是标签名字，第二个是所有属性,第三个是所有列，第四个有可能是绑定的变量列表
+        Object obj = args[1];
         if (!(obj instanceof Map)) {
             throw new IllegalStateException("非html标签");
         }
@@ -133,7 +129,7 @@ public abstract class Tag {
     }
 
     public boolean containHtmlAttribute(String attrName) {
-        Object obj = (Object) args[1];
+        Object obj = args[1];
         if (!(obj instanceof Map)) {
             throw new IllegalStateException("非html标签");
         }

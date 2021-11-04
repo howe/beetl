@@ -40,10 +40,8 @@ public class ReThrowConsoleErrorHandler extends ConsoleErrorHandler {
 
     @Override
     public void processException(BeetlException ex, GroupTemplate groupTemplate,Writer writer) {
-
         super.processException(ex, groupTemplate,writer);
         throw ex;
-
     }
 
 }

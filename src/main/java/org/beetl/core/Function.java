@@ -64,21 +64,21 @@ public interface Function {
 	 * 如果Function实现了此接口，则会添加额当前外行参
 	 * @see org.beetl.ext.fn.DebugFunction
 	 */
-	static interface LineAware{}
+	interface LineAware{}
 
 	/**
 	 * 如果Function还实现了此接口，则此函数参数将使用安全输出符号
 	 * @see org.beetl.ext.fn.IsNotEmptyExpressionFunction
 	 */
-	static  interface ForceSafe{}
+	interface ForceSafe{}
 
 	/**
 	 * 如果Function实现了此接口，则入参会在解析的时候修改
 	 * @see org.beetl.ext.fn.CheckExistFunction
 	 *
 	 */
-	static interface  ChangeInput{
-		public Expression[] update(GrammarCreator creator,Expression[] exps,GroupTemplate gt);
+	interface  ChangeInput{
+		Expression[] update(GrammarCreator creator, Expression[] exps, GroupTemplate gt);
 	}
 }
 

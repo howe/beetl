@@ -322,7 +322,7 @@ public class GroupTemplate {
      *
      * @throws BeetlException ,可以通过ErrorInfo 来获取异常信息详细信息
      */
-    public Map runScript(Object key, Map<String, Object> paras) throws BeetlException {
+    public Map<String, Object> runScript(Object key, Map<String, Object> paras) throws BeetlException {
         return this.runScript(key, paras, new StringWriter());
     }
 
@@ -331,7 +331,7 @@ public class GroupTemplate {
     /**
      * 执行某个脚本，参数是paras，返回的是顶级变量 ,如果script有输出，则输出到writer里
      */
-    public Map runScript(Object key, Map<String, Object> paras, Writer w) throws BeetlException {
+    public Map<String, Object> runScript(Object key, Map<String, Object> paras, Writer w) throws BeetlException {
         return this.runScript(key, paras, w, this.resourceLoader);
     }
 
@@ -340,15 +340,14 @@ public class GroupTemplate {
     /**
      * 执行某个脚本，参数是paras，返回的是顶级变量
      */
-    public Map runScript(Object key, Map<String, Object> paras, Writer w, ResourceLoader loader)
+    public Map<String, Object> runScript(Object key, Map<String, Object> paras, Writer w, ResourceLoader loader)
             throws BeetlException {
         Script t = loadScriptTemplate(key, loader);
         t.fastBinding(paras);
 
         t.renderTo(w);
         if (t.isSuccess()) {
-            Map map = t.getResult();
-            return map;
+            return (Map<String, Object>) t.getResult();
         } else {
             throw t.ex;
         }

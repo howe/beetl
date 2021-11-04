@@ -61,9 +61,9 @@ public class Template {
     public boolean isRoot = true;
     public String ajaxId = null;
     public Context ctx;
-    public Resource resource = null;
+    public Resource<String> resource = null;
 
-    protected Template(GroupTemplate gt, Program program, Resource resource, Configuration cf) {
+    protected Template(GroupTemplate gt, Program program, Resource<String> resource, Configuration cf) {
         this.program = program;
         this.cf = cf;
         this.gt = gt;
@@ -74,7 +74,7 @@ public class Template {
         this.resource = resource;
     }
 
-    protected Template(GroupTemplate gt, Program program, Resource resource, Configuration cf, ContextBuffer buffer) {
+    protected Template(GroupTemplate gt, Program program, Resource<String> resource, Configuration cf, ContextBuffer buffer) {
         this.program = program;
         this.cf = cf;
         this.gt = gt;
@@ -187,7 +187,7 @@ public class Template {
 
                 BeetlException be = new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
                 be.pushResource(this.resource);
-                be.pushToken(new GrammarToken(this.resource.id.toString(), 0, 0));
+                be.pushToken(new GrammarToken(this.resource.id, 0, 0));
                 ErrorHandler errorHandler = this.gt.getErrorHandler();
 
                 if (errorHandler == null) {

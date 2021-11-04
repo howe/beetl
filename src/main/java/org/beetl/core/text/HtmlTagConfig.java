@@ -12,14 +12,14 @@ public class HtmlTagConfig {
     String htmlTagEnd = "</#";
     String htmlTagBindingAttribute = "var";
 
-    char[] start = null;
-    char[] end = null;
+    char[] start;
+    char[] end;
 
-    //<#a attr="${abc}" > 目前总是固定值${}
+    /** <#a attr="${abc}" > 目前总是固定值${} */
     String phStart = "${";
     String phEnd = "}";
 
-    Stack<String> htmlTagStack = new Stack<String>();
+    Stack<String> htmlTagStack = new Stack<>();
     Source source = null;
 
     public HtmlTagConfig(String htmlTagStart, String htmlTagEnd, String htmlTagBindingAttribute) {
@@ -73,11 +73,11 @@ public class HtmlTagConfig {
         this.htmlTagBindingAttribute = htmlTagBindingAttribute;
     }
 
-    public Stack getHtmlTagStack() {
+    public Stack<String> getHtmlTagStack() {
         return htmlTagStack;
     }
 
-    public void setHtmlTagStack(Stack htmlTagStack) {
+    public void setHtmlTagStack(Stack<String> htmlTagStack) {
         this.htmlTagStack = htmlTagStack;
     }
 

@@ -43,15 +43,15 @@ import org.beetl.core.Function;
  */
 public abstract class FunctionWrapper implements Function {
     boolean requiredContext = false;
-    public String functionName = null;
+    public String functionName;
     Object target;
-    Class cls;
+    Class<?> cls;
 
     public FunctionWrapper(String funName) {
         this.functionName = funName;
     }
 
-    protected boolean checkContextRequired(Class[] paras) {
+    protected boolean checkContextRequired(Class<?>[] paras) {
         return paras.length != 0 && paras[paras.length - 1] == Context.class;
     }
 
@@ -65,7 +65,7 @@ public abstract class FunctionWrapper implements Function {
     /**
      * 得到对象的所有FunctionWrapper，改对象的所有Public 方法都将注册到Beetl里
      */
-    public static List<FunctionWrapper> getFunctionWrapper(String ns, Class c, Object o) {
+    public static List<FunctionWrapper> getFunctionWrapper(String ns, Class<?> c, Object o) {
         ObjectInfo info = ObjectUtil.getObjectInfo(c);
         Map<String, List<Method>> map = info.getMap();
         List<FunctionWrapper> fwList = new ArrayList<>();

@@ -27,15 +27,15 @@
  */
 package org.beetl.core.fun;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
-
 import org.beetl.core.Context;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.om.ObjectMethodMatchConf;
+
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 此Function代表了一个类有多个同名方法。当模板调用的时候，自动寻找最合适的Native方法调用，
@@ -44,9 +44,9 @@ import org.beetl.core.om.ObjectMethodMatchConf;
  */
 public class MutipleFunctionWrapper extends FunctionWrapper {
 
-    Method[] ms = null;
-    String methodName = null;
-    MethodContext[] mcs = null;
+    Method[] ms;
+    String methodName;
+    MethodContext[] mcs;
 
     public MutipleFunctionWrapper(String funName, Class<?> cls, Object target, Method[] ms) {
         super(funName);
@@ -80,13 +80,11 @@ public class MutipleFunctionWrapper extends FunctionWrapper {
 
     @Override
     public Object call(Object[] paras, Context ctx) {
-        Class[] parameterType = null;
+        Class<?>[] parameterType = null;
         try {
-
-            //比较慢的情况，要考虑到底哪个方法适合调用
-
-            Class[] parameterContextType = null;
-            Class[] parameterNoContextType = null;
+            // 比较慢的情况，要考虑到底哪个方法适合调用
+            Class<?>[] parameterContextType = null;
+            Class<?>[] parameterNoContextType = null;
 
             for (MethodContext mc : mcs) {
 
@@ -118,14 +116,9 @@ public class MutipleFunctionWrapper extends FunctionWrapper {
                 if (conf == null) {
                     continue;
                 }
-                Object[] newParas = null;
-                if (mc.contextRequired) {
-                    newParas = this.getContextParas(paras, ctx);
-
-                } else {
-                    newParas = paras;
-                }
-
+                Object[] newParas = mc.contextRequired
+                        ? this.getContextParas(paras, ctx)
+                        : paras;
                 newParas = conf.convert(newParas);
                 return mc.m.invoke(target, newParas);
 
@@ -147,37 +140,28 @@ public class MutipleFunctionWrapper extends FunctionWrapper {
                 "找不到方法 " + this.functionName + BeetlUtil.getParameterDescription(parameterType));
     }
 
-    public Class getReturnType(Class[] parameterType) {
-
-        Class[] parameterContextType = null;
-        Class[] parameterNoContextType = null;
-
+    public Class<?> getReturnType(Class<?>[] parameterType) {
+        Class<?>[] paramCtxType;
         for (MethodContext mc : mcs) {
-
             if (mc.contextRequired) {
-                parameterContextType = new Class[parameterType.length + 1];
-                System.arraycopy(parameterType, 0, parameterContextType, 0, parameterType.length);
-
+                paramCtxType = new Class[parameterType.length + 1];
+                System.arraycopy(parameterType, 0, paramCtxType, 0, parameterType.length);
             } else {
-                parameterContextType = parameterType;
+                paramCtxType = parameterType;
             }
-
-            ObjectMethodMatchConf matchConf = ObjectUtil.findMethod(target.getClass(), this.methodName,
-                    parameterContextType);
+            ObjectMethodMatchConf matchConf = ObjectUtil.findMethod(target.getClass(), this.methodName, paramCtxType);
             if (matchConf != null) {
                 return matchConf.method.getReturnType();
             }
 
         }
-        //如果找不到合适类型，则认为调用返回Object
-        return Object.class;
-
+        return Object.class; // 如果找不到合适类型，则认为调用返回Object
     }
 
-    class MethodContext {
+    static class MethodContext {
         public Method m;
         public boolean contextRequired;
-        public Class[] parasType;
+        public Class<?>[] parasType;
     }
 
 }
