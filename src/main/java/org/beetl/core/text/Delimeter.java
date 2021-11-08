@@ -25,8 +25,7 @@ public class Delimeter {
     }
 
     public boolean matchStart() {
-        boolean match = false;
-        match = source.matchAndSKip(start);
+        boolean match = source.matchAndSKip(start);
         if (!match && hasTwoGroup) {
             match = source.matchAndSKip(start1);
             if (match) {

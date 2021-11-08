@@ -23,7 +23,7 @@ public class HtmlTagEndFragment extends ScriptFragment {
             if (htmlTagStack.empty()) {
                 throw new RuntimeException("解析html tag出错");
             }
-            String lastTag = (String) htmlTagStack.peek();
+            String lastTag = htmlTagStack.peek();
             if (tagName.equals(lastTag)) {
                 htmlTagStack.pop();
                 script.append("}");
@@ -43,7 +43,7 @@ public class HtmlTagEndFragment extends ScriptFragment {
             GrammarToken token = GrammarToken.createToken(tagName, source.curLine + 1);
             HTMLTagParserException ex = new HTMLTagParserException(re.getMessage());
             ex.pushToken(token);
-            //ex.token = token;
+            // ex.token = token;
             ex.line = source.curLine + 1;
             throw ex;
         }

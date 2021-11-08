@@ -1,9 +1,9 @@
 package org.beetl.core.text;
 
 public class Source {
-    char[] cs = null;
+    char[] cs;
     int p;
-    int size = 0;
+    int size;
     PlaceHolderDelimeter pd;
     ScriptDelimeter sd;
     HtmlTagConfig htmlTagConfig;
@@ -11,7 +11,7 @@ public class Source {
     int curLine = 0;
     boolean isSupportHtmlTag = false;
     int lastCrSize = 0;
-    // source正在哪个位置
+    /** source正在哪个位置 */
     TextFragment lastTextFragment = null;
     BeetlFragment beetlFragment = null;
 
@@ -107,7 +107,7 @@ public class Source {
             return true;
         }
         if (cs[p - 2] == '\\') {
-            //删除一个 \\@
+            // 删除一个 \\@
             removeTextEscape();
             return false;
         }
@@ -129,7 +129,7 @@ public class Source {
             return true;
         }
         if (cs[p - 2] == '\\') {
-            //删除一个 \\@
+            // 删除一个 \\@
             removeScriptEscape();
             return false;
         }
@@ -145,7 +145,6 @@ public class Source {
 
     public void removeTextEscape() {
         lastTextFragment.removeTextEscape();
-
     }
 
     public boolean isMatch(char[] str) {
@@ -167,7 +166,6 @@ public class Source {
         }
         this.lastCrSize = crLength;
         return true;
-
     }
 
     public int isMatchCR() {
@@ -193,7 +191,6 @@ public class Source {
     public char consumeAndGet() {
         char c = this.get();
         this.consume();
-
         return c;
     }
 

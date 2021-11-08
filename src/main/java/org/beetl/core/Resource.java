@@ -36,12 +36,15 @@ import java.io.Reader;
  *
  * @author xiandafu
  */
-public abstract class Resource<T>  {
+public abstract class Resource<T> {
 
-    protected ResourceLoader resourceLoader = null;
-    protected T id = null;
+    /** 系统行分隔符 */
+    private static final String SYSTEM_LINE_SEPARATOR = System.getProperty("line.separator");
 
-    public Resource(T id, ResourceLoader loader) {
+    protected ResourceLoader<T> resourceLoader;
+    protected T id;
+
+    public Resource(T id, ResourceLoader<T> loader) {
         this.id = id;
         this.resourceLoader = loader;
     }
@@ -59,11 +62,11 @@ public abstract class Resource<T>  {
     /**
      * 得到Resource对应的ResourceLoader
      */
-    public ResourceLoader getResourceLoader() {
+    public ResourceLoader<T> getResourceLoader() {
         return this.resourceLoader;
     }
 
-    public void setResourceLoader(ResourceLoader resourceLoader) {
+    public void setResourceLoader(ResourceLoader<T> resourceLoader) {
         this.resourceLoader = resourceLoader;
     }
 
@@ -76,16 +79,15 @@ public abstract class Resource<T>  {
      */
     public String getContent(int start, int end) throws IOException {
         // bug, 混合回车符号也许定位不到准确行数？
-        String lineSeparator = System.getProperty("line.separator");
         Reader br = openReader();
-        BufferedReader reader = new BufferedReader(br);
-        String line = null;
+        BufferedReader reader = new BufferedReader(br); // TODO: 替换为 LineNumberReader
+        String line;
         StringBuilder sb = new StringBuilder();
         int index = 0;
         while ((line = reader.readLine()) != null) {
             index++;
             if (index >= start && index <= end) {
-                sb.append(line).append(lineSeparator);
+                sb.append(line).append(SYSTEM_LINE_SEPARATOR);
                 if (index == end) {
                     break;
                 }

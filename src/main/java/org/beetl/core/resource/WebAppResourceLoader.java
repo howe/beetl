@@ -66,7 +66,7 @@ public class WebAppResourceLoader extends FileResourceLoader {
     }
 
     @Override
-    public Resource getResource(String key) {
+    public Resource<String> getResource(String key) {
 
         return super.getResource(key);
     }

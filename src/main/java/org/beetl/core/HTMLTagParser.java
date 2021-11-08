@@ -27,8 +27,6 @@
  */
 package org.beetl.core;
 
-import org.beetl.core.config.BeetlConfig;
-
 import java.util.*;
 
 /**
@@ -38,35 +36,29 @@ import java.util.*;
  */
 class HTMLTagParser {
 
-    /** DEBUG flag */
-    private static final boolean DEBUG = BeetlConfig.DEBUG;
-    /** Log TAG */
-    private static final String TAG = "HTMLTagParser";
-
-    int index = 0;
-    char[] cs = null;
+    int index;
+    char[] cs;
     boolean isStart;
     String tagName = null;
     boolean isEmptyTag = false;
-    Map<String, String> expMap = new LinkedHashMap<String, String>();
-    Map<String, Character> quatMap = new LinkedHashMap<String, Character>();
-    //支持换行，记录属性后是否有换行。
-    List<String> crKey = new ArrayList<String>(1);
-    //记录了所有的转化后的属性名字和原来的html标签属性名字
-    Map<String, String> htmlAttributeNameMap = new HashMap<String, String>();
+    Map<String, String> expMap = new LinkedHashMap<>();
+    Map<String, Character> quatMap = new LinkedHashMap<>();
+    /** 支持换行，记录属性后是否有换行 */
+    List<String> crKey = new ArrayList<>(1);
+    /** 记录了所有的转化后的属性名字和原来的html标签属性名字 */
+    Map<String, String> htmlAttributeNameMap = new HashMap<>();
     boolean hasVarBinding = false;
     String varBidingStr = null;
-    // -1非期望
+    /** -1非期望 */
     int status = 0;
-    //token 起始索引
+    /** token 起始索引 */
     int ts;
     int te;
     String lastKey = null;
-    //默认是var
-    String bindingAttr = null;
+    /** 默认是var */
+    String bindingAttr;
     static char ENT_TAG = '>';
-    static char[] ENT_TAGS = new char[]
-            {'/', '>'};
+    static char[] ENT_TAGS = new char[]{'/', '>'};
 //	char[] cr = new char[]	{ '\n' };
 
     public HTMLTagParser(char[] cs, int index, String bindingAttr, boolean isStart) {
@@ -84,7 +76,6 @@ class HTMLTagParser {
         } else {
             parserEnd();
         }
-
     }
 
     public void parserStart() {
@@ -136,8 +127,9 @@ class HTMLTagParser {
     public boolean match(char[] expected) {
         int i = 0;
         while (index + i < cs.length && i < expected.length) {
-            if (cs[index + i] != expected[i])
+            if (cs[index + i] != expected[i]) {
                 return false;
+            }
             i++;
         }
         return i == expected.length;
@@ -491,6 +483,10 @@ class HTMLTagParser {
         this.expMap = expMap;
     }
 
+//    /** DEBUG flag */
+//    private static final boolean DEBUG = BeetlConfig.DEBUG;
+//    /** Log TAG */
+//    private static final String TAG = "HTMLTagParser";
 //    public static void main(String[] args) {
 //        String input = "<#bbsListTag  >hello ${a}</#bbsListTag>";
 //        HTMLTagParser htmltag = new HTMLTagParser(input.toCharArray(), 2, "var", true);

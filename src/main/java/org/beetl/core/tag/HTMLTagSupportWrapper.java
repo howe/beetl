@@ -22,7 +22,7 @@ public class HTMLTagSupportWrapper extends Tag {
     @Override
     public void init(Context ctx, Object[] args, Statement st) {
         super.inintBase(ctx, args, st);
-        //Parent tag 不在这里设置，而在正真的Tag里设置
+        // Parent tag 不在这里设置，而在真正的Tag里设置
         tagRoot = ctx.gt.getConf().getResourceMap().get("tagRoot");
         tagSuffix = ctx.gt.getConf().getResourceMap().get("tagSuffix");
     }
@@ -35,19 +35,16 @@ public class HTMLTagSupportWrapper extends Tag {
         //标签名称
         String child = (String) args[0];
         // 首先查找 已经注册的Tag
-        TagFactory tagFactory = null;
         String functionTagName = child.replace(':', '.');
-        tagFactory = this.gt.getTagFactory(functionTagName);
+        TagFactory tagFactory = this.gt.getTagFactory(functionTagName);
         if (tagFactory == null) {
-            //模板实现html标签
+            // 模板实现 html 标签
             String path = getHtmlTagResourceId(child);
             callHtmlTag(path);
-
         } else {
-            //标签函数实现html标签
+            // 标签函数实现 html 标签
             callTag(tagFactory);
         }
-
     }
 
     protected String getHtmlTagResourceId(String child) {
@@ -56,12 +53,10 @@ public class HTMLTagSupportWrapper extends Tag {
     }
 
     protected void callTag(TagFactory tagFactory) {
-
         Tag tag = tagFactory.createTag();
         tag.init(ctx, args, bs);
         tag.render();
         tag.afterRender();
-
     }
 
     public Map getAttrs() {
@@ -69,23 +64,17 @@ public class HTMLTagSupportWrapper extends Tag {
     }
 
     protected void callHtmlTag(String path) {
-        Template t = null;
-        t = gt.getTemplate(path, this.ctx);
-
+        Template t = gt.getTemplate(path, this.ctx);
         t.binding(ctx.globalVar);
-        //设置父tag
+        // 设置父tag
         t.getCtx().setCurrentTag(this.ctx.getCurrentTag());
         if (args.length == 2) {
             Map<String, Object> map = (Map<String, Object>) args[1];
             for (Entry<String, Object> entry : map.entrySet()) {
                 t.binding(entry.getKey(), entry.getValue());
-
             }
         }
-        /*
-         * 模板需要调用方法 与默认实现不同，并没有先渲染body体，而是延迟处理， 等待调用的时候在获取tag体内容
-         *
-         */
+        // 模板需要调用方法 与默认实现不同，并没有先渲染body体，而是延迟处理， 等待调用的时候在获取tag体内容
         t.binding("tagBody", new Object() {
             @Override
             public String toString() {

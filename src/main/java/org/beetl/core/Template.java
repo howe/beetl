@@ -27,19 +27,21 @@
  */
 package org.beetl.core;
 
-import java.io.IOException;
-import java.io.OutputStream;
-import java.io.Writer;
-import java.util.Map;
-import java.util.Map.Entry;
-
 import org.beetl.core.cache.ContextBuffer;
+import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.io.ByteWriter_Byte;
 import org.beetl.core.io.ByteWriter_Char;
 import org.beetl.core.io.NoLockStringWriter;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.statement.*;
+import org.beetl.core.util.Log;
+
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.Writer;
+import java.util.Map;
+import java.util.Map.Entry;
 
 /**
  * 模板类,不能被重用，如果需要一个可重用的Template，使用{@link TemplateProxy}
@@ -47,15 +49,21 @@ import org.beetl.core.statement.*;
  * @author xiandafu
  */
 public class Template {
+
+    /** Debug Flag */
+    private static final boolean DEBUG = BeetlConfig.DEBUG;
+    /** Log TAG */
+    private static final String TAG = "Template";
+
     public Program program;
     public Configuration cf;
     public GroupTemplate gt;
     public boolean isRoot = true;
     public String ajaxId = null;
-	public Context ctx = null;
-	public  Resource resource = null;
+    public Context ctx;
+    public Resource<String> resource = null;
 
-    protected Template(GroupTemplate gt, Program program,Resource resource, Configuration cf) {
+    protected Template(GroupTemplate gt, Program program, Resource<String> resource, Configuration cf) {
         this.program = program;
         this.cf = cf;
         this.gt = gt;
@@ -66,7 +74,7 @@ public class Template {
         this.resource = resource;
     }
 
-    protected Template(GroupTemplate gt, Program program, Resource resource,Configuration cf, ContextBuffer buffer) {
+    protected Template(GroupTemplate gt, Program program, Resource<String> resource, Configuration cf, ContextBuffer buffer) {
         this.program = program;
         this.cf = cf;
         this.gt = gt;
@@ -92,7 +100,6 @@ public class Template {
     public void renderTo(Writer writer) throws BeetlException {
         ByteWriter_Char byteWriter = new ByteWriter_Char(writer, cf.charset, ctx);
         this.renderTo(byteWriter);
-
     }
 
     /**
@@ -151,7 +158,9 @@ public class Template {
             }
 
             // 是否打印异常，只有根模板才能打印异常
-            if (!isRoot) throw e;
+            if (!isRoot) {
+                throw e;
+            }
 
             if (e.detailCode == BeetlException.CLIENT_IO_ERROR_ERROR && ctx.gt.conf.isIgnoreClientIOError) {
                 return;
@@ -165,11 +174,13 @@ public class Template {
             if (errorHandler == null) {
                 throw e;
             }
-            errorHandler.processException(e, gt,w);
+            errorHandler.processException(e, gt, w);
             try {
                 ctx.byteWriter.flush();
             } catch (IOException e1) {
-                // 输出到客户端
+                if (DEBUG) {
+                    Log.e(TAG, "#renderTo error", e);
+                }
             }
 
         } catch (IOException e) {
@@ -177,40 +188,39 @@ public class Template {
 
                 BeetlException be = new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
                 be.pushResource(this.resource);
-                be.pushToken(new GrammarToken(this.resource.id.toString(), 0, 0));
+                be.pushToken(new GrammarToken(this.resource.id, 0, 0));
                 ErrorHandler errorHandler = this.gt.getErrorHandler();
 
                 if (errorHandler == null) {
                     throw be;
                 }
                 Writer w = BeetlUtil.getWriterByByteWriter(ctx.byteWriter);
-                errorHandler.processException(be,gt,w);
+                errorHandler.processException(be, gt, w);
                 try {
                     ctx.byteWriter.flush();
                 } catch (IOException e1) {
-                    // 输出到客户端
+                    if (DEBUG) {
+                        Log.e(TAG, "#renderTo error", e1);
+                    }
                 }
             }  // do nothing ,just ignore
         } finally {
             if (isRoot) {
                 this.ctx.destroy();
             }
-
         }
 
     }
 
     /**
-     * 为模板绑定变量，此变量在模板编译的时候,根据infer标记来决定是否要推测期类型，如果dynamic为true，
-     * 则表示模板引擎优化不需要推测其类型，默认总是false，即变量总是对应同一个类型。如果为true，则认为: 因为变量可能能对应不同java类型，
-     * 或者变量是容器，但容器里的元素是不同类型
+     * 为模板绑定变量，此变量在模板编译的时候,根据infer标记来决定是否要推测期类型，如果dynamic为true， 则表示模板引擎优化不需要推测其类型，默认总是false，即变量总是对应同一个类型。如果为true，则认为:
+     * 因为变量可能能对应不同java类型， 或者变量是容器，但容器里的元素是不同类型
      *
      * @deprecated
      */
     @Deprecated
     public void binding(String varName, Object o, boolean dynamic) {
         ctx.set(varName, o);
-
     }
 
     /**
@@ -226,17 +236,16 @@ public class Template {
     /**
      * 为模板绑定多个变量，map的key，value对应了变量名称和变量值。key必须符合javascript命名规范
      */
-    public void binding(Map map) {
-        if ((Map<String, Object>) map == null) {
+    public void binding(Map<String, Object> map) {
+        if (map == null) {
             return;
         }
-        for (Entry<String, Object> entry : ((Map<String, Object>) map).entrySet()) {
+        for (Entry<String, Object> entry : map.entrySet()) {
             this.binding(entry.getKey(), entry.getValue());
         }
-
     }
 
-    public void fastBinding(Map map) {
+    public void fastBinding(Map<String, Object> map) {
         ctx.globalVar = map;
     }
 

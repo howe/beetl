@@ -117,7 +117,7 @@ public class ClasspathResourceLoader implements ResourceLoader<String> {
      * @see org.beetl.core.ResourceLoader#getResource(java.lang.String)
      */
     @Override
-    public Resource getResource(String key) {
+    public Resource<String> getResource(String key) {
         return new ClasspathResource(key, this.getChildPath(root, key), this);
     }
 
@@ -133,7 +133,7 @@ public class ClasspathResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public boolean isModified(Resource key) {
+    public boolean isModified(Resource<String> key) {
         return autoCheck && key.isModified();
     }
 
@@ -192,7 +192,7 @@ public class ClasspathResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public String getResourceId(Resource resource, String id) {
+    public String getResourceId(Resource<String> resource, String id) {
         return resource == null ? id : BeetlUtil.getRelPath(resource.getId().toString(), id);
     }
 

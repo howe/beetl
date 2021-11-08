@@ -64,9 +64,9 @@ public class FileResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public Resource getResource(String key) {
+    public Resource<String> getResource(String key) {
         File file = new File(root, key);
-        Resource resource = new FileResource(file, key, this);
+        Resource<String> resource = new FileResource(file, key, this);
         resource.setResourceLoader(this);
         return resource;
 
@@ -79,7 +79,7 @@ public class FileResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public boolean isModified(Resource key) {
+    public boolean isModified(Resource<String> key) {
         return autoCheck && key.isModified();
     }
 
@@ -143,8 +143,8 @@ public class FileResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public String getResourceId(Resource resource, String id) {
-        return resource == null ? id : BeetlUtil.getRelPath(resource.getId().toString(), id);
+    public String getResourceId(Resource<String> resource, String id) {
+        return resource == null ? id : BeetlUtil.getRelPath(resource.getId(), id);
     }
 
     @Override

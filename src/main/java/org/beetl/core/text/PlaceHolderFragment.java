@@ -10,7 +10,6 @@ public class PlaceHolderFragment extends BeetlFragment {
 
     @Override
     public StringBuilder getScript() {
-
         return script;
     }
 

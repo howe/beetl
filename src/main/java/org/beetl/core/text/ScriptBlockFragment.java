@@ -23,7 +23,6 @@ public class ScriptBlockFragment extends ScriptFragment {
 
     public void appendCr() {
         script.append(TextParser.cr1);
-
     }
 
 }

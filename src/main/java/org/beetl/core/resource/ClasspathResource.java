@@ -44,12 +44,12 @@ import org.beetl.core.exception.BeetlException;
  * @author xiandafu
  */
 public class ClasspathResource extends Resource<String> {
-    String path = null;
+    String path;
 
     File file = null;
     long lastModified = 0;
 
-    public ClasspathResource(String key, String path, ResourceLoader resourceLoader) {
+    public ClasspathResource(String key, String path, ResourceLoader<String> resourceLoader) {
         super(key, resourceLoader);
         this.path = path;
     }
@@ -60,7 +60,7 @@ public class ClasspathResource extends Resource<String> {
         ClassLoader cs = loader.getClassLoader();
         URL url = cs.getResource(path);
         if (url == null) {
-            //兼容以前的写法
+            // 兼容以前的写法
             url = resourceLoader.getClass().getResource(path);
         }
 

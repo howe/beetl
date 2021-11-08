@@ -44,7 +44,6 @@ public class HTMLTagVarBindingWrapper extends Tag {
     @Override
     public void render() {
         tag.render();
-
     }
 
     public void mapName2Index(LinkedHashMap<String, Integer> map) {
@@ -59,16 +58,14 @@ public class HTMLTagVarBindingWrapper extends Tag {
         }
         String child = (String) args[0];
         // 已经注册的Tag
-        TagFactory tagFactory = null;
         String functionTagName = child.replace(':', '.');
-        tagFactory = this.gt.getTagFactory(functionTagName);
+        TagFactory tagFactory = this.gt.getTagFactory(functionTagName);
         if (tagFactory == null) {
             throw new RuntimeException("标签初始化错误，未找到指定的标签实现类" + functionTagName);
         }
         Tag temp = tagFactory.createTag();
         if (temp == null) {
             throw new RuntimeException("找不到注册的Tag");
-
         } else if (!(temp instanceof GeneralVarTagBinding)) {
             throw new RuntimeException(tag.getClass() + " 必须是TagVarBinding的实现类");
         }

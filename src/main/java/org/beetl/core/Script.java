@@ -27,12 +27,6 @@
  */
 package org.beetl.core;
 
-import java.io.StringWriter;
-import java.io.Writer;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Map.Entry;
-
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
 import org.beetl.core.io.ByteWriter_Char;
@@ -40,22 +34,43 @@ import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
 
+import java.io.StringWriter;
+import java.io.Writer;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Map.Entry;
+
 /**
  * 模板类
  *
  * @author xiandafu
  */
-public class Script<T>  extends Template{
+public class Script<T> extends Template {
 
+    /** 变量 name */
+    public static final String VAR_NAME_RESULT = "return";
+    /** 是否渲染成功 */
     protected boolean success = false;
-    protected Map result = null;
+    /** 渲染结果 */
+    protected Map<String, Object> result = null;
+    /** 错误信息(如果有) */
     protected ErrorInfo errorInfo = null;
+    /** 异常 */
     protected BeetlException ex = null;
-    private boolean done = false;
+    /** 是否结束 */
+    private volatile boolean done;
 
-    protected Script(GroupTemplate gt, Program program, Resource resource,Configuration cf) {
-    	super(gt,program,resource,cf);
-    	this.ctx.template = this;
+    /**
+     * 构造方法
+     *
+     * @param gt       组模板
+     * @param program  程序
+     * @param resource 资源
+     * @param cf       配置信息
+     */
+    protected Script(GroupTemplate gt, Program program, Resource<String> resource, Configuration cf) {
+        super(gt, program, resource, cf);
+        this.ctx.template = this;
     }
 
     /**
@@ -73,16 +88,17 @@ public class Script<T>  extends Template{
             success = false;
             this.ex = ex;
             this.errorInfo = new ErrorInfo(ex);
+        } finally {
+            done = true;
+            // TODO 确认 sw.close();
         }
-        done = true;
-
     }
 
     public boolean isSuccess() {
         return success;
     }
 
-    public Map getResult() {
+    public Map<String, Object> getResult() {
         if (!success) {
             throw ex;
         }
@@ -97,8 +113,8 @@ public class Script<T>  extends Template{
     }
 
     public T getReturnValue() {
-        Map ret = getResult();
-        return (T) ret.get("return");
+        Map<String, Object> ret = getResult();
+        return (T) ret.get(VAR_NAME_RESULT);
     }
 
     public ErrorInfo getErrorInfo() {
@@ -108,11 +124,11 @@ public class Script<T>  extends Template{
         return this.errorInfo;
     }
 
-    protected Map parseResult() {
-        Map<String, Integer> idnexMap = program.metaData.getTemplateRootScopeIndexMap();
+    protected Map<String, Object> parseResult() {
+        Map<String, Integer> indexMap = program.metaData.getTemplateRootScopeIndexMap();
         Object[] values = ctx.vars;
-        Map<String, Object> result = new HashMap<String, Object>();
-        for (Entry<String, Integer> entry : idnexMap.entrySet()) {
+        Map<String, Object> result = new HashMap<>();
+        for (Entry<String, Integer> entry : indexMap.entrySet()) {
             String name = entry.getKey();
             int index = entry.getValue();
             Object value = values[index];
@@ -123,7 +139,7 @@ public class Script<T>  extends Template{
         }
         Object ret = ctx.vars[ctx.vars.length - 1];
         if (ret != Context.NOT_EXIST_OBJECT) {
-            result.put("return", ret);
+            result.put(VAR_NAME_RESULT, ret);
         }
 
         return result;
@@ -177,7 +193,9 @@ public class Script<T>  extends Template{
      */
     public void binding(Map map) {
         Map<String, Object> values = map;
-        if (values == null) return;
+        if (values == null) {
+            return;
+        }
         for (Entry<String, Object> entry : values.entrySet()) {
             this.binding(entry.getKey(), entry.getValue());
         }

@@ -13,8 +13,8 @@ import org.beetl.core.exception.BeetlException;
  */
 public class PojoMethodInvoker implements MethodInvoker {
 
-    PropertyDescriptor pd = null;
-    Method readMethod = null;
+    PropertyDescriptor pd;
+    Method readMethod;
 
     /**
      * @param pd 目标调用方法，应该是一个无参数的get方法
@@ -23,7 +23,6 @@ public class PojoMethodInvoker implements MethodInvoker {
         this.pd = pd;
         this.readMethod = pd.getReadMethod();
         this.readMethod.setAccessible(true);
-
     }
 
     @Override
