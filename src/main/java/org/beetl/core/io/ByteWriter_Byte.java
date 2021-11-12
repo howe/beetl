@@ -27,24 +27,28 @@
  */
 package org.beetl.core.io;
 
-import java.io.IOException;
-import java.io.OutputStream;
-
 import org.beetl.core.BodyContent;
 import org.beetl.core.ByteWriter;
 import org.beetl.core.Context;
 
+import java.io.IOException;
+import java.io.OutputStream;
+
 public class ByteWriter_Byte extends ByteWriter {
 
+    /** 实际的输出流 */
     protected OutputStream os;
+    /** 字符集 */
     protected String cs;
-    DefaultEncoder encode = null;
+    /** 编码 */
+    DefaultEncoder encode;
 
     /**
      * 构造方法
-     * @param os 输出流
-     * @param cs
-     * @param ctx
+     *
+     * @param os  输出流
+     * @param cs  字符集
+     * @param ctx 上下文
      */
     public ByteWriter_Byte(OutputStream os, String cs, Context ctx) {
         super(ctx);
