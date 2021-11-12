@@ -27,11 +27,13 @@
  */
 package org.beetl.core;
 
-import java.io.IOException;
-
 import org.beetl.core.cache.ContextBuffer;
 import org.beetl.core.io.FloatingIOWriter;
 import org.beetl.core.io.IntIOWriter;
+import org.beetl.core.util.AbSwitch;
+import org.beetl.core.util.TmpBufPool;
+
+import java.io.IOException;
 
 /**
  * 混合了字节和字符的Writer
@@ -82,11 +84,25 @@ public abstract class ByteWriter {
     }
 
     public void writeDouble(Double d) throws IOException {
+        if (AbSwitch.sRemoveBuffer) { // 实验组 - FloatingIOWriter.write(buf)
+            FloatingIOWriter fd = new FloatingIOWriter(d);
+            char[] buf = TmpBufPool.obtainChars();
+            fd.write(this, buf);
+            TmpBufPool.recycle(buf);
+            return;
+        }
         FloatingIOWriter fd = new FloatingIOWriter(d);
         fd.write(this, localBuffer.getCharBuffer());
     }
 
     public void writeFloat(Float d) throws IOException {
+        if (AbSwitch.sRemoveBuffer) { // 实验组 - FloatingIOWriter.write(buf)
+            FloatingIOWriter fd = new FloatingIOWriter(d);
+            char[] buf = TmpBufPool.obtainChars();
+            fd.write(this, buf);
+            TmpBufPool.recycle(buf);
+            return;
+        }
         FloatingIOWriter fd = new FloatingIOWriter(d);
         fd.write(this, localBuffer.getCharBuffer());
     }

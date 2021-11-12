@@ -7,8 +7,10 @@ import org.jetbrains.annotations.NotNull;
  * 一个缓存的字节和字符数组，用于减少beetl渲染各个过程中渲染字符数组
  *
  * @author xiandafu
+ * @deprecated 使用 {@link org.beetl.core.util.TmpBufPool}
  */
 @NonThreadSafety
+@Deprecated
 public class ContextBuffer {
 
     /** 空字符数组 */

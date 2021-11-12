@@ -25,15 +25,18 @@ public class TmpBufPool {
     /** Log TAG */
     private static final String TAG = "TmpBufPool";
 
+    /** KiB */
+    public static final int K = 1024;
+
     /** 临时 byte[] 的最大长度(相对值，2K(113ms)，4K(90ms), 8K(72ms), 16K(60ms)，32K(57ms)，64K(退化到70ms以上) */
-    public static final int TMP_BYTES_MAX_LENGTH = 16 * 1024;
+    public static final int TMP_BYTES_MAX_LENGTH = 16 * K;
     /** 临时 byte[] 缓存池的最大容量：可以考虑动态设置 */
     private static final int TMP_BYTES_POOL_CAPACITY = 16;
     /** 临时 byte[] 缓存池，元素按照byte[]的长度从小到大排列（并发场景下，才会增加内部元素的数组长度） */
     private static final LinkedList<byte[]> TMP_BYTES_POOL = new LinkedList<>();
 
     /** 临时 char[] 的最大长度 */
-    public static final int TMP_CHARS_MAX_LENGTH = 8 * 1024;
+    public static final int TMP_CHARS_MAX_LENGTH = 8 * K;
     /** 临时 char[] 缓存池的最大容量：可以考虑动态设置 */
     private static final int TMP_CHARS_POOL_CAPACITY = 8;
     /** 临时 char[] 缓存池，元素按照char[]的长度从小到大排列（并发场景下，才会增加内部元素的数组长度） */
@@ -65,15 +68,13 @@ public class TmpBufPool {
 
         // 初始化 byte[] 池
         TMP_BYTES_POOL.clear();
-        for (int i = 1, size = TMP_BYTES_MAX_LENGTH / TMP_BYTES_POOL_CAPACITY;
-             i <= TMP_BYTES_POOL_CAPACITY; i++) {
+        for (int i = 1, size = TMP_BYTES_MAX_LENGTH / TMP_BYTES_POOL_CAPACITY; i <= TMP_BYTES_POOL_CAPACITY; i++) {
             TMP_BYTES_POOL.add(new byte[size * i]);
         }
 
         // 初始化 char[] 池
         TMP_CHARS_POOL.clear();
-        for (int i = 1, size = TMP_BYTES_MAX_LENGTH / TMP_CHARS_POOL_CAPACITY;
-             i <= TMP_CHARS_POOL_CAPACITY; i++) {
+        for (int i = 1, size = TMP_CHARS_MAX_LENGTH / TMP_CHARS_POOL_CAPACITY; i <= TMP_CHARS_POOL_CAPACITY; i++) {
             TMP_CHARS_POOL.add(new char[size * i]);
         }
 
@@ -93,6 +94,15 @@ public class TmpBufPool {
         TMP_CHARS_POOL.clear();
 
         sInitialized = false; // 重置初始化标记
+    }
+
+    /**
+     * 获取第一个(最小的)字节数组
+     *
+     * @return 非空字节数组
+     */
+    public static byte[] obtainBytes() {
+        return obtainBytes(K);
     }
 
     /**
@@ -166,6 +176,14 @@ public class TmpBufPool {
         }
     }
 
+    /**
+     * 获取第一个(最小的)字符数组
+     *
+     * @return 非空字符数组
+     */
+    public static char[] obtainChars() {
+        return obtainChars(K);
+    }
 
     /**
      * 获取临时字符数组
