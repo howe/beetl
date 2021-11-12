@@ -1,18 +1,9 @@
 package org.beetl.core.engine;
 
-import java.io.IOException;
-import java.io.Reader;
-import java.io.UnsupportedEncodingException;
-import java.util.Map;
-import java.util.Map.Entry;
-
-import org.antlr.v4.runtime.CharStreams;
-import org.antlr.v4.runtime.CommonTokenStream;
-import org.beetl.core.AntlrProgramBuilder;
-import org.beetl.core.Configuration;
-import org.beetl.core.GroupTemplate;
-import org.beetl.core.Resource;
-import org.beetl.core.TemplateEngine;
+import org.antlr.v4.runtime.*;
+import org.antlr.v4.runtime.atn.PredictionMode;
+import org.beetl.core.*;
+import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.parser.BeetlAntlrErrorStrategy;
 import org.beetl.core.parser.BeetlLexer;
 import org.beetl.core.parser.BeetlParser;
@@ -21,11 +12,22 @@ import org.beetl.core.parser.SyntaxErrorListener;
 import org.beetl.core.statement.AjaxStatement;
 import org.beetl.core.statement.Program;
 import org.beetl.core.statement.ProgramMetaData;
+import org.beetl.core.util.Log;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.io.UnsupportedEncodingException;
+import java.util.Map;
 
 /**
  * 默认的视图引擎
  */
 public class DefaultTemplateEngine implements TemplateEngine, IGrammarConstants {
+
+    /** Debug Flag */
+    private static final boolean DEBUG = BeetlConfig.DEBUG;
+    /** Log TAG */
+    private static final String TAG = "DefaultTemplateEngine";
 
     /** ANTLR 错误策略 */
     protected BeetlAntlrErrorStrategy antlrErrorStrategy = new BeetlAntlrErrorStrategy();
@@ -55,8 +57,7 @@ public class DefaultTemplateEngine implements TemplateEngine, IGrammarConstants 
         // 生成 prog 语法树
         CommonTokenStream tokens = new CommonTokenStream(lexer);
         BeetlParser parser = new BeetlParser(tokens);
-        parser.setErrorHandler(antlrErrorStrategy);
-        ProgContext tree = parser.prog(); // 参见 BeetlParser.g4 中的 prog
+        ProgContext tree = parseFirstRule(tokens, parser, antlrErrorStrategy); // 解析第一条语法规则
 
         // 创建脚本运行程序
         Program program = new Program();
@@ -88,6 +89,38 @@ public class DefaultTemplateEngine implements TemplateEngine, IGrammarConstants 
         }
 
         return program;
+    }
+
+    /**
+     * 执行首条语法规则的分析
+     *
+     * @param tokens        Token 流
+     * @param parser        语法分析器 - 参见 BeetlParser.g4 中的 prog
+     * @param errorStrategy 错误策略
+     * @return ProgContext 实例
+     */
+    private static ProgContext parseFirstRule(IntStream tokens, BeetlParser parser, ANTLRErrorStrategy errorStrategy) {
+        ProgContext tree = null;
+
+        // 第一次先使用SLL(*)
+        parser.getInterpreter().setPredictionMode(PredictionMode.SLL);
+        parser.removeErrorListeners(); // 第一次无需错误消息和错误恢复，直接降级为LL
+        parser.setErrorHandler(new BailErrorStrategy());
+        try {
+            tree = parser.prog(); // 第一次语法分析
+        } catch (RuntimeException ex) { // BailErrorStrategy 抛出 RecognitionException
+            if (DEBUG) {
+                Log.e(TAG, "#parseProg error", ex);
+            }
+            if (ex.getClass() == RuntimeException.class && ex.getCause() instanceof RecognitionException) {
+                tokens.seek(0);
+                parser.setErrorHandler(errorStrategy);
+                parser.getInterpreter().setPredictionMode(PredictionMode.LL); // 尝试全功能的LL(*)
+                tree = parser.prog();
+            }
+        }
+
+        return tree;
     }
 
     /**
