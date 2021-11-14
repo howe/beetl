@@ -58,6 +58,25 @@ public class TmpBufPool {
     private TmpBufPool() {
     }
 
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("chars=[");
+        String sep = "";
+        for (char[] item : TMP_CHARS_POOL) {
+            sb.append(sep).append(item.length);
+            sep = ",";
+        }
+        sb.append("]bytes=[");
+        sep = "";
+        for (byte[] item : TMP_BYTES_POOL) {
+            sb.append(sep).append(item.length);
+            sep = ",";
+        }
+        sb.append("]");
+        return sb.toString();
+    }
+
     /**
      * 初始化缓冲池
      */
@@ -162,7 +181,11 @@ public class TmpBufPool {
 
             int index = -1;
             for (int i = list.size() - 1; i >= 0; i--) {
-                if (list.get(i).length < len) {
+                byte[] item = list.get(i);
+                if (item == temp) { // 不重复回收
+                    return;
+                }
+                if (item.length < len) {
                     index = i;
                     break;
                 }
@@ -242,7 +265,11 @@ public class TmpBufPool {
 
             int index = -1;
             for (int i = list.size() - 1; i >= 0; i--) {
-                if (list.get(i).length < len) {
+                char[] item = list.get(i);
+                if (item == temp) { // 不重复回收
+                    return;
+                }
+                if (item.length < len) {
                     index = i;
                     break;
                 }
