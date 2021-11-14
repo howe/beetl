@@ -61,39 +61,41 @@ public class TmpBufPool {
     /**
      * 初始化缓冲池
      */
-    public static synchronized void init() {
+    public static void init() {
         if (sInitialized) { // 确保大部分场景的性能
             return;
         }
+        synchronized (TmpBufPool.class) {
+            // 初始化 byte[] 池
+            TMP_BYTES_POOL.clear();
+            for (int i = 1, size = TMP_BYTES_MAX_LENGTH / TMP_BYTES_POOL_CAPACITY; i <= TMP_BYTES_POOL_CAPACITY; i++) {
+                TMP_BYTES_POOL.add(new byte[size * i]);
+            }
 
-        // 初始化 byte[] 池
-        TMP_BYTES_POOL.clear();
-        for (int i = 1, size = TMP_BYTES_MAX_LENGTH / TMP_BYTES_POOL_CAPACITY; i <= TMP_BYTES_POOL_CAPACITY; i++) {
-            TMP_BYTES_POOL.add(new byte[size * i]);
+            // 初始化 char[] 池
+            TMP_CHARS_POOL.clear();
+            for (int i = 1, size = TMP_CHARS_MAX_LENGTH / TMP_CHARS_POOL_CAPACITY; i <= TMP_CHARS_POOL_CAPACITY; i++) {
+                TMP_CHARS_POOL.add(new char[size * i]);
+            }
+
+            sInitialized = true; // 初始化完成标记
         }
-
-        // 初始化 char[] 池
-        TMP_CHARS_POOL.clear();
-        for (int i = 1, size = TMP_CHARS_MAX_LENGTH / TMP_CHARS_POOL_CAPACITY; i <= TMP_CHARS_POOL_CAPACITY; i++) {
-            TMP_CHARS_POOL.add(new char[size * i]);
-        }
-
-        sInitialized = true; // 初始化完成标记
     }
 
     /**
      * 释放缓存池中元素
      */
-    public static synchronized void release() {
+    public static void release() {
         if (!sInitialized) { // 未初始化，则退出
             return;
         }
+        synchronized (TmpBufPool.class) {
+            // 清理缓存池
+            TMP_BYTES_POOL.clear();
+            TMP_CHARS_POOL.clear();
 
-        // 清理缓存池
-        TMP_BYTES_POOL.clear();
-        TMP_CHARS_POOL.clear();
-
-        sInitialized = false; // 重置初始化标记
+            sInitialized = false; // 重置初始化标记
+        }
     }
 
     /**
