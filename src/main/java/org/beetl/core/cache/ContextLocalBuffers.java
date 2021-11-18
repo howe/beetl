@@ -8,8 +8,10 @@ import java.util.concurrent.ArrayBlockingQueue;
 /**
  * TODO3，需要性能压测
  * 模板渲染和计算中需要的临时存储空间，缓存以提高性能
+ * @deprecated 使用 {@link org.beetl.core.util.TmpBufPool}
  */
 @NonThreadSafety
+@Deprecated
 public class ContextLocalBuffers {
 
     /** ContextBuffer 队列 */

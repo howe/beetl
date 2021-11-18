@@ -27,11 +27,13 @@
  */
 package org.beetl.core;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import org.beetl.core.cache.ContextBuffer;
 import org.beetl.core.tag.Tag;
+import org.beetl.core.util.AbSwitch;
+import org.beetl.core.util.TmpBufPool;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * 模板渲染的Context
@@ -40,13 +42,30 @@ import org.beetl.core.tag.Tag;
  */
 public class Context {
 
+    /**
+     * 构造方法
+     *
+     * @param gt 组模板
+     */
     protected Context(GroupTemplate gt) {
         this.gt = gt;
+        if (AbSwitch.sRemoveBuffer) {
+            return;
+        }
         this.localBuffer = gt.buffers.getContextLocalBuffer();
     }
 
+    /**
+     * 构造方法
+     *
+     * @param gt     组模板
+     * @param buffer 字符/字节数组缓存
+     */
     protected Context(GroupTemplate gt, ContextBuffer buffer) {
         this.gt = gt;
+        if (AbSwitch.sRemoveBuffer) {
+            return;
+        }
         this.localBuffer = buffer;
 
     }
@@ -55,62 +74,32 @@ public class Context {
 
     }
 
+    /** 空对象 */
     public static Object NOT_EXIST_OBJECT = new Object();
-
-    /**
-     * 采用的输出流
-     */
+    /** 采用的输出流 */
     public ByteWriter byteWriter;
-
-    /**
-     * 当前模板
-     */
+    /** 当前模板 */
     public Template template;
-
-    /**
-     * 模板组
-     */
+    /** 模板组 */
     public GroupTemplate gt = null;
     /** 全局变量 */
-    public Map<String, Object> globalVar = new HashMap<String, Object>();
-    ;
-
-    /**
-     * 输出模式
-     */
+    public Map<String, Object> globalVar = new HashMap<>();
+    /** 输出模式 */
     public boolean byteOutputMode;
-
-    /**
-     * 当前会话相关变量全局变量和临时变量都放在数组里，全局变量放在前面，Beetl并没有使用Map来存放变量名和值，世为了提高性能
-     */
+    /** 当前会话相关变量全局变量和临时变量都放在数组里，全局变量放在前面，Beetl并没有使用Map来存放变量名和值，是为了提高性能 */
     public Object[] vars;
 
-    /**
-     * 这些变量来自于ProgrameMeta，模板的静态文本，TODO，能否改成SoftRefernce，避免占用较大内存？
-     * 或者采用其他机制
-     */
+    /** 这些变量来自于ProgrameMeta，模板的静态文本，TODO，能否改成SoftRefernce，避免占用较大内存？ 或者采用其他机制 */
     public Object[] staticTextArray;
-
-    /**
-     * 临时变量开始计数的位置
-     */
+    /** 临时变量开始计数的位置 */
     public int tempVarStartIndex;
-
-    /**
-     * 0 正常语句，继续执行，1 continue，2 break，3 return；
-     */
+    /** 0 正常语句，继续执行，1 continue，2 break，3 return */
     public short gotoFlag;
-
+    /** 是否已初始化 */
     public boolean isInit;
-
-    /**
-     * 当前所有变量是否都是安全输出
-     */
+    /** 当前所有变量是否都是安全输出 */
     public boolean safeOutput;
-
-    /**
-     * 一个字符和字节的buffer
-     */
+    /** 一个字符和字节的buffer */
     public ContextBuffer localBuffer = null;
 
     /**
@@ -169,6 +158,10 @@ public class Context {
     }
 
     public void destroy() {
+        if (AbSwitch.sRemoveBuffer) {
+            TmpBufPool.release();
+            return;
+        }
         this.gt.buffers.putContextLocalBuffer(this.localBuffer);
     }
 }

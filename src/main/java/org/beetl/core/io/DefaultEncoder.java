@@ -1,5 +1,10 @@
 package org.beetl.core.io;
 
+import org.beetl.core.cache.ContextBuffer;
+import org.beetl.core.util.AbSwitch;
+import org.beetl.core.util.TmpBufPool;
+import org.jetbrains.annotations.NotNull;
+
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
@@ -8,14 +13,20 @@ import java.nio.charset.Charset;
 import java.nio.charset.CharsetEncoder;
 import java.nio.charset.UnsupportedCharsetException;
 
-import org.beetl.core.cache.ContextBuffer;
-import org.jetbrains.annotations.NotNull;
-
 public class DefaultEncoder {
 
     private final CharsetEncoder charsetEncoder;
     private final double expansionFactor;
     ContextBuffer localBuffer = null;
+
+    /**
+     * 没有 localBuffer 的构造方法
+     *
+     * @param encoding 编码格式
+     */
+    public DefaultEncoder(String encoding) {
+        this.expansionFactor = (this.charsetEncoder = newEncoder(encoding)).maxBytesPerChar();
+    }
 
     public DefaultEncoder(String encoding, ContextBuffer localBuffer) {
         this.expansionFactor = (this.charsetEncoder = newEncoder(encoding)).maxBytesPerChar();
@@ -25,6 +36,15 @@ public class DefaultEncoder {
     public void write(@NotNull final String str, @NotNull final OutputStream out) throws IOException {
 
         int len = str.length();
+
+        if (AbSwitch.sRemoveBuffer) {
+            char[] buffer = TmpBufPool.obtainChars(len);
+            str.getChars(0, len, buffer, 0);
+            write(buffer, len, out);
+            TmpBufPool.recycle(buffer);
+            return;
+        }
+
         char[] buffer = this.localBuffer.getCharBuffer(len);
         if (buffer.length != 0) {
             str.getChars(0, len, buffer, 0);
@@ -40,6 +60,18 @@ public class DefaultEncoder {
         if (chars == null || len == 0) {
             return;
         }
+
+        if (AbSwitch.sRemoveBuffer) {
+            final ByteBuffer bb;
+            byte[] buffer = TmpBufPool.obtainBytes((int) (len * this.expansionFactor));
+            final CharsetEncoder encoder = this.charsetEncoder;
+            encoder.reset().encode(CharBuffer.wrap(chars, 0, len), bb = ByteBuffer.wrap(buffer), true);
+            encoder.flush(bb);
+            out.write(buffer, 0, bb.position());
+            TmpBufPool.recycle(buffer);
+            return;
+        }
+
         final ByteBuffer bb;
         byte[] buffer = this.localBuffer.getByteBuffer((int) (len * this.expansionFactor));
         if (buffer.length == 0) {

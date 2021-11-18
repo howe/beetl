@@ -2,6 +2,8 @@ package org.beetl.core.io;
 
 
 import org.beetl.core.ByteWriter;
+import org.beetl.core.util.AbSwitch;
+import org.beetl.core.util.TmpBufPool;
 import org.jetbrains.annotations.Range;
 
 import java.io.IOException;
@@ -95,6 +97,15 @@ public class IntIOWriter {
 
         // 计算该数字的字符串形式所占的位数，如果是负数，会转成正数，计算完后，加上1位符号位
         int size = (value < 0) ? calcStringLength(-value) + 1 : calcStringLength(value);
+
+        if (AbSwitch.sRemoveBuffer) {
+            char[] buf = TmpBufPool.obtainChars();
+            fillChars(value, size, buf);
+            out.writeNumberChars(buf, size);
+            TmpBufPool.recycle(buf);
+            return;
+        }
+
         char[] buf = out.getLocalBuffer().getCharBuffer();
         fillChars(value, size, buf);
         out.writeNumberChars(buf, size);
@@ -116,6 +127,15 @@ public class IntIOWriter {
         }
 
         int size = (value < 0) ? calcStringLength(-value) + 1 : calcStringLength(value);
+
+        if (AbSwitch.sRemoveBuffer) {
+            char[] buf = TmpBufPool.obtainChars();
+            fillChars(value, size, buf);
+            out.writeNumberChars(buf, size);
+            TmpBufPool.recycle(buf);
+            return;
+        }
+
         char[] buf = out.getLocalBuffer().getCharBuffer();
         fillChars(value, size, buf);
         out.writeNumberChars(buf, size);

@@ -27,29 +27,43 @@
  */
 package org.beetl.core.io;
 
-import java.io.IOException;
-import java.io.OutputStream;
-
 import org.beetl.core.BodyContent;
 import org.beetl.core.ByteWriter;
 import org.beetl.core.Context;
+import org.beetl.core.util.AbSwitch;
+import org.beetl.core.util.TmpBufPool;
+
+import java.io.IOException;
+import java.io.OutputStream;
+
+import java.io.IOException;
+import java.io.OutputStream;
 
 public class ByteWriter_Byte extends ByteWriter {
 
+    /** 实际的输出流 */
     protected OutputStream os;
+    /** 字符集 */
     protected String cs;
-    DefaultEncoder encode = null;
+    /** 编码 */
+    DefaultEncoder encode;
 
     /**
      * 构造方法
-     * @param os 输出流
-     * @param cs
-     * @param ctx
+     *
+     * @param os  输出流
+     * @param cs  字符集
+     * @param ctx 上下文
      */
     public ByteWriter_Byte(OutputStream os, String cs, Context ctx) {
         super(ctx);
         this.os = os;
         this.cs = cs;
+
+        if (AbSwitch.sRemoveBuffer) {
+            encode = new DefaultEncoder(cs);
+            return;
+        }
         encode = new DefaultEncoder(cs, this.localBuffer);
     }
 
@@ -87,7 +101,10 @@ public class ByteWriter_Byte extends ByteWriter {
 
     @Override
     public ByteWriter getTempWriter(ByteWriter parent) {
-        return new ByteWriter_Byte(new NoLockByteArrayOutputStream(), cs, this.ctx, parent);
+        OutputStream os = AbSwitch.sOptNoLockOs
+                ? new TmpBufByteArrayOutputStream()
+                : new NoLockByteArrayOutputStream();
+        return new ByteWriter_Byte(os, cs, this.ctx, parent);
     }
 
     @Override
@@ -101,13 +118,17 @@ public class ByteWriter_Byte extends ByteWriter {
     @Override
     public void fill(ByteWriter bw) throws IOException {
         ByteWriter_Byte bwb = (ByteWriter_Byte) bw;
-        NoLockByteArrayOutputStream byteArray = (NoLockByteArrayOutputStream) bwb.os;
+        NoLockByteArrayOutputStream byteArray = AbSwitch.sOptNoLockOs
+                ? (NoLockByteArrayOutputStream) bwb.os
+                : (TmpBufByteArrayOutputStream) bwb.os;
         this.write(byteArray.buf, byteArray.pos);
     }
 
     @Override
     public BodyContent getTempContent() {
-        NoLockByteArrayOutputStream byteArray = (NoLockByteArrayOutputStream) this.os;
+        NoLockByteArrayOutputStream byteArray = AbSwitch.sOptNoLockOs
+                ? (NoLockByteArrayOutputStream) this.os
+                : (TmpBufByteArrayOutputStream) this.os;
         return new ByteBodyContent(byteArray.buf, byteArray.pos, this.cs);
     }
 
@@ -129,6 +150,15 @@ public class ByteWriter_Byte extends ByteWriter {
 
     @Override
     public void writeNumberChars(char[] chars, int len) throws IOException {
+        if (AbSwitch.sRemoveBuffer) {
+            byte[] bs = TmpBufPool.obtainBytes(len);
+            for (int i = 0; i < len; i++) {
+                bs[i] = (byte) chars[i];
+            }
+            this.os.write(bs, 0, len);
+            TmpBufPool.recycle(bs);
+            return;
+        }
         byte[] bs = ctx.localBuffer.getByteBuffer(len);
         for (int i = 0; i < len; i++) {
             bs[i] = (byte) chars[i];

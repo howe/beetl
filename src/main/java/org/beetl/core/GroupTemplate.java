@@ -27,21 +27,6 @@
  */
 package org.beetl.core;
 
-import java.io.IOException;
-import java.io.Reader;
-import java.io.StringReader;
-import java.io.StringWriter;
-import java.io.Writer;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
-
-import org.beetl.core.runtime.BeetlRuntime;
-import org.beetl.core.runtime.IBeetlCache;
 import org.beetl.core.cache.ContextBuffer;
 import org.beetl.core.cache.ContextLocalBuffers;
 import org.beetl.core.event.Event;
@@ -55,11 +40,19 @@ import org.beetl.core.misc.ClassSearch;
 import org.beetl.core.misc.PrimitiveArrayUtil;
 import org.beetl.core.om.AABuilder;
 import org.beetl.core.resource.ClasspathResourceLoader;
+import org.beetl.core.runtime.BeetlRuntime;
+import org.beetl.core.runtime.IBeetlCache;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
 import org.beetl.core.tag.TagFactory;
 import org.beetl.core.text.AttributeNameConvert;
 import org.beetl.core.text.TextParser;
+import org.beetl.core.util.AbSwitch;
+import org.beetl.core.util.TmpBufPool;
+
+import java.io.*;
+import java.util.*;
+import java.util.Map.Entry;
 
 /**
  * 系统核心类，重量级对象，详见指南
@@ -288,6 +281,10 @@ public class GroupTemplate {
     }
 
     protected void initBuffers() {
+        if (AbSwitch.sRemoveBuffer) {
+            TmpBufPool.init();
+            return;
+        }
         buffers = new ContextLocalBuffers(conf.bufferNum, conf.bufferSize);
     }
 
@@ -441,6 +438,11 @@ public class GroupTemplate {
 
 
     public Template getTemplate(Object key, Context parent) {
+        if (AbSwitch.sRemoveBuffer) { // 实验组，不需要 parent.localBuffer
+            Template template = this.getTemplateByLoader(key, this.resourceLoader, null);
+            template.isRoot = false;
+            return template;
+        }
         Template template = this.getTemplateByLoader(key, this.resourceLoader, parent.localBuffer);
         template.isRoot = false;
         return template;
@@ -448,8 +450,7 @@ public class GroupTemplate {
 
 
     /**
-     * 获取指定模板。
-     * 注意，不能根据Template为空来判断模板是否存在，请调用ResourceLoader来判断
+     * 获取指定模板。 注意，不能根据Template为空来判断模板是否存在，请调用ResourceLoader来判断
      */
     public Template getTemplate(Object key) {
         return getTemplateByLoader(key, this.resourceLoader, null);
@@ -468,15 +469,14 @@ public class GroupTemplate {
     }
 
     /**
-     * Template类是线程安全和高效的，但只能运行一次就抛弃。如果想一直持有Template
-     * 可以调用此方法获得一个TemplateProxy
+     * Template类是线程安全和高效的，但只能运行一次就抛弃。如果想一直持有Template 可以调用此方法获得一个TemplateProxy
      */
     public Template getTemplateProxy(Template t) {
         return new TemplateProxy(t);
     }
 
     private Template getTemplateByLoader(Object key, ResourceLoader loader, ContextBuffer buffers) {
-		Resource resource = loader.getResource(key);
+        Resource resource = loader.getResource(key);
         Program program = (Program) this.programCache.get(key, k -> this.loadTemplate(resource));
 
         if (resourceLoader.isModified(resource)) {
@@ -484,9 +484,13 @@ public class GroupTemplate {
             this.programCache.set(key, program);
         }
 
-        return buffers == null
-                ? new Template(this, program,resource, this.conf)
-                : new Template(this, program, resource,this.conf, buffers);
+        if (AbSwitch.sRemoveBuffer) {
+            return new Template(this, program, resource, this.conf);
+        } else {
+            return buffers == null
+                    ? new Template(this, program, resource, this.conf)
+                    : new Template(this, program, resource, this.conf, buffers);
+        }
     }
 
     public Program getProgram(String key) {
@@ -514,7 +518,7 @@ public class GroupTemplate {
         TextParser text = null;
         try {
             Reader reader = res.openReader();
-            text = new TextParser(this,delimeterConfig.getPlaceHolder(res.id), delimeterConfig.getStatement(res.id), conf.getTagConf());
+            text = new TextParser(this, delimeterConfig.getPlaceHolder(res.id), delimeterConfig.getStatement(res.id), conf.getTagConf());
             text.doParse(reader);
 
             Reader scriptReader = new StringReader(text.getScript().toString());
@@ -601,8 +605,7 @@ public class GroupTemplate {
     }
 
     /**
-     * 注册一个function包，包名由packageName指定，方法名是对象o里的所有方法
-     * 如果方法定义为void，则方法返回null，如果方法参数最后一个Context，则传入一个Context
+     * 注册一个function包，包名由packageName指定，方法名是对象o里的所有方法 如果方法定义为void，则方法返回null，如果方法参数最后一个Context，则传入一个Context
      */
     public void registerFunctionPackage(String packageName, Object o) {
         checkFunctionName(packageName);
@@ -713,7 +716,9 @@ public class GroupTemplate {
 
     public VirtualClassAttribute getVirtualAttributeEval(Class c, String attributeName) {
         VirtualClassAttribute attr = virtualClass.get(c);
-        if (attr != null) return attr;
+        if (attr != null) {
+            return attr;
+        }
 
         for (VirtualAttributeEval eval : virtualAttributeList) {
             if (eval.isSupport(c, attributeName)) {
@@ -734,9 +739,9 @@ public class GroupTemplate {
         return nativeSecurity;
     }
 
-    public void setNativeSecurity(NativeSecurityManager nativeSecurity){
-    	this.nativeSecurity = nativeSecurity;
-	}
+    public void setNativeSecurity(NativeSecurityManager nativeSecurity) {
+        this.nativeSecurity = nativeSecurity;
+    }
 
     public ErrorHandler getErrorHandler() {
         return errorHandler;

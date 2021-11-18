@@ -18,12 +18,14 @@
  */
 package org.beetl.core.io;
 
-import java.io.IOException;
-import java.io.Writer;
-
 import org.beetl.core.BodyContent;
 import org.beetl.core.ByteWriter;
 import org.beetl.core.Context;
+import org.beetl.core.util.AbSwitch;
+import org.beetl.core.util.TmpBufPool;
+
+import java.io.IOException;
+import java.io.Writer;
 
 public final class ByteWriter_Char extends ByteWriter {
 
@@ -55,6 +57,15 @@ public final class ByteWriter_Char extends ByteWriter {
     public void writeString(String str) throws IOException {
         if (str != null) {
             int len = str.length();
+
+            if (AbSwitch.sRemoveBuffer) {
+                char[] buf = TmpBufPool.obtainChars(len);
+                str.getChars(0, len, buf, 0);
+                this.write(buf, len);
+                TmpBufPool.recycle(buf);
+                return;
+            }
+
             char[] buf = localBuffer.getCharBuffer(len);
             if (buf.length != 0) {
                 str.getChars(0, len, buf, 0);
