@@ -800,6 +800,8 @@ public class Configuration {
 		this.cacheClass = cacheClass;
 	}
 
+
+
 	public static class HtmlTagHolder {
         String htmlTagStart = "<#";
         String htmlTagEnd = "</#";
