@@ -1,11 +1,8 @@
 package org.beetl.ext.tag.html;
 
-import org.beetl.core.GeneralLoopStatus;
-import org.beetl.core.ILoopStatus;
-import org.beetl.core.exception.BeetlParserException;
+import org.beetl.core.statement.loopstatus.LoopStatusUtils;
+import org.beetl.core.statement.loopstatus.ILoopStatus;
 import org.beetl.core.tag.GeneralVarTagBinding;
-
-import java.util.Collection;
 
 /**
  * <pre>
@@ -31,7 +28,7 @@ public class ForeachHtmlTag extends GeneralVarTagBinding {
             containStatus = true;
         }
 
-        ILoopStatus it = GeneralLoopStatus.getIteratorStatus(value);
+        ILoopStatus it = LoopStatusUtils.getLoopStatusImpl(value);
         if (it == null) {
             throw new RuntimeException("期望数组或者集合，实际类型是:" + value.getClass());
         }

@@ -1,4 +1,4 @@
-package org.beetl.core;
+package org.beetl.core.statement.loopstatus;
 
 /**
  * 遍历时所需的循环状态

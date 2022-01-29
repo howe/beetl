@@ -25,7 +25,7 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core;
+package org.beetl.core.statement.loopstatus;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -41,44 +41,22 @@ import org.beetl.core.misc.PrimitiveArrayUtil;
  *
  * @author xiandafu
  */
-public class GeneralLoopStatus implements ILoopStatus {
+final class GeneralLoopStatus implements ILoopStatus {
 
     Iterator it;
     int size = -1;
     int index = 0;
     boolean hasData = false;
 
-    public static ILoopStatus getIteratorStatus(Object o) {
-        if (o instanceof Collection) {
-            return new GeneralLoopStatus((Collection) o);
-
-        } else if (o instanceof Map) {
-            return new GeneralLoopStatus((Map) o);
-        } else if (o instanceof Iterable) {
-            return new IteratorLoopStatus(((Iterable) o).iterator());
-        } else if (o instanceof Iterator) {
-            return new IteratorLoopStatus((Iterator) o);
-        } else if (o.getClass().isArray()) {
-            return new GeneralLoopStatus(o, o.getClass().getComponentType().isPrimitive());
-        } else if (o instanceof Enumeration) {
-            return new GeneralLoopStatus((Enumeration) o);
-        } else {
-//            throw new RuntimeException("Object:" + o.getClass() + " 不能使用在For循环里");
-			return null;
-        }
-    }
-
     public GeneralLoopStatus(Enumeration e) {
         List list = Collections.list(e);
         this.it = list.iterator();
         this.size = list.size();
-
     }
 
     public GeneralLoopStatus(Collection collection) {
         this.it = collection.iterator();
         this.size = collection.size();
-
     }
 
     public GeneralLoopStatus(Map map) {
@@ -89,7 +67,6 @@ public class GeneralLoopStatus implements ILoopStatus {
     public GeneralLoopStatus(Object[] array) {
         it = new ArrayIterator(array);
         size = array.length;
-
     }
 
     public GeneralLoopStatus(Object o, boolean isPrimitive) {
@@ -101,18 +78,18 @@ public class GeneralLoopStatus implements ILoopStatus {
             it = new ArrayIterator(array);
             size = (array).length;
         }
-
     }
 
     public GeneralLoopStatus(Iterable i) {
         this.it = i.iterator();
-
     }
 
+    @Override
     public final boolean hasNext() {
         return this.it.hasNext();
     }
 
+    @Override
     public final Object next() {
         index++;
         if (!hasData)
@@ -120,35 +97,42 @@ public class GeneralLoopStatus implements ILoopStatus {
         return this.it.next();
     }
 
+    @Override
     public final int getIndex() {
         return this.index;
     }
 
+    @Override
     public final int getDataIndex() {
         return this.index - 1;
     }
 
+    @Override
     public final boolean isFirst() {
         return index == 1;
     }
 
+    @Override
     public final boolean isLast() {
         return index == size;
     }
 
+    @Override
     public final boolean isEven() {
-
         return index % 2 == 0;
     }
 
+    @Override
     public final boolean isOdd() {
         return index % 2 == 1;
     }
 
+    @Override
     public final boolean hasSize() {
         return size != -1;
     }
 
+    @Override
     public int getSize() {
         if (size != -1) {
             return size;
@@ -157,56 +141,67 @@ public class GeneralLoopStatus implements ILoopStatus {
         }
     }
 
+    @Override
     public final boolean hasData() {
         return hasData;
     }
 
-    static class ArrayIterator implements Iterator {
-        Object[] array = null;
+    /**
+     * 数组迭代器
+     */
+    private static class ArrayIterator implements Iterator {
+        final Object[] array;
         int i = 0;
 
         ArrayIterator(Object[] array) {
             this.array = array;
         }
 
+        @Override
         public boolean hasNext() {
             // TODO Auto-generated method stub
             return array.length > i;
         }
 
+        @Override
         public Object next() {
             return array[i++];
         }
 
+        @Override
         public void remove() {
             // TODO Auto-generated method stub
-
         }
 
     }
 
-    static class PrimitiveIterator implements Iterator {
-        Object o = null;
+    /**
+     * 原始类型的迭代器
+     */
+    private static class PrimitiveIterator implements Iterator {
+        Object o;
         int i = 0;
-        int length = 0;
+        final int length;
 
         PrimitiveIterator(Object o) {
             this.o = o;
             this.length = PrimitiveArrayUtil.getSize(o);
         }
 
+        @Override
         public boolean hasNext() {
             // TODO Auto-generated method stub
             return length > i;
         }
 
+        @Override
         public Object next() {
             return PrimitiveArrayUtil.getObject(o, i++);
         }
 
+        @Override
         public void remove() {
             // TODO Auto-generated method stub
-
         }
 
     }

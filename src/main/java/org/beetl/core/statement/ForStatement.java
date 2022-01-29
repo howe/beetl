@@ -27,13 +27,13 @@
  */
 package org.beetl.core.statement;
 
-import java.util.Collections;
-
 import org.beetl.core.Context;
-import org.beetl.core.GeneralLoopStatus;
-import org.beetl.core.ILoopStatus;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.BeetlParserException;
+import org.beetl.core.statement.loopstatus.LoopStatusUtils;
+import org.beetl.core.statement.loopstatus.ILoopStatus;
+
+import java.util.Collections;
 
 /**
  * for(user:list){}elsefor{}
@@ -67,16 +67,16 @@ public  class ForStatement extends Statement implements IGoto {
         // idNode 是其后设置的
         int varIndex = ((IVarIndex) idNode).getVarIndex();
         Object collection = exp.evaluate(ctx);
-        ILoopStatus it = null;
+        ILoopStatus it;
         if (collection == null) {
             if (!(this.hasSafe || ctx.safeOutput)) {
                 throw new BeetlException(BeetlException.NULL).pushToken(exp.token);
             } else {
-                it = new GeneralLoopStatus(Collections.EMPTY_LIST);
+                it = LoopStatusUtils.getLoopStatusImpl(Collections.EMPTY_LIST);
             }
 
         } else {
-            it = GeneralLoopStatus.getIteratorStatus(collection);
+            it = LoopStatusUtils.getLoopStatusImpl(collection);
             if (it == null) {
                 throw new BeetlParserException(BeetlParserException.COLLECTION_EXPECTED_ERROR,
                         "实际类型是:" + collection.getClass())
