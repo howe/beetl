@@ -1,4 +1,6 @@
-package org.beetl.core;
+package org.beetl.core.format;
+
+import org.beetl.core.Context;
 
 public abstract class ContextFormat implements Format {
 

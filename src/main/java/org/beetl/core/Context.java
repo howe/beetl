@@ -31,6 +31,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.beetl.core.cache.ContextBuffer;
+import org.beetl.core.io.ByteWriter;
 import org.beetl.core.tag.Tag;
 
 /**

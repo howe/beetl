@@ -31,10 +31,9 @@ import java.io.IOException;
 import java.io.OutputStream;
 
 import org.beetl.core.BodyContent;
-import org.beetl.core.ByteWriter;
 import org.beetl.core.Context;
 
-public class ByteWriter_Byte extends ByteWriter {
+class ByteWriterForByte extends ByteWriter {
 
     protected OutputStream os;
     protected String cs;
@@ -46,14 +45,14 @@ public class ByteWriter_Byte extends ByteWriter {
      * @param cs
      * @param ctx
      */
-    public ByteWriter_Byte(OutputStream os, String cs, Context ctx) {
+    public ByteWriterForByte(OutputStream os, String cs, Context ctx) {
         super(ctx);
         this.os = os;
         this.cs = cs;
         encode = new DefaultEncoder(cs, this.localBuffer);
     }
 
-    public ByteWriter_Byte(OutputStream os, String cs, Context ctx, ByteWriter parent) {
+    public ByteWriterForByte(OutputStream os, String cs, Context ctx, ByteWriter parent) {
         this(os, cs, ctx);
         this.parent = parent;
     }
@@ -87,7 +86,7 @@ public class ByteWriter_Byte extends ByteWriter {
 
     @Override
     public ByteWriter getTempWriter(ByteWriter parent) {
-        return new ByteWriter_Byte(new NoLockByteArrayOutputStream(), cs, this.ctx, parent);
+        return new ByteWriterForByte(new NoLockByteArrayOutputStream(), cs, this.ctx, parent);
     }
 
     @Override
@@ -100,7 +99,7 @@ public class ByteWriter_Byte extends ByteWriter {
 
     @Override
     public void fill(ByteWriter bw) throws IOException {
-        ByteWriter_Byte bwb = (ByteWriter_Byte) bw;
+        ByteWriterForByte bwb = (ByteWriterForByte) bw;
         NoLockByteArrayOutputStream byteArray = (NoLockByteArrayOutputStream) bwb.os;
         this.write(byteArray.buf, byteArray.pos);
     }

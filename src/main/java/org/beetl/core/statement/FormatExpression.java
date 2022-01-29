@@ -28,8 +28,8 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
-import org.beetl.core.ContextFormat;
-import org.beetl.core.Format;
+import org.beetl.core.format.ContextFormat;
+import org.beetl.core.format.Format;
 import org.beetl.core.exception.BeetlException;
 
 /**

@@ -1,15 +1,8 @@
 package org.beetl.core;
 
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.io.ByteWriter_Byte;
-import org.beetl.core.io.ByteWriter_Char;
-import org.beetl.core.io.NoLockStringWriter;
-import org.beetl.core.misc.BeetlUtil;
-import org.beetl.core.statement.*;
+import org.beetl.core.io.ByteWriter;
 
-import java.io.IOException;
-import java.io.OutputStream;
-import java.io.Writer;
 import java.util.Map;
 
 /**

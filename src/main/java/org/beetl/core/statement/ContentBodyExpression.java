@@ -27,7 +27,7 @@
  */
 package org.beetl.core.statement;
 
-import org.beetl.core.ByteWriter;
+import org.beetl.core.io.ByteWriter;
 import org.beetl.core.Context;
 
 /**

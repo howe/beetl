@@ -27,18 +27,17 @@
  */
 package org.beetl.core;
 
+import org.beetl.core.exception.BeetlException;
+import org.beetl.core.exception.ErrorInfo;
+import org.beetl.core.io.ByteWriter;
+import org.beetl.core.statement.ErrorGrammarProgram;
+import org.beetl.core.statement.Program;
+
 import java.io.StringWriter;
 import java.io.Writer;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
-
-import org.beetl.core.exception.BeetlException;
-import org.beetl.core.exception.ErrorInfo;
-import org.beetl.core.io.ByteWriter_Char;
-import org.beetl.core.misc.BeetlUtil;
-import org.beetl.core.statement.ErrorGrammarProgram;
-import org.beetl.core.statement.Program;
 
 /**
  * 模板类
@@ -133,9 +132,7 @@ public class Script<T>  extends Template{
      * 获取模板输出的文本,输出到Writer里
      */
     public void renderTo(Writer writer) throws BeetlException {
-        ByteWriter_Char byteWriter = new ByteWriter_Char(writer, cf.charset, ctx);
-        this.renderTo(byteWriter);
-
+        this.renderTo(ByteWriter.create(writer, cf.charset, ctx));
     }
 
     public void renderTo(ByteWriter byteWriter) {
@@ -153,7 +150,7 @@ public class Script<T>  extends Template{
             if (!(program instanceof ErrorGrammarProgram)) {
                 e.pushResource(this.resource);
             }
-            Writer w = BeetlUtil.getWriterByByteWriter(ctx.byteWriter);
+            Writer w = ByteWriter.toWriter(ctx.byteWriter);
 
             e.cr = this.program.metaData.lineSeparator;
             throw e;

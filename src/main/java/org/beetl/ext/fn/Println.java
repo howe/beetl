@@ -29,7 +29,7 @@ package org.beetl.ext.fn;
 
 import java.io.IOException;
 
-import org.beetl.core.ByteWriter;
+import org.beetl.core.io.ByteWriter;
 import org.beetl.core.Context;
 import org.beetl.core.Function;
 import org.beetl.core.exception.BeetlException;

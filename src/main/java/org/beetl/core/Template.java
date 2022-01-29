@@ -27,19 +27,17 @@
  */
 package org.beetl.core;
 
+import org.beetl.core.cache.ContextBuffer;
+import org.beetl.core.exception.BeetlException;
+import org.beetl.core.io.ByteWriter;
+import org.beetl.core.io.NoLockStringWriter;
+import org.beetl.core.statement.*;
+
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.Writer;
 import java.util.Map;
 import java.util.Map.Entry;
-
-import org.beetl.core.cache.ContextBuffer;
-import org.beetl.core.exception.BeetlException;
-import org.beetl.core.io.ByteWriter_Byte;
-import org.beetl.core.io.ByteWriter_Char;
-import org.beetl.core.io.NoLockStringWriter;
-import org.beetl.core.misc.BeetlUtil;
-import org.beetl.core.statement.*;
 
 /**
  * 模板类,不能被重用，如果需要一个可重用的Template，使用{@link TemplateProxy}
@@ -52,10 +50,10 @@ public class Template {
     public GroupTemplate gt;
     public boolean isRoot = true;
     public String ajaxId = null;
-	public Context ctx = null;
-	public  Resource resource = null;
+    public Context ctx = null;
+    public Resource resource = null;
 
-    protected Template(GroupTemplate gt, Program program,Resource resource, Configuration cf) {
+    protected Template(GroupTemplate gt, Program program, Resource resource, Configuration cf) {
         this.program = program;
         this.cf = cf;
         this.gt = gt;
@@ -67,7 +65,7 @@ public class Template {
         program.res = resource;
     }
 
-    protected Template(GroupTemplate gt, Program program, Resource resource,Configuration cf, ContextBuffer buffer) {
+    protected Template(GroupTemplate gt, Program program, Resource resource, Configuration cf, ContextBuffer buffer) {
         this.program = program;
         this.cf = cf;
         this.gt = gt;
@@ -76,7 +74,7 @@ public class Template {
             ctx.safeOutput = true;
         }
         this.resource = resource;
-		program.res = resource;
+        program.res = resource;
     }
 
     /**
@@ -88,23 +86,18 @@ public class Template {
         return sw.toString();
     }
 
-
-
     /**
      * 获取模板输出的文本,输出到Writer里.可以使用{@code CachedStringWriter}来提高极限性能
      */
     public void renderTo(Writer writer) throws BeetlException {
-        ByteWriter_Char byteWriter = new ByteWriter_Char(writer, cf.charset, ctx);
-        this.renderTo(byteWriter);
-
+        this.renderTo(ByteWriter.create(writer, cf.charset, ctx));
     }
 
     /**
      * 获取模板输出的文本,输出到OutputStream里,tempalte必须在二进制输出模式下才能使用
      */
     public void renderTo(OutputStream os) throws BeetlException {
-        ByteWriter_Byte byteWriter = new ByteWriter_Byte(os, cf.charset, ctx);
-        this.renderTo(byteWriter);
+        this.renderTo(ByteWriter.create(os, cf.charset, ctx));
     }
 
     public void renderTo(ByteWriter byteWriter) {
@@ -161,7 +154,7 @@ public class Template {
                 return;
             }
 
-            Writer w = BeetlUtil.getWriterByByteWriter(ctx.byteWriter);
+            Writer w = ByteWriter.toWriter(ctx.byteWriter);
 
             e.cr = this.program.metaData.lineSeparator;
             ErrorHandler errorHandler = this.gt.getErrorHandler();
@@ -169,7 +162,7 @@ public class Template {
             if (errorHandler == null) {
                 throw e;
             }
-            errorHandler.processException(e, gt,w);
+            errorHandler.processException(e, gt, w);
             try {
                 ctx.byteWriter.flush();
             } catch (IOException e1) {
@@ -187,8 +180,8 @@ public class Template {
                 if (errorHandler == null) {
                     throw be;
                 }
-                Writer w = BeetlUtil.getWriterByByteWriter(ctx.byteWriter);
-                errorHandler.processException(be,gt,w);
+                Writer w = ByteWriter.toWriter(ctx.byteWriter);
+                errorHandler.processException(be, gt, w);
                 try {
                     ctx.byteWriter.flush();
                 } catch (IOException e1) {
@@ -250,7 +243,7 @@ public class Template {
 
     /**
      * 语法校验，如果返回BeetlException，则表示语法有错，返回null，语法无错误
-     *
+     * <p>
      * 可以是使用ErrorInfo 来解析此错误
      */
     public BeetlException validate() {

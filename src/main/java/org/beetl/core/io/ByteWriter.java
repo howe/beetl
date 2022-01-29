@@ -25,13 +25,16 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core;
+package org.beetl.core.io;
 
 import java.io.IOException;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
 
+import org.beetl.core.BodyContent;
+import org.beetl.core.Context;
 import org.beetl.core.cache.ContextBuffer;
-import org.beetl.core.io.FloatingIOWriter;
-import org.beetl.core.io.IntIOWriter;
 
 /**
  * 混合了字节和字符的Writer
@@ -47,6 +50,64 @@ public abstract class ByteWriter {
     public ByteWriter(Context ctx) {
         this.ctx = ctx;
         this.localBuffer = ctx.localBuffer;
+    }
+
+    /**
+     * 创建一个新的 ByteWriter 实例
+     */
+    public static ByteWriter create(OutputStream out, String charsetName, Context ctx, ByteWriter parent) {
+        return new ByteWriterForByte(out, charsetName, ctx, parent);
+    }
+
+    /**
+     * 创建一个新的 ByteWriter 实例
+     */
+    public static ByteWriter create(OutputStream out, String charsetName, Context ctx) {
+        return new ByteWriterForByte(out, charsetName, ctx);
+    }
+
+    /**
+     * 创建一个新的 ByteWriter 实例
+     */
+    public static ByteWriter create(Writer out, String charsetName, Context ctx) {
+        return new ByteWriterForChar(out, charsetName, ctx);
+    }
+
+    /**
+     * 转为 Writer 类型
+     *
+     * @return Writer 实例
+     */
+    public Writer toWriter() {
+        ByteWriter byteWriter = this;
+        ByteWriter temp;
+        while ((temp = byteWriter.getParent()) != null) {
+            byteWriter = temp;
+        }
+
+        Writer w;
+        if (byteWriter instanceof ByteWriterForChar) {
+            ByteWriterForChar bw = (ByteWriterForChar) byteWriter;
+            w = bw.getW();
+        } else {
+            ByteWriterForByte bw = (ByteWriterForByte) byteWriter;
+            try {
+                w = new OutputStreamWriter(bw.getOs(), bw.getCs());
+            } catch (Exception ex) {
+                throw new RuntimeException(ex);
+            }
+        }
+        return w;
+    }
+
+    /**
+     * 转为 Writer 类型
+     *
+     * @param byteWriter ByteWriter 实例
+     * @return Writer 实例
+     */
+    public static Writer toWriter(ByteWriter byteWriter) {
+        return byteWriter == null ? null : byteWriter.toWriter();
     }
 
     public abstract void write(char[] cbuf) throws IOException;

@@ -1,7 +1,6 @@
 package org.beetl.core.io;
 
 
-import org.beetl.core.ByteWriter;
 import org.jetbrains.annotations.Range;
 
 import java.io.IOException;

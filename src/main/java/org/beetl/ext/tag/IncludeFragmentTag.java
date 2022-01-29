@@ -27,7 +27,7 @@
  */
 package org.beetl.ext.tag;
 
-import org.beetl.core.ByteWriter;
+import org.beetl.core.io.ByteWriter;
 import org.beetl.core.Resource;
 import org.beetl.core.Template;
 import org.beetl.core.tag.Tag;

@@ -27,21 +27,14 @@
  */
 package org.beetl.core.misc;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.io.Writer;
-import java.net.URISyntaxException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import org.beetl.core.ByteWriter;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.fun.FileFunctionWrapper;
-import org.beetl.core.io.ByteWriter_Byte;
-import org.beetl.core.io.ByteWriter_Char;
+
+import java.io.File;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Beetl使用方法
@@ -176,29 +169,6 @@ public class BeetlUtil {
             throw new RuntimeException("资源ID为空，参数错");
         }
 
-    }
-
-    public static Writer getWriterByByteWriter(ByteWriter byteWriter) {
-
-        ByteWriter temp = null;
-        while ((temp = byteWriter.getParent()) != null) {
-            byteWriter = temp;
-        }
-
-        Writer w = null;
-        if (byteWriter instanceof ByteWriter_Char) {
-            ByteWriter_Char bw = (ByteWriter_Char) byteWriter;
-            w = bw.getW();
-        } else {
-            ByteWriter_Byte bw = (ByteWriter_Byte) byteWriter;
-            try {
-                w = new OutputStreamWriter(bw.getOs(), bw.getCs());
-            } catch (Exception ex) {
-                throw new RuntimeException(ex);
-            }
-
-        }
-        return w;
     }
 
     /**

@@ -31,7 +31,6 @@ import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 
 import org.beetl.core.BodyContent;
-import org.beetl.core.ByteWriter;
 
 /**
  * 模板变量对应的类型，其内容是字节

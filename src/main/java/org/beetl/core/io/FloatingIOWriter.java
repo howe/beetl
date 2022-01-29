@@ -3,8 +3,6 @@ package org.beetl.core.io;
 import java.io.IOException;
 import java.util.regex.Pattern;
 
-import org.beetl.core.ByteWriter;
-
 public class FloatingIOWriter {
     boolean isExceptional;
     boolean isNegative;

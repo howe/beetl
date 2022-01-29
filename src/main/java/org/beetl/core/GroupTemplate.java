@@ -40,6 +40,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import org.beetl.core.format.Format;
 import org.beetl.core.runtime.BeetlRuntime;
 import org.beetl.core.runtime.IBeetlCache;
 import org.beetl.core.cache.ContextBuffer;

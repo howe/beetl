@@ -28,7 +28,7 @@
 package org.beetl.core.tag;
 
 import org.beetl.core.BodyContent;
-import org.beetl.core.ByteWriter;
+import org.beetl.core.io.ByteWriter;
 import org.beetl.core.Context;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.statement.Statement;

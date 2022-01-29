@@ -27,6 +27,8 @@
  */
 package org.beetl.core;
 
+import org.beetl.core.io.ByteWriter;
+
 import java.io.IOException;
 
 /**

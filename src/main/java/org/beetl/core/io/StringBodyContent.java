@@ -30,7 +30,6 @@ package org.beetl.core.io;
 import java.io.IOException;
 
 import org.beetl.core.BodyContent;
-import org.beetl.core.ByteWriter;
 
 /**
  * 模板变量对应的类型，其内容是字符

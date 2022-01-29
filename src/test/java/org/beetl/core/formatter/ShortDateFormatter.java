@@ -3,7 +3,7 @@ package org.beetl.core.formatter;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import org.beetl.core.Format;
+import org.beetl.core.format.Format;
 
 public class ShortDateFormatter implements Format {
 
