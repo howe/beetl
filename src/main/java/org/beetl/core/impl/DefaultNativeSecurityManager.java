@@ -25,23 +25,25 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core;
+package org.beetl.core.impl;
+
+import org.beetl.core.runtime.INativeSecurityManager;
 
 /**
  * 默认的本地调用安全管理器，黑名单方式，不允许调用java.lang.Runtime和Process
  *
  * @author xiandafu
  */
-public class DefaultNativeSecurityManager implements NativeSecurityManager {
+public class DefaultNativeSecurityManager implements INativeSecurityManager {
 
     /*
      * (non-Javadoc)
      *
-     * @see org.beetl.core.NativeSecurityManager#permit(java.lang.String,
+     * @see org.beetl.core.runtime.NativeSecurityManager#permit(java.lang.String,
      * java.lang.Class, java.lang.Object, java.lang.String)
      */
     @Override
-    public boolean permit(Object resourceId, Class c, Object target, String method) {
+    public boolean permit(Object resourceId, Class<?> c, Object target, String method) {
         if (c.isArray()) {
             // 允许调用，但实际上会在在其后调用中报错。不归此处管理
             return true;

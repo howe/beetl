@@ -56,6 +56,7 @@ import org.beetl.core.misc.ClassSearch;
 import org.beetl.core.misc.PrimitiveArrayUtil;
 import org.beetl.core.om.AABuilder;
 import org.beetl.core.resource.ClasspathResourceLoader;
+import org.beetl.core.runtime.INativeSecurityManager;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
 import org.beetl.core.tag.TagFactory;
@@ -98,7 +99,7 @@ public class GroupTemplate {
     /** 用于查找类的工具 */
     ClassSearch classSearch = null;
     /** 本地调用(这里就是Java)安全管理器 */
-    NativeSecurityManager nativeSecurity = null;
+    INativeSecurityManager mNativeSecurityManager = null;
     /** 错误处理类 */
     ErrorHandler errorHandler = null;
     /** 共享变量 */
@@ -187,7 +188,7 @@ public class GroupTemplate {
         this.initBuffers();
 
         classSearch = new ClassSearch(conf.getPkgList(), this);
-        nativeSecurity = (NativeSecurityManager) ObjectUtil.instance(conf.getNativeSecurity(), this.classLoader);
+        mNativeSecurityManager = (INativeSecurityManager) ObjectUtil.instance(conf.getNativeSecurity(), this.classLoader);
         if (conf.errorHandlerClass == null) {
             errorHandler = null;
         } else {
@@ -736,13 +737,43 @@ public class GroupTemplate {
         return this.classSearch.getClassByName(simpleName);
     }
 
-    public NativeSecurityManager getNativeSecurity() {
-        return nativeSecurity;
+    /**
+     * 已废弃
+     *
+     * @deprecated 使用 {@link #getNativeSecurityManager}
+     */
+    @Deprecated
+    public INativeSecurityManager getNativeSecurity() {
+        return mNativeSecurityManager;
     }
 
-    public void setNativeSecurity(NativeSecurityManager nativeSecurity){
-    	this.nativeSecurity = nativeSecurity;
-	}
+    /**
+     * 已废弃
+     *
+     * @deprecated 使用 {@link #setNativeSecurityManager}
+     */
+    @Deprecated
+    public void setNativeSecurity(INativeSecurityManager nativeSecurity) {
+        this.mNativeSecurityManager = nativeSecurity;
+    }
+
+    /**
+     * 获取Java方法调用的安全管理器
+     *
+     * @return Java方法调用的安全管理器
+     */
+    public INativeSecurityManager getNativeSecurityManager() {
+        return mNativeSecurityManager;
+    }
+
+    /**
+     * 设置自定义的Java方法调用的安全管理器
+     *
+     * @param nativeSecurityManager 自定义的Java方法调用的安全管理器
+     */
+    public void setNativeSecurityManager(INativeSecurityManager nativeSecurityManager) {
+        this.mNativeSecurityManager = nativeSecurityManager;
+    }
 
     public ErrorHandler getErrorHandler() {
         return errorHandler;

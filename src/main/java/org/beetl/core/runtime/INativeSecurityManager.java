@@ -25,14 +25,14 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core;
+package org.beetl.core.runtime;
 
 /**
  * 判断是否允许调用本地方法
  *
  * @author xiandafu
  */
-public interface NativeSecurityManager {
+public interface INativeSecurityManager {
     /**
      * 判断是否允许调用本地方法
      *
@@ -42,5 +42,5 @@ public interface NativeSecurityManager {
      * @param method     调用类的方法名
      * @return true 表示允许，false 表示不允许
      */
-    boolean permit(Object resourceId, Class c, Object target, String method);
+    boolean permit(Object resourceId, Class<?> c, Object target, String method);
 }

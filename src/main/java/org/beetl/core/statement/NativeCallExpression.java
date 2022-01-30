@@ -5,12 +5,12 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Modifier;
 
 import org.beetl.core.Context;
-import org.beetl.core.NativeSecurityManager;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.BeetlParserException;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.om.ObjectMethodMatchConf;
 import org.beetl.core.fun.ObjectUtil;
+import org.beetl.core.runtime.INativeSecurityManager;
 import org.beetl.core.statement.nat.ClassNode;
 import org.beetl.core.statement.nat.InstanceNode;
 import org.beetl.core.statement.nat.NativeArrayNode;
@@ -164,7 +164,7 @@ public class NativeCallExpression extends Expression {
         if (targetCls == null) {
             return;
         }
-        NativeSecurityManager securityManager = ctx.gt.getNativeSecurity();
+        INativeSecurityManager securityManager = ctx.gt.getNativeSecurityManager();
         if (securityManager == null) {
             return;
         }

@@ -109,40 +109,39 @@ DELIMITER_PLACEHOLDER_START=${
 DELIMITER_PLACEHOLDER_END=}
 DELIMITER_STATEMENT_START=<%
 DELIMITER_STATEMENT_END=%>
-DIRECT_BYTE_OUTPUT = FALSE
-HTML_TAG_SUPPORT = true
-HTML_TAG_FLAG = #
-HTML_TAG_BINDING_ATTRIBUTE = var
-NATIVE_CALL = TRUE
-TEMPLATE_CHARSET = UTF-8
-ERROR_HANDLER = org.beetl.core.ConsoleErrorHandler
-NATIVE_SECUARTY_MANAGER= org.beetl.core.DefaultNativeSecurityManager
-MVC_STRICT = FALSE
-
+DIRECT_BYTE_OUTPUT=FALSE
+HTML_TAG_SUPPORT=true
+HTML_TAG_FLAG=#
+HTML_TAG_BINDING_ATTRIBUTE=var
+NATIVE_CALL=TRUE
+TEMPLATE_CHARSET=UTF-8
+ERROR_HANDLER=org.beetl.core.ConsoleErrorHandler
+NATIVE_SECUARTY_MANAGER=org.beetl.core.impl.DefaultNativeSecurityManager
+MVC_STRICT=FALSE
 #资源配置，resource后的属性只限于特定ResourceLoader
 RESOURCE_LOADER=org.beetl.core.resource.ClasspathResourceLoader
 #classpath 根路径
-RESOURCE.root= /
+RESOURCE.root=/
 #是否检测文件变化
-RESOURCE.autoCheck= true
+RESOURCE.autoCheck=true
 #自定义脚本方法文件的Root目录和后缀
-RESOURCE.functionRoot = functions
-RESOURCE.functionSuffix = html
+RESOURCE.functionRoot=functions
+RESOURCE.functionSuffix=html
 #自定义标签文件Root目录和后缀
-RESOURCE.tagRoot = htmltag
-RESOURCE.tagSuffix = tag
+RESOURCE.tagRoot=htmltag
+RESOURCE.tagSuffix=tag
 #####  扩展 ##############
 ## 内置的方法
-FN.date = org.beetl.ext.fn.DateFunction
+FN.date=org.beetl.ext.fn.DateFunction
 ......
 ##内置的功能包
-FNP.strutil = org.beetl.ext.fn.StringUtil
+FNP.strutil=org.beetl.ext.fn.StringUtil
 ......
 ##内置的默认格式化函数
-FTC.java.util.Date = org.beetl.ext.format.DateFormat
+FTC.java.util.Date=org.beetl.ext.format.DateFormat
 .....
 ## 标签类
-TAG.include= org.beetl.ext.tag.IncludeTag
+TAG.include=org.beetl.ext.tag.IncludeTag
 ```
 
 第2行配置引擎实现类，默认即可.
