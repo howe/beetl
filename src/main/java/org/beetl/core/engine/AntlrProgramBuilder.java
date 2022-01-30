@@ -79,7 +79,7 @@ public class AntlrProgramBuilder {
     /**
      * 通过Antlr的ParseTree生成Beetl的ProgramMetaData
      */
-    public ProgramMetaData build(ParseTree tree, Resource resource) {
+    public ProgramMetaData build(ParseTree tree, Resource<?> resource) {
 
         int size = tree.getChildCount() - 1;
         List<Statement> ls = new ArrayList<>(size + 2);

@@ -46,32 +46,27 @@ import org.beetl.core.misc.BeetlUtil;
  * @author xiandafu
  */
 public class ClasspathResourceLoader implements ResourceLoader<String> {
-    private String root = null;
+    private String root;
     boolean autoCheck = false;
     protected String charset = "UTF-8";
     String functionRoot = "functions";
-    GroupTemplate gt = null;
     String functionSuffix = "fn";
-    ClassLoader classLoader = null;
+    ClassLoader classLoader;
 
     /**
      * 使用加载beetl.jar的classloader，以及默认root为根目录
      */
     public ClasspathResourceLoader() {
-        //保留，用于通过配置构造一个ResouceLoader
         classLoader = this.getClass().getClassLoader();
         this.root = "";
-
     }
 
     /**
      * 使用指定的classloader
      */
     public ClasspathResourceLoader(ClassLoader classLoader) {
-
         this.classLoader = classLoader;
         this.root = "";
-
     }
 
     /**
@@ -80,17 +75,14 @@ public class ClasspathResourceLoader implements ResourceLoader<String> {
      * @param root 模板路径，如/com/templates/
      */
     public ClasspathResourceLoader(ClassLoader classLoader, String root) {
-
         this.classLoader = classLoader;
         this.root = this.checkRoot(root);
-
     }
 
     /**
      *
      */
     public ClasspathResourceLoader(ClassLoader classLoader, String root, String charset) {
-
         this(classLoader, root);
         this.charset = charset;
     }
@@ -99,10 +91,8 @@ public class ClasspathResourceLoader implements ResourceLoader<String> {
      * @param root ，/com/templates/如其后的resourceId对应的路径是root+"/"+resourceId
      */
     public ClasspathResourceLoader(String root) {
-
         this();
         this.root = this.checkRoot(root);
-
     }
 
     public ClasspathResourceLoader(String root, String charset) {
@@ -117,7 +107,7 @@ public class ClasspathResourceLoader implements ResourceLoader<String> {
      * @see org.beetl.core.ResourceLoader#getResource(java.lang.String)
      */
     @Override
-    public Resource getResource(String key) {
+    public Resource<String> getResource(String key) {
         return new ClasspathResource(key, this.getChildPath(root, key), this);
     }
 
@@ -133,7 +123,7 @@ public class ClasspathResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public boolean isModified(Resource key) {
+    public boolean isModified(Resource<String> key) {
         return autoCheck && key.isModified();
     }
 
@@ -192,8 +182,8 @@ public class ClasspathResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public String getResourceId(Resource resource, String id) {
-        return resource == null ? id : BeetlUtil.getRelPath(resource.getId().toString(), id);
+    public String getResourceId(Resource<String> resource, String id) {
+        return resource == null ? id : BeetlUtil.getRelPath(resource.getId(), id);
     }
 
     public ClassLoader getClassLoader() {
@@ -215,11 +205,10 @@ public class ClasspathResourceLoader implements ResourceLoader<String> {
     protected String checkRoot(String path) {
         if (path == null || path.length() == 0 || path.equals("/")) {
             return "";
-
         } else if (path.endsWith("/")) {
             return path.substring(0, path.length() - 1);
         } else if (path.startsWith("/")) {
-            return path.substring(1, path.length());
+            return path.substring(1);
         } else {
             return path;
         }

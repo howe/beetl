@@ -38,14 +38,12 @@ import org.beetl.core.ResourceLoader;
  */
 public class StringTemplateResource extends Resource<String> {
 
-    public StringTemplateResource(String template, ResourceLoader resourceLoader) {
+    public StringTemplateResource(String template, ResourceLoader<String> resourceLoader) {
         super(template, resourceLoader);
-
     }
 
     @Override
     public Reader openReader() {
-
         return new StringReader(this.id);
     }
 

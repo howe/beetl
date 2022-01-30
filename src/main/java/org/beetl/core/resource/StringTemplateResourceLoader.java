@@ -46,9 +46,8 @@ public class StringTemplateResourceLoader implements ResourceLoader<String> {
      * 返回一个template作为模板内容的模板
      */
     @Override
-    public Resource getResource(String template) {
+    public Resource<String> getResource(String template) {
         return new StringTemplateResource(template, this);
-
     }
 
     @Override
@@ -58,7 +57,7 @@ public class StringTemplateResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public boolean isModified(Resource key) {
+    public boolean isModified(Resource<String> key) {
         return false;
     }
 
@@ -75,7 +74,7 @@ public class StringTemplateResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public String getResourceId(Resource resource, String id) {
+    public String getResourceId(Resource<String> resource, String id) {
         return id;
     }
 

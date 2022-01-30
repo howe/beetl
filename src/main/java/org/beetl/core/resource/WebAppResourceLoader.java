@@ -40,34 +40,20 @@ import org.beetl.core.misc.BeetlUtil;
 public class WebAppResourceLoader extends FileResourceLoader {
 
     public WebAppResourceLoader() {
-
-        this.root = BeetlUtil.getWebRoot() + File.separator;
-
+        this(null);
     }
 
-    /**
-     *
-     */
     public WebAppResourceLoader(String root) {
-
-        if (root != null)
-            this.root = root;
-        else {
-            this.root = BeetlUtil.getWebRoot() + File.separator;
-        }
-
+        this.root = root == null ? BeetlUtil.getWebRoot() + File.separator : root;
     }
 
     public WebAppResourceLoader(String root, String charset) {
-
-        this();
-        this.root = root;
+        this(root);
         this.charset = charset;
     }
 
     @Override
-    public Resource getResource(String key) {
-
+    public Resource<String> getResource(String key) {
         return super.getResource(key);
     }
 

@@ -45,7 +45,7 @@ public class Program implements  java.io.Serializable {
     * 必须在加载Program后，需要设置res
     * @see IBeetlCache.getKey
     */
-	transient  public Resource res = null;
+	transient  public Resource<?> res = null;
 
     public Program() {
 

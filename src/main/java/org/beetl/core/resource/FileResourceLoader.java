@@ -27,14 +27,13 @@
  */
 package org.beetl.core.resource;
 
-import java.io.File;
-import java.util.Map;
-
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
 import org.beetl.core.ResourceLoader;
-import org.beetl.core.fun.FileFunctionWrapper;
 import org.beetl.core.misc.BeetlUtil;
+
+import java.io.File;
+import java.util.Map;
 
 /**
  * 文件模板加载器
@@ -43,7 +42,7 @@ import org.beetl.core.misc.BeetlUtil;
  */
 public class FileResourceLoader implements ResourceLoader<String> {
 
-    String root = null;
+    String root;
     String charset = "UTF-8";
     boolean autoCheck = false;
     String functionRoot = "funtion";
@@ -64,9 +63,9 @@ public class FileResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public Resource getResource(String key) {
+    public Resource<String> getResource(String key) {
         File file = new File(root, key);
-        Resource resource = new FileResource(file, key, this);
+        Resource<String> resource = new FileResource(file, key, this);
         resource.setResourceLoader(this);
         return resource;
 
@@ -79,7 +78,7 @@ public class FileResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public boolean isModified(Resource key) {
+    public boolean isModified(Resource<String> key) {
         return autoCheck && key.isModified();
     }
 
@@ -143,7 +142,7 @@ public class FileResourceLoader implements ResourceLoader<String> {
     }
 
     @Override
-    public String getResourceId(Resource resource, String id) {
+    public String getResourceId(Resource<String> resource, String id) {
         return resource == null ? id : BeetlUtil.getRelPath(resource.getId().toString(), id);
     }
 

@@ -36,12 +36,12 @@ import java.io.Reader;
  *
  * @author xiandafu
  */
-public abstract class Resource<T>  implements  java.io.Serializable {
+public abstract class Resource<T> implements java.io.Serializable {
 
-    protected ResourceLoader resourceLoader = null;
-    protected T id = null;
+    protected ResourceLoader<T> resourceLoader;
+    protected T id;
 
-    public Resource(T id, ResourceLoader loader) {
+    public Resource(T id, ResourceLoader<T> loader) {
         this.id = id;
         this.resourceLoader = loader;
     }
@@ -59,16 +59,16 @@ public abstract class Resource<T>  implements  java.io.Serializable {
     /**
      * 得到Resource对应的ResourceLoader
      */
-    public ResourceLoader getResourceLoader() {
-        return this.resourceLoader;
+    public ResourceLoader<T> getResourceLoader() {
+        return resourceLoader;
     }
 
-    public void setResourceLoader(ResourceLoader resourceLoader) {
+    public void setResourceLoader(ResourceLoader<T> resourceLoader) {
         this.resourceLoader = resourceLoader;
     }
 
     public T getId() {
-        return this.id;
+        return id;
     }
 
     /**
@@ -77,26 +77,26 @@ public abstract class Resource<T>  implements  java.io.Serializable {
     public String getContent(int start, int end) throws IOException {
         // bug, 混合回车符号也许定位不到准确行数？
         String lineSeparator = System.getProperty("line.separator");
-        Reader br = openReader();
-        BufferedReader reader = new BufferedReader(br);
-        String line = null;
         StringBuilder sb = new StringBuilder();
-        int index = 0;
-        while ((line = reader.readLine()) != null) {
-            index++;
-            if (index >= start && index <= end) {
-                sb.append(line).append(lineSeparator);
-                if (index == end) {
-                    break;
+        try (Reader br = openReader();
+             BufferedReader reader = new BufferedReader(br)) {
+            String line;
+            int index = 0;
+            while ((line = reader.readLine()) != null) {
+                index++;
+                if (index >= start && index <= end) {
+                    sb.append(line).append(lineSeparator);
+                    if (index == end) {
+                        break;
+                    }
                 }
             }
         }
-		reader.close();
         return sb.toString();
-
     }
 
+    @Override
     public String toString() {
-        return this.id.toString();
+        return String.valueOf(getId());
     }
 }
