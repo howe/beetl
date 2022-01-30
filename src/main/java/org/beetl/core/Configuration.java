@@ -90,7 +90,7 @@ public class Configuration {
     boolean isIgnoreClientIOError = true;
 
     /** 错误处理类 */
-    String errorHandlerClass = "org.beetl.core.ConsoleErrorHandler";
+    String errorHandlerClass = "org.beetl.core.impl.errorhandler.ConsoleErrorHandler";
 
     /** html 绑定的属性，如&lt;aa var="customer"> */
     String htmlTagBindingAttribute = "var";

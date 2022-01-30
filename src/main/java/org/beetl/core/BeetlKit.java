@@ -8,6 +8,7 @@ import java.util.Map;
 import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
+import org.beetl.core.impl.errorhandler.ReThrowConsoleErrorHandler;
 import org.beetl.core.util.Log;
 import org.beetl.core.resource.StringTemplateResourceLoader;
 

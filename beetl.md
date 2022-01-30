@@ -115,7 +115,7 @@ HTML_TAG_FLAG=#
 HTML_TAG_BINDING_ATTRIBUTE=var
 NATIVE_CALL=TRUE
 TEMPLATE_CHARSET=UTF-8
-ERROR_HANDLER=org.beetl.core.ConsoleErrorHandler
+ERROR_HANDLER=org.beetl.core.impl.errorhandler.ConsoleErrorHandler
 NATIVE_SECUARTY_MANAGER=org.beetl.core.impl.DefaultNativeSecurityManager
 MVC_STRICT=FALSE
 #资源配置，resource后的属性只限于特定ResourceLoader

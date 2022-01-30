@@ -4,7 +4,7 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.io.Writer;
 
-import org.beetl.core.ConsoleErrorHandler;
+import org.beetl.core.impl.errorhandler.ConsoleErrorHandler;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.exception.BeetlException;
 import org.nutz.log.Log;
@@ -18,7 +18,7 @@ import org.nutz.log.Logs;
 public class LogErrorHandler extends ConsoleErrorHandler {
 
     private static final Log log = Logs.get();
-    protected ThreadLocal<StringBuilder> sb = new ThreadLocal<StringBuilder>();
+    protected ThreadLocal<StringBuilder> sb = new ThreadLocal<>();
 
     public void processException(BeetlException ex, GroupTemplate groupTemplate,Writer writer) {
         StringBuilder _sb = new StringBuilder();

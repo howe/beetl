@@ -25,25 +25,27 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core;
+package org.beetl.core.runtime;
 
 import java.io.Writer;
 
+import org.beetl.core.GroupTemplate;
 import org.beetl.core.exception.BeetlException;
 
 /**
- * 向控制台输出错误，并抛出异常，这样render方法必须扑捉此异常做一定处理
+ * 当模板语法错或者运行错的时候，GroupTemplate默认将使用DefaultErrorHandler来处理错误
  *
  * @author xiandafu
+ * @since 2.0
  */
-public class ReThrowConsoleErrorHandler extends ConsoleErrorHandler {
+public interface IErrorHandler {
 
-    @Override
-    public void processException(BeetlException ex, GroupTemplate groupTemplate,Writer writer) {
-
-        super.processException(ex, groupTemplate,writer);
-        throw ex;
-
-    }
+    /**
+     * 处理错误，错误输出到os流
+     *
+     * @param beeException 异常信息
+     * @param writer        异常信息通过 {@param writer} 输出
+     */
+    void processException(BeetlException beeException, GroupTemplate groupTemplate, Writer writer);
 
 }

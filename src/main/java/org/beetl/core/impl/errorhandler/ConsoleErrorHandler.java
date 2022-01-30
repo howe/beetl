@@ -25,33 +25,36 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core;
+package org.beetl.core.impl.errorhandler;
 
 import java.io.IOException;
 import java.io.Writer;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import org.beetl.core.config.BeetlConfig;
+import org.beetl.core.GroupTemplate;
+import org.beetl.core.Resource;
+import org.beetl.core.ResourceLoader;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
+import org.beetl.core.runtime.IErrorHandler;
 
 /**
  * 向控制台输出错误，并不抛出异常
  *
  * @author xiandafu
  */
-public class ConsoleErrorHandler implements ErrorHandler {
+public class ConsoleErrorHandler implements IErrorHandler {
 
     @Override
-    public void processException(BeetlException ex,GroupTemplate groupTemplate, Writer writer) {
+    public void processException(BeetlException ex, GroupTemplate groupTemplate, Writer writer) {
 
         ErrorInfo error = new ErrorInfo(ex);
 
         if (error.errorCode.equals(BeetlException.CLIENT_IO_ERROR_ERROR)) {
             //不输出详细提示信息
-            if (!groupTemplate.conf.isIgnoreClientIOError) {
-                println(writer, "客户端IO异常:" + getResourceName(ex.resource.id) + ":" + error.msg);
+            if (!groupTemplate.getConf().isIgnoreClientIOError()) {
+                println(writer, "客户端IO异常:" + getResourceName(ex.resource.getId()) + ":" + error.msg);
                 if (ex.getCause() != null) {
                     this.printThrowable(writer, ex.getCause());
                 }
@@ -65,7 +68,7 @@ public class ConsoleErrorHandler implements ErrorHandler {
 
         StringBuilder sb = new StringBuilder(">>").append(this.getDateTime()).append(":").append(error.type)
                 .append(":").append(error.errorTokenText).append(" 位于").append(line != 0 ? line + "行" : "").append(" 资源:")
-                .append(getResourceName(ex.resource.id));
+                .append(getResourceName(ex.resource.getId()));
 
         if (error.errorCode.equals(BeetlException.TEMPLATE_LOAD_ERROR)) {
             if (error.msg != null)
@@ -149,17 +152,9 @@ public class ConsoleErrorHandler implements ErrorHandler {
     }
 
     protected int[] getRange(int line) {
-        int startLine = 0;
-        int endLine = 0;
-        if (line > 3) {
-            startLine = line - 3;
-        } else {
-            startLine = 1;
-        }
-
-        endLine = startLine + 6;
-        return new int[]
-                {startLine, endLine};
+        int startLine = line > 3 ? line - 3 : 1;
+        int endLine = startLine + 6;
+        return new int[]{startLine, endLine};
     }
 
     protected String getDateTime() {

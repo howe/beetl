@@ -30,7 +30,7 @@ package org.beetl.ext.web;
 import java.io.IOException;
 import java.io.Writer;
 
-import org.beetl.core.ConsoleErrorHandler;
+import org.beetl.core.impl.errorhandler.ConsoleErrorHandler;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
 import org.beetl.core.ResourceLoader;

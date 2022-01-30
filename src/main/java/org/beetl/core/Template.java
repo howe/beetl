@@ -31,6 +31,7 @@ import org.beetl.core.cache.ContextBuffer;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.io.ByteWriter;
 import org.beetl.core.io.NoLockStringWriter;
+import org.beetl.core.runtime.IErrorHandler;
 import org.beetl.core.statement.*;
 
 import java.io.IOException;
@@ -157,7 +158,7 @@ public class Template {
             Writer w = ByteWriter.toWriter(ctx.byteWriter);
 
             e.cr = this.program.metaData.lineSeparator;
-            ErrorHandler errorHandler = this.gt.getErrorHandler();
+            IErrorHandler errorHandler = this.gt.getErrorHandler();
 
             if (errorHandler == null) {
                 throw e;
@@ -175,7 +176,7 @@ public class Template {
                 BeetlException be = new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
                 be.pushResource(this.resource);
                 be.pushToken(new GrammarToken(this.resource.id.toString(), 0, 0));
-                ErrorHandler errorHandler = this.gt.getErrorHandler();
+                IErrorHandler errorHandler = this.gt.getErrorHandler();
 
                 if (errorHandler == null) {
                     throw be;

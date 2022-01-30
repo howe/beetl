@@ -42,6 +42,7 @@ import java.util.Map.Entry;
 
 import org.beetl.core.format.Format;
 import org.beetl.core.runtime.BeetlRuntime;
+import org.beetl.core.runtime.IErrorHandler;
 import org.beetl.core.runtime.IBeetlCache;
 import org.beetl.core.cache.ContextBuffer;
 import org.beetl.core.cache.ContextLocalBuffers;
@@ -101,7 +102,7 @@ public class GroupTemplate {
     /** 本地调用(这里就是Java)安全管理器 */
     INativeSecurityManager mNativeSecurityManager = null;
     /** 错误处理类 */
-    ErrorHandler errorHandler = null;
+    IErrorHandler errorHandler = null;
     /** 共享变量 */
     Map<String, Object> sharedVars = null;
     /** 缓冲区 */
@@ -192,7 +193,7 @@ public class GroupTemplate {
         if (conf.errorHandlerClass == null) {
             errorHandler = null;
         } else {
-            errorHandler = (ErrorHandler) ObjectUtil.instance(conf.errorHandlerClass, classLoader);
+            errorHandler = (IErrorHandler) ObjectUtil.instance(conf.errorHandlerClass, classLoader);
         }
 
         htmlTagAttrNameConvert = (AttributeNameConvert) ObjectUtil.instance(conf.htmlTagAttributeConvert, classLoader);
@@ -775,7 +776,7 @@ public class GroupTemplate {
         this.mNativeSecurityManager = nativeSecurityManager;
     }
 
-    public ErrorHandler getErrorHandler() {
+    public IErrorHandler getErrorHandler() {
         return errorHandler;
     }
 
@@ -800,7 +801,7 @@ public class GroupTemplate {
         }
     }
 
-    public void setErrorHandler(ErrorHandler errorHandler) {
+    public void setErrorHandler(IErrorHandler errorHandler) {
         this.errorHandler = errorHandler;
     }
 

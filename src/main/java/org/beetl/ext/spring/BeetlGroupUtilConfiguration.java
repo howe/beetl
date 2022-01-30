@@ -29,7 +29,6 @@ package org.beetl.ext.spring;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Enumeration;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Properties;
@@ -37,7 +36,7 @@ import java.util.Properties;
 import javax.servlet.ServletContext;
 
 import org.beetl.core.Configuration;
-import org.beetl.core.ErrorHandler;
+import org.beetl.core.runtime.IErrorHandler;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.ResourceLoader;
 import org.beetl.core.resource.WebAppResourceLoader;
@@ -78,7 +77,7 @@ public class BeetlGroupUtilConfiguration extends AbstractGroupTemplateConfig imp
     /**
      * 异常处理器
      */
-    protected ErrorHandler errorHandler = null;
+    protected IErrorHandler errorHandler = null;
     /**
      * 共享变量
      */
@@ -121,7 +120,7 @@ public class BeetlGroupUtilConfiguration extends AbstractGroupTemplateConfig imp
     /**
      * 异常处理器
      */
-    public void setErrorHandler(ErrorHandler errorHandler) {
+    public void setErrorHandler(IErrorHandler errorHandler) {
         this.errorHandler = errorHandler;
     }
 
