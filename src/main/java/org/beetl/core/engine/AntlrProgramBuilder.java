@@ -190,7 +190,6 @@ public class AntlrProgramBuilder {
         } else if (node instanceof DirectiveStContext) {
             return parseDirectiveStatement((DirectiveStContext) node);
         } else if (node instanceof TryStContext) {
-
             return parseTryCatch((TryStContext) node);
         } else if (node instanceof FunctionTagStContext) {
             FunctionTagStContext fc = (FunctionTagStContext) node;
