@@ -30,6 +30,7 @@ package org.beetl.core.resource;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
 import org.beetl.core.ResourceLoader;
+import org.beetl.core.impl.function.FileFunctionWrapper;
 import org.beetl.core.misc.BeetlUtil;
 
 import java.io.File;
@@ -129,10 +130,24 @@ public class FileResourceLoader implements ResourceLoader<String> {
         if (root.exists()) {
             String ns = "";
             String path = "/".concat(this.functionRoot).concat("/");
-            BeetlUtil.autoFileFunctionRegister(gt, root, ns, path, this.functionSuffix);
-
+            autoFileFunctionRegister(gt, root, ns, path, this.functionSuffix);
         }
 
+    }
+
+    public static void autoFileFunctionRegister(GroupTemplate gt, File funtionRoot, String ns, String path, String functionSuffix) {
+        File[] files = funtionRoot.listFiles();
+        for (File f : files) {
+            if (f.isDirectory()) {
+                autoFileFunctionRegister(gt, f, f.getName().concat("."), path.concat(f.getName()).concat("/"), functionSuffix);
+            } else if (f.getName().endsWith(functionSuffix)) {
+                String resourceId = path + f.getName();
+                String fileName = f.getName();
+                fileName = fileName.substring(0, (fileName.length() - functionSuffix.length() - 1));
+                String functionName = ns.concat(fileName);
+                gt.registerFunction(functionName, new FileFunctionWrapper(resourceId));
+            }
+        }
     }
 
     @Override

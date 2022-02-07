@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.beetl.core.BasicTestCase;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.fun.ObjectUtil;
+import org.beetl.core.util.obj.ObjectUtil;
 import org.testng.AssertJUnit;
 import org.testng.annotations.Test;
 

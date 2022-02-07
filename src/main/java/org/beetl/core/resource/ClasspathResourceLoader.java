@@ -27,14 +27,12 @@
  */
 package org.beetl.core.resource;
 
-import java.io.File;
 import java.net.URL;
 import java.util.Map;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
 import org.beetl.core.ResourceLoader;
-import org.beetl.core.fun.FileFunctionWrapper;
 import org.beetl.core.misc.BeetlUtil;
 
 /**

@@ -28,7 +28,6 @@
 package org.beetl.core.misc;
 
 import org.beetl.core.GroupTemplate;
-import org.beetl.core.fun.FileFunctionWrapper;
 
 import java.io.File;
 import java.io.IOException;
@@ -267,22 +266,6 @@ public class BeetlUtil {
             String detail = ex.getMessage();
             detail = detail + "如果采用优化引擎，会假定传给模板的变量是同一类型,如果不是，请使用directive dynamic 变量；来避免";
             throw new RuntimeException(detail, ex);
-        }
-    }
-
-    public static void autoFileFunctionRegister(GroupTemplate gt, File funtionRoot, String ns, String path, String functionSuffix) {
-        File[] files = funtionRoot.listFiles();
-        for (File f : files) {
-            if (f.isDirectory()) {
-                autoFileFunctionRegister(gt, f, f.getName().concat("."), path.concat(f.getName()).concat("/"), functionSuffix);
-            } else if (f.getName().endsWith(functionSuffix)) {
-                String resourceId = path + f.getName();
-                String fileName = f.getName();
-                fileName = fileName.substring(0, (fileName.length() - functionSuffix.length() - 1));
-                String functionName = ns.concat(fileName);
-                FileFunctionWrapper fun = new FileFunctionWrapper(resourceId);
-                gt.registerFunction(functionName, fun);
-            }
         }
     }
 

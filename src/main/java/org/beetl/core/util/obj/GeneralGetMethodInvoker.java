@@ -1,4 +1,4 @@
-package org.beetl.core.fun;
+package org.beetl.core.util.obj;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;

@@ -1,8 +1,8 @@
 package org.beetl.core.om;
 
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.fun.MethodInvoker;
-import org.beetl.core.fun.ObjectUtil;
+import org.beetl.core.util.obj.MethodInvoker;
+import org.beetl.core.util.obj.ObjectUtil;
 
 /**
  * 通过反射获取bean属性，注意，如果属性获取不到，检测是否是否有个get(Object xxx)方法

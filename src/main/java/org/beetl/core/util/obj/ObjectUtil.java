@@ -25,7 +25,7 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.fun;
+package org.beetl.core.util.obj;
 
 import static org.beetl.core.om.ObjectMethodMatchConf.BIGDECIMAL_CONVERT;
 import static org.beetl.core.om.ObjectMethodMatchConf.BYTE_CONVERT;
@@ -41,11 +41,6 @@ import static org.beetl.core.om.ObjectMethodMatchConf.VARIABLE_ARRAY;
 import java.beans.IntrospectionException;
 import java.beans.Introspector;
 import java.beans.PropertyDescriptor;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.beans.BeanInfo;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -391,7 +386,7 @@ public class ObjectUtil {
      */
     public static ObjectMethodMatchConf findMethod(Class target, String methodName, Class[] parameterType) {
 
-        List<Method> ms = getObjectInfo(target).getMethods(methodName);
+        List<Method> ms = getObjectInfo(target).getMethodList(methodName);
 
         if (ms == null || ms.size() == 0) {
             return null;
@@ -448,13 +443,22 @@ public class ObjectUtil {
     }
 
     /**
+     * 根据类型，获取以方法名称为key，方法列表为value的映射
+     *
+     * @param type 类型
+     * @return 以方法名称为key，方法列表为value的映射
+     */
+    public static Map<String, List<Method>> getNameMethodListMap(Class<?> type) {
+        return getObjectInfo(type).getNameMethodListMap();
+    }
+
+    /**
      * 获取一个ObjectInfo
      */
     public static ObjectInfo getObjectInfo(Class<?> c) {
         ObjectInfo info = cachedClassInfoMap.get(c);
         if (info == null) {
             synchronized (c) {
-
                 info = new ObjectInfo(c);
                 cachedClassInfoMap.put(c, info);
             }

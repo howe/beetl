@@ -34,7 +34,7 @@ import org.beetl.core.Function;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.fun.FileFunctionWrapper;
+import org.beetl.core.impl.function.FileFunctionWrapper;
 
 /**
  * call();

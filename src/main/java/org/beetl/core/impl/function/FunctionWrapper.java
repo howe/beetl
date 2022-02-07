@@ -25,7 +25,7 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.fun;
+package org.beetl.core.impl.function;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -35,6 +35,7 @@ import java.util.Map.Entry;
 
 import org.beetl.core.Context;
 import org.beetl.core.Function;
+import org.beetl.core.util.obj.ObjectUtil;
 
 /**
  * 将native方法包装成Function
@@ -43,7 +44,7 @@ import org.beetl.core.Function;
  */
 public abstract class FunctionWrapper implements Function {
     boolean requiredContext = false;
-    public String functionName = null;
+    public String functionName;
     Object target;
     Class cls;
 
@@ -66,8 +67,7 @@ public abstract class FunctionWrapper implements Function {
      * 得到对象的所有FunctionWrapper，改对象的所有Public 方法都将注册到Beetl里
      */
     public static List<FunctionWrapper> getFunctionWrapper(String ns, Class c, Object o) {
-        ObjectInfo info = ObjectUtil.getObjectInfo(c);
-        Map<String, List<Method>> map = info.getMap();
+        Map<String, List<Method>> map = ObjectUtil.getNameMethodListMap(c);
         List<FunctionWrapper> fwList = new ArrayList<>();
         for (Entry<String, List<Method>> entry : map.entrySet()) {
             List<Method> methodList = entry.getValue();

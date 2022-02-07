@@ -25,52 +25,58 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.fun;
+package org.beetl.core.util.obj;
 
-import org.beetl.core.Context;
-import org.beetl.core.Function;
-import org.beetl.core.Template;
-import org.beetl.core.exception.BeetlException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
- * Beetl允许注册模板文件为一个方法
+ * 指定类包含的所有方法，并且按照方法名归类
  *
  * @author xiandafu
  */
-public class FileFunctionWrapper implements Function {
+public class ObjectInfo {
+    /** 方法名与方法列表的映射 */
+    Map<String, List<Method>> mNameMethodListMap = new HashMap<>();
+    /** 所有方法 */
+    List<Method> mMethodList = new ArrayList<>();
+    /** 类 */
+    Class<?> mClass;
 
-    /** 资源文件名称 */
-    private final String resourceId;
-
-    /**
-     * 模板文件的资源标示
-     */
-    public FileFunctionWrapper(String resourceId) {
-        this.resourceId = resourceId;
+    public ObjectInfo(Class<?> c) {
+        this.mClass = c;
+        init();
     }
 
-    @Override
-    public Object call(Object[] paras, Context ctx) {
-        try {
-
-            Template template = ctx.gt.getTemplate(this.resourceId);
-            // 能显示异常
-            template.isRoot = false;
-            template.binding(ctx.globalVar);
-            for (int i = 0; i < paras.length; i++) {
-                template.binding("para".concat(String.valueOf(i)), paras[i]);
+    private void init() {
+        Method[] methods = mClass.getMethods();
+        for (Method method : methods) {
+            if (Modifier.isPublic(method.getModifiers())) { // 仅仅获取public
+                if (method.getDeclaringClass() == Object.class) {
+                    continue;
+                }
+                String name = method.getName();
+                List<Method> list = mNameMethodListMap.computeIfAbsent(name, k -> new ArrayList<>(1));
+                list.add(method);
+                mMethodList.add(method);
             }
-
-            template.renderTo(ctx.byteWriter);
-            Object[] vars = template.getCtx().vars;
-            Object o = vars[vars.length - 1];
-            return o != Context.NOT_EXIST_OBJECT ? o : null;
-        } catch (BeetlException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "调用方法出错 " + this.resourceId, ex);
         }
+    }
 
+    public List<Method> getMethodList(String name) {
+        return mNameMethodListMap.get(name);
+    }
+
+    public List<Method> getMethodList() {
+        return mMethodList;
+    }
+
+    public Map<String, List<Method>> getNameMethodListMap() {
+        return mNameMethodListMap;
     }
 
 }

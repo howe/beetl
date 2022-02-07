@@ -29,8 +29,8 @@ package org.beetl.core.om;
 
 import org.beetl.core.util.Pair;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.fun.MethodInvoker;
-import org.beetl.core.fun.ObjectUtil;
+import org.beetl.core.util.obj.MethodInvoker;
+import org.beetl.core.util.obj.ObjectUtil;
 import org.beetl.core.misc.PrimitiveArrayUtil;
 import org.jetbrains.annotations.NotNull;
 

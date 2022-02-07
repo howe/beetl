@@ -4,9 +4,9 @@ import java.util.Map;
 
 import org.beetl.core.Context;
 import org.beetl.core.Function;
-import org.beetl.core.fun.GeneralGetMethodInvoker;
-import org.beetl.core.fun.MethodInvoker;
-import org.beetl.core.fun.ObjectUtil;
+import org.beetl.core.util.obj.GeneralGetMethodInvoker;
+import org.beetl.core.util.obj.MethodInvoker;
+import org.beetl.core.util.obj.ObjectUtil;
 
 /**
  * 判断指定对象是否包含属性
