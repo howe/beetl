@@ -8,16 +8,16 @@ import java.nio.charset.Charset;
 import java.nio.charset.CharsetEncoder;
 import java.nio.charset.UnsupportedCharsetException;
 
-import org.beetl.core.cache.ContextBuffer;
+import org.beetl.core.runtime.IContextBuffer;
 import org.jetbrains.annotations.NotNull;
 
 public class DefaultEncoder {
 
     private final CharsetEncoder charsetEncoder;
     private final double expansionFactor;
-    ContextBuffer localBuffer = null;
+    IContextBuffer localBuffer;
 
-    public DefaultEncoder(String encoding, ContextBuffer localBuffer) {
+    public DefaultEncoder(String encoding, IContextBuffer localBuffer) {
         this.expansionFactor = (this.charsetEncoder = newEncoder(encoding)).maxBytesPerChar();
         this.localBuffer = localBuffer;
     }

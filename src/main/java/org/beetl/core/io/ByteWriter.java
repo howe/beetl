@@ -34,7 +34,7 @@ import java.io.Writer;
 
 import org.beetl.core.BodyContent;
 import org.beetl.core.Context;
-import org.beetl.core.cache.ContextBuffer;
+import org.beetl.core.runtime.IContextBuffer;
 
 /**
  * 混合了字节和字符的Writer
@@ -43,7 +43,7 @@ import org.beetl.core.cache.ContextBuffer;
  */
 public abstract class ByteWriter {
 
-    protected ContextBuffer localBuffer = null;
+    protected IContextBuffer localBuffer = null;
     protected Context ctx = null;
     protected ByteWriter parent;
 
@@ -171,7 +171,7 @@ public abstract class ByteWriter {
 
     }
 
-    public ContextBuffer getLocalBuffer() {
+    public IContextBuffer getLocalBuffer() {
         return localBuffer;
     }
 

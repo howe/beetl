@@ -27,10 +27,10 @@
  */
 package org.beetl.core;
 
-import org.beetl.core.cache.ContextBuffer;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.io.ByteWriter;
 import org.beetl.core.io.NoLockStringWriter;
+import org.beetl.core.runtime.IContextBuffer;
 import org.beetl.core.runtime.IErrorHandler;
 import org.beetl.core.statement.*;
 
@@ -66,7 +66,7 @@ public class Template {
         program.res = resource;
     }
 
-    protected Template(GroupTemplate gt, Program program, Resource resource, Configuration cf, ContextBuffer buffer) {
+    protected Template(GroupTemplate gt, Program program, Resource resource, Configuration cf, IContextBuffer buffer) {
         this.program = program;
         this.cf = cf;
         this.gt = gt;

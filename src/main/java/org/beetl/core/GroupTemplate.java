@@ -41,11 +41,8 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.beetl.core.format.Format;
-import org.beetl.core.runtime.BeetlRuntime;
-import org.beetl.core.runtime.IErrorHandler;
-import org.beetl.core.runtime.IBeetlCache;
-import org.beetl.core.cache.ContextBuffer;
-import org.beetl.core.cache.ContextLocalBuffers;
+import org.beetl.core.runtime.*;
+import org.beetl.core.impl.buffer.ContextBufferPool;
 import org.beetl.core.event.Event;
 import org.beetl.core.event.EventListener;
 import org.beetl.core.exception.BeetlException;
@@ -57,7 +54,6 @@ import org.beetl.core.misc.ClassSearch;
 import org.beetl.core.misc.PrimitiveArrayUtil;
 import org.beetl.core.om.AABuilder;
 import org.beetl.core.resource.ClasspathResourceLoader;
-import org.beetl.core.runtime.INativeSecurityManager;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
 import org.beetl.core.tag.TagFactory;
@@ -106,7 +102,7 @@ public class GroupTemplate {
     /** 共享变量 */
     Map<String, Object> sharedVars = null;
     /** 缓冲区 */
-    ContextLocalBuffers buffers = null;
+    ContextBufferPool mContextBufferPool = null;
     /** 用于解析html tag得属性，转化为符合js变量名字 */
     AttributeNameConvert htmlTagAttrNameConvert = null;
 
@@ -291,7 +287,7 @@ public class GroupTemplate {
     }
 
     protected void initBuffers() {
-        buffers = new ContextLocalBuffers(conf.bufferNum, conf.bufferSize);
+        mContextBufferPool = new ContextBufferPool(conf.bufferNum, conf.bufferSize);
     }
 
     /**
@@ -478,7 +474,7 @@ public class GroupTemplate {
         return new TemplateProxy(t);
     }
 
-    private Template getTemplateByLoader(Object key, ResourceLoader loader, ContextBuffer buffers) {
+    private Template getTemplateByLoader(Object key, ResourceLoader loader, IContextBuffer buffers) {
 		Resource templateResource = loader.getResource(key);
 		//取缓存，如果不存在，创建Program
         Program program = (Program) this.programCache.get(key, k -> this.loadTemplate(templateResource));

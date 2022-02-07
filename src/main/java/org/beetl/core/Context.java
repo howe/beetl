@@ -30,8 +30,8 @@ package org.beetl.core;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.beetl.core.cache.ContextBuffer;
 import org.beetl.core.io.ByteWriter;
+import org.beetl.core.runtime.IContextBuffer;
 import org.beetl.core.tag.Tag;
 
 /**
@@ -41,78 +41,45 @@ import org.beetl.core.tag.Tag;
  */
 public class Context {
 
+    public static Object NOT_EXIST_OBJECT = new Object();
+
+    /** 采用的输出流 */
+    public ByteWriter byteWriter;
+    /** 当前模板 */
+    public Template template;
+    /** 全局变量 */
+    public Map<String, Object> globalVar = new HashMap<>();
+    /** 输出模式 */
+    public boolean byteOutputMode;
+    /** 当前会话相关变量全局变量和临时变量都放在数组里，全局变量放在前面，Beetl并没有使用Map来存放变量名和值，是为了提高性能 */
+    public Object[] vars;
+    /** 这些变量来自于ProgrameMeta，模板的静态文本，TODO，能否改成SoftRefernce，避免占用较大内存？ 或者采用其他机制 */
+    public Object[] staticTextArray;
+    /** 临时变量开始计数的位置 */
+    public int tempVarStartIndex;
+    /** 0 正常语句，继续执行，1 continue，2 break，3 return； */
+    public short gotoFlag;
+    /** 当前所有变量是否都是安全输出 */
+    public boolean safeOutput;
+
+    /** 模板组 */
+    public GroupTemplate gt;
+    /** 一个字符和字节的buffer */
+    public IContextBuffer localBuffer;
+
     protected Context(GroupTemplate gt) {
         this.gt = gt;
-        this.localBuffer = gt.buffers.getContextLocalBuffer();
+        this.localBuffer = gt.mContextBufferPool.obtainsContextBuffer();
     }
 
-    protected Context(GroupTemplate gt, ContextBuffer buffer) {
+    protected Context(GroupTemplate gt, IContextBuffer buffer) {
         this.gt = gt;
         this.localBuffer = buffer;
-
     }
 
     public void completed() {
 
     }
-
-    public static Object NOT_EXIST_OBJECT = new Object();
-
-    /**
-     * 采用的输出流
-     */
-    public ByteWriter byteWriter;
-
-    /**
-     * 当前模板
-     */
-    public Template template;
-
-    /**
-     * 模板组
-     */
-    public GroupTemplate gt = null;
-    /** 全局变量 */
-    public Map<String, Object> globalVar = new HashMap<String, Object>();
-    ;
-
-    /**
-     * 输出模式
-     */
-    public boolean byteOutputMode;
-
-    /**
-     * 当前会话相关变量全局变量和临时变量都放在数组里，全局变量放在前面，Beetl并没有使用Map来存放变量名和值，世为了提高性能
-     */
-    public Object[] vars;
-
-    /**
-     * 这些变量来自于ProgrameMeta，模板的静态文本，TODO，能否改成SoftRefernce，避免占用较大内存？
-     * 或者采用其他机制
-     */
-    public Object[] staticTextArray;
-
-    /**
-     * 临时变量开始计数的位置
-     */
-    public int tempVarStartIndex;
-
-    /**
-     * 0 正常语句，继续执行，1 continue，2 break，3 return；
-     */
-    public short gotoFlag;
-
-    public boolean isInit;
-
-    /**
-     * 当前所有变量是否都是安全输出
-     */
-    public boolean safeOutput;
-
-    /**
-     * 一个字符和字节的buffer
-     */
-    public ContextBuffer localBuffer = null;
 
     /**
      * 判断全局变量是否存在
@@ -170,6 +137,6 @@ public class Context {
     }
 
     public void destroy() {
-        this.gt.buffers.putContextLocalBuffer(this.localBuffer);
+        this.gt.mContextBufferPool.recoveryContextBuffer(this.localBuffer);
     }
 }
