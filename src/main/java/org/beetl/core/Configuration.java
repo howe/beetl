@@ -35,6 +35,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.*;
 
+import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.util.TextUtils;
 import org.beetl.core.text.HtmlTagConfig;
 import org.beetl.core.text.PlaceHolderDelimeter;
@@ -90,12 +91,12 @@ public class Configuration {
     boolean isIgnoreClientIOError = true;
 
     /** 错误处理类 */
-    String errorHandlerClass = "org.beetl.core.impl.errorhandler.ConsoleErrorHandler";
+    String errorHandlerClass = BeetlConfig.ClassName.DEFAULT_ERROR_HANDLER_CLASS_NAME;
 
     /** html 绑定的属性，如&lt;aa var="customer"> */
     String htmlTagBindingAttribute = "var";
     /** {@link org.beetl.core.text.DefaultAttributeNameConvert} */
-    String htmlTagAttributeConvert = "org.beetl.core.text.DefaultAttributeNameConvert";
+    String htmlTagAttributeConvert = BeetlConfig.ClassName.DEFAULT_ATTRIBUTE_NAME_CONVERT;
 
     /** 类搜索的包名列表 */
     Set<String> pkgList = new HashSet<>();
@@ -111,9 +112,9 @@ public class Configuration {
     // 关于引擎的设置
 
     /** {@code String engine = "org.beetl.core.DefaultTemplateEngine";} */
-    String engine = "org.beetl.core.FastRuntimeEngine";
-    String nativeSecurity = "org.beetl.core.impl.DefaultNativeSecurityManager";
-    String resourceLoader = "org.beetl.core.resource.ClasspathResourceLoader";
+    String engine = BeetlConfig.ClassName.DEFAULT_RUNTIME_ENGINE;
+    String nativeSecurity = BeetlConfig.ClassName.DEFAULT_NATIVE_SECURITY_MANAGER;
+    String resourceLoader = BeetlConfig.ClassName.DEFAULT_RESOURCE_LOADER;
 
     // 扩展资源
     Map<String, String> fnMap = new HashMap<>();
@@ -139,7 +140,7 @@ public class Configuration {
 	/** 使用类来动态决定定界符，而不是通过配置『DELIMITER_PLACEHOLDER_START』*/
     String delimeterClass = null;
     /*保存模板编译结果的缓存*/
-    String cacheClass = "org.beetl.core.impl.cache.DefaultBeetlCache";
+    String cacheClass = BeetlConfig.ClassName.DEFAULT_BEETL_CACHE;
 
     public static final String DELIMITER_PLACEHOLDER_START = "DELIMITER_PLACEHOLDER_START";
     public static final String DELIMITER_PLACEHOLDER_END = "DELIMITER_PLACEHOLDER_END";
