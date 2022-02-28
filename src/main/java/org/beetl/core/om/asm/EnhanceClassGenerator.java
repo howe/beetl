@@ -93,13 +93,6 @@ class EnhanceClassGenerator implements Opcodes, Constants {
 
     /**
      * 生成beanClass对应的增强类的字节流
-     */
-    static byte[] generate(Class<?> beanClass) throws Exception {
-        return generate(beanClass, true);
-    }
-
-    /**
-     * 生成beanClass对应的增强类的字节流
      *
      * @param usePropertyDescriptor 是否使{@link java.beans.PropertyDescriptor}来生成属性描述
      */

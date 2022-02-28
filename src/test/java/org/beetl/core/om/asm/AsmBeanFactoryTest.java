@@ -30,7 +30,7 @@ public class AsmBeanFactoryTest extends BasicTestCase {
 	public void testAttrByAsm() throws Exception {
 		boolean usePropertyDescriptor = false;
 		ClassDesc classDesc = BeanEnhanceUtils.getClassDescription(User.class, usePropertyDescriptor);
-		AsmBeanFactory asmBeanFactory = new AsmBeanFactory();
+		BeanFactory asmBeanFactory = new BeanFactory();
 		asmBeanFactory.setUsePropertyDescriptor(usePropertyDescriptor);
 		for (List<FieldDesc> nodes : classDesc.fieldDescMap.values()) {
 			for (FieldDesc node : nodes) {
@@ -47,7 +47,7 @@ public class AsmBeanFactoryTest extends BasicTestCase {
 	@Test
 	public void testByProp() throws Exception {
 		ClassDesc classDesc = BeanEnhanceUtils.getClassDescription(User.class, true);
-		AsmBeanFactory asmBeanFactory = new AsmBeanFactory();
+		BeanFactory asmBeanFactory = new BeanFactory();
 		asmBeanFactory.setUsePropertyDescriptor(true);
 		for (List<FieldDesc> nodes : classDesc.fieldDescMap.values()) {
 			for (FieldDesc node : nodes) {
@@ -65,7 +65,7 @@ public class AsmBeanFactoryTest extends BasicTestCase {
 	@Test
 	public void testOnlyGet() throws Exception {
 		OnlyGet onlyGet = new OnlyGet();
-		AsmBeanFactory asmBeanFactory = new AsmBeanFactory();
+		BeanFactory asmBeanFactory = new BeanFactory();
 		AssertJUnit.assertEquals("哈哈是", asmBeanFactory.value(onlyGet, "填写"));
 		AssertJUnit.assertEquals("哈哈是", asmBeanFactory.value(onlyGet, "写"));
 		AssertJUnit.assertEquals("哈哈是", asmBeanFactory.value(onlyGet, "填"));
@@ -74,7 +74,7 @@ public class AsmBeanFactoryTest extends BasicTestCase {
 	@Test
 	public void testOnlyGetString() throws Exception {
 		OnlyGetString onlyGetStr = new OnlyGetString();
-		AsmBeanFactory asmBeanFactory = new AsmBeanFactory();
+		BeanFactory asmBeanFactory = new BeanFactory();
 		AssertJUnit.assertEquals("哈哈是", asmBeanFactory.value(onlyGetStr, "填写"));
 		AssertJUnit.assertEquals("哈哈是", asmBeanFactory.value(onlyGetStr, "写"));
 		AssertJUnit.assertEquals("哈哈是", asmBeanFactory.value(onlyGetStr, "cs"));
@@ -84,7 +84,7 @@ public class AsmBeanFactoryTest extends BasicTestCase {
 	public void testEmpty() throws Exception {
 		String name = "zhangsan";
 		TestObject empty = new TestObject(name);
-		AsmBeanFactory asmBeanFactory = new AsmBeanFactory();
+		BeanFactory asmBeanFactory = new BeanFactory();
 		try {
 			asmBeanFactory.value(empty, "ss");
 			AssertJUnit.fail();

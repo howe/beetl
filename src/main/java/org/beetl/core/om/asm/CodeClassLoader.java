@@ -32,14 +32,14 @@ package org.beetl.core.om.asm;
  *
  * @author xiandafu
  */
-final class ByteClassLoader extends ClassLoader {
+final class CodeClassLoader extends ClassLoader {
 
     /**
      * 构造方法
      *
      * @param parent 父类加载器
      */
-    public ByteClassLoader(ClassLoader parent) {
+    public CodeClassLoader(ClassLoader parent) {
         super(parent);
     }
 

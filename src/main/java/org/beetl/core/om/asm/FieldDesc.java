@@ -23,7 +23,6 @@ class FieldDesc {
      * @param readMethodDesc getXXX 方法描述
      */
     public FieldDesc(String name, String desc, String readMethodName, String readMethodDesc) {
-        super();
         this.name = name;
         this.desc = desc;
         this.readMethodName = readMethodName;
