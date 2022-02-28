@@ -30,7 +30,6 @@ package org.beetl.core.io;
 import java.io.IOException;
 import java.io.OutputStream;
 
-import org.beetl.core.BodyContent;
 import org.beetl.core.Context;
 
 class ByteWriterForByte extends ByteWriter {

@@ -32,7 +32,6 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 
-import org.beetl.core.BodyContent;
 import org.beetl.core.Context;
 import org.beetl.core.runtime.IContextBuffer;
 

@@ -25,9 +25,7 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core;
-
-import org.beetl.core.io.ByteWriter;
+package org.beetl.core.io;
 
 import java.io.IOException;
 
@@ -43,7 +41,7 @@ public interface BodyContent {
      *
      * @return 模板或标签的内容
      */
-    String getBody();
+    String getContent();
 
     /**
      * 通过 {@param out} 写出暂存的内容

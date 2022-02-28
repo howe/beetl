@@ -30,40 +30,50 @@ package org.beetl.core.io;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 
-import org.beetl.core.BodyContent;
-
 /**
  * 模板变量对应的类型，其内容是字节
  *
  * @author xiandafu
  */
 public class ByteBodyContent implements BodyContent {
-    byte[] bs;
-    int count;
-    String charset;
 
-    public ByteBodyContent(byte[] bs, int count, String charset) {
-        this.bs = bs;
-        this.charset = charset;
-        this.count = count;
+    /** 内容 */
+    byte[] mValue;
+    /** 要写出的数量 */
+    int mCount;
+    /** 字符集 */
+    String mCharset;
+
+    /**
+     * 构造方法
+     *
+     * @param value   内容
+     * @param count   要写出的数量
+     * @param charset 字符集
+     */
+    public ByteBodyContent(byte[] value, int count, String charset) {
+        mValue = value;
+        mCharset = charset;
+        mCount = count;
     }
 
-    public String getBody() {
+    @Override
+    public String getContent() {
         return this.toString();
+    }
+
+    @Override
+    public void fill(ByteWriter bw) throws IOException {
+        bw.write(mValue, mCount);
     }
 
     @Override
     public String toString() {
         try {
-            return new String(bs, 0, count, charset);
+            return new String(mValue, 0, mCount, mCharset);
         } catch (UnsupportedEncodingException e) {
             // TODO: DEBUG 环境才抛异常，非DEBUG环境返回""等字符串
             throw new RuntimeException(e);
         }
-    }
-
-    @Override
-    public void fill(ByteWriter bw) throws IOException {
-        bw.write(bs, count);
     }
 }

@@ -21,7 +21,6 @@ package org.beetl.core.io;
 import java.io.IOException;
 import java.io.Writer;
 
-import org.beetl.core.BodyContent;
 import org.beetl.core.Context;
 
 final class ByteWriterForChar extends ByteWriter {
@@ -103,7 +102,7 @@ final class ByteWriterForChar extends ByteWriter {
     @Override
     public BodyContent getTempContent() {
         NoLockStringWriter blw = (NoLockStringWriter) mWriter;
-        return new StringBodyContent(blw.buf, blw.pos);
+        return new CharBodyContent(blw.buf, blw.pos);
     }
 
     @Override

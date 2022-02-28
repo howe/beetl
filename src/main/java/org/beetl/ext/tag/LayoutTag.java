@@ -30,7 +30,7 @@ package org.beetl.ext.tag;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import org.beetl.core.BodyContent;
+import org.beetl.core.io.BodyContent;
 import org.beetl.core.Resource;
 import org.beetl.core.Template;
 import org.beetl.core.tag.Tag;

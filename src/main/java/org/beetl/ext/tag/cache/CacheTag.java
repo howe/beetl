@@ -29,7 +29,7 @@ package org.beetl.ext.tag.cache;
 
 import java.io.IOException;
 
-import org.beetl.core.BodyContent;
+import org.beetl.core.io.BodyContent;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.tag.Tag;
 

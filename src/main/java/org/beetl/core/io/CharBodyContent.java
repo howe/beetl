@@ -29,42 +29,47 @@ package org.beetl.core.io;
 
 import java.io.IOException;
 
-import org.beetl.core.BodyContent;
-
 /**
  * 模板变量对应的类型，其内容是字符
  *
  * @author xiandafu
  */
-public class StringBodyContent implements BodyContent {
+public class CharBodyContent implements BodyContent {
 
     /** 表示缓存的字符数组 */
-    char[] buf;
+    char[] mValue;
     /** 记录缓存的长度 */
-    int count;
+    int mCount;
     /** 缓存 toString 方法的结果 */
-    String str = null;
+    String mStrCache = null;
 
-    public StringBodyContent(char[] buf, int count) {
-        this.buf = buf;
-        this.count = count;
+    /**
+     * 构造方法
+     *
+     * @param value 内容
+     * @param count 要写出的长度
+     */
+    public CharBodyContent(char[] value, int count) {
+        mValue = value;
+        mCount = count;
     }
 
     @Override
-    public String toString() {
-        if (str == null) {
-            str = new String(buf, 0, count);
-        }
-        return str;
-    }
-
-    @Override
-    public String getBody() {
+    public String getContent() {
         return this.toString();
     }
 
     @Override
     public void fill(ByteWriter bw) throws IOException {
-        bw.write(this.buf, count);
+        bw.write(mValue, mCount);
     }
+
+    @Override
+    public String toString() {
+        if (mStrCache == null) {
+            mStrCache = new String(mValue, 0, mCount);
+        }
+        return mStrCache;
+    }
+
 }
