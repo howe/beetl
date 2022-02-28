@@ -1,57 +1,60 @@
 package org.beetl.core.io;
 
+import org.beetl.core.runtime.IContextBuffer;
+import org.jetbrains.annotations.NotNull;
+
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
 import java.nio.charset.Charset;
 import java.nio.charset.CharsetEncoder;
-import java.nio.charset.UnsupportedCharsetException;
 
-import org.beetl.core.runtime.IContextBuffer;
-import org.jetbrains.annotations.NotNull;
+/**
+ * 默认的编码器实现
+ */
+final class DefaultEncoder {
 
-public class DefaultEncoder {
+    /** 字符集编码器 */
+    private final CharsetEncoder mCharsetEncoder;
+    /** maxBytesPerChar */
+    private final float mExpansionFactor;
+    /** 上下文缓冲区的实例 */
+    private final IContextBuffer mLocalBuffer;
 
-    private final CharsetEncoder charsetEncoder;
-    private final double expansionFactor;
-    IContextBuffer localBuffer;
-
+    /**
+     * 构造方法
+     */
     public DefaultEncoder(String encoding, IContextBuffer localBuffer) {
-        this.expansionFactor = (this.charsetEncoder = newEncoder(encoding)).maxBytesPerChar();
-        this.localBuffer = localBuffer;
+        mCharsetEncoder = Charset.forName(encoding).newEncoder();
+        mExpansionFactor = mCharsetEncoder.maxBytesPerChar();
+        mLocalBuffer = localBuffer;
     }
 
     public void write(@NotNull final String str, @NotNull final OutputStream out) throws IOException {
-
         int len = str.length();
-        char[] buffer = this.localBuffer.getCharBuffer(len);
-        if (buffer.length != 0) {
+        char[] buffer = mLocalBuffer.getCharBuffer(len);
+        if (buffer.length != 0) { // 有缓冲区
             str.getChars(0, len, buffer, 0);
-            write(buffer, len, out);
-        } else {
-            // 直接输出
-            write(str.toCharArray(), len, out);
+            doWrite(buffer, len, out);
+        } else { // 没有缓冲区，直接输出
+            doWrite(str.toCharArray(), len, out);
         }
-
     }
 
-    public void write(final char[] chars, final int len, final OutputStream out) throws IOException {
+    private void doWrite(final char[] chars, final int len, final OutputStream out) throws IOException {
         if (chars == null || len == 0) {
             return;
         }
-        final ByteBuffer bb;
-        byte[] buffer = this.localBuffer.getByteBuffer((int) (len * this.expansionFactor));
+        byte[] buffer = mLocalBuffer.getByteBuffer((int) (len * mExpansionFactor));
         if (buffer.length == 0) {
-            buffer = new byte[(int) (len * this.expansionFactor)];
+            buffer = new byte[(int) (len * mExpansionFactor)];
         }
-        final CharsetEncoder encoder = this.charsetEncoder;
-        encoder.reset().encode(CharBuffer.wrap(chars, 0, len), bb = ByteBuffer.wrap(buffer), true);
-        encoder.flush(bb);
-        out.write(buffer, 0, bb.position());
+        CharsetEncoder encoder = mCharsetEncoder;
+        final ByteBuffer byteBuffer = ByteBuffer.wrap(buffer);
+        encoder.reset().encode(CharBuffer.wrap(chars, 0, len), byteBuffer, true);
+        encoder.flush(byteBuffer);
+        out.write(buffer, 0, byteBuffer.position());
     }
 
-    private static CharsetEncoder newEncoder(String csn) throws UnsupportedCharsetException {
-        return Charset.forName(csn).newEncoder();
-    }
 }
