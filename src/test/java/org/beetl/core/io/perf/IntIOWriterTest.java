@@ -1,7 +1,8 @@
-package org.beetl.core.io;
+package org.beetl.core.io.perf;
 
 import junit.framework.Assert;
 
+import org.beetl.core.io.perf.IntIOWriter;
 import org.testng.annotations.Test;
 
 /**

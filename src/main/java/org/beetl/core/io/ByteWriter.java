@@ -33,6 +33,8 @@ import java.io.OutputStreamWriter;
 import java.io.Writer;
 
 import org.beetl.core.Context;
+import org.beetl.core.io.perf.FloatingIOWriter;
+import org.beetl.core.io.perf.IntIOWriter;
 import org.beetl.core.runtime.IContextBuffer;
 
 /**

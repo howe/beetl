@@ -1,13 +1,18 @@
-package org.beetl.core.io;
+package org.beetl.core.io.perf;
+
+import org.beetl.core.io.ByteWriter;
 
 import java.io.IOException;
 import java.util.regex.Pattern;
 
+/**
+ * 用于输出 float/double 类型到 Writer 的高性能工具类
+ */
 public class FloatingIOWriter {
     boolean isExceptional;
     boolean isNegative;
     int decExponent;
-    char digits[];
+    char[] digits;
     int nDigits;
     int bigIntExp;
     int bigIntNBits;
@@ -68,8 +73,9 @@ public class FloatingIOWriter {
         // then shift until we have no bits left, counting the difference.
         // we do byte shifting as a hack. Hope it helps.
         //
-        if (v == 0L)
+        if (v == 0L) {
             return 0;
+        }
 
         while ((v & highbyte) == 0L) {
             v <<= 8;
@@ -93,24 +99,24 @@ public class FloatingIOWriter {
     /*
      * Keep big powers of 5 handy for future reference.
      */
-    private static FDBigInt b5p[];
+    private static FDBigInt[] b5p;
 
     private static synchronized FDBigInt big5pow(int p) {
         assert p >= 0 : p; // negative power of 5
         if (b5p == null) {
             b5p = new FDBigInt[p + 1];
         } else if (b5p.length <= p) {
-            FDBigInt t[] = new FDBigInt[p + 1];
+            FDBigInt[] t = new FDBigInt[p + 1];
             System.arraycopy(b5p, 0, t, 0, b5p.length);
             b5p = t;
         }
-        if (b5p[p] != null)
+        if (b5p[p] != null) {
             return b5p[p];
-        else if (p < small5pow.length)
+        } else if (p < small5pow.length) {
             return b5p[p] = new FDBigInt(small5pow[p]);
-        else if (p < long5pow.length)
+        } else if (p < long5pow.length) {
             return b5p[p] = new FDBigInt(long5pow[p]);
-        else {
+        } else {
             // construct the value.
             // recursively.
             int q, r;
@@ -121,14 +127,16 @@ public class FloatingIOWriter {
             q = p >> 1;
             r = p - q;
             FDBigInt bigq = b5p[q];
-            if (bigq == null)
+            if (bigq == null) {
                 bigq = big5pow(q);
+            }
             if (r < small5pow.length) {
                 return (b5p[p] = bigq.mult(small5pow[r]));
             } else {
                 FDBigInt bigr = b5p[r];
-                if (bigr == null)
+                if (bigr == null) {
                     bigr = big5pow(r);
+                }
                 return (b5p[p] = bigq.mult(bigr));
             }
         }
@@ -222,8 +230,9 @@ public class FloatingIOWriter {
         } else {
             ulpval = Double.longBitsToDouble(1L << (binexp - 1));
         }
-        if (subtracting)
+        if (subtracting) {
             ulpval = -ulpval;
+        }
 
         return ulpval;
     }
@@ -265,7 +274,7 @@ public class FloatingIOWriter {
      * changes, we should re-evaluate this strategy!
      */
     private void developLongDigits(int decExponent, long lvalue, long insignificant) {
-        char digits[];
+        char[] digits;
         int ndigits;
         int digitno;
         int c;
@@ -328,9 +337,8 @@ public class FloatingIOWriter {
             }
             digits[digitno] = (char) (c + '0');
         }
-        char result[];
         ndigits -= digitno;
-        result = new char[ndigits];
+        char[] result = new char[ndigits];
         System.arraycopy(digits, digitno, result, 0, ndigits);
         this.digits = result;
         this.decExponent = decExponent + 1;
@@ -614,8 +622,9 @@ public class FloatingIOWriter {
          * ULP changes at power-of-two bounds) for this reason, we
          * hack M2. Hope this works.
          */
-        if (nFractBits == 1)
+        if (nFractBits == 1) {
             M2 -= 1;
+        }
 
         if (M2 < 0) {
             // oops.
@@ -633,7 +642,7 @@ public class FloatingIOWriter {
          * 26 Sept 96 is not that day.
          * So we use a symmetric test.
          */
-        char digits[] = this.digits = new char[18];
+        char[] digits = this.digits = new char[18];
         int ndigit = 0;
         boolean low, high;
         long lowDigitDifference;
@@ -654,8 +663,12 @@ public class FloatingIOWriter {
          * 26 Sept 96 is not that day.
          * So we use a symmetric test.
          */
-        Bbits = nFractBits + B2 + ((B5 < n5bits.length) ? n5bits[B5] : (B5 * 3));
-        tenSbits = S2 + 1 + (((S5 + 1) < n5bits.length) ? n5bits[(S5 + 1)] : ((S5 + 1) * 3));
+        Bbits = nFractBits + B2 + ((B5 < n5bits.length)
+                ? n5bits[B5]
+                : (B5 * 3));
+        tenSbits = S2 + 1 + (((S5 + 1) < n5bits.length)
+                ? n5bits[(S5 + 1)]
+                : ((S5 + 1) * 3));
         if (Bbits < 64 && tenSbits < 64) {
             if (Bbits < 32 && tenSbits < 32) {
                 // wa-hoo! They're all ints!
@@ -817,8 +830,9 @@ public class FloatingIOWriter {
             if (high && low) {
                 Bval.lshiftMe(1);
                 lowDigitDifference = Bval.cmp(tenSval);
-            } else
+            } else {
                 lowDigitDifference = 0L; // this here only for flow analysis!
+            }
         }
         this.decExponent = decExp + 1;
         this.digits = digits;
@@ -831,8 +845,9 @@ public class FloatingIOWriter {
                 if (lowDigitDifference == 0L) {
                     // it's a tie!
                     // choose based on which digits we like.
-                    if ((digits[nDigits - 1] & 1) != 0)
+                    if ((digits[nDigits - 1] & 1) != 0) {
                         roundup();
+                    }
                 } else if (lowDigitDifference > 0) {
                     roundup();
                 }
@@ -867,7 +882,7 @@ public class FloatingIOWriter {
     }
 
     public String toJavaFormatString() {
-        char result[] = new char[100];
+        char[] result = new char[100];
         int i = getChars(result);
         return new String(result, 0, i);
     }
@@ -955,14 +970,15 @@ public class FloatingIOWriter {
     };
 
     public void appendTo(Appendable buf) {
-        char result[] = (char[]) (perThreadBuffer.get());
+        char[] result = (char[]) (perThreadBuffer.get());
         int i = getChars(result);
-        if (buf instanceof StringBuilder)
+        if (buf instanceof StringBuilder) {
             ((StringBuilder) buf).append(result, 0, i);
-        else if (buf instanceof StringBuffer)
+        } else if (buf instanceof StringBuffer) {
             ((StringBuffer) buf).append(result, 0, i);
-        else
+        } else {
             assert false;
+        }
     }
 
     /*
@@ -982,10 +998,13 @@ public class FloatingIOWriter {
 
         // First, check for NaN and Infinity values
         if (digits == infinity || digits == notANumber) {
-            if (digits == notANumber)
+            if (digits == notANumber) {
                 return Double.NaN;
-            else
-                return (isNegative ? Double.NEGATIVE_INFINITY : Double.POSITIVE_INFINITY);
+            } else {
+                return (isNegative
+                        ? Double.NEGATIVE_INFINITY
+                        : Double.POSITIVE_INFINITY);
+            }
         } else {
             if (mustSetRoundDir) {
                 roundDir = 0;
@@ -1022,9 +1041,11 @@ public class FloatingIOWriter {
                  * trailing zeros, so simple values (including zero)
                  * will always end up here
                  */
-                if (exp == 0 || dValue == 0.0)
-                    return (isNegative) ? -dValue : dValue; // small floating integer
-                else if (exp >= 0) {
+                if (exp == 0 || dValue == 0.0) {
+                    return (isNegative)
+                            ? -dValue
+                            : dValue; // small floating integer
+                } else if (exp >= 0) {
                     if (exp <= maxSmallTen) {
                         /*
                          * Can get the answer with one operation,
@@ -1033,9 +1054,15 @@ public class FloatingIOWriter {
                         rValue = dValue * small10pow[exp];
                         if (mustSetRoundDir) {
                             tValue = rValue / small10pow[exp];
-                            roundDir = (tValue == dValue) ? 0 : (tValue < dValue) ? 1 : -1;
+                            roundDir = (tValue == dValue)
+                                    ? 0
+                                    : (tValue < dValue)
+                                            ? 1
+                                            : -1;
                         }
-                        return (isNegative) ? -rValue : rValue;
+                        return (isNegative)
+                                ? -rValue
+                                : rValue;
                     }
                     int slop = maxDecimalDigits - kDigits;
                     if (exp <= maxSmallTen + slop) {
@@ -1050,9 +1077,15 @@ public class FloatingIOWriter {
 
                         if (mustSetRoundDir) {
                             tValue = rValue / small10pow[exp - slop];
-                            roundDir = (tValue == dValue) ? 0 : (tValue < dValue) ? 1 : -1;
+                            roundDir = (tValue == dValue)
+                                    ? 0
+                                    : (tValue < dValue)
+                                            ? 1
+                                            : -1;
                         }
-                        return (isNegative) ? -rValue : rValue;
+                        return (isNegative)
+                                ? -rValue
+                                : rValue;
                     }
                     /*
                      * Else we have a hard case with a positive exp.
@@ -1065,9 +1098,15 @@ public class FloatingIOWriter {
                         rValue = dValue / small10pow[-exp];
                         tValue = rValue * small10pow[-exp];
                         if (mustSetRoundDir) {
-                            roundDir = (tValue == dValue) ? 0 : (tValue < dValue) ? 1 : -1;
+                            roundDir = (tValue == dValue)
+                                    ? 0
+                                    : (tValue < dValue)
+                                            ? 1
+                                            : -1;
                         }
-                        return (isNegative) ? -rValue : rValue;
+                        return (isNegative)
+                                ? -rValue
+                                : rValue;
                     }
                     /*
                      * Else we have a hard case with a negative exp.
@@ -1089,7 +1128,9 @@ public class FloatingIOWriter {
                      * Lets face it. This is going to be
                      * Infinity. Cut to the chase.
                      */
-                    return (isNegative) ? Double.NEGATIVE_INFINITY : Double.POSITIVE_INFINITY;
+                    return (isNegative)
+                            ? Double.NEGATIVE_INFINITY
+                            : Double.POSITIVE_INFINITY;
                 }
                 if ((exp & 15) != 0) {
                     dValue *= small10pow[exp & 15];
@@ -1097,8 +1138,9 @@ public class FloatingIOWriter {
                 if ((exp >>= 4) != 0) {
                     int j;
                     for (j = 0; exp > 1; j++, exp >>= 1) {
-                        if ((exp & 1) != 0)
+                        if ((exp & 1) != 0) {
                             dValue *= big10pow[j];
+                        }
                     }
                     /*
                      * The reason for the weird exp > 1 condition
@@ -1123,7 +1165,9 @@ public class FloatingIOWriter {
                         t = dValue / 2.0;
                         t *= big10pow[j];
                         if (Double.isInfinite(t)) {
-                            return (isNegative) ? Double.NEGATIVE_INFINITY : Double.POSITIVE_INFINITY;
+                            return (isNegative)
+                                    ? Double.NEGATIVE_INFINITY
+                                    : Double.POSITIVE_INFINITY;
                         }
                         t = Double.MAX_VALUE;
                     }
@@ -1136,7 +1180,9 @@ public class FloatingIOWriter {
                      * Lets face it. This is going to be
                      * zero. Cut to the chase.
                      */
-                    return (isNegative) ? -0.0 : 0.0;
+                    return (isNegative)
+                            ? -0.0
+                            : 0.0;
                 }
                 if ((exp & 15) != 0) {
                     dValue /= small10pow[exp & 15];
@@ -1144,8 +1190,9 @@ public class FloatingIOWriter {
                 if ((exp >>= 4) != 0) {
                     int j;
                     for (j = 0; exp > 1; j++, exp >>= 1) {
-                        if ((exp & 1) != 0)
+                        if ((exp & 1) != 0) {
                             dValue *= tiny10pow[j];
+                        }
                     }
                     /*
                      * The reason for the weird exp > 1 condition
@@ -1170,7 +1217,9 @@ public class FloatingIOWriter {
                         t = dValue * 2.0;
                         t *= tiny10pow[j];
                         if (t == 0.0) {
-                            return (isNegative) ? -0.0 : 0.0;
+                            return (isNegative)
+                                    ? -0.0
+                                    : 0.0;
                         }
                         t = Double.MIN_VALUE;
                     }
@@ -1288,7 +1337,9 @@ public class FloatingIOWriter {
                     // difference is small.
                     // this is close enough
                     if (mustSetRoundDir) {
-                        roundDir = overvalue ? -1 : 1;
+                        roundDir = overvalue
+                                ? -1
+                                : 1;
                     }
                     break correctionLoop;
                 } else if (cmpResult == 0) {
@@ -1297,7 +1348,9 @@ public class FloatingIOWriter {
                     dValue += 0.5 * ulp(dValue, overvalue);
                     // should check for bigIntNBits == 1 here??
                     if (mustSetRoundDir) {
-                        roundDir = overvalue ? -1 : 1;
+                        roundDir = overvalue
+                                ? -1
+                                : 1;
                     }
                     break correctionLoop;
                 } else {
@@ -1306,13 +1359,16 @@ public class FloatingIOWriter {
                     // halfUlp here, if we bothered to compute that difference.
                     // Most of the time ( I hope ) it is about 1 anyway.
                     dValue += ulp(dValue, overvalue);
-                    if (dValue == 0.0 || dValue == Double.POSITIVE_INFINITY)
+                    if (dValue == 0.0 || dValue == Double.POSITIVE_INFINITY) {
                         break correctionLoop; // oops. Fell off end of range.
+                    }
                     continue; // try again.
                 }
 
             }
-            return (isNegative) ? -dValue : dValue;
+            return (isNegative)
+                    ? -dValue
+                    : dValue;
         }
     }
 
@@ -1333,10 +1389,13 @@ public class FloatingIOWriter {
 
         // First, check for NaN and Infinity values
         if (digits == infinity || digits == notANumber) {
-            if (digits == notANumber)
+            if (digits == notANumber) {
                 return Float.NaN;
-            else
-                return (isNegative ? Float.NEGATIVE_INFINITY : Float.POSITIVE_INFINITY);
+            } else {
+                return (isNegative
+                        ? Float.NEGATIVE_INFINITY
+                        : Float.POSITIVE_INFINITY);
+            }
         } else {
             /*
              * convert the lead kDigits to an integer.
@@ -1364,16 +1423,20 @@ public class FloatingIOWriter {
                  * trailing zeros, so simple values (including zero)
                  * will always end up here.
                  */
-                if (exp == 0 || fValue == 0.0f)
-                    return (isNegative) ? -fValue : fValue; // small floating integer
-                else if (exp >= 0) {
+                if (exp == 0 || fValue == 0.0f) {
+                    return (isNegative)
+                            ? -fValue
+                            : fValue; // small floating integer
+                } else if (exp >= 0) {
                     if (exp <= singleMaxSmallTen) {
                         /*
                          * Can get the answer with one operation,
                          * thus one roundoff.
                          */
                         fValue *= singleSmall10pow[exp];
-                        return (isNegative) ? -fValue : fValue;
+                        return (isNegative)
+                                ? -fValue
+                                : fValue;
                     }
                     int slop = singleMaxDecimalDigits - kDigits;
                     if (exp <= singleMaxSmallTen + slop) {
@@ -1385,7 +1448,9 @@ public class FloatingIOWriter {
                          */
                         fValue *= singleSmall10pow[slop];
                         fValue *= singleSmall10pow[exp - slop];
-                        return (isNegative) ? -fValue : fValue;
+                        return (isNegative)
+                                ? -fValue
+                                : fValue;
                     }
                     /*
                      * Else we have a hard case with a positive exp.
@@ -1396,7 +1461,9 @@ public class FloatingIOWriter {
                          * Can get the answer in one division.
                          */
                         fValue /= singleSmall10pow[-exp];
-                        return (isNegative) ? -fValue : fValue;
+                        return (isNegative)
+                                ? -fValue
+                                : fValue;
                     }
                     /*
                      * Else we have a hard case with a negative exp.
@@ -1420,7 +1487,9 @@ public class FloatingIOWriter {
                 exp = decExponent - nDigits;
                 dValue *= small10pow[exp];
                 fValue = (float) dValue;
-                return (isNegative) ? -fValue : fValue;
+                return (isNegative)
+                        ? -fValue
+                        : fValue;
 
             }
             /*
@@ -1437,13 +1506,17 @@ public class FloatingIOWriter {
                  * Lets face it. This is going to be
                  * Infinity. Cut to the chase.
                  */
-                return (isNegative) ? Float.NEGATIVE_INFINITY : Float.POSITIVE_INFINITY;
+                return (isNegative)
+                        ? Float.NEGATIVE_INFINITY
+                        : Float.POSITIVE_INFINITY;
             } else if (decExponent < singleMinDecimalExponent - 1) {
                 /*
                  * Lets face it. This is going to be
                  * zero. Cut to the chase.
                  */
-                return (isNegative) ? -0.0f : 0.0f;
+                return (isNegative)
+                        ? -0.0f
+                        : 0.0f;
             }
 
             /*
@@ -1468,56 +1541,66 @@ public class FloatingIOWriter {
      * All the positive powers of 10 that can be
      * represented exactly in double/float.
      */
-    private static final double small10pow[] =
-            {1.0e0, 1.0e1, 1.0e2, 1.0e3, 1.0e4, 1.0e5, 1.0e6, 1.0e7, 1.0e8, 1.0e9, 1.0e10, 1.0e11, 1.0e12, 1.0e13, 1.0e14,
-                    1.0e15, 1.0e16, 1.0e17, 1.0e18, 1.0e19, 1.0e20, 1.0e21, 1.0e22};
-
-    private static final float singleSmall10pow[] =
-            {1.0e0f, 1.0e1f, 1.0e2f, 1.0e3f, 1.0e4f, 1.0e5f, 1.0e6f, 1.0e7f, 1.0e8f, 1.0e9f, 1.0e10f};
-
-    private static final double big10pow[] =
-            {1e16, 1e32, 1e64, 1e128, 1e256};
-    private static final double tiny10pow[] =
-            {1e-16, 1e-32, 1e-64, 1e-128, 1e-256};
+    private static final double[] small10pow = {1.0e0, 1.0e1, 1.0e2, 1.0e3, 1.0e4, 1.0e5, 1.0e6, 1.0e7, 1.0e8, 1.0e9, 1.0e10, 1.0e11, 1.0e12, 1.0e13, 1.0e14, 1.0e15, 1.0e16, 1.0e17, 1.0e18, 1.0e19, 1.0e20, 1.0e21, 1.0e22};
+    private static final float[] singleSmall10pow = {1.0e0f, 1.0e1f, 1.0e2f, 1.0e3f, 1.0e4f, 1.0e5f, 1.0e6f, 1.0e7f, 1.0e8f, 1.0e9f, 1.0e10f};
+    private static final double[] big10pow = {1e16, 1e32, 1e64, 1e128, 1e256};
+    private static final double[] tiny10pow = {1e-16, 1e-32, 1e-64, 1e-128, 1e-256};
 
     private static final int maxSmallTen = small10pow.length - 1;
     private static final int singleMaxSmallTen = singleSmall10pow.length - 1;
 
-    private static final int small5pow[] =
-            {1, 5, 5 * 5, 5 * 5 * 5, 5 * 5 * 5 * 5, 5 * 5 * 5 * 5 * 5, 5 * 5 * 5 * 5 * 5 * 5, 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5 * 5 * 5 * 5 * 5 * 5 * 5 * 5, 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5, 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5, 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5};
+    private static final int[] small5pow = {
+            1,
+            5,
+            5 * 5,
+            5 * 5 * 5,
+            5 * 5 * 5 * 5,
+            5 * 5 * 5 * 5 * 5,
+            5 * 5 * 5 * 5 * 5 * 5,
+            5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+    };
 
-    private static final long long5pow[] =
-            {1L, 5L, 5L * 5, 5L * 5 * 5, 5L * 5 * 5 * 5, 5L * 5 * 5 * 5 * 5, 5L * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5, 5L * 5 * 5 * 5 * 5 * 5 * 5 * 5, 5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5, 5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5, 5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
-                    5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,};
+    private static final long[] long5pow = {
+            1L,
+            5L,
+            5L * 5,
+            5L * 5 * 5,
+            5L * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+            5L * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,
+    };
 
     // approximately ceil( log2( long5pow[i] ) )
-    private static final int n5bits[] =
-            {0, 3, 5, 7, 10, 12, 14, 17, 19, 21, 24, 26, 28, 31, 33, 35, 38, 40, 42, 45, 47, 49, 52, 54, 56, 59, 61,};
-
-    private static final char infinity[] =
-            {'I', 'n', 'f', 'i', 'n', 'i', 't', 'y'};
-    private static final char notANumber[] =
-            {'N', 'a', 'N'};
-    private static final char zero[] =
-            {'0', '0', '0', '0', '0', '0', '0', '0'};
+    private static final int[] n5bits = {0, 3, 5, 7, 10, 12, 14, 17, 19, 21, 24, 26, 28, 31, 33, 35, 38, 40, 42, 45, 47, 49, 52, 54, 56, 59, 61,};
+    private static final char[] infinity = {'I', 'n', 'f', 'i', 'n', 'i', 't', 'y'};
+    private static final char[] notANumber = {'N', 'a', 'N'};
+    private static final char[] zero = {'0', '0', '0', '0', '0', '0', '0', '0'};
 
     /*
      * Grammar is compatible with hexadecimal floating-point constants
@@ -1555,460 +1638,3 @@ public class FloatingIOWriter {
 
 }
 
-/*
- * A really, really simple bigint package
- * tailored to the needs of floating base conversion.
- */
-class FDBigInt {
-    int nWords; // number of words used
-    int data[]; // value: data[0] is least significant
-
-    public FDBigInt(int v) {
-        nWords = 1;
-        data = new int[1];
-        data[0] = v;
-    }
-
-    public FDBigInt(long v) {
-        data = new int[2];
-        data[0] = (int) v;
-        data[1] = (int) (v >>> 32);
-        nWords = (data[1] == 0) ? 1 : 2;
-    }
-
-    public FDBigInt(FDBigInt other) {
-        data = new int[nWords = other.nWords];
-        System.arraycopy(other.data, 0, data, 0, nWords);
-    }
-
-    private FDBigInt(int[] d, int n) {
-        data = d;
-        nWords = n;
-    }
-
-    public FDBigInt(long seed, char digit[], int nd0, int nd) {
-        int n = (nd + 8) / 9; // estimate size needed.
-        if (n < 2)
-            n = 2;
-        data = new int[n]; // allocate enough space
-        data[0] = (int) seed; // starting value
-        data[1] = (int) (seed >>> 32);
-        nWords = (data[1] == 0) ? 1 : 2;
-        int i = nd0;
-        int limit = nd - 5; // slurp digits 5 at a time.
-        int v;
-        while (i < limit) {
-            int ilim = i + 5;
-            v = (int) digit[i++] - (int) '0';
-            while (i < ilim) {
-                v = 10 * v + (int) digit[i++] - (int) '0';
-            }
-            multaddMe(100000, v); // ... where 100000 is 10^5.
-        }
-        int factor = 1;
-        v = 0;
-        while (i < nd) {
-            v = 10 * v + (int) digit[i++] - (int) '0';
-            factor *= 10;
-        }
-        if (factor != 1) {
-            multaddMe(factor, v);
-        }
-    }
-
-    /*
-     * Left shift by c bits.
-     * Shifts this in place.
-     */
-    public void lshiftMe(int c) throws IllegalArgumentException {
-        if (c <= 0) {
-            if (c == 0)
-                return; // silly.
-            else
-                throw new IllegalArgumentException("negative shift count");
-        }
-        int wordcount = c >> 5;
-        int bitcount = c & 0x1f;
-        int anticount = 32 - bitcount;
-        int t[] = data;
-        int s[] = data;
-        if (nWords + wordcount + 1 > t.length) {
-            // reallocate.
-            t = new int[nWords + wordcount + 1];
-        }
-        int target = nWords + wordcount;
-        int src = nWords - 1;
-        if (bitcount == 0) {
-            // special hack, since an anticount of 32 won't go!
-            System.arraycopy(s, 0, t, wordcount, nWords);
-            target = wordcount - 1;
-        } else {
-            t[target--] = s[src] >>> anticount;
-            while (src >= 1) {
-                t[target--] = (s[src] << bitcount) | (s[--src] >>> anticount);
-            }
-            t[target--] = s[src] << bitcount;
-        }
-        while (target >= 0) {
-            t[target--] = 0;
-        }
-        data = t;
-        nWords += wordcount + 1;
-        // may have constructed high-order word of 0.
-        // if so, trim it
-        while (nWords > 1 && data[nWords - 1] == 0)
-            nWords--;
-    }
-
-    /*
-     * normalize this number by shifting until
-     * the MSB of the number is at 0x08000000.
-     * This is in preparation for quoRemIteration, below.
-     * The idea is that, to make division easier, we want the
-     * divisor to be "normalized" -- usually this means shifting
-     * the MSB into the high words sign bit. But because we know that
-     * the quotient will be 0 < q < 10, we would like to arrange that
-     * the dividend not span up into another word of precision.
-     * (This needs to be explained more clearly!)
-     */
-    public int normalizeMe() throws IllegalArgumentException {
-        int src;
-        int wordcount = 0;
-        int bitcount = 0;
-        int v = 0;
-        for (src = nWords - 1; src >= 0 && (v = data[src]) == 0; src--) {
-            wordcount += 1;
-        }
-        if (src < 0) {
-            // oops. Value is zero. Cannot normalize it!
-            throw new IllegalArgumentException("zero value");
-        }
-        /*
-         * In most cases, we assume that wordcount is zero. This only
-         * makes sense, as we try not to maintain any high-order
-         * words full of zeros. In fact, if there are zeros, we will
-         * simply SHORTEN our number at this point. Watch closely...
-         */
-        nWords -= wordcount;
-        /*
-         * Compute how far left we have to shift v s.t. its highest-
-         * order bit is in the right place. Then call lshiftMe to
-         * do the work.
-         */
-        if ((v & 0xf0000000) != 0) {
-            // will have to shift up into the next word.
-            // too bad.
-            for (bitcount = 32; (v & 0xf0000000) != 0; bitcount--)
-                v >>>= 1;
-        } else {
-            while (v <= 0x000fffff) {
-                // hack: byte-at-a-time shifting
-                v <<= 8;
-                bitcount += 8;
-            }
-            while (v <= 0x07ffffff) {
-                v <<= 1;
-                bitcount += 1;
-            }
-        }
-        if (bitcount != 0)
-            lshiftMe(bitcount);
-        return bitcount;
-    }
-
-    /*
-     * Multiply a FDBigInt by an int.
-     * Result is a new FDBigInt.
-     */
-    public FDBigInt mult(int iv) {
-        long v = iv;
-        int r[];
-        long p;
-
-        // guess adequate size of r.
-        r = new int[(v * ((long) data[nWords - 1] & 0xffffffffL) > 0xfffffffL) ? nWords + 1 : nWords];
-        p = 0L;
-        for (int i = 0; i < nWords; i++) {
-            p += v * ((long) data[i] & 0xffffffffL);
-            r[i] = (int) p;
-            p >>>= 32;
-        }
-        if (p == 0L) {
-            return new FDBigInt(r, nWords);
-        } else {
-            r[nWords] = (int) p;
-            return new FDBigInt(r, nWords + 1);
-        }
-    }
-
-    /*
-     * Multiply a FDBigInt by an int and add another int.
-     * Result is computed in place.
-     * Hope it fits!
-     */
-    public void multaddMe(int iv, int addend) {
-        long v = iv;
-        long p;
-
-        // unroll 0th iteration, doing addition.
-        p = v * ((long) data[0] & 0xffffffffL) + ((long) addend & 0xffffffffL);
-        data[0] = (int) p;
-        p >>>= 32;
-        for (int i = 1; i < nWords; i++) {
-            p += v * ((long) data[i] & 0xffffffffL);
-            data[i] = (int) p;
-            p >>>= 32;
-        }
-        if (p != 0L) {
-            data[nWords] = (int) p; // will fail noisily if illegal!
-            nWords++;
-        }
-    }
-
-    /*
-     * Multiply a FDBigInt by another FDBigInt.
-     * Result is a new FDBigInt.
-     */
-    public FDBigInt mult(FDBigInt other) {
-        // crudely guess adequate size for r
-        int r[] = new int[nWords + other.nWords];
-        int i;
-        // I think I am promised zeros...
-
-        for (i = 0; i < this.nWords; i++) {
-            long v = (long) this.data[i] & 0xffffffffL; // UNSIGNED CONVERSION
-            long p = 0L;
-            int j;
-            for (j = 0; j < other.nWords; j++) {
-                p += ((long) r[i + j] & 0xffffffffL) + v * ((long) other.data[j] & 0xffffffffL); // UNSIGNED CONVERSIONS ALL 'ROUND.
-                r[i + j] = (int) p;
-                p >>>= 32;
-            }
-            r[i + j] = (int) p;
-        }
-        // compute how much of r we actually needed for all that.
-        for (i = r.length - 1; i > 0; i--)
-            if (r[i] != 0)
-                break;
-        return new FDBigInt(r, i + 1);
-    }
-
-    /*
-     * Add one FDBigInt to another. Return a FDBigInt
-     */
-    public FDBigInt add(FDBigInt other) {
-        int i;
-        int a[], b[];
-        int n, m;
-        long c = 0L;
-        // arrange such that a.nWords >= b.nWords;
-        // n = a.nWords, m = b.nWords
-        if (this.nWords >= other.nWords) {
-            a = this.data;
-            n = this.nWords;
-            b = other.data;
-            m = other.nWords;
-        } else {
-            a = other.data;
-            n = other.nWords;
-            b = this.data;
-            m = this.nWords;
-        }
-        int r[] = new int[n];
-        for (i = 0; i < n; i++) {
-            c += (long) a[i] & 0xffffffffL;
-            if (i < m) {
-                c += (long) b[i] & 0xffffffffL;
-            }
-            r[i] = (int) c;
-            c >>= 32; // signed shift.
-        }
-        if (c != 0L) {
-            // oops -- carry out -- need longer result.
-            int s[] = new int[r.length + 1];
-            System.arraycopy(r, 0, s, 0, r.length);
-            s[i++] = (int) c;
-            return new FDBigInt(s, i);
-        }
-        return new FDBigInt(r, i);
-    }
-
-    /*
-     * Subtract one FDBigInt from another. Return a FDBigInt
-     * Assert that the result is positive.
-     */
-    public FDBigInt sub(FDBigInt other) {
-        int r[] = new int[this.nWords];
-        int i;
-        int n = this.nWords;
-        int m = other.nWords;
-        int nzeros = 0;
-        long c = 0L;
-        for (i = 0; i < n; i++) {
-            c += (long) this.data[i] & 0xffffffffL;
-            if (i < m) {
-                c -= (long) other.data[i] & 0xffffffffL;
-            }
-            if ((r[i] = (int) c) == 0)
-                nzeros++;
-            else
-                nzeros = 0;
-            c >>= 32; // signed shift
-        }
-        assert c == 0L : c; // borrow out of subtract
-        assert dataInRangeIsZero(i, m, other); // negative result of subtract
-        return new FDBigInt(r, n - nzeros);
-    }
-
-    private static boolean dataInRangeIsZero(int i, int m, FDBigInt other) {
-        while (i < m)
-            if (other.data[i++] != 0)
-                return false;
-        return true;
-    }
-
-    /*
-     * Compare FDBigInt with another FDBigInt. Return an integer
-     * >0: this > other
-     *  0: this == other
-     * <0: this < other
-     */
-    public int cmp(FDBigInt other) {
-        int i;
-        if (this.nWords > other.nWords) {
-            // if any of my high-order words is non-zero,
-            // then the answer is evident
-            int j = other.nWords - 1;
-            for (i = this.nWords - 1; i > j; i--)
-                if (this.data[i] != 0)
-                    return 1;
-        } else if (this.nWords < other.nWords) {
-            // if any of other's high-order words is non-zero,
-            // then the answer is evident
-            int j = this.nWords - 1;
-            for (i = other.nWords - 1; i > j; i--)
-                if (other.data[i] != 0)
-                    return -1;
-        } else {
-            i = this.nWords - 1;
-        }
-        for (; i > 0; i--)
-            if (this.data[i] != other.data[i])
-                break;
-        // careful! want unsigned compare!
-        // use brute force here.
-        int a = this.data[i];
-        int b = other.data[i];
-        if (a < 0) {
-            // a is really big, unsigned
-            if (b < 0) {
-                return a - b; // both big, negative
-            } else {
-                return 1; // b not big, answer is obvious;
-            }
-        } else {
-            // a is not really big
-            if (b < 0) {
-                // but b is really big
-                return -1;
-            } else {
-                return a - b;
-            }
-        }
-    }
-
-    /*
-     * Compute
-     * q = (int)( this / S )
-     * this = 10 * ( this mod S )
-     * Return q.
-     * This is the iteration step of digit development for output.
-     * We assume that S has been normalized, as above, and that
-     * "this" has been lshift'ed accordingly.
-     * Also assume, of course, that the result, q, can be expressed
-     * as an integer, 0 <= q < 10.
-     */
-    public int quoRemIteration(FDBigInt S) throws IllegalArgumentException {
-        // ensure that this and S have the same number of
-        // digits. If S is properly normalized and q < 10 then
-        // this must be so.
-        if (nWords != S.nWords) {
-            throw new IllegalArgumentException("disparate values");
-        }
-        // estimate q the obvious way. We will usually be
-        // right. If not, then we're only off by a little and
-        // will re-add.
-        int n = nWords - 1;
-        long q = ((long) data[n] & 0xffffffffL) / (long) S.data[n];
-        long diff = 0L;
-        for (int i = 0; i <= n; i++) {
-            diff += ((long) data[i] & 0xffffffffL) - q * ((long) S.data[i] & 0xffffffffL);
-            data[i] = (int) diff;
-            diff >>= 32; // N.B. SIGNED shift.
-        }
-        if (diff != 0L) {
-            // damn, damn, damn. q is too big.
-            // add S back in until this turns +. This should
-            // not be very many times!
-            long sum = 0L;
-            while (sum == 0L) {
-                sum = 0L;
-                for (int i = 0; i <= n; i++) {
-                    sum += ((long) data[i] & 0xffffffffL) + ((long) S.data[i] & 0xffffffffL);
-                    data[i] = (int) sum;
-                    sum >>= 32; // Signed or unsigned, answer is 0 or 1
-                }
-                /*
-                 * Originally the following line read
-                 * "if ( sum !=0 && sum != -1 )"
-                 * but that would be wrong, because of the
-                 * treatment of the two values as entirely unsigned,
-                 * it would be impossible for a carry-out to be interpreted
-                 * as -1 -- it would have to be a single-bit carry-out, or
-                 * +1.
-                 */
-                assert sum == 0 || sum == 1 : sum; // carry out of division correction
-                q -= 1;
-            }
-        }
-        // finally, we can multiply this by 10.
-        // it cannot overflow, right, as the high-order word has
-        // at least 4 high-order zeros!
-        long p = 0L;
-        for (int i = 0; i <= n; i++) {
-            p += 10 * ((long) data[i] & 0xffffffffL);
-            data[i] = (int) p;
-            p >>= 32; // SIGNED shift.
-        }
-        assert p == 0L : p; // Carry out of *10
-        return (int) q;
-    }
-
-    public long longValue() {
-        // if this can be represented as a long, return the value
-        assert this.nWords > 0 : this.nWords; // longValue confused
-
-        if (this.nWords == 1)
-            return ((long) data[0] & 0xffffffffL);
-
-        assert dataInRangeIsZero(2, this.nWords, this); // value too big
-        assert data[1] >= 0; // value too big
-        return ((long) (data[1]) << 32) | ((long) data[0] & 0xffffffffL);
-    }
-
-    public String toString() {
-        StringBuffer r = new StringBuffer(30);
-        r.append('[');
-        int i = Math.min(nWords - 1, data.length - 1);
-        if (nWords > data.length) {
-            r.append("(" + data.length + "<" + nWords + "!)");
-        }
-        for (; i > 0; i--) {
-            r.append(Integer.toHexString(data[i]));
-            r.append(' ');
-        }
-        r.append(Integer.toHexString(data[0]));
-        r.append(']');
-        return new String(r);
-    }
-}
