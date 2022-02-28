@@ -26,13 +26,13 @@ import org.beetl.core.Context;
 
 final class ByteWriterForChar extends ByteWriter {
 
-    Writer w;
-    String cs;
+    Writer mWriter;
+    String mCharset;
 
-    public ByteWriterForChar(Writer w, String cs, Context ctx) {
+    public ByteWriterForChar(Writer writer, String charset, Context ctx) {
         super(ctx);
-        this.w = w;
-        this.cs = cs;
+        this.mWriter = writer;
+        this.mCharset = charset;
     }
 
     public ByteWriterForChar(Writer w, String cs, Context ctx, ByteWriter parent) {
@@ -42,12 +42,12 @@ final class ByteWriterForChar extends ByteWriter {
 
     @Override
     public final void write(char[] cbuf) throws IOException {
-        w.write(cbuf);
+        mWriter.write(cbuf);
     }
 
     @Override
     public void write(char[] cbuf, int len) throws IOException {
-        w.write(cbuf, 0, len);
+        mWriter.write(cbuf, 0, len);
     }
 
     @Override
@@ -59,24 +59,24 @@ final class ByteWriterForChar extends ByteWriter {
                 str.getChars(0, len, buf, 0);
                 this.write(buf, len);
             } else {
-                w.write(str);
+                mWriter.write(str);
             }
         }
     }
 
     @Override
     public final void write(byte[] bs) throws IOException {
-        this.writeString(new String(bs, cs));
+        this.writeString(new String(bs, mCharset));
     }
 
     @Override
     public final void write(byte[] bs, int count) throws IOException {
-        this.writeString(new String(bs, 0, count, cs));
+        this.writeString(new String(bs, 0, count, mCharset));
     }
 
     @Override
     public ByteWriter getTempWriter(ByteWriter parent) {
-        return new ByteWriterForChar(new NoLockStringWriter(), cs, ctx, parent);
+        return new ByteWriterForChar(new NoLockStringWriter(), mCharset, ctx, parent);
     }
 
     @Override
@@ -84,46 +84,49 @@ final class ByteWriterForChar extends ByteWriter {
         if (parent != null) {
             parent.flush();
         }
-        this.w.flush();
+        this.mWriter.flush();
 
     }
 
     @Override
     public String toString() {
-        return w.toString();
+        return mWriter.toString();
     }
 
     @Override
     public void fill(ByteWriter bw) throws IOException {
-        NoLockStringWriter blw = ((NoLockStringWriter) ((ByteWriterForChar) bw).w);
+        NoLockStringWriter blw = ((NoLockStringWriter) ((ByteWriterForChar) bw).mWriter);
         char[] buf = blw.buf;
         this.write(buf, blw.pos);
     }
 
     @Override
     public BodyContent getTempContent() {
-        NoLockStringWriter blw = (NoLockStringWriter) w;
+        NoLockStringWriter blw = (NoLockStringWriter) mWriter;
         return new StringBodyContent(blw.buf, blw.pos);
-    }
-
-    public Writer getW() {
-        return w;
-    }
-
-    public void setW(Writer w) {
-        this.w = w;
-    }
-
-    public String getCs() {
-        return cs;
-    }
-
-    public void setCs(String cs) {
-        this.cs = cs;
     }
 
     @Override
     public void writeNumberChars(char[] chars, int len) throws IOException {
-        this.w.write(chars, 0, len);
+        this.mWriter.write(chars, 0, len);
     }
+
+    // ———————————————————————— getter & setter ————————————————————————————
+
+    public Writer getWriter() {
+        return mWriter;
+    }
+
+    public void setWriter(Writer writer) {
+        this.mWriter = writer;
+    }
+
+    public String getCharset() {
+        return mCharset;
+    }
+
+    public void setCharset(String charset) {
+        this.mCharset = charset;
+    }
+
 }

@@ -35,21 +35,22 @@ import org.beetl.core.Context;
 
 class ByteWriterForByte extends ByteWriter {
 
-    protected OutputStream os;
-    protected String cs;
-    DefaultEncoder encode = null;
+    protected OutputStream mOutputStream;
+    protected String mCharset;
+    DefaultEncoder mEncoder;
 
     /**
      * 构造方法
-     * @param os 输出流
-     * @param cs
-     * @param ctx
+     *
+     * @param outputStream 输出流
+     * @param charset      字符集
+     * @param ctx          上下文
      */
-    public ByteWriterForByte(OutputStream os, String cs, Context ctx) {
+    public ByteWriterForByte(OutputStream outputStream, String charset, Context ctx) {
         super(ctx);
-        this.os = os;
-        this.cs = cs;
-        encode = new DefaultEncoder(cs, this.localBuffer);
+        this.mOutputStream = outputStream;
+        this.mCharset = charset;
+        mEncoder = new DefaultEncoder(charset, this.localBuffer);
     }
 
     public ByteWriterForByte(OutputStream os, String cs, Context ctx, ByteWriter parent) {
@@ -65,28 +66,30 @@ class ByteWriterForByte extends ByteWriter {
 
     @Override
     public final void write(final char[] cbuf, final int len) throws IOException {
-        byte[] bs = new String(cbuf, 0, len).getBytes(cs);
+        byte[] bs = new String(cbuf, 0, len).getBytes(mCharset);
         write(bs);
     }
 
     @Override
     public final void write(final byte[] bs) throws IOException {
-        os.write(bs);
+        mOutputStream.write(bs);
     }
 
+    @Override
     public void write(byte[] bs, int count) throws IOException {
-        os.write(bs, 0, count);
+        mOutputStream.write(bs, 0, count);
     }
 
+    @Override
     public void writeString(String str) throws IOException {
         if (str != null) {
-            encode.write(str, os);
+            mEncoder.write(str, mOutputStream);
         }
     }
 
     @Override
     public ByteWriter getTempWriter(ByteWriter parent) {
-        return new ByteWriterForByte(new NoLockByteArrayOutputStream(), cs, this.ctx, parent);
+        return new ByteWriterForByte(new NoLockByteArrayOutputStream(), mCharset, this.ctx, parent);
     }
 
     @Override
@@ -94,36 +97,20 @@ class ByteWriterForByte extends ByteWriter {
         if (parent != null) {
             parent.flush();
         }
-        this.os.flush();
+        this.mOutputStream.flush();
     }
 
     @Override
     public void fill(ByteWriter bw) throws IOException {
         ByteWriterForByte bwb = (ByteWriterForByte) bw;
-        NoLockByteArrayOutputStream byteArray = (NoLockByteArrayOutputStream) bwb.os;
+        NoLockByteArrayOutputStream byteArray = (NoLockByteArrayOutputStream) bwb.mOutputStream;
         this.write(byteArray.buf, byteArray.pos);
     }
 
     @Override
     public BodyContent getTempContent() {
-        NoLockByteArrayOutputStream byteArray = (NoLockByteArrayOutputStream) this.os;
-        return new ByteBodyContent(byteArray.buf, byteArray.pos, this.cs);
-    }
-
-    public OutputStream getOs() {
-        return os;
-    }
-
-    public void setOs(OutputStream os) {
-        this.os = os;
-    }
-
-    public String getCs() {
-        return cs;
-    }
-
-    public void setCs(String cs) {
-        this.cs = cs;
+        NoLockByteArrayOutputStream byteArray = (NoLockByteArrayOutputStream) this.mOutputStream;
+        return new ByteBodyContent(byteArray.buf, byteArray.pos, this.mCharset);
     }
 
     @Override
@@ -132,6 +119,25 @@ class ByteWriterForByte extends ByteWriter {
         for (int i = 0; i < len; i++) {
             bs[i] = (byte) chars[i];
         }
-        this.os.write(bs, 0, len);
+        this.mOutputStream.write(bs, 0, len);
     }
+
+    // ———————————————————————— getter & setter ————————————————————————————
+
+    public OutputStream getOutputStream() {
+        return mOutputStream;
+    }
+
+    public void setOutputStream(OutputStream outputStream) {
+        this.mOutputStream = outputStream;
+    }
+
+    public String getCharset() {
+        return mCharset;
+    }
+
+    public void setCharset(String charset) {
+        this.mCharset = charset;
+    }
+
 }

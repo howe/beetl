@@ -43,8 +43,8 @@ import org.beetl.core.runtime.IContextBuffer;
  */
 public abstract class ByteWriter {
 
-    protected IContextBuffer localBuffer = null;
-    protected Context ctx = null;
+    protected IContextBuffer localBuffer;
+    protected Context ctx;
     protected ByteWriter parent;
 
     public ByteWriter(Context ctx) {
@@ -85,19 +85,18 @@ public abstract class ByteWriter {
             byteWriter = temp;
         }
 
-        Writer w;
+        Writer writer = null;
         if (byteWriter instanceof ByteWriterForChar) {
-            ByteWriterForChar bw = (ByteWriterForChar) byteWriter;
-            w = bw.getW();
-        } else {
+            writer = ((ByteWriterForChar) byteWriter).getWriter();
+        } else if (byteWriter instanceof ByteWriterForByte) {
             ByteWriterForByte bw = (ByteWriterForByte) byteWriter;
             try {
-                w = new OutputStreamWriter(bw.getOs(), bw.getCs());
+                writer = new OutputStreamWriter(bw.getOutputStream(), bw.getCharset());
             } catch (Exception ex) {
                 throw new RuntimeException(ex);
             }
         }
-        return w;
+        return writer;
     }
 
     /**
