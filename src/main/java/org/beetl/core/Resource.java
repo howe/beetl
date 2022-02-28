@@ -27,6 +27,8 @@
  */
 package org.beetl.core;
 
+import org.beetl.core.util.SystemUtils;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
@@ -76,7 +78,7 @@ public abstract class Resource<T> implements java.io.Serializable {
      */
     public String getContent(int start, int end) throws IOException {
         // bug, 混合回车符号也许定位不到准确行数？
-        String lineSeparator = System.getProperty("line.separator");
+        String lineSeparator = SystemUtils.LINE_SEPARATOR;
         StringBuilder sb = new StringBuilder();
         try (Reader br = openReader();
              BufferedReader reader = new BufferedReader(br)) {

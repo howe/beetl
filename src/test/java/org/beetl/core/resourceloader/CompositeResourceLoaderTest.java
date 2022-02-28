@@ -11,6 +11,7 @@ import org.beetl.core.resource.AllowAllMatcher;
 import org.beetl.core.resource.CompositeResourceLoader;
 import org.beetl.core.resource.FileResourceLoader;
 import org.beetl.core.resource.StartsWithMatcher;
+import org.beetl.core.util.SystemUtils;
 import org.testng.AssertJUnit;
 import org.testng.annotations.Test;
 
@@ -23,7 +24,7 @@ public class CompositeResourceLoaderTest extends BasicTestCase
 
 		Configuration conf = Configuration.defaultConfiguration();
 		CompositeResourceLoader loader = new CompositeResourceLoader();
-		String home = System.getProperty("user.dir");
+		String home = SystemUtils.USER_DIR;
 		String path1 = home + "/src/test/resources/template/resourceloader/var1";
 		String path2 = home + "/src/test/resources/template/resourceloader/var2";
 		FileResourceLoader fileLoader1 = new FileResourceLoader(path1);

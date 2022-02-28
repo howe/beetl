@@ -4,6 +4,7 @@ import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.util.Log;
+import org.beetl.core.util.SystemUtils;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -33,7 +34,7 @@ public class TextParser {
     //脚本的回车符，antlr解析会忽略掉
     public final static char cr1 = '\n';
     // 操作系统回车换行符号
-    public final static String systemCrStr = System.getProperty("line.separator");
+    public final static String systemCrStr = SystemUtils.LINE_SEPARATOR;
 
     SourceFragement sourceFragement = new SourceFragement();
     HtmlTagConfig htmlTagConfig = null;

@@ -32,6 +32,7 @@ import org.beetl.core.Resource;
 import org.beetl.core.ResourceLoader;
 import org.beetl.core.impl.function.FileFunctionWrapper;
 import org.beetl.core.misc.BeetlUtil;
+import org.beetl.core.util.SystemUtils;
 
 import java.io.File;
 import java.util.Map;
@@ -51,7 +52,7 @@ public class FileResourceLoader implements ResourceLoader<String> {
     GroupTemplate gt = null;
 
     public FileResourceLoader() {
-        this.root = System.getProperty("user.dir");
+        this.root = SystemUtils.USER_DIR;
     }
 
     public FileResourceLoader(String root) {

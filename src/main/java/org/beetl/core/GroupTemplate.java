@@ -48,6 +48,7 @@ import org.beetl.core.event.EventListener;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.impl.function.FunctionWrapper;
+import org.beetl.core.util.SystemUtils;
 import org.beetl.core.util.obj.ObjectUtil;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.misc.ClassSearch;
@@ -541,9 +542,9 @@ public class GroupTemplate {
         try {
 
             return engine.createProgram(res, scriptReader, Collections.EMPTY_MAP,
-                    System.getProperty("line.separator"), this);
+                    SystemUtils.LINE_SEPARATOR, this);
         } catch (BeetlException ex) {
-            ErrorGrammarProgram ep = new ErrorGrammarProgram(res, System.getProperty("line.separator"));
+            ErrorGrammarProgram ep = new ErrorGrammarProgram(res, SystemUtils.LINE_SEPARATOR);
             ex.pushResource(res);
             ep.setException(ex);
             return ep;

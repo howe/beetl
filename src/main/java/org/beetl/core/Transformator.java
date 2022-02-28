@@ -43,6 +43,7 @@ import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.exception.TextParserException;
 import org.beetl.core.util.Log;
 import org.beetl.core.statement.GrammarToken;
+import org.beetl.core.util.SystemUtils;
 
 /**
  * 将模版转化为beetl script的代码，此为核心代码之一.似乎有一1.x有个小bug，换行导致输出乱了
@@ -87,7 +88,7 @@ public class Transformator {
     int totalLineCount = 0;
 
     String VCR = "<$__VCR>>";
-    String lineSeparator = System.getProperty("line.separator");
+    String lineSeparator = SystemUtils.LINE_SEPARATOR;
     // 回车换行
     // char[] lineSeparatorCharArray = null;
     // 设置最多max-line行合并输出，现在不支持
