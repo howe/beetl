@@ -40,6 +40,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.format.Format;
 import org.beetl.core.runtime.*;
 import org.beetl.core.impl.buffer.ContextBufferPool;
@@ -236,7 +237,7 @@ public class GroupTemplate {
         }
 
         Map<String, String> defaultFormatMap = this.conf.defaultFormatMap;
-        Map<String, Format> temp = new HashMap<String, Format>();
+        Map<String, Format> temp = new HashMap<>();
         for (Entry<String, String> entry : defaultFormatMap.entrySet()) {
             String defaultType = entry.getKey();
             String formatClass = entry.getValue();
@@ -249,7 +250,7 @@ public class GroupTemplate {
         }
 
         // 原始类型无法通过反射获取，因此不再配置文件里
-        Format numberFormat = temp.get("org.beetl.ext.format.NumberFormat");
+        Format numberFormat = temp.get(BeetlConfig.Default.ClassName.DEFAULT_NUMBER_FORMAT);
         this.registerDefaultFormat(short.class, numberFormat);
         this.registerDefaultFormat(long.class, numberFormat);
         this.registerDefaultFormat(int.class, numberFormat);

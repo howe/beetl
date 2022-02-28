@@ -30,6 +30,11 @@ import java.util.regex.Pattern;
  */
 public class TextUtils {
 
+    /** 英文逗号 */
+    public static final String COMMA = ",";
+    /** 点号 */
+    public static final String DOT = ".";
+
     private static final int LINE_FEED_CODE_POINT = 10;
     private static final int NBSP_CODE_POINT = 160;
 
@@ -39,15 +44,15 @@ public class TextUtils {
                                 char[] dest, int destoff) {
         Class<? extends CharSequence> c = s.getClass();
 
-        if (c == String.class)
+        if (c == String.class) {
             ((String) s).getChars(start, end, dest, destoff);
-        else if (c == StringBuffer.class)
+        } else if (c == StringBuffer.class) {
             ((StringBuffer) s).getChars(start, end, dest, destoff);
-        else if (c == StringBuilder.class)
+        } else if (c == StringBuilder.class) {
             ((StringBuilder) s).getChars(start, end, dest, destoff);
-        else if (s instanceof GetChars)
+        } else if (s instanceof GetChars) {
             ((GetChars) s).getChars(start, end, dest, destoff);
-        else {
+        } else {
             for (int i = start; i < end; i++)
                 dest[destoff++] = s.charAt(i);
         }
@@ -60,8 +65,9 @@ public class TextUtils {
     public static int indexOf(CharSequence s, char ch, int start) {
         Class<? extends CharSequence> c = s.getClass();
 
-        if (c == String.class)
+        if (c == String.class) {
             return ((String) s).indexOf(ch, start);
+        }
 
         return indexOf(s, ch, start, s.length());
     }
@@ -76,8 +82,9 @@ public class TextUtils {
 
             while (start < end) {
                 int segend = start + INDEX_INCREMENT;
-                if (segend > end)
+                if (segend > end) {
                     segend = end;
+                }
 
                 getChars(s, start, segend, temp, 0);
 
@@ -97,8 +104,9 @@ public class TextUtils {
         }
 
         for (int i = start; i < end; i++)
-            if (s.charAt(i) == ch)
+            if (s.charAt(i) == ch) {
                 return i;
+            }
 
         return -1;
     }
@@ -110,17 +118,20 @@ public class TextUtils {
     public static int lastIndexOf(CharSequence s, char ch, int last) {
         Class<? extends CharSequence> c = s.getClass();
 
-        if (c == String.class)
+        if (c == String.class) {
             return ((String) s).lastIndexOf(ch, last);
+        }
 
         return lastIndexOf(s, ch, 0, last);
     }
 
     public static int lastIndexOf(CharSequence s, char ch, int start, int last) {
-        if (last < 0)
+        if (last < 0) {
             return -1;
-        if (last >= s.length())
+        }
+        if (last >= s.length()) {
             last = s.length() - 1;
+        }
 
         int end = last + 1;
 
@@ -133,8 +144,9 @@ public class TextUtils {
 
             while (start < end) {
                 int segstart = end - INDEX_INCREMENT;
-                if (segstart < start)
+                if (segstart < start) {
                     segstart = start;
+                }
 
                 getChars(s, segstart, end, temp, 0);
 
@@ -154,8 +166,9 @@ public class TextUtils {
         }
 
         for (int i = end - 1; i >= start; i--)
-            if (s.charAt(i) == ch)
+            if (s.charAt(i) == ch) {
                 return i;
+            }
 
         return -1;
     }
@@ -170,8 +183,9 @@ public class TextUtils {
 
     public static int indexOf(CharSequence s, CharSequence needle, int start, int end) {
         int nlen = needle.length();
-        if (nlen == 0)
+        if (nlen == 0) {
             return start;
+        }
 
         char c = needle.charAt(0);
 
@@ -227,12 +241,15 @@ public class TextUtils {
      * allowing a more efficient implementation.
      */
     public static String substring(CharSequence source, int start, int end) {
-        if (source instanceof String)
+        if (source instanceof String) {
             return ((String) source).substring(start, end);
-        if (source instanceof StringBuilder)
+        }
+        if (source instanceof StringBuilder) {
             return ((StringBuilder) source).substring(start, end);
-        if (source instanceof StringBuffer)
+        }
+        if (source instanceof StringBuffer) {
             return ((StringBuffer) source).substring(start, end);
+        }
 
         char[] temp = obtain(end - start);
         getChars(source, start, end, temp, 0);
@@ -292,7 +309,7 @@ public class TextUtils {
      * This method yields the same result as {@code text.split(expression, -1)} except that if
      * {@code text.isEmpty()} then this method returns an empty array whereas
      * {@code "".split(expression, -1)} would have returned an array with a single {@code ""}.
-     *
+     * <p>
      * The {@code -1} means that trailing empty Strings are not removed from the result; for
      * example split("a,", ","  ) returns {"a", ""}. Note that whether a leading zero-width match
      * can result in a leading {@code ""} depends on whether your app
@@ -316,7 +333,7 @@ public class TextUtils {
      * {@code pattern.split(text, -1)} except that if {@code text.isEmpty()} then this method
      * returns an empty array whereas {@code pattern.split("", -1)} would have returned an array
      * with a single {@code ""}.
-     *
+     * <p>
      * The {@code -1} means that trailing empty Strings are not removed from the result;
      * Note that whether a leading zero-width match can result in a leading {@code ""} depends
      * an SDK version} {@code <= 28}; see {@link Pattern#split(CharSequence, int)}.
@@ -332,6 +349,32 @@ public class TextUtils {
         } else {
             return pattern.split(text, -1);
         }
+    }
+
+    /**
+     * startWith 且 忽略大小写
+     * <pre>
+     *     startsWithIgnoreCase("AbCd123.Efgh", "AbcD123.") --> true
+     *     startsWithIgnoreCase("", "") --> true
+     *     startsWithIgnoreCase("", "abcd") --> false
+     * </pre>
+     *
+     * @param str    被查找的字符串
+     * @param prefix 前缀
+     * @return true表示匹配
+     */
+    public static boolean startsWithIgnoreCase(String str, String prefix) {
+        int strLen = str.length();
+        int prefixLen = prefix.length();
+        int i; // 用来标识已读取的下标
+        for (i = 0; i < strLen && i < prefixLen; i++) {
+            char c1 = (char) (str.charAt(i) | 32); // 利用或运算将这个字母转化为小写字母
+            char c2 = (char) (prefix.charAt(i) | 32);
+            if (c1 != c2) {
+                return false;
+            }
+        }
+        return i == prefixLen;
     }
 
     /**
@@ -368,14 +411,18 @@ public class TextUtils {
      * 如果给定字符串为Empty，则返回 null
      */
     public static String nullIfEmpty(@Nullable String str) {
-        return isEmpty(str) ? null : str;
+        return isEmpty(str)
+                ? null
+                : str;
     }
 
     /**
      * 如果给定字符串为null，则返回 ""
      */
     public static String emptyIfNull(@Nullable String str) {
-        return str == null ? "" : str;
+        return str == null
+                ? ""
+                : str;
     }
 
     /**
@@ -383,12 +430,16 @@ public class TextUtils {
      */
     @NotNull
     public static String firstNotEmpty(@Nullable String a, @NotNull String b) {
-        return !isEmpty(a) ? a : checkStringNotEmpty(b);
+        return !isEmpty(a)
+                ? a
+                : checkStringNotEmpty(b);
     }
 
     @NotNull
     private static String checkStringNotEmpty(String b) {
-        return b == null ? "" : b;
+        return b == null
+                ? ""
+                : b;
     }
 
     /**
@@ -397,14 +448,18 @@ public class TextUtils {
      * @return {@param s} 为 null 的情况下返回 0，否则返回其长度
      */
     public static int length(@Nullable String s) {
-        return s != null ? s.length() : 0;
+        return s != null
+                ? s.length()
+                : 0;
     }
 
     /**
      * @return interned string if it's null.
      */
     public static String safeIntern(String s) {
-        return (s != null) ? s.intern() : null;
+        return (s != null)
+                ? s.intern()
+                : null;
     }
 
     /**
@@ -438,14 +493,18 @@ public class TextUtils {
      * @return true if a and b are equal
      */
     public static boolean equals(CharSequence a, CharSequence b) {
-        if (a == b) return true;
+        if (a == b) {
+            return true;
+        }
         int length;
         if (a != null && b != null && (length = a.length()) == b.length()) {
             if (a instanceof String && b instanceof String) {
                 return a.equals(b);
             } else {
                 for (int i = 0; i < length; i++) {
-                    if (a.charAt(i) != b.charAt(i)) return false;
+                    if (a.charAt(i) != b.charAt(i)) {
+                        return false;
+                    }
                 }
                 return true;
             }
@@ -454,20 +513,23 @@ public class TextUtils {
     }
 
     public static int getOffsetBefore(CharSequence text, int offset) {
-        if (offset == 0)
+        if (offset == 0) {
             return 0;
-        if (offset == 1)
+        }
+        if (offset == 1) {
             return 0;
+        }
 
         char c = text.charAt(offset - 1);
 
         if (c >= '\uDC00' && c <= '\uDFFF') {
             char c1 = text.charAt(offset - 2);
 
-            if (c1 >= '\uD800' && c1 <= '\uDBFF')
+            if (c1 >= '\uD800' && c1 <= '\uDBFF') {
                 offset -= 2;
-            else
+            } else {
                 offset -= 1;
+            }
         } else {
             offset -= 1;
         }
@@ -478,20 +540,23 @@ public class TextUtils {
     public static int getOffsetAfter(CharSequence text, int offset) {
         int len = text.length();
 
-        if (offset == len)
+        if (offset == len) {
             return len;
-        if (offset == len - 1)
+        }
+        if (offset == len - 1) {
             return len;
+        }
 
         char c = text.charAt(offset);
 
         if (c >= '\uD800' && c <= '\uDBFF') {
             char c1 = text.charAt(offset + 1);
 
-            if (c1 >= '\uDC00' && c1 <= '\uDFFF')
+            if (c1 >= '\uDC00' && c1 <= '\uDFFF') {
                 offset += 2;
-            else
+            } else {
                 offset += 1;
+            }
         } else {
             offset += 1;
         }
@@ -557,8 +622,9 @@ public class TextUtils {
             sTemp = null;
         }
 
-        if (buf == null || buf.length < len)
+        if (buf == null || buf.length < len) {
             buf = ArrayUtils.newUnpaddedCharArray(len);
+        }
 
         return buf;
     }
@@ -569,8 +635,9 @@ public class TextUtils {
      * @param temp 临时 char 数组
      */
     static void recycle(char[] temp) {
-        if (temp.length > 1000)
+        if (temp.length > 1000) {
             return;
+        }
 
         synchronized (sLock) {
             sTemp = temp;
@@ -779,7 +846,9 @@ public class TextUtils {
     @Nullable
     public static <T extends CharSequence> T trimToSize(@Nullable T text,
                                                         @Range(from = 1, to = Integer.MAX_VALUE) int size) {
-        if (TextUtils.isEmpty(text) || text.length() <= size) return text;
+        if (TextUtils.isEmpty(text) || text.length() <= size) {
+            return text;
+        }
         if (Character.isHighSurrogate(text.charAt(size - 1))
                 && Character.isLowSurrogate(text.charAt(size))) {
             size = size - 1;
@@ -802,8 +871,12 @@ public class TextUtils {
      */
     @Nullable
     public static String withoutPrefix(@Nullable String prefix, @Nullable String str) {
-        if (prefix == null || str == null) return str;
-        return str.startsWith(prefix) ? str.substring(prefix.length()) : str;
+        if (prefix == null || str == null) {
+            return str;
+        }
+        return str.startsWith(prefix)
+                ? str.substring(prefix.length())
+                : str;
     }
 
     /** 锁 {@link #obtain} {@link #recycle} */
