@@ -31,6 +31,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.io.Writer;
+import java.util.Arrays;
 
 public class NoLockStringWriter extends Writer {
 
@@ -56,7 +57,7 @@ public class NoLockStringWriter extends Writer {
     public void write(char[] src, int off, int len) throws IOException {
         int newPos = pos + len;
         if (newPos > buf.length) {
-            buf = IOUtil.copyOf(buf, Math.max(buf.length << 1, newPos));
+            buf = Arrays.copyOf(buf, Math.max(buf.length << 1, newPos));
         }
         System.arraycopy(src, off, buf, pos, len);
         pos = newPos;

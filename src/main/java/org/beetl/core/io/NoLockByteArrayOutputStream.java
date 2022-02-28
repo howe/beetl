@@ -28,6 +28,7 @@
 package org.beetl.core.io;
 
 import java.io.OutputStream;
+import java.util.Arrays;
 
 public class NoLockByteArrayOutputStream extends OutputStream {
 
@@ -62,7 +63,7 @@ public class NoLockByteArrayOutputStream extends OutputStream {
     public void write(int src) {
         int newPos = pos + 1;
         if (newPos > buf.length) { // 扩容
-            buf = IOUtil.copyOf(buf, Math.max(buf.length << 1, newPos));
+            buf = Arrays.copyOf(buf, Math.max(buf.length << 1, newPos));
         }
         buf[pos] = (byte) src;
         pos = newPos;
@@ -78,7 +79,7 @@ public class NoLockByteArrayOutputStream extends OutputStream {
     public void write(byte[] src, int off, int len) {
         int newPos = pos + len;
         if (newPos > buf.length) {
-            buf = IOUtil.copyOf(buf, Math.max(buf.length << 1, newPos));
+            buf = Arrays.copyOf(buf, Math.max(buf.length << 1, newPos));
         }
         System.arraycopy(src, off, buf, pos, len);
         pos = newPos;
@@ -97,7 +98,7 @@ public class NoLockByteArrayOutputStream extends OutputStream {
      * @return 新的字节数组实例
      */
     public byte[] toByteArray() {
-        return IOUtil.copyOf(this.buf, pos);
+        return Arrays.copyOf(this.buf, pos);
     }
 
     /**
