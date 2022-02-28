@@ -25,26 +25,44 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.misc;
+package org.beetl.core.om.asm;
 
 /**
  * 类加载器，通过字节装载类。用于属性访问类的加载
  *
  * @author xiandafu
  */
-public class ByteClassLoader extends ClassLoader {
+final class ByteClassLoader extends ClassLoader {
 
+    /**
+     * 构造方法
+     *
+     * @param parent 父类加载器
+     */
     public ByteClassLoader(ClassLoader parent) {
         super(parent);
     }
 
-    public Class<?> defineClass(String name, byte[] b) {
-        return defineClass(name, b, 0, b.length);
+    /**
+     * 定义类
+     *
+     * @param name 类名称
+     * @param code 定义类的字节码（例如通过ASM生成的字节数组）
+     * @return 定义后的类
+     */
+    public Class<?> defineClass(String name, byte[] code) {
+        return defineClass(name, code, 0, code.length);
     }
 
-    public Class<?> findClassByName(String clazzName) {
+    /**
+     * 通过类名查找类
+     *
+     * @param className 类名
+     * @return 定义的类
+     */
+    public Class<?> findClassByName(String className) {
         try {
-            return getParent().loadClass(clazzName);
+            return getParent().loadClass(className);
         } catch (ClassNotFoundException e) {
             // ignore
         }
