@@ -44,8 +44,6 @@ import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.runtime.Format;
 import org.beetl.core.runtime.*;
 import org.beetl.core.impl.buffer.ContextBufferPool;
-import org.beetl.core.event.Event;
-import org.beetl.core.event.EventListener;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.impl.function.FunctionWrapper;
@@ -80,9 +78,6 @@ public class GroupTemplate {
     Configuration conf = null;
     TemplateEngine engine = null;
     IBeetlCache programCache ;
-
-    /** 事件监听器列表 */
-    List<EventListener> events = new ArrayList<>();
 
     /** 所有注册的方法 */
     Map<String, Function> fnMap = new HashMap<>();
@@ -582,16 +577,6 @@ public class GroupTemplate {
 
     public ClassLoader getClassLoader() {
         return classLoader;
-    }
-
-    public void fireEvent(Event event) {
-        for (EventListener l : this.events) {
-            l.onEvent(event);
-        }
-    }
-
-    public void addListener(EventListener eventListener) {
-        this.events.add(eventListener);
     }
 
     public IBeetlCache getProgramCache() {
