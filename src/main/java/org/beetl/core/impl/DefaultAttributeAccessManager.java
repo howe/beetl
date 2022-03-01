@@ -25,7 +25,11 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
 THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
-package org.beetl.core.om;
+package org.beetl.core.impl;
+
+import org.beetl.core.om.DefaultAAFactory;
+import org.beetl.core.om.AttributeAccess;
+import org.beetl.core.runtime.IAttributeAccessManager;
 
 /**
  * 为一个特定类的方法生成AttributeAccess，如果类是
@@ -38,13 +42,38 @@ package org.beetl.core.om;
  *
  * @author xiandafu
  */
-public class AABuilder {
+public class DefaultAttributeAccessManager implements IAttributeAccessManager {
 
-    /** 可以重新设置，做一些扩展点 */
-    public static DefaultAAFactory defalutAAFactory = new DefaultAAFactory();
+    /** 唯一实例 */
+    private static volatile IAttributeAccessManager sInstance;
 
-    public static AttributeAccess buildFiledAccessor(Class<?> c) {
-        return defalutAAFactory.buildFiledAccessor(c);
+    /** AttributeAccess的创建方式 */
+    private DefaultAAFactory mFactory = new DefaultAAFactory();
+
+    /**
+     * 获取 DefaultAttributeAccessManager 的实例
+     *
+     * @return 唯一实例
+     */
+    public static IAttributeAccessManager getInstance() {
+        if (sInstance == null) {
+            synchronized (DefaultAttributeAccessManager.class) {
+                if (sInstance == null) {
+                    sInstance = new DefaultAttributeAccessManager();
+                }
+            }
+        }
+        return sInstance;
+    }
+
+    @Override
+    public AttributeAccess buildFiledAccessor(Class<?> c) {
+        return mFactory.buildFiledAccessor(c);
+    }
+
+    @Override
+    public void setAttributeAccessFactory(DefaultAAFactory factory) {
+        mFactory = factory;
     }
 
 }

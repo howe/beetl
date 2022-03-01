@@ -33,7 +33,7 @@ import org.beetl.core.util.Pair;
 import org.beetl.core.exception.BeetlException;
 
 /**
- * 访问List的封装类,attr是整形或者BigDecimal
+ * 访问List的封装类,attr是整型或者BigDecimal
  *
  * @author xiandafu
  */

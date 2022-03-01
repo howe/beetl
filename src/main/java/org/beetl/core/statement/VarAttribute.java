@@ -30,7 +30,7 @@ package org.beetl.core.statement;
 import org.beetl.core.Context;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.om.AttributeAccess;
-import org.beetl.core.om.AABuilder;
+import org.beetl.core.runtime.BeetlRuntime;
 
 /**
  * user.name
@@ -53,7 +53,7 @@ public class VarAttribute extends Expression {
 
     public Object evaluate(Context ctx, Object o) {
         try {
-            AttributeAccess aa = AABuilder.buildFiledAccessor(o.getClass());
+            AttributeAccess aa = BeetlRuntime.getAttributeAccessManager().buildFiledAccessor(o.getClass());
             return aa.value(o, name);
         } catch (ClassCastException ex) {
             throw BeetlUtil.throwCastException(ex, ctx.gt);

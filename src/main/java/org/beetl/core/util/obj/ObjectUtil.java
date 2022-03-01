@@ -27,16 +27,16 @@
  */
 package org.beetl.core.util.obj;
 
-import static org.beetl.core.om.ObjectMethodMatchConf.BIGDECIMAL_CONVERT;
-import static org.beetl.core.om.ObjectMethodMatchConf.BYTE_CONVERT;
-import static org.beetl.core.om.ObjectMethodMatchConf.CHAR_CONVERT;
-import static org.beetl.core.om.ObjectMethodMatchConf.DOUBLE_CONVERT;
-import static org.beetl.core.om.ObjectMethodMatchConf.FLOAT_CONVERT;
-import static org.beetl.core.om.ObjectMethodMatchConf.INT_CONVERT;
-import static org.beetl.core.om.ObjectMethodMatchConf.LONG_CONVERT;
-import static org.beetl.core.om.ObjectMethodMatchConf.NO_CONVERT;
-import static org.beetl.core.om.ObjectMethodMatchConf.SHORT_CONVERT;
-import static org.beetl.core.om.ObjectMethodMatchConf.VARIABLE_ARRAY;
+import static org.beetl.core.util.obj.ObjectMethodMatchConf.BIGDECIMAL_CONVERT;
+import static org.beetl.core.util.obj.ObjectMethodMatchConf.BYTE_CONVERT;
+import static org.beetl.core.util.obj.ObjectMethodMatchConf.CHAR_CONVERT;
+import static org.beetl.core.util.obj.ObjectMethodMatchConf.DOUBLE_CONVERT;
+import static org.beetl.core.util.obj.ObjectMethodMatchConf.FLOAT_CONVERT;
+import static org.beetl.core.util.obj.ObjectMethodMatchConf.INT_CONVERT;
+import static org.beetl.core.util.obj.ObjectMethodMatchConf.LONG_CONVERT;
+import static org.beetl.core.util.obj.ObjectMethodMatchConf.NO_CONVERT;
+import static org.beetl.core.util.obj.ObjectMethodMatchConf.SHORT_CONVERT;
+import static org.beetl.core.util.obj.ObjectMethodMatchConf.VARIABLE_ARRAY;
 
 import java.beans.IntrospectionException;
 import java.beans.Introspector;
@@ -53,7 +53,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.BeetlParserException;
 import org.beetl.core.misc.BeetlUtil;
-import org.beetl.core.om.ObjectMethodMatchConf;
 
 /**
  * java对象一些操作util类，并缓存一些中间结果以提高性能

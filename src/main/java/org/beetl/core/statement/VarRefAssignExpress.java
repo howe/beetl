@@ -30,8 +30,8 @@ package org.beetl.core.statement;
 import org.beetl.core.Context;
 import org.beetl.core.exception.BeetlException;
 
-import org.beetl.core.om.AABuilder;
 import org.beetl.core.om.AttributeAccess;
+import org.beetl.core.runtime.BeetlRuntime;
 
 /**
  * call(xxx.cc = exp); 返回是exp
@@ -77,7 +77,7 @@ public class VarRefAssignExpress extends Expression implements IVarIndex {
         }
 
         try {
-            AttributeAccess aa = AABuilder.buildFiledAccessor(obj.getClass());
+            AttributeAccess aa = BeetlRuntime.getAttributeAccessManager().buildFiledAccessor(obj.getClass());
             aa.setValue(obj, key, value);
             return value;
         } catch (ClassCastException ex) {

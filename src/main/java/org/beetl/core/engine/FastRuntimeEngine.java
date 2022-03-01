@@ -5,8 +5,9 @@ import java.util.Map;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
-import org.beetl.core.om.AABuilder;
+import org.beetl.core.impl.DefaultAttributeAccessManager;
 import org.beetl.core.om.AsmAAFactory;
+import org.beetl.core.runtime.BeetlRuntime;
 import org.beetl.core.statement.*;
 import org.beetl.core.statement.optimal.BlockStatementOptimal;
 import org.beetl.core.statement.optimal.VarRefOptimal;
@@ -22,8 +23,7 @@ public class FastRuntimeEngine extends DefaultTemplateEngine {
      */
     public FastRuntimeEngine() {
         super();
-        // TODO: 改成非静态，跟引擎相关属性
-        AABuilder.defalutAAFactory = new AsmAAFactory();
+        BeetlRuntime.getAttributeAccessManager().setAttributeAccessFactory(new AsmAAFactory());
     }
 
     @Override

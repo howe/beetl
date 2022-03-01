@@ -29,8 +29,8 @@ package org.beetl.core.statement.optimal;
 
 import org.beetl.core.Context;
 import org.beetl.core.exception.BeetlException;
+import org.beetl.core.runtime.BeetlRuntime;
 import org.beetl.core.util.obj.ObjectUtil;
-import org.beetl.core.om.AABuilder;
 import org.beetl.core.om.AttributeAccess;
 import org.beetl.core.statement.*;
 
@@ -97,7 +97,7 @@ public class VarRefOptimal extends VarRef {
             return null;
         }
         String attr = this.firstToken.text;
-        AttributeAccess aa = AABuilder.buildFiledAccessor(root.getClass());
+        AttributeAccess aa = BeetlRuntime.getAttributeAccessManager().buildFiledAccessor(root.getClass());
         try {
             value = aa.value(root, attr);
         } catch (RuntimeException e) {

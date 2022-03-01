@@ -1,9 +1,11 @@
 package org.beetl.core.runtime;
 
+import org.beetl.core.impl.DefaultAttributeAccessManager;
 import org.beetl.core.impl.cache.DefaultBeetlCacheFactory;
 import org.beetl.core.impl.DefaultBeetlConfigManager;
 import org.beetl.core.impl.DefaultBeetlMemoryManager;
 import org.beetl.core.impl.cache.LRUBeetlCache;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Beetl运行时，用于获取各种运行时
@@ -48,6 +50,16 @@ public class BeetlRuntime {
      */
     public static IBeetlCache getCache(String className) {
         return DefaultBeetlCacheFactory.loadCache(className);
+    }
+
+    /**
+     * 返回一个 DefaultAttributeAccessManager 的实现
+     *
+     * @return DefaultAttributeAccessManager 的实现
+     */
+    @NotNull
+    public static IAttributeAccessManager getAttributeAccessManager() {
+        return DefaultAttributeAccessManager.getInstance();
     }
 
 }

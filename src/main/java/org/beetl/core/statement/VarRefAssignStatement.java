@@ -30,7 +30,7 @@ package org.beetl.core.statement;
 import org.beetl.core.Context;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.om.AttributeAccess;
-import org.beetl.core.om.AABuilder;
+import org.beetl.core.runtime.BeetlRuntime;
 
 /**
  * var xxx.cc = exp;
@@ -68,7 +68,7 @@ public class VarRefAssignStatement extends VarAssignStatement {
             throw bx;
         }
         try {
-            AttributeAccess aa = AABuilder.buildFiledAccessor(obj.getClass());
+            AttributeAccess aa = BeetlRuntime.getAttributeAccessManager().buildFiledAccessor(obj.getClass());
             aa.setValue(obj, key, value);
 
         } catch (ClassCastException ex) {

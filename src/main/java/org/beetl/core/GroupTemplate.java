@@ -54,7 +54,7 @@ import org.beetl.core.util.obj.ObjectUtil;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.misc.ClassSearch;
 import org.beetl.core.misc.PrimitiveArrayUtil;
-import org.beetl.core.om.AABuilder;
+import org.beetl.core.impl.DefaultAttributeAccessManager;
 import org.beetl.core.resource.ClasspathResourceLoader;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
@@ -74,7 +74,7 @@ public class GroupTemplate {
             ? Thread.currentThread().getContextClassLoader()
             : GroupTemplate.class.getClassLoader();
 
-    AABuilder attributeAccessFactory = new AABuilder();
+    DefaultAttributeAccessManager attributeAccessFactory = new DefaultAttributeAccessManager();
     ResourceLoader resourceLoader = null;
     Configuration conf = null;
     TemplateEngine engine = null;
@@ -807,7 +807,7 @@ public class GroupTemplate {
         return classSearch;
     }
 
-    public AABuilder getAttributeAccessFactory() {
+    public DefaultAttributeAccessManager getAttributeAccessFactory() {
         return attributeAccessFactory;
     }
 

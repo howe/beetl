@@ -10,28 +10,24 @@ import java.lang.reflect.Modifier;
  * @author xiandafu
  */
 public class AsmAAFactory extends DefaultAAFactory {
-    /** 创建 ASM JavaBean 工厂实例时，是否使用属性描述符 */
-    private static final boolean USE_PROPERTY_DESCRIPTOR = true;
 
     /** ASM JavaBean 工厂 */
-    private final BeanFactory asmBeanFactory;
+    private final BeanFactory mBeanFactory;
 
+    /**
+     * 构造方法
+     */
     public AsmAAFactory() {
         super();
         // beetl 里主要通过JavaBean规范获取取属性,asmBeanFactory也可以直接设置通过fields来获取
-        asmBeanFactory = new BeanFactory(USE_PROPERTY_DESCRIPTOR);
+        mBeanFactory = new BeanFactory(true);
     }
 
     @Override
-    protected AttributeAccess registerClass(Class c) {
-        if (Modifier.isPublic(c.getModifiers())) {
-            AttributeAccess aa = asmBeanFactory.generateBean(c);
-            classAttrs.put(c, aa);
-            return aa;
-        } else {
-            classAttrs.put(c, this.reflectBeanAA);
-            return this.reflectBeanAA;
+    protected AttributeAccess createBean(Class<?> type) {
+        if (Modifier.isPublic(type.getModifiers())) {
+            return mBeanFactory.generateBean(type);
         }
-
+        return super.createBean(type);
     }
 }

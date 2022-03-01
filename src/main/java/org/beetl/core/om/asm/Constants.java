@@ -1,5 +1,6 @@
 package org.beetl.core.om.asm;
 
+import org.beetl.core.om.AttributeAccess;
 import org.intellij.lang.annotations.MagicConstant;
 
 import java.lang.annotation.Retention;
@@ -102,7 +103,7 @@ public interface Constants {
         String BEETL_EXCEPTION = "org/beetl/core/exception/BeetlException";
         /** 内部名：{@link java.lang.StringBuilder} */
         String STRING_BUILDER = "java/lang/StringBuilder";
-        /** 内部名：{@link org.beetl.core.om.AttributeAccess} */
+        /** 内部名：{@link AttributeAccess} */
         String ATTRIBUTE_ACCESS = "org/beetl/core/om/AttributeAccess";
         String DOUBLE = "java/lang/Double";
         String FLOAT = "java/lang/Float";
@@ -175,7 +176,7 @@ public interface Constants {
         String EMPTY_VOID = "()V";
         /** 方法描述：{@code int m()} */
         String EMPTY_INT = "()I";
-        /** 方法描述：{@link org.beetl.core.om.AttributeAccess#value(java.lang.Object, java.lang.Object)} */
+        /** 方法描述：{@link AttributeAccess#value(java.lang.Object, java.lang.Object)} */
         String VALUE = "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;";
         /** 方法描述：{@code boolean equals(Object)} */
         String EQUALS = "(Ljava/lang/Object;)Z";

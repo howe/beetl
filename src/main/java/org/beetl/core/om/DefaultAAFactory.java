@@ -30,6 +30,8 @@ package org.beetl.core.om;
 import java.util.*;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentSkipListMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * 为一个特定类的方法生成AttributeAccess，如果类是
@@ -43,74 +45,86 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author xiandafu
  */
 public class DefaultAAFactory {
-    protected ListAA listAA = new ListAA();
-    protected MapAA mapAA = new MapAA();
-    protected ArrayAA arrayAA = new ArrayAA();
-    protected MapEntryAA mapEntryAA = new MapEntryAA();
-    /** 可以替换成自己的实现，比如，允许属性上增加注解来设定返回的属性值 */
-    protected ReflectBeanAA reflectBeanAA = ReflectBeanAA.INSTANCE;
+    /** List 类型 */
+    protected ListAA mListAA = new ListAA();
+    /** Map 类型的实现 */
+    protected MapAA mMapAA = new MapAA();
+    /** 数组类型的实现 */
+    protected ArrayAA mArrayAA = new ArrayAA();
+    /** Map实体类型的实现 */
+    protected MapEntryAA mMapEntryAA = new MapEntryAA();
 
     /** [Class] 为 key，[获取对象的属性的值的方法]为 value 的映射 */
-    protected Map<Class, AttributeAccess> classAttrs;
+    protected Map<Class<?>, AttributeAccess> mClassAAMap;
 
     /**
      * 构造方法
      */
     public DefaultAAFactory() {
-        classAttrs = new ConcurrentHashMap<>();
-        classAttrs.put(HashMap.class, mapAA);
-        classAttrs.put(ConcurrentHashMap.class, mapAA);
-        classAttrs.put(LinkedHashMap.class, mapAA);
-        classAttrs.put(ArrayList.class, listAA);
-        classAttrs.put(Entry.class, mapEntryAA);
+        mClassAAMap = new ConcurrentHashMap<>();
+        Map<Class<?>, AttributeAccess> classAAMap = mClassAAMap;
+
+        MapAA mapAA = mMapAA;
+        classAAMap.put(HashMap.class, mapAA);
+        classAAMap.put(TreeMap.class, mapAA);
+        classAAMap.put(ConcurrentSkipListMap.class, mapAA);
+        classAAMap.put(ConcurrentHashMap.class, mapAA);
+        classAAMap.put(LinkedHashMap.class, mapAA);
+
+        ListAA listAA = mListAA;
+        classAAMap.put(ArrayList.class, listAA);
+        classAAMap.put(LinkedList.class, listAA);
+        classAAMap.put(CopyOnWriteArrayList.class, listAA);
+
+        classAAMap.put(Entry.class, mMapEntryAA);
     }
 
     /**
      * 返回一个获取对象的属性的值的方法
      *
-     * @param c 类
+     * @param type 类型
      * @return 获取对象的属性的值的方法
      */
-    public AttributeAccess buildFiledAccessor(Class c) {
-        AttributeAccess aa = classAttrs.get(c);
-        if (aa != null) {
-            return aa;
-        }
-        if (c.isArray()) {
-            classAttrs.putIfAbsent(c, arrayAA);
-            return arrayAA;
+    public AttributeAccess buildFiledAccessor(Class<?> type) {
+        Map<Class<?>, AttributeAccess> cache = mClassAAMap;
+        AttributeAccess result = cache.get(type);
+        if (result != null) { // 命中缓存
+            return result;
         }
 
-        if (Map.class.isAssignableFrom(c)) {
-            classAttrs.putIfAbsent(c, mapAA);
-            return mapAA;
+        // 类型匹配
+        if (type.isArray()) {
+            result = mArrayAA;
+        } else if (Map.class.isAssignableFrom(type)) {
+            result = mMapAA;
+        } else if (List.class.isAssignableFrom(type)) {
+            result = mListAA;
+        } else if (Map.Entry.class.isAssignableFrom(type)) {
+            result = mMapEntryAA;
+        } else {
+            result = createBean(type);
         }
-
-        if (List.class.isAssignableFrom(c)) {
-            classAttrs.putIfAbsent(c, listAA);
-            return listAA;
-        }
-
-        if (Map.Entry.class.isAssignableFrom(c)) {
-            classAttrs.putIfAbsent(c, mapEntryAA);
-            return mapEntryAA;
-        }
-
-        aa = registerClass(c);
-        return aa;
-
+        cache.put(type, result);
+        return result;
     }
 
-    protected AttributeAccess registerClass(Class c) {
-        classAttrs.put(c, reflectBeanAA);
-        return reflectBeanAA;
+    /**
+     * 可以替换成自己的实现，比如，允许属性上增加注解来设定返回的属性值
+     *
+     * @param type 类型
+     * @return 封装了一个获取对象的属性的值的方法
+     */
+    protected AttributeAccess createBean(Class<?> type) {
+        return ReflectBeanAA.INSTANCE;
     }
+
+    // ———————————————————————— getter & setter ——————————————————————
 
     public ListAA getListAA() {
-        return listAA;
+        return mListAA;
     }
 
     public void setListAA(ListAA listAA) {
-        this.listAA = listAA;
+        mListAA = listAA;
     }
 }

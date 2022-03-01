@@ -30,7 +30,7 @@ package org.beetl.core.statement;
 import org.beetl.core.Context;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.om.AttributeAccess;
-import org.beetl.core.om.AABuilder;
+import org.beetl.core.runtime.BeetlRuntime;
 
 /**
  * a.[]
@@ -54,7 +54,7 @@ public class VarSquareAttribute extends VarAttribute {
 
         try {
             Object value = exp.evaluate(ctx);
-            AttributeAccess aa = AABuilder.buildFiledAccessor(o.getClass());
+            AttributeAccess aa = BeetlRuntime.getAttributeAccessManager().buildFiledAccessor(o.getClass());
             return aa.value(o, value);
         } catch (ClassCastException ex) {
             throw BeetlUtil.throwCastException(ex, ctx.gt);

@@ -30,7 +30,7 @@ package org.beetl.core.statement;
 import org.beetl.core.Context;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.om.AttributeAccess;
-import org.beetl.core.om.AABuilder;
+import org.beetl.core.runtime.BeetlRuntime;
 
 /**
  * user.name
@@ -139,7 +139,7 @@ public class VarRef extends Expression implements IVarIndex {
 
                 }
 
-                AttributeAccess aa = AABuilder.buildFiledAccessor(root.getClass());
+                AttributeAccess aa = BeetlRuntime.getAttributeAccessManager().buildFiledAccessor(root.getClass());
                 try {
                     value = aa.value(root, attr);
                 } catch (RuntimeException e) {

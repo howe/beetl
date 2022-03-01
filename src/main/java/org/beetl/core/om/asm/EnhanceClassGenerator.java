@@ -2,17 +2,18 @@ package org.beetl.core.om.asm;
 
 import java.util.List;
 
+import org.beetl.core.om.AttributeAccess;
 import org.beetl.ow2.asm.ClassWriter;
 import org.beetl.ow2.asm.Label;
 import org.beetl.ow2.asm.MethodVisitor;
 import org.beetl.ow2.asm.Opcodes;
 
 /**
- * 通过ASM生成{@link org.beetl.core.om.AttributeAccess}的子类
+ * 通过ASM生成{@link AttributeAccess}的子类
  *
  * <pre>
  *     假设 Bean 的类名为 User，则为生成的类为：User$AttributeAccess
- *     并为其实现 {@link org.beetl.core.om.AttributeAccess#value(Object, Object)} 方法
+ *     并为其实现 {@link AttributeAccess#value(Object, Object)} 方法
  *     以下是三种情况，以及示例
  *
  *          // (1) Bean 中没有 get(String) 或 get(Object) 方法
