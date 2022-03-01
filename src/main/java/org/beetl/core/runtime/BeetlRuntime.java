@@ -4,6 +4,7 @@ import org.beetl.core.impl.DefaultAttributeAccessManager;
 import org.beetl.core.impl.DefaultBeetlConfigManager;
 import org.beetl.core.impl.DefaultBeetlMemoryManager;
 import org.beetl.core.impl.cache.DefaultBeetlCacheFactory;
+import org.beetl.core.impl.json.DefaultJsonToolManager;
 import org.beetl.core.impl.tag.TagFactoryManager;
 import org.jetbrains.annotations.NotNull;
 
@@ -70,5 +71,14 @@ public class BeetlRuntime {
      */
     public static ITagFactory newTagFactory(Class<?> tagClass) {
         return TagFactoryManager.createTagFactory(tagClass);
+    }
+
+    /**
+     * 获取JSON序列化工具的实例
+     *
+     * @return JSON序列化工具的实例
+     */
+    public static IJsonTool getJsonTool() {
+        return DefaultJsonToolManager.getJsonTool();
     }
 }
