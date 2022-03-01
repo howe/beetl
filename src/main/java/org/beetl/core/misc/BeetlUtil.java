@@ -260,7 +260,7 @@ public class BeetlUtil {
     /*优化引擎会假定传给模板的变量是同一类型（同一个class或者具有同样接口或者父类,如果不是这样，会导致ClassCastException*/
     public static RuntimeException throwCastException(ClassCastException ex, GroupTemplate gt) {
         String clsName = gt.getConf().getEngine();
-        if (clsName.equals("org.beetl.core.engine.DefaultTemplateEngine")) {
+        if (clsName.equals("org.beetl.core.impl.engine.DefaultTemplateEngine")) {
             return ex;
         } else {
             String detail = ex.getMessage();

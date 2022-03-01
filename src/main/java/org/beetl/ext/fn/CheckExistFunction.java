@@ -30,7 +30,7 @@ package org.beetl.ext.fn;
 import org.beetl.core.Context;
 import org.beetl.core.Function;
 import org.beetl.core.GroupTemplate;
-import org.beetl.core.engine.GrammarCreator;
+import org.beetl.core.impl.engine.GrammarCreator;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.statement.Expression;
 import org.beetl.core.statement.Literal;

@@ -1,11 +1,10 @@
-package org.beetl.core.engine;
+package org.beetl.core.impl.engine;
 
 import java.io.Reader;
 import java.util.Map;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
-import org.beetl.core.impl.DefaultAttributeAccessManager;
 import org.beetl.core.om.AsmAAFactory;
 import org.beetl.core.runtime.BeetlRuntime;
 import org.beetl.core.statement.*;
