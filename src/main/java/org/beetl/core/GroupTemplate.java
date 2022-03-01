@@ -41,7 +41,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.beetl.core.config.BeetlConfig;
-import org.beetl.core.format.Format;
+import org.beetl.core.runtime.Format;
 import org.beetl.core.runtime.*;
 import org.beetl.core.impl.buffer.ContextBufferPool;
 import org.beetl.core.event.Event;

@@ -34,7 +34,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.beetl.core.format.Format;
+import org.beetl.core.runtime.Format;
 
 /**
  * 日期格式化函数，如

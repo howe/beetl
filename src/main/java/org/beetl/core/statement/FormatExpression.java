@@ -28,9 +28,9 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
-import org.beetl.core.format.ContextFormat;
-import org.beetl.core.format.Format;
 import org.beetl.core.exception.BeetlException;
+import org.beetl.core.runtime.Format;
+import org.beetl.core.runtime.BeetlRuntime;
 
 /**
  * ${date,dateFormat='yyyy-mm-dd'}
@@ -69,9 +69,7 @@ public class FormatExpression extends Expression {
             throw new BeetlException(BeetlException.FORMAT_NOT_FOUND).pushToken(token);
         }
         try {
-            return format instanceof ContextFormat
-                    ? ((ContextFormat) format).format(o, pattern, ctx)
-                    : format.format(o, pattern);
+            return format.format(o, pattern);
         } catch (Exception e) {
             throw new BeetlException(BeetlException.NATIVE_CALL_EXCEPTION, "调用格式化函数抛出异常", e)
                     .pushToken(token);

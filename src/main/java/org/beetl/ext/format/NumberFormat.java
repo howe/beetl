@@ -29,7 +29,7 @@ package org.beetl.ext.format;
 
 import java.text.DecimalFormat;
 
-import org.beetl.core.format.Format;
+import org.beetl.core.runtime.Format;
 
 /*格式化Number类型，pattern参考DecimalFormat,如
  * ${0.345,numberFormat="##.#%"}
