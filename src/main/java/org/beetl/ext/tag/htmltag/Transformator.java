@@ -25,25 +25,23 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core;
+package org.beetl.ext.tag.htmltag;
+
+import org.beetl.core.config.BeetlConfig;
+import org.beetl.core.exception.HTMLTagParserException;
+import org.beetl.core.exception.TextParserException;
+import org.beetl.core.statement.GrammarToken;
+import org.beetl.core.util.Log;
+import org.beetl.core.util.SystemUtils;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Stack;
 import java.util.TreeMap;
-
-import org.beetl.core.config.BeetlConfig;
-import org.beetl.core.exception.HTMLTagParserException;
-import org.beetl.core.exception.TextParserException;
-import org.beetl.core.util.Log;
-import org.beetl.core.statement.GrammarToken;
-import org.beetl.core.util.SystemUtils;
 
 /**
  * 将模版转化为beetl script的代码，此为核心代码之一.似乎有一1.x有个小bug，换行导致输出乱了
@@ -805,86 +803,3 @@ public class Transformator implements BeetlConfig.PropertiesKey {
 
 }
 
-// 记录一行出现的控制语句，占位符号，以及用于格式化的空格，tab符号
-class LineStatus {
-    // 当前行非空格（包括tab）符号 个数
-    private int textCount = 0;
-    // 当前行控制语句个数
-    private int statementCount = 0;
-    // 当前行占位符号个数
-    private int holderCount = 0;
-    // 当前行用于格式化的空格（包括tab）所在sb的索引位置
-    private List<Integer> startTextIndexList = new ArrayList<Integer>();
-    private List<Integer> endTextIndexList = new ArrayList<Integer>();
-    private int lineCount;
-
-    public boolean onlyStatment() {
-        // //如果包含普通文本，占位符
-        // if ((textCount > 0 && startTextIndexList.size() != textCount) ||
-        // holderCount > 0)
-        // {
-        // return false;
-        // }
-        // else
-        // {
-        // //如果有空格，没有控制语句
-        // if (this.getSpaceCount() > 0 && this.statementCount == 0)
-        // {
-        // return false;
-        // }
-        //
-        // return true;
-        // }
-
-        return this.statementCount != 0 && holderCount == 0;
-
-    }
-
-    /* 本行是否只有文本 */
-    public boolean onlyText() {
-        return holderCount == 0 && this.statementCount == 0;
-    }
-
-    public void addTextCount() {
-        this.textCount++;
-    }
-
-    public void addHolderCount() {
-        this.holderCount++;
-    }
-
-    // 表示改行有statment
-    public void setStatment() {
-        this.statementCount = 1;
-    }
-
-    public void addSpaceText(int start, int end) {
-        startTextIndexList.add(start);
-        endTextIndexList.add(end);
-    }
-
-    public int getSpaceTextStart(int i) {
-        return startTextIndexList.get(i);
-    }
-
-    public int getSpaceTextEnd(int i) {
-        return this.endTextIndexList.get(i);
-    }
-
-    public int getSpaceCount() {
-        return this.startTextIndexList.size();
-    }
-
-    public int getTextCount() {
-        return textCount;
-    }
-
-    public void reset() {
-        textCount = 0;
-        statementCount = 0;
-        holderCount = 0;
-        startTextIndexList.clear();
-        endTextIndexList.clear();
-    }
-
-}
