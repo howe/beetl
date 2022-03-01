@@ -1,4 +1,4 @@
-package org.beetl.core.util;
+package org.beetl.core.util.misc;
 
 /**
  * 系统工具类

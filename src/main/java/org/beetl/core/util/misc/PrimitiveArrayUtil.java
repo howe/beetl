@@ -1,4 +1,4 @@
-package org.beetl.core.misc;
+package org.beetl.core.util.misc;
 
 /**
  * 用于原始数据类型数组操作的工具类

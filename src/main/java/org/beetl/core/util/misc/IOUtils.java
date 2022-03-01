@@ -1,4 +1,4 @@
-package org.beetl.core.util;
+package org.beetl.core.util.misc;
 
 import java.io.Closeable;
 import java.io.IOException;

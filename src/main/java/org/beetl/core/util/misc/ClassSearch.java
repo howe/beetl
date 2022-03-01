@@ -25,13 +25,12 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.misc;
+package org.beetl.core.util.misc;
 
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.beetl.core.util.Log;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.config.BeetlConfig;
 

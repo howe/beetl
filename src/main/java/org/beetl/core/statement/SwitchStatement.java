@@ -31,7 +31,7 @@ import java.util.LinkedHashMap;
 
 import org.beetl.core.Context;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.misc.ALU;
+import org.beetl.core.util.misc.ALU;
 
 /**
  * 类似go语言的switch

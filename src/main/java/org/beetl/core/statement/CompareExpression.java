@@ -29,7 +29,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
-import org.beetl.core.misc.ALU;
+import org.beetl.core.util.misc.ALU;
 
 /**
  * a&gt; b,a&gt;=b,a==b,a&gt;b,a&gt;=b

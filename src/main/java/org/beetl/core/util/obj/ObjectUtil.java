@@ -52,7 +52,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.BeetlParserException;
-import org.beetl.core.misc.BeetlUtil;
+import org.beetl.core.util.misc.BeetlUtil;
 
 /**
  * java对象一些操作util类，并缓存一些中间结果以提高性能

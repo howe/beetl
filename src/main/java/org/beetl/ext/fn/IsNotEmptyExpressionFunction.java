@@ -27,12 +27,8 @@
  */
 package org.beetl.ext.fn;
 
-import java.util.Collection;
-import java.util.Map;
-
 import org.beetl.core.Context;
 import org.beetl.core.Function;
-import org.beetl.core.misc.PrimitiveArrayUtil;
 
 /**
  * 判断全局变量是否为“空”，下列情况属于为空·的情况,将返回为false

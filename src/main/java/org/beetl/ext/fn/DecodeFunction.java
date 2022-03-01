@@ -29,7 +29,7 @@ package org.beetl.ext.fn;
 
 import org.beetl.core.Context;
 import org.beetl.core.Function;
-import org.beetl.core.misc.ALU;
+import org.beetl.core.util.misc.ALU;
 import org.beetl.core.statement.ExpressionRuntime;
 import org.beetl.core.statement.ExpressionRuntime.ExpressionRuntimeObject;
 

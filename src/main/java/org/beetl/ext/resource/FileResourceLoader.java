@@ -31,8 +31,8 @@ import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
 import org.beetl.core.runtime.ResourceLoader;
 import org.beetl.core.impl.function.FileFunctionWrapper;
-import org.beetl.core.misc.BeetlUtil;
-import org.beetl.core.util.SystemUtils;
+import org.beetl.core.util.misc.BeetlUtil;
+import org.beetl.core.util.misc.SystemUtils;
 
 import java.io.File;
 import java.util.Map;

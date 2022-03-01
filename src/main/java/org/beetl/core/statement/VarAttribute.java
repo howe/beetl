@@ -28,7 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
-import org.beetl.core.misc.BeetlUtil;
+import org.beetl.core.util.misc.BeetlUtil;
 import org.beetl.core.om.AttributeAccess;
 import org.beetl.core.runtime.BeetlRuntime;
 

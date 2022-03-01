@@ -28,7 +28,7 @@
 package org.beetl.core;
 
 import org.beetl.core.runtime.ResourceLoader;
-import org.beetl.core.util.SystemUtils;
+import org.beetl.core.util.misc.SystemUtils;
 
 import java.io.BufferedReader;
 import java.io.IOException;

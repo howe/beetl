@@ -32,7 +32,7 @@ import java.util.Map;
 
 import org.beetl.core.Context;
 import org.beetl.core.Function;
-import org.beetl.core.misc.PrimitiveArrayUtil;
+import org.beetl.core.util.misc.PrimitiveArrayUtil;
 
 /**
  * 判断全局变量是否为“空”，下列情况属于为空·的情况，返回true

@@ -29,7 +29,7 @@ package org.beetl.core.om;
 
 import org.beetl.core.util.Pair;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.misc.PrimitiveArrayUtil;
+import org.beetl.core.util.misc.PrimitiveArrayUtil;
 
 /**
  * 访问数组的封装类,attr需要任何能转成int的数值类型

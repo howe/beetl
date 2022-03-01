@@ -40,7 +40,7 @@ import org.beetl.core.runtime.IErrorHandler;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.runtime.ResourceLoader;
 import org.beetl.ext.resource.WebAppResourceLoader;
-import org.beetl.core.util.IOUtils;
+import org.beetl.core.util.misc.IOUtils;
 import org.springframework.core.io.Resource;
 import org.springframework.web.context.ServletContextAware;
 

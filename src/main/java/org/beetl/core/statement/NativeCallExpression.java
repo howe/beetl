@@ -7,7 +7,7 @@ import java.lang.reflect.Modifier;
 import org.beetl.core.Context;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.BeetlParserException;
-import org.beetl.core.misc.BeetlUtil;
+import org.beetl.core.util.misc.BeetlUtil;
 import org.beetl.core.util.obj.ObjectMethodMatchConf;
 import org.beetl.core.util.obj.ObjectUtil;
 import org.beetl.core.runtime.INativeSecurityManager;

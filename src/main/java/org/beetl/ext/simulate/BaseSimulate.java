@@ -16,7 +16,7 @@ import org.beetl.core.Context;
 import org.beetl.core.Function;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.runtime.ResourceLoader;
-import org.beetl.core.misc.ClassSearch;
+import org.beetl.core.util.misc.ClassSearch;
 import org.beetl.ext.web.ParameterWrapper;
 import org.beetl.ext.web.SessionWrapper;
 import org.beetl.ext.web.WebVariable;

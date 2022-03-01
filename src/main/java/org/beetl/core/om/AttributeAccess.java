@@ -31,7 +31,7 @@ import org.beetl.core.util.Pair;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.util.obj.MethodInvoker;
 import org.beetl.core.util.obj.ObjectUtil;
-import org.beetl.core.misc.PrimitiveArrayUtil;
+import org.beetl.core.util.misc.PrimitiveArrayUtil;
 import org.jetbrains.annotations.NotNull;
 
 import java.math.BigDecimal;

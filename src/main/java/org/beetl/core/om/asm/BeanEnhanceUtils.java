@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.Set;
 
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.util.IOUtils;
+import org.beetl.core.util.misc.IOUtils;
 import org.beetl.ow2.asm.ClassReader;
 import org.beetl.ow2.asm.Type;
 import org.beetl.ow2.asm.tree.ClassNode;

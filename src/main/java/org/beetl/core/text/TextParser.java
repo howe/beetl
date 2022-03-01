@@ -6,7 +6,7 @@ import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.runtime.BeetlRuntime;
 import org.beetl.core.runtime.IAttributeNameConvert;
 import org.beetl.core.util.Log;
-import org.beetl.core.util.SystemUtils;
+import org.beetl.core.util.misc.SystemUtils;
 
 import java.io.BufferedReader;
 import java.io.IOException;

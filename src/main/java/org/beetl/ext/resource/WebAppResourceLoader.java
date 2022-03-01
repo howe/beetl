@@ -30,7 +30,7 @@ package org.beetl.ext.resource;
 import java.io.File;
 
 import org.beetl.core.Resource;
-import org.beetl.core.misc.BeetlUtil;
+import org.beetl.core.util.misc.BeetlUtil;
 
 /**
  * Web应用加载器

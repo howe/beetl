@@ -33,7 +33,7 @@ import java.util.Map;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
 import org.beetl.core.runtime.ResourceLoader;
-import org.beetl.core.misc.BeetlUtil;
+import org.beetl.core.util.misc.BeetlUtil;
 
 /**
  * ClassPath加载器,如果不指定classLoader,则使用加载beetl.jar的classloader,如果不指定root，则是默认的根路径，

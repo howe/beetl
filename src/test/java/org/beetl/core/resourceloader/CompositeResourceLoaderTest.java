@@ -11,7 +11,7 @@ import org.beetl.ext.resource.AllowAllMatcher;
 import org.beetl.ext.resource.CompositeResourceLoader;
 import org.beetl.ext.resource.FileResourceLoader;
 import org.beetl.ext.resource.StartsWithMatcher;
-import org.beetl.core.util.SystemUtils;
+import org.beetl.core.util.misc.SystemUtils;
 import org.testng.AssertJUnit;
 import org.testng.annotations.Test;
 

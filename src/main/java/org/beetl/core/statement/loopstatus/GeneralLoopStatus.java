@@ -34,7 +34,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import org.beetl.core.misc.PrimitiveArrayUtil;
+import org.beetl.core.util.misc.PrimitiveArrayUtil;
 
 /**
  * 用于遍历

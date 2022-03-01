@@ -2,7 +2,6 @@ package org.beetl.ext.fn;
 
 import org.beetl.core.Context;
 import org.beetl.core.Function;
-import org.beetl.core.misc.ClassSearch;
 
 /**
  * 获取当前模板信息

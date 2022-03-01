@@ -32,7 +32,7 @@ import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.exception.TextParserException;
 import org.beetl.core.statement.GrammarToken;
 import org.beetl.core.util.Log;
-import org.beetl.core.util.SystemUtils;
+import org.beetl.core.util.misc.SystemUtils;
 
 import java.io.BufferedReader;
 import java.io.IOException;

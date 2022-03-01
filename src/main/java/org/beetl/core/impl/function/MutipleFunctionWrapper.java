@@ -35,7 +35,7 @@ import java.util.List;
 import org.beetl.core.Context;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.util.obj.ObjectUtil;
-import org.beetl.core.misc.BeetlUtil;
+import org.beetl.core.util.misc.BeetlUtil;
 import org.beetl.core.util.obj.ObjectMethodMatchConf;
 
 /**
