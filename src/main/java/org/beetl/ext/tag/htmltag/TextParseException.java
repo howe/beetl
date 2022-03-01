@@ -25,14 +25,16 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.exception;
+package org.beetl.ext.tag.htmltag;
+
+import org.beetl.core.exception.BeetlException;
 
 /**
  * 将文本转为模板语言解析过程中的异常
  *
  * @author xiandafu
  */
-public class TextParserException extends BeetlException {
+public class TextParseException extends BeetlException {
 
     /** 行号 */
     public int line = 0;
@@ -42,7 +44,7 @@ public class TextParserException extends BeetlException {
      *
      * @param message 错误信息
      */
-    public TextParserException(String message) {
+    public TextParseException(String message) {
         super(BeetlException.ERROR, message);
     }
 

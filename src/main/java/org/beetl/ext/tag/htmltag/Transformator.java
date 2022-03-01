@@ -29,7 +29,6 @@ package org.beetl.ext.tag.htmltag;
 
 import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.HTMLTagParserException;
-import org.beetl.core.exception.TextParserException;
 import org.beetl.core.statement.GrammarToken;
 import org.beetl.core.util.Log;
 import org.beetl.core.util.misc.SystemUtils;
@@ -465,7 +464,7 @@ public class Transformator implements BeetlConfig.PropertiesKey {
             // throw new RuntimeException("未发现定界结束符号");
             GrammarToken token = GrammarToken.createToken(this.endStatement, this.totalLineCount + 1);
 
-            TextParserException ex = new TextParserException("起始的第" + (startLine + 1) + "行的定界符'" + this.startStatement
+            TextParseException ex = new TextParseException("起始的第" + (startLine + 1) + "行的定界符'" + this.startStatement
                     + "'未找到匹配的结束符'" + this.endStatement + "'");
             ex.pushToken(token);
             ex.line = totalLineCount + 1;
