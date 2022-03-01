@@ -3,7 +3,7 @@
  */
 package org.beetl.core.om.asm;
 
-import org.beetl.core.err.BeanGenException;
+import org.beetl.core.exception.BeanGenException;
 import org.beetl.core.om.AttributeAccess;
 import org.beetl.core.om.ReflectBeanAA;
 

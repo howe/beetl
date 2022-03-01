@@ -1,4 +1,4 @@
-package org.beetl.core.err;
+package org.beetl.core.exception;
 
 /**
  * 生成Bean时的异常
