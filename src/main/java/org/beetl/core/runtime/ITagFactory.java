@@ -1,6 +1,6 @@
 package org.beetl.core.runtime;
 
-import org.beetl.core.tag.Tag;
+import org.beetl.core.impl.tag.Tag;
 
 /**
  * 标签函数工厂类

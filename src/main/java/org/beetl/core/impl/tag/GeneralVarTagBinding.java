@@ -25,7 +25,7 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.tag;
+package org.beetl.core.impl.tag;
 
 import java.util.Arrays;
 import java.util.Iterator;
@@ -61,24 +61,22 @@ import java.util.Map;
  * </pre>
  */
 public abstract class GeneralVarTagBinding extends Tag {
-    /**
-     * 记录了变量名字应该放到Contxt.vars的哪一个位置
-     */
-    private LinkedHashMap<String, Integer> name2Index = null;
+    /** 记录了变量名字应该放到Context.vars的哪一个位置 */
+    private LinkedHashMap<String, Integer> mNameIndexMap = null;
 
-    public void mapName2Index(LinkedHashMap<String, Integer> map) {
-        name2Index = map;
+    public void setNameIndexMap(LinkedHashMap<String, Integer> map) {
+        mNameIndexMap = map;
     }
 
     /**
      * 按照标签变量声明的顺序绑定
      */
     protected void binds(Object... array) {
-        if (name2Index == null) {
+        if (mNameIndexMap == null) {
             throw new RuntimeException("html标签没有定义绑定变量,但标签实现中试图绑定" + Arrays.asList(array));
         }
 
-        Iterator<Integer> it = name2Index.values().iterator();
+        Iterator<Integer> it = mNameIndexMap.values().iterator();
         for (Object o : array) {
             int index = it.next();
             ctx.vars[index] = o;
@@ -88,7 +86,6 @@ public abstract class GeneralVarTagBinding extends Tag {
     public Object getAttributeValue(String attrName) {
         Map map = (Map) this.args[1];
         return map.get(attrName);
-
     }
 
     public String getHtmlTagName() {

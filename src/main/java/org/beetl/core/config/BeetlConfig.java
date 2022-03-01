@@ -17,10 +17,15 @@ public class BeetlConfig {
     public interface PropertiesKey {
 
         // —————————————— key: TAG.XXX ————————————————
-        String KEY_TAG_HTML_TAG = "htmltag";
-        String KEY_TAG_HTML_TAG_VAR = "htmltagvar";
-        String KEY_TAG_HTML_TAG_EXPORT = "htmltagexport";
-        String KEY_TAG_HTML_TAG_ROOT_EXPORT = "htmltagRootExport";
+        String KEY_HTML_TAG = "htmltag";
+        String KEY_HTML_TAG_VAR = "htmltagvar";
+        String KEY_HTML_TAG_EXPORT = "htmltagexport";
+        String KEY_HTML_TAG_ROOT_EXPORT = "htmltagRootExport";
+
+        // ————————————— key: tag 属性 ———————————————————
+        String KEY_TAG_ROOT = "tagRoot";
+        String KEY_TAG_SUFFIX = "tagSuffix";
+        String KEY_TAG_BODY = "tagBody";
 
         /**
          * key的前缀，使用点号分隔
@@ -36,6 +41,7 @@ public class BeetlConfig {
             String TAGF_DOT = "TAGF" + TextUtils.DOT;
             String RESOURCE_DOT = "RESOURCE" + TextUtils.DOT;
         }
+
 
         String KEY_DELIMITER_PLACEHOLDER_START = "DELIMITER_PLACEHOLDER_START";
         String KEY_DELIMITER_PLACEHOLDER_END = "DELIMITER_PLACEHOLDER_END";

@@ -32,7 +32,7 @@ import java.util.Map;
 
 import org.beetl.core.io.ByteWriter;
 import org.beetl.core.runtime.IContextBuffer;
-import org.beetl.core.tag.Tag;
+import org.beetl.core.impl.tag.Tag;
 
 /**
  * 模板渲染的Context

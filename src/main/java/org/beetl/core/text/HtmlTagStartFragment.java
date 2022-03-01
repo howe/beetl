@@ -26,16 +26,16 @@ public class HtmlTagStartFragment extends ScriptFragment implements BeetlConfig.
                 throw new RuntimeException("不能同时有var 和 export ，只能选一个");
             }
             if (html.hasVarBinding) {
-                script.append(KEY_TAG_HTML_TAG_VAR);
+                script.append(KEY_HTML_TAG_VAR);
 
             } else if (html.hasExportBinding) {
                 //AntlrProgramBuilder 遇到此htmltagexport 会认为是htmltagvar，但变量作用域不限制
-                script.append(KEY_TAG_HTML_TAG_EXPORT);
+                script.append(KEY_HTML_TAG_EXPORT);
             } else if (html.hasRootExportBinding) {
                 //AntlrProgramBuilder 遇到此htmltagRootexport 会认为是htmltagvar，变量作用域在整个模板，相当于在模板最开始定义了一个变量
-                script.append(KEY_TAG_HTML_TAG_ROOT_EXPORT);
+                script.append(KEY_HTML_TAG_ROOT_EXPORT);
             } else {
-                script.append(KEY_TAG_HTML_TAG);
+                script.append(KEY_HTML_TAG);
 
             }
             tagName = html.getTagName();

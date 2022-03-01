@@ -25,8 +25,9 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.tag;
+package org.beetl.core.impl.tag;
 
+import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.io.BodyContent;
 import org.beetl.core.io.ByteWriter;
 import org.beetl.core.Context;
@@ -48,29 +49,27 @@ import java.util.Map;
  * &lt;%}&gt;
  *
  * <p></p>
- *
- * Beetl的标签函数可以转化HTML标签风格，参考{@link HTMLTagSupportWrapper}
+ * <p>
+ * Beetl的标签函数可以转化HTML标签风格，参考{@link HtmlTagSupportWrapper}
  *
  * @author joeli
  */
-public abstract class Tag {
-    //标签函数参数，同Function，如果是HTML标签，则参数0是html标签内容，参数1是Map，所有的html属性
+public abstract class Tag implements BeetlConfig.PropertiesKey {
+    /** 标签函数参数，同Function，如果是HTML标签，则参数0是html标签内容，参数1是Map，所有的html属性 */
     protected Object[] args = null;
     protected GroupTemplate gt;
     protected Context ctx;
     protected ByteWriter bw;
-    //标签体
-    protected Statement bs;
-    //父标签
-    protected Tag parent;
+    /** 标签体 */
+    protected Statement mBodyStatement;
+    /** 父标签 */
+    protected Tag mParent;
 
     /**
      * 主要方法：渲染标签体
      */
     protected void doBodyRender() {
-
-        bs.execute(ctx);
-
+        mBodyStatement.execute(ctx);
     }
 
     /**
@@ -85,60 +84,73 @@ public abstract class Tag {
         return tempWriter.getTempContent();
     }
 
+    /**
+     * 渲染过程
+     */
     public abstract void render();
 
+    /**
+     * 渲染完成后的动作
+     */
     public void afterRender() {
-        ctx.setCurrentTag(parent);
+        ctx.setCurrentTag(mParent);
     }
 
+    /**
+     * 初始化
+     */
     public void init(Context ctx, Object[] args, Statement st) {
-        inintBase(ctx, args, st);
+        internalInit(ctx, args, st);
         setTagParent();
-
     }
 
-    protected void inintBase(Context ctx, Object[] args, Statement st) {
+    /**
+     * 初始化 - 内部初始化
+     */
+    protected void internalInit(Context ctx, Object[] args, Statement st) {
         this.ctx = ctx;
         this.bw = ctx.byteWriter;
         this.gt = ctx.gt;
         this.args = args;
-        this.bs = st;
+        this.mBodyStatement = st;
     }
 
+    /**
+     * 设置父标签
+     */
     protected void setTagParent() {
-        this.parent = ctx.getCurrentTag();
+        mParent = ctx.getCurrentTag();
         ctx.setCurrentTag(this);
     }
 
     public Tag getParent() {
-        return parent;
+        return mParent;
     }
 
     public Object[] getArgs() {
-        return this.args;
+        return args;
     }
 
     /**
      * 获取html属性，注意，html属性中“-”符号会去掉转为下一个首字母大写
      */
     public Object getHtmlAttribute(String attrName) {
-        //html 标签 第一个参数是标签名字，第二个是所有属性,第三个是所有列，第四个有可能是绑定的变量列表
-
-        Object obj = (Object) args[1];
-        if (!(obj instanceof Map)) {
-            throw new IllegalStateException("非html标签");
-        }
-
-        return ((Map) obj).get(attrName);
+        return getAttrMap().get(attrName);
     }
 
     public boolean containHtmlAttribute(String attrName) {
-        Object obj = (Object) args[1];
+        return getAttrMap().containsKey(attrName);
+    }
+
+    /**
+     * html 标签 第一个参数是标签名字，第二个是所有属性,第三个是所有列，第四个有可能是绑定的变量列表
+     */
+    private Map getAttrMap() {
+        Object obj = args[1];
         if (!(obj instanceof Map)) {
             throw new IllegalStateException("非html标签");
         }
-        return ((Map) obj).containsKey(attrName);
-
+        return (Map) obj;
     }
 
 }

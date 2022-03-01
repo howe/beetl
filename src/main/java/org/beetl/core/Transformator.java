@@ -262,7 +262,8 @@ public class Transformator implements BeetlConfig.PropertiesKey {
             HTMLTagParser html = new HTMLTagParser(cs, index, htmlTagBindingAttribute, true);
 
             html.parser();
-            script.append(html.hasVarBinding ? KEY_TAG_HTML_TAG_VAR : KEY_TAG_HTML_TAG);
+            script.append(html.hasVarBinding ? KEY_HTML_TAG_VAR
+                    : KEY_HTML_TAG);
             tagName = html.getTagName();
             script.append("('").append(tagName).append("',");
 

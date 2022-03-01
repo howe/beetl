@@ -1,6 +1,6 @@
 package org.beetl.lab;
 
-import org.beetl.core.tag.Tag;
+import org.beetl.core.impl.tag.Tag;
 
 class TableTag extends Tag {
     @Override

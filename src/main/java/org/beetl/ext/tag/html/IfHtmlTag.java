@@ -27,7 +27,7 @@
  */
 package org.beetl.ext.tag.html;
 
-import org.beetl.core.tag.Tag;
+import org.beetl.core.impl.tag.Tag;
 
 /**
  * 一个html标签方式的tag,同includeTag

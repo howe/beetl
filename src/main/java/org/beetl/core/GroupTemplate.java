@@ -42,7 +42,6 @@ import java.util.Map.Entry;
 
 import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.format.Format;
-import org.beetl.core.impl.tag.DefaultTagFactory;
 import org.beetl.core.runtime.*;
 import org.beetl.core.impl.buffer.ContextBufferPool;
 import org.beetl.core.event.Event;
@@ -671,7 +670,7 @@ public class GroupTemplate {
 
     public void registerTag(String name, Class tagCls) {
         checkTagName(name);
-        this.tagFactoryMap.put(name, new DefaultTagFactory(tagCls));
+        this.tagFactoryMap.put(name, BeetlRuntime.newTagFactory(tagCls));
     }
 
     public void registerTagFactory(String name, ITagFactory tagFactory) {

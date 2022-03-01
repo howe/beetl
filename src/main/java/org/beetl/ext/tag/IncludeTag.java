@@ -33,7 +33,7 @@ import java.util.Map.Entry;
 import org.beetl.core.io.ByteWriter;
 import org.beetl.core.Resource;
 import org.beetl.core.Template;
-import org.beetl.core.tag.Tag;
+import org.beetl.core.impl.tag.Tag;
 
 public class IncludeTag extends Tag {
 

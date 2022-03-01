@@ -25,7 +25,7 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.tag;
+package org.beetl.core.impl.tag;
 
 import java.util.LinkedHashMap;
 
@@ -38,45 +38,41 @@ import org.beetl.core.statement.Statement;
  *
  * @author xiandafu
  */
-public class HTMLTagVarBindingWrapper extends Tag {
+public class HtmlTagVarBindingWrapper extends Tag {
 
-    GeneralVarTagBinding tag = null;
+    /** 通用 Tag 实例 */
+    private GeneralVarTagBinding mTag = null;
 
     @Override
     public void render() {
-        tag.render();
-
+        mTag.render();
     }
 
-    public void mapName2Index(LinkedHashMap<String, Integer> map) {
-
-        tag.mapName2Index(map);
+    public void setNameIndexMap(LinkedHashMap<String, Integer> map) {
+        mTag.setNameIndexMap(map);
     }
 
+    @Override
     public void init(Context ctx, Object[] args, Statement st) {
         super.init(ctx, args, st);
         if (args.length == 0 || args.length > 3) {
             throw new RuntimeException("参数错误，期望child,Map .....");
         }
         String child = (String) args[0];
-        // 已经注册的Tag
-        ITagFactory tagFactory = null;
         String functionTagName = child.replace(':', '.');
-        tagFactory = this.gt.getTagFactory(functionTagName);
+        ITagFactory tagFactory = this.gt.getTagFactory(functionTagName); // 已经注册的Tag
         if (tagFactory == null) {
             throw new RuntimeException("标签初始化错误，未找到指定的标签实现类" + functionTagName);
         }
         Tag temp = tagFactory.createTag();
         if (temp == null) {
             throw new RuntimeException("找不到注册的Tag");
-
         } else if (!(temp instanceof GeneralVarTagBinding)) {
-            throw new RuntimeException(tag.getClass() + " 必须是TagVarBinding的实现类");
+            throw new RuntimeException(mTag.getClass() + " 必须是TagVarBinding的实现类");
         }
 
-        this.tag = ((GeneralVarTagBinding) temp);
-        tag.init(ctx, args, st);
-
+        mTag = ((GeneralVarTagBinding) temp);
+        mTag.init(ctx, args, st);
     }
 
 }

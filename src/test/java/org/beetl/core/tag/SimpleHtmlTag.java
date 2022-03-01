@@ -1,5 +1,7 @@
 package org.beetl.core.tag;
 
+import org.beetl.core.impl.tag.Tag;
+
 import java.io.IOException;
 import java.util.Map;
 

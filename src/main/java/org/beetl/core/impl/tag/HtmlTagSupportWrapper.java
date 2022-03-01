@@ -1,4 +1,4 @@
-package org.beetl.core.tag;
+package org.beetl.core.impl.tag;
 
 import java.util.Collections;
 import java.util.Map;
@@ -15,17 +15,17 @@ import org.beetl.core.statement.Statement;
  *
  * @author xiadnafu
  */
-public class HTMLTagSupportWrapper extends Tag {
-
+public class HtmlTagSupportWrapper extends Tag {
     protected String tagRoot = null;
     protected String tagSuffix = null;
 
     @Override
     public void init(Context ctx, Object[] args, Statement st) {
-        super.inintBase(ctx, args, st);
-        //Parent tag 不在这里设置，而在正真的Tag里设置
-        tagRoot = ctx.gt.getConf().getResourceMap().get("tagRoot");
-        tagSuffix = ctx.gt.getConf().getResourceMap().get("tagSuffix");
+        super.internalInit(ctx, args, st);
+        // Parent tag 不在这里设置，而在真正的Tag里设置
+        Map<String, String> resMap = ctx.gt.getConf().getResourceMap();
+        tagRoot = resMap.get(KEY_TAG_ROOT);
+        tagSuffix = resMap.get(KEY_TAG_SUFFIX);
     }
 
     @Override
@@ -36,17 +36,12 @@ public class HTMLTagSupportWrapper extends Tag {
         //标签名称
         String child = (String) args[0];
         // 首先查找 已经注册的Tag
-        ITagFactory tagFactory = null;
         String functionTagName = child.replace(':', '.');
-        tagFactory = this.gt.getTagFactory(functionTagName);
+        ITagFactory tagFactory = this.gt.getTagFactory(functionTagName);
         if (tagFactory == null) {
-            //模板实现html标签
-            String path = getHtmlTagResourceId(child);
-            callHtmlTag(path);
-
+            callHtmlTag(getHtmlTagResourceId(child)); // 模板实现html标签
         } else {
-            //标签函数实现html标签
-            callTag(tagFactory);
+            callTag(tagFactory); // 标签函数实现html标签
         }
 
     }
@@ -57,12 +52,10 @@ public class HTMLTagSupportWrapper extends Tag {
     }
 
     protected void callTag(ITagFactory tagFactory) {
-
         Tag tag = tagFactory.createTag();
-        tag.init(ctx, args, bs);
+        tag.init(ctx, args, mBodyStatement);
         tag.render();
         tag.afterRender();
-
     }
 
     public Map getAttrs() {
@@ -70,36 +63,33 @@ public class HTMLTagSupportWrapper extends Tag {
     }
 
     protected void callHtmlTag(String path) {
-        Template t = null;
-        t = gt.getTemplate(path, this.ctx);
-
+        Template t = gt.getTemplate(path, this.ctx);
         t.binding(ctx.globalVar);
-        //设置父tag
+        // 设置父tag
         t.getCtx().setCurrentTag(this.ctx.getCurrentTag());
         if (args.length == 2) {
             Map<String, Object> map = (Map<String, Object>) args[1];
             for (Entry<String, Object> entry : map.entrySet()) {
                 t.binding(entry.getKey(), entry.getValue());
-
             }
         }
-        /*
-         * 模板需要调用方法 与默认实现不同，并没有先渲染body体，而是延迟处理， 等待调用的时候在获取tag体内容
-         *
-         */
-        t.binding("tagBody", new Object() {
-            @Override
-            public String toString() {
-                try {
-                    return HTMLTagSupportWrapper.super.getBodyContent().toString();
-                } catch (BeetlException ex) {
-                    ex.inTagBody = true;
-                    throw ex;
-                }
-
-            }
-        });
-
+        // 模板需要调用方法 与默认实现不同，并没有先渲染body体，而是延迟处理， 等待调用的时候在获取tag体内容
+        t.binding(KEY_TAG_BODY, new TagBody());
         t.renderTo(ctx.byteWriter);
+    }
+
+    /**
+     * TagBody
+     */
+    class TagBody {
+        @Override
+        public String toString() {
+            try {
+                return HtmlTagSupportWrapper.super.getBodyContent().toString();
+            } catch (BeetlException ex) {
+                ex.inTagBody = true;
+                throw ex;
+            }
+        }
     }
 }

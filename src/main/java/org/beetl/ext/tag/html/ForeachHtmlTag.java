@@ -2,7 +2,7 @@ package org.beetl.ext.tag.html;
 
 import org.beetl.core.statement.loopstatus.LoopStatusUtils;
 import org.beetl.core.statement.loopstatus.ILoopStatus;
-import org.beetl.core.tag.GeneralVarTagBinding;
+import org.beetl.core.impl.tag.GeneralVarTagBinding;
 
 /**
  * <pre>

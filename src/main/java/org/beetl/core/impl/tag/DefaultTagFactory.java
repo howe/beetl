@@ -28,7 +28,6 @@
 package org.beetl.core.impl.tag;
 
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.tag.Tag;
 import org.beetl.core.runtime.ITagFactory;
 
 /**
@@ -36,21 +35,28 @@ import org.beetl.core.runtime.ITagFactory;
  *
  * @author xiandafu
  */
-public class DefaultTagFactory implements ITagFactory {
-    Class tagCls;
+final class DefaultTagFactory implements ITagFactory {
 
-    public DefaultTagFactory(Class tagCls) {
-        this.tagCls = tagCls;
+    /** 标签类型 */
+    private final Class<?> mTagClass;
+
+    /**
+     * 构造方法
+     *
+     * @param tagClass 标签类型
+     */
+    public DefaultTagFactory(Class<?> tagClass) {
+        mTagClass = tagClass;
     }
 
     @Override
     public Tag createTag() {
         try {
-            return (Tag) tagCls.newInstance();
+            return (Tag) mTagClass.newInstance();
         } catch (InstantiationException e) {
-            throw new BeetlException(BeetlException.TAG_INSTANCE_ERROR, "实例化 " + tagCls + " 出错");
+            throw new BeetlException(BeetlException.TAG_INSTANCE_ERROR, "实例化 " + mTagClass + " 出错");
         } catch (IllegalAccessException e) {
-            throw new BeetlException(BeetlException.TAG_INSTANCE_ERROR, "不能实例化 " + tagCls);
+            throw new BeetlException(BeetlException.TAG_INSTANCE_ERROR, "不能实例化 " + mTagClass);
         }
     }
 }

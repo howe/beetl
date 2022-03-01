@@ -1,10 +1,10 @@
 package org.beetl.core.runtime;
 
 import org.beetl.core.impl.DefaultAttributeAccessManager;
-import org.beetl.core.impl.cache.DefaultBeetlCacheFactory;
 import org.beetl.core.impl.DefaultBeetlConfigManager;
 import org.beetl.core.impl.DefaultBeetlMemoryManager;
-import org.beetl.core.impl.cache.LRUBeetlCache;
+import org.beetl.core.impl.cache.DefaultBeetlCacheFactory;
+import org.beetl.core.impl.tag.TagFactoryManager;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -44,9 +44,9 @@ public class BeetlRuntime {
      *
      * @param className 全限定类名
      * @return 根据类名加载缓存类，返回其实例
-	 * @see org.beetl.core.impl.cache.NoCache
-	 * @see org.beetl.core.impl.cache.LRUBeetlCache
-	 * @see org.beetl.core.impl.cache.CaffeineCache
+     * @see org.beetl.core.impl.cache.NoCache
+     * @see org.beetl.core.impl.cache.LRUBeetlCache
+     * @see org.beetl.core.impl.cache.CaffeineCache
      */
     public static IBeetlCache getCache(String className) {
         return DefaultBeetlCacheFactory.loadCache(className);
@@ -62,4 +62,13 @@ public class BeetlRuntime {
         return DefaultAttributeAccessManager.getInstance();
     }
 
+    /**
+     * 根据标签类型，返回一个标签工厂实例
+     *
+     * @param tagClass 标签类型
+     * @return 工厂实例
+     */
+    public static ITagFactory newTagFactory(Class<?> tagClass) {
+        return TagFactoryManager.createTagFactory(tagClass);
+    }
 }

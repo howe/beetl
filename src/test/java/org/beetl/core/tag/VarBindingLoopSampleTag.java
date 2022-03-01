@@ -1,5 +1,7 @@
 package org.beetl.core.tag;
 
+import org.beetl.core.impl.tag.GeneralVarTagBinding;
+
 import java.util.Map;
 
 public class VarBindingLoopSampleTag extends GeneralVarTagBinding

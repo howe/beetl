@@ -27,7 +27,7 @@
  */
 package org.beetl.ext.tag;
 
-import org.beetl.core.tag.Tag;
+import org.beetl.core.impl.tag.Tag;
 
 /**
  * 什么都不干的tag，遗留代码

@@ -1,6 +1,6 @@
 package org.beetl.ext.spring;
 
-import org.beetl.core.tag.Tag;
+import org.beetl.core.impl.tag.Tag;
 import org.beetl.core.runtime.ITagFactory;
 import org.springframework.beans.factory.annotation.Required;
 import org.springframework.context.ApplicationContext;

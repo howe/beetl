@@ -34,7 +34,7 @@ import org.beetl.core.io.BodyContent;
 import org.beetl.core.Resource;
 import org.beetl.core.Template;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.tag.Tag;
+import org.beetl.core.impl.tag.Tag;
 
 /**
  * 同layoutTag，采用html方式布局

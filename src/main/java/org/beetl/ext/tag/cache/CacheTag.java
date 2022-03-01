@@ -31,7 +31,7 @@ import java.io.IOException;
 
 import org.beetl.core.io.BodyContent;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.tag.Tag;
+import org.beetl.core.impl.tag.Tag;
 
 /**
  * cache标签，模板页面可以通过cache标签缓存模板内容<p>
