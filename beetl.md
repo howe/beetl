@@ -119,7 +119,7 @@ ERROR_HANDLER=org.beetl.core.impl.errorhandler.ConsoleErrorHandler
 NATIVE_SECUARTY_MANAGER=org.beetl.core.impl.DefaultNativeSecurityManager
 MVC_STRICT=FALSE
 #资源配置，resource后的属性只限于特定ResourceLoader
-RESOURCE_LOADER=org.beetl.core.resource.ClasspathResourceLoader
+RESOURCE_LOADER=org.beetl.core.impl.resource.ClasspathResourceLoader
 #classpath 根路径
 RESOURCE.root=/
 #是否检测文件变化
@@ -1247,12 +1247,12 @@ Beetl建议通过配置文件配置配置GroupTemplate，主要考虑到未来�
 配置文件分为三部分，第一部分是基本配置，在第一节讲到过。第二部分是资源类配置，可以在指定资源加载类，以及资源加载器的属性，如下
 
 ```properties
-RESOURCE_LOADER=org.beetl.core.resource.ClasspathResourceLoader
+RESOURCE_LOADER=org.beetl.core.impl.resource.ClasspathResourceLoader
 #资源配置，resource后的属性只限于特定ResourceLoader
 #classpath 根路径
-RESOURCE.root= /
+RESOURCE.root=/
 #是否检测文件变化
-RESOURCE.autouCheck= true
+RESOURCE.autouCheck=true
 ```
 
 第1行指定了类加载器

@@ -25,19 +25,32 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.resource;
+package org.beetl.ext.resource;
+
+import java.io.Reader;
+import java.io.StringReader;
+
+import org.beetl.core.Resource;
+import org.beetl.core.runtime.ResourceLoader;
 
 /**
- * 匹配器接口,实现类必须实现equals和hashCode接口
- *
- * @author 李飞 (lifei@wellbole.com)
+ * 字符模板资源
  */
-public interface Matcher {
-    /**
-     * 检查key是否匹配(满足)某种规则
-     *
-     * @param key view路径
-     * @return 如果匹配该规则，则返回一个新的 key ，否则返回 null
-     */
-    String match(String key);
+public class StringTemplateResource extends Resource<String> {
+
+    public StringTemplateResource(String template, ResourceLoader<String> resourceLoader) {
+        super(template, resourceLoader);
+    }
+
+    @Override
+    public Reader openReader() {
+        return new StringReader(this.id);
+    }
+
+    @Override
+    public boolean isModified() {
+        // TODO Auto-generated method stub
+        return false;
+    }
+
 }

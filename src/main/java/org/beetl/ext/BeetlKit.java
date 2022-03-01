@@ -1,16 +1,19 @@
-package org.beetl.core;
+package org.beetl.ext;
 
 import java.io.IOException;
 import java.io.Writer;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.beetl.core.Configuration;
+import org.beetl.core.GroupTemplate;
+import org.beetl.core.Template;
 import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
 import org.beetl.core.impl.errorhandler.ReThrowConsoleErrorHandler;
 import org.beetl.core.util.Log;
-import org.beetl.core.resource.StringTemplateResourceLoader;
+import org.beetl.ext.resource.StringTemplateResourceLoader;
 
 /**
  * 一个综合展示Beetl功能代码

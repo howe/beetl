@@ -1,4 +1,4 @@
-package org.beetl.core.resource;
+package org.beetl.ext.resource;
 
 import java.io.Reader;
 import java.io.StringReader;

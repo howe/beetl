@@ -126,7 +126,7 @@ public class BeetlConfig {
             /** 默认的本地调用安全管理器 */
             String DEFAULT_NATIVE_SECURITY_MANAGER = "org.beetl.core.impl.DefaultNativeSecurityManager";
             /** 默认的资源加载器 */
-            String DEFAULT_RESOURCE_LOADER = "org.beetl.core.resource.ClasspathResourceLoader";
+            String DEFAULT_RESOURCE_LOADER = "org.beetl.core.impl.resource.ClasspathResourceLoader";
             /** 默认的kv缓存 */
             String DEFAULT_BEETL_CACHE = "org.beetl.core.impl.cache.DefaultBeetlCache";
             /** 内置的数字格式化函数 */

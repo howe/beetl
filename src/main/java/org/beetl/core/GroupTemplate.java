@@ -54,7 +54,6 @@ import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.misc.ClassSearch;
 import org.beetl.core.misc.PrimitiveArrayUtil;
 import org.beetl.core.impl.DefaultAttributeAccessManager;
-import org.beetl.core.resource.ClasspathResourceLoader;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
 import org.beetl.core.runtime.ITagFactory;
@@ -107,7 +106,7 @@ public class GroupTemplate {
     DelimeterConfig delimeterConfig = null;
 
     /**
-     * 使用默认的配置和默认的模板资源加载器{@link ClasspathResourceLoader}，
+     * 使用默认的配置和默认的模板资源加载器{@link org.beetl.core.impl.resource.ClasspathResourceLoader}
      */
     public GroupTemplate() {
         try {
@@ -121,7 +120,7 @@ public class GroupTemplate {
     }
 
     /**
-     * 使用指定的配置和默认的资源加载器{@link ClasspathResourceLoader}
+     * 使用指定的配置和默认的资源加载器
      */
     public GroupTemplate(Configuration conf) {
 

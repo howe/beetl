@@ -3,7 +3,7 @@ package org.beetl.core;
 import java.io.IOException;
 import java.io.Reader;
 
-import org.beetl.core.resource.ClasspathResourceLoader;
+import org.beetl.core.impl.resource.ClasspathResourceLoader;
 
 import junit.framework.TestCase;
 

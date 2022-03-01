@@ -5,13 +5,7 @@ import org.beetl.core.GroupTemplate;
 import org.beetl.core.Template;
 import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.io.SoftReferenceWriter;
-import org.beetl.core.resource.ClasspathResourceLoader;
-import org.beetl.core.statement.Program;
-import org.beetl.core.statement.ProgramMetaData;
-
-import java.io.ByteArrayOutputStream;
-import java.io.DataOutputStream;
-import java.io.ObjectOutputStream;
+import org.beetl.core.impl.resource.ClasspathResourceLoader;
 
 /**
  * @author xiandafu

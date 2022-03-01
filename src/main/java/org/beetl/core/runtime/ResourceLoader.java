@@ -29,6 +29,8 @@ package org.beetl.core.runtime;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
+import org.beetl.core.impl.resource.ClasspathResource;
+import org.beetl.core.impl.resource.ClasspathResourceLoader;
 
 import java.io.Closeable;
 
@@ -38,22 +40,22 @@ import java.io.Closeable;
  *
  * @author xiandafu
  *
- * @see org.beetl.core.resource.ClasspathResource
- * @see org.beetl.core.resource.ClasspathResourceLoader 类路径资源加载器
+ * @see ClasspathResource
+ * @see ClasspathResourceLoader 类路径资源加载器
  *
- * @see org.beetl.core.resource.StringTemplateResource
- * @see org.beetl.core.resource.StringTemplateResourceLoader 字符串模板资源加载器
+ * @see org.beetl.ext.resource.StringTemplateResource
+ * @see org.beetl.ext.resource.StringTemplateResourceLoader 字符串模板资源加载器
  *
- * @see org.beetl.core.resource.FileResource
- * @see org.beetl.core.resource.FileResourceLoader 文件资源加载器
- * @see org.beetl.core.resource.WebAppResourceLoader web应用资源加载器
+ * @see org.beetl.ext.resource.FileResource
+ * @see org.beetl.ext.resource.FileResourceLoader 文件资源加载器
+ * @see org.beetl.ext.resource.WebAppResourceLoader web应用资源加载器
  *
- * @see org.beetl.core.resource.Matcher
- * @see org.beetl.core.resource.AllowAllMatcher
- * @see org.beetl.core.resource.StartsWithMatcher
- * @see org.beetl.core.resource.CompositeResourceLoader 混合形式的资源加载器
+ * @see org.beetl.ext.resource.Matcher
+ * @see org.beetl.ext.resource.AllowAllMatcher
+ * @see org.beetl.ext.resource.StartsWithMatcher
+ * @see org.beetl.ext.resource.CompositeResourceLoader 混合形式的资源加载器
  *
- * @see org.beetl.core.resource.MapResourceLoader 映射形式的资源加载器
+ * @see org.beetl.ext.resource.MapResourceLoader 映射形式的资源加载器
  */
 public interface ResourceLoader<T> extends Closeable ,java.io.Serializable  {
 

@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import org.beetl.core.runtime.ResourceLoader;
 import org.beetl.core.misc.BeetlUtil;
-import org.beetl.core.resource.FileResourceLoader;
+import org.beetl.ext.resource.FileResourceLoader;
 import org.beetl.core.impl.tag.Tag;
 import org.beetl.ext.web.WebVariable;
 

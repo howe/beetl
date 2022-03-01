@@ -8,7 +8,7 @@ import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Template;
 import org.beetl.core.User;
-import org.beetl.core.resource.ClasspathResourceLoader;
+import org.beetl.core.impl.resource.ClasspathResourceLoader;
 import org.testng.AssertJUnit;
 import org.testng.annotations.Test;
 

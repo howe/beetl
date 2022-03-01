@@ -2,7 +2,7 @@ package org.beetl.core.function;
 
 import java.util.Map;
 
-import org.beetl.core.BeetlKit;
+import org.beetl.ext.BeetlKit;
 import org.beetl.core.Context;
 import org.beetl.core.Function;
 import org.beetl.core.exception.BeetlException;

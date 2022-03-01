@@ -25,32 +25,20 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.resource;
-
-import java.io.Reader;
-import java.io.StringReader;
-
-import org.beetl.core.Resource;
-import org.beetl.core.runtime.ResourceLoader;
+package org.beetl.ext.resource;
 
 /**
- * 字符模板资源
+ * 匹配一切的匹配器，始终返回true  ,通常用于默认的匹配，放在最后
+ *
+ * @author 李飞 (lifei@wellbole.com)
  */
-public class StringTemplateResource extends Resource<String> {
-
-    public StringTemplateResource(String template, ResourceLoader<String> resourceLoader) {
-        super(template, resourceLoader);
-    }
-
+public class AllowAllMatcher implements Matcher {
     @Override
-    public Reader openReader() {
-        return new StringReader(this.id);
+    public String match(String key) {
+        return key;
     }
 
-    @Override
-    public boolean isModified() {
-        // TODO Auto-generated method stub
-        return false;
+    public String toString() {
+        return "All Matcher";
     }
-
 }

@@ -5,7 +5,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
-import org.beetl.core.resource.WebAppResourceLoader;
+import org.beetl.ext.resource.WebAppResourceLoader;
 import org.beetl.ext.web.WebRender;
 
 /**

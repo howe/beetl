@@ -4,11 +4,9 @@ import org.beetl.core.BasicTestCase;
 import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Template;
-import org.beetl.core.engine.MyTemplateEngine;
-import org.beetl.core.resource.ClasspathResourceLoader;
-import org.beetl.core.resource.StringTemplateResourceLoader;
+import org.beetl.core.impl.resource.ClasspathResourceLoader;
+import org.beetl.ext.resource.StringTemplateResourceLoader;
 import org.testng.Assert;
-import org.testng.AssertJUnit;
 import org.testng.annotations.Test;
 
 import java.io.IOException;

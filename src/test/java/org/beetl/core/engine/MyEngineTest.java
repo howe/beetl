@@ -1,7 +1,7 @@
 package org.beetl.core.engine;
 
 import org.beetl.core.*;
-import org.beetl.core.resource.ClasspathResourceLoader;
+import org.beetl.core.impl.resource.ClasspathResourceLoader;
 import org.testng.AssertJUnit;
 import org.testng.annotations.Test;
 
