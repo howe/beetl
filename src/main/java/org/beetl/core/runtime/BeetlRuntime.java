@@ -3,7 +3,6 @@ package org.beetl.core.runtime;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.impl.DefaultAttributeAccessManager;
 import org.beetl.core.impl.DefaultBeetlConfigManager;
-import org.beetl.core.impl.DefaultBeetlMemoryManager;
 import org.beetl.core.impl.cache.DefaultBeetlCacheFactory;
 import org.beetl.core.impl.json.DefaultJsonToolManager;
 import org.beetl.core.impl.tag.TagFactoryManager;
@@ -22,15 +21,6 @@ public class BeetlRuntime {
      */
     public static IBeetlConfigManager getConfigManager() {
         return DefaultBeetlConfigManager.get();
-    }
-
-    /**
-     * 获取Beetl的运行时内存管理器
-     *
-     * @return Beetl的运行时内存管理器
-     */
-    public static IBeetlMemoryManager getMemoryManager() {
-        return DefaultBeetlMemoryManager.get();
     }
 
     /**
