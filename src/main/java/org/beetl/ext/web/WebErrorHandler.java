@@ -33,7 +33,7 @@ import java.io.Writer;
 import org.beetl.core.impl.errorhandler.ConsoleErrorHandler;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.ResourceLoader;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
 

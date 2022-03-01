@@ -31,7 +31,7 @@ import java.io.Reader;
 import java.io.StringReader;
 
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.ResourceLoader;
 
 /**
  * 字符模板资源

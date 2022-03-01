@@ -29,7 +29,7 @@ package org.beetl.core.resource;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.ResourceLoader;
 
 /**
  * 字符串模板加载器

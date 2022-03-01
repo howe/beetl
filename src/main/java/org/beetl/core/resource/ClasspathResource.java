@@ -37,7 +37,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URL;
 
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.ResourceLoader;
 import org.beetl.core.exception.BeetlException;
 
 /**

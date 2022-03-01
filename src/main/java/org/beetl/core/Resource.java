@@ -27,6 +27,7 @@
  */
 package org.beetl.core;
 
+import org.beetl.core.runtime.ResourceLoader;
 import org.beetl.core.util.SystemUtils;
 
 import java.io.BufferedReader;

@@ -32,7 +32,7 @@ import java.util.Map;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.ResourceLoader;
 import org.beetl.core.misc.BeetlUtil;
 
 /**

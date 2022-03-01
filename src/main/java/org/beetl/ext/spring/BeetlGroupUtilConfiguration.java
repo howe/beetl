@@ -38,7 +38,7 @@ import javax.servlet.ServletContext;
 import org.beetl.core.Configuration;
 import org.beetl.core.runtime.IErrorHandler;
 import org.beetl.core.GroupTemplate;
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.ResourceLoader;
 import org.beetl.core.resource.WebAppResourceLoader;
 import org.beetl.core.util.IOUtils;
 import org.springframework.core.io.Resource;

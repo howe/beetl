@@ -9,7 +9,7 @@ import java.io.Reader;
 import java.io.UnsupportedEncodingException;
 
 import org.beetl.core.Resource;
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.ResourceLoader;
 import org.beetl.core.exception.BeetlException;
 
 public class FileResource extends Resource<String> {

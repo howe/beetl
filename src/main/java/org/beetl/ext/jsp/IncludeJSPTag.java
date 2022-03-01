@@ -9,7 +9,7 @@ import java.util.Map.Entry;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.beetl.core.ResourceLoader;
+import org.beetl.core.runtime.ResourceLoader;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.resource.FileResourceLoader;
 import org.beetl.core.impl.tag.Tag;
