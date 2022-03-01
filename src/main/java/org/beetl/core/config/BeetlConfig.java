@@ -16,6 +16,12 @@ public class BeetlConfig {
      */
     public interface PropertiesKey {
 
+        // —————————————— key: TAG.XXX ————————————————
+        String KEY_TAG_HTML_TAG = "htmltag";
+        String KEY_TAG_HTML_TAG_VAR = "htmltagvar";
+        String KEY_TAG_HTML_TAG_EXPORT = "htmltagexport";
+        String KEY_TAG_HTML_TAG_ROOT_EXPORT = "htmltagRootExport";
+
         /**
          * key的前缀，使用点号分隔
          */

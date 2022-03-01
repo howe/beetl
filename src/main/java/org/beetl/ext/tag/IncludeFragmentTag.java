@@ -85,7 +85,7 @@ public class IncludeFragmentTag extends Tag {
 
         Resource sibling = ctx.getResource();
         // 不要使用resource的loder，因为有可能是
-        return gt.getResourceLoader().getResourceId(sibling, (String) this.args[0]);
+        return gt.getResourceLoader().getResourceId(sibling, this.args[0]);
 
     }
 }

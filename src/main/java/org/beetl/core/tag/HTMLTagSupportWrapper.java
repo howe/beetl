@@ -7,6 +7,7 @@ import java.util.Map.Entry;
 import org.beetl.core.Context;
 import org.beetl.core.Template;
 import org.beetl.core.exception.BeetlException;
+import org.beetl.core.runtime.ITagFactory;
 import org.beetl.core.statement.Statement;
 
 /**
@@ -35,7 +36,7 @@ public class HTMLTagSupportWrapper extends Tag {
         //标签名称
         String child = (String) args[0];
         // 首先查找 已经注册的Tag
-        TagFactory tagFactory = null;
+        ITagFactory tagFactory = null;
         String functionTagName = child.replace(':', '.');
         tagFactory = this.gt.getTagFactory(functionTagName);
         if (tagFactory == null) {
@@ -55,7 +56,7 @@ public class HTMLTagSupportWrapper extends Tag {
         return "/" + this.tagRoot + "/" + path + "." + this.tagSuffix;
     }
 
-    protected void callTag(TagFactory tagFactory) {
+    protected void callTag(ITagFactory tagFactory) {
 
         Tag tag = tagFactory.createTag();
         tag.init(ctx, args, bs);

@@ -25,18 +25,18 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core;
+package org.beetl.core.impl.tag;
 
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.tag.Tag;
-import org.beetl.core.tag.TagFactory;
+import org.beetl.core.runtime.ITagFactory;
 
 /**
  * Tag工场类
  *
  * @author xiandafu
  */
-public class DefaultTagFactory implements TagFactory {
+public class DefaultTagFactory implements ITagFactory {
     Class tagCls;
 
     public DefaultTagFactory(Class tagCls) {

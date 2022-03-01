@@ -4,11 +4,12 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Stack;
 
+import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.statement.GrammarToken;
 
-public class HtmlTagStartFragment extends ScriptFragment {
+public class HtmlTagStartFragment extends ScriptFragment implements BeetlConfig.PropertiesKey {
     HTMLTagContentParser html = null;
     boolean appendCr = false;
 
@@ -25,16 +26,16 @@ public class HtmlTagStartFragment extends ScriptFragment {
                 throw new RuntimeException("不能同时有var 和 export ，只能选一个");
             }
             if (html.hasVarBinding) {
-                script.append("htmltagvar");
+                script.append(KEY_TAG_HTML_TAG_VAR);
 
             } else if (html.hasExportBinding) {
                 //AntlrProgramBuilder 遇到此htmltagexport 会认为是htmltagvar，但变量作用域不限制
-                script.append("htmltagexport");
+                script.append(KEY_TAG_HTML_TAG_EXPORT);
             } else if (html.hasRootExportBinding) {
                 //AntlrProgramBuilder 遇到此htmltagRootexport 会认为是htmltagvar，变量作用域在整个模板，相当于在模板最开始定义了一个变量
-                script.append("htmltagRootExport");
+                script.append(KEY_TAG_HTML_TAG_ROOT_EXPORT);
             } else {
-                script.append("htmltag");
+                script.append(KEY_TAG_HTML_TAG);
 
             }
             tagName = html.getTagName();
@@ -122,7 +123,9 @@ public class HtmlTagStartFragment extends ScriptFragment {
         try {
             html.parser();
         } catch (RuntimeException ex) {
-            String tagName = html.tagName == null ? "<>" : "<" + html.tagName + ">";
+            String tagName = html.tagName == null
+                    ? "<>"
+                    : "<" + html.tagName + ">";
             throw new BeetlException(BeetlException.PARSER_HTML_TAG_ERROR, ex.getMessage(), ex)
                     .pushToken(GrammarToken.createToken(tagName, source.curLine + 1));
         }
@@ -175,7 +178,7 @@ public class HtmlTagStartFragment extends ScriptFragment {
 
         if (start != attr.length()) {
             // 最后一个是字符串
-            sb.append(q).append(attr.substring(start, attr.length())).append(q);
+            sb.append(q).append(attr.substring(start)).append(q);
         } else {
             // 删除“＋”
             sb.setLength(sb.length() - 1);

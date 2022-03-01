@@ -30,6 +30,7 @@ package org.beetl.core.tag;
 import java.util.LinkedHashMap;
 
 import org.beetl.core.Context;
+import org.beetl.core.runtime.ITagFactory;
 import org.beetl.core.statement.Statement;
 
 /**
@@ -59,7 +60,7 @@ public class HTMLTagVarBindingWrapper extends Tag {
         }
         String child = (String) args[0];
         // 已经注册的Tag
-        TagFactory tagFactory = null;
+        ITagFactory tagFactory = null;
         String functionTagName = child.replace(':', '.');
         tagFactory = this.gt.getTagFactory(functionTagName);
         if (tagFactory == null) {

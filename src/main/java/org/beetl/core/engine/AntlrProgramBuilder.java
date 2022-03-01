@@ -41,7 +41,7 @@ import org.beetl.core.parser.BeetlParser;
 import org.beetl.core.parser.BeetlParser.*;
 import org.beetl.core.statement.*;
 import org.beetl.core.statement.nat.*;
-import org.beetl.core.tag.TagFactory;
+import org.beetl.core.runtime.ITagFactory;
 
 import java.math.BigDecimal;
 import java.util.*;
@@ -546,7 +546,7 @@ public class AntlrProgramBuilder {
                 }
             }
 
-            TagFactory tf = this.gt.getTagFactory(id);
+            ITagFactory tf = this.gt.getTagFactory(id);
             if (tf == null) {
                 throw new BeetlException(BeetlException.TAG_NOT_FOUND)
                         .pushToken(this.getBTToken(id, fc.functionNs().getStart().getLine()));
@@ -555,7 +555,7 @@ public class AntlrProgramBuilder {
         } else {
             BlockContext blockCtx = fc.block();
             Statement block = parseBlock(blockCtx.statement(), blockCtx);
-            TagFactory tf = this.gt.getTagFactory(id);
+            ITagFactory tf = this.gt.getTagFactory(id);
             if (tf == null) {
                 throw new BeetlException(BeetlException.TAG_NOT_FOUND)
                         .pushToken(this.getBTToken(id, fc.functionNs().getStart().getLine()));

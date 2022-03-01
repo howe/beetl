@@ -50,7 +50,7 @@ import org.beetl.core.util.SystemUtils;
  *
  * @author xiandafu
  */
-public class Transformator {
+public class Transformator implements BeetlConfig.PropertiesKey {
 
     /** DEBUG flag */
     private static final boolean DEBUG = BeetlConfig.DEBUG;
@@ -262,7 +262,7 @@ public class Transformator {
             HTMLTagParser html = new HTMLTagParser(cs, index, htmlTagBindingAttribute, true);
 
             html.parser();
-            script.append(html.hasVarBinding ? "htmltagvar" : "htmltag");
+            script.append(html.hasVarBinding ? KEY_TAG_HTML_TAG_VAR : KEY_TAG_HTML_TAG);
             tagName = html.getTagName();
             script.append("('").append(tagName).append("',");
 
