@@ -40,6 +40,7 @@ import org.beetl.core.runtime.IErrorHandler;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.ResourceLoader;
 import org.beetl.core.resource.WebAppResourceLoader;
+import org.beetl.core.util.IOUtils;
 import org.springframework.core.io.Resource;
 import org.springframework.web.context.ServletContextAware;
 
@@ -148,22 +149,15 @@ public class BeetlGroupUtilConfiguration extends AbstractGroupTemplateConfig imp
         if ((configProperties == null) && (configFileResource == null)) {
             configuration = Configuration.defaultConfiguration();
         } else {
-
             Properties properties = new Properties();
             if (configFileResource != null) {
                 InputStream in = null;
                 try {
                     // 如果指定了配置文件，先加载配置文件
-
                     in = configFileResource.getInputStream();
                     properties.load(in);
-                } catch (IOException ex) {
-                    throw ex;
                 } finally {
-                    if (in != null) {
-                        in.close();
-                        in = null;
-                    }
+                    IOUtils.closeSafely(in);
                 }
             }
 

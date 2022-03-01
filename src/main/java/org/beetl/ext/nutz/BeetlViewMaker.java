@@ -9,6 +9,7 @@ import org.beetl.core.GroupTemplate;
 import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.resource.WebAppResourceLoader;
+import org.beetl.core.util.IOUtils;
 import org.beetl.ext.web.WebRender;
 import org.nutz.ioc.Ioc;
 import org.nutz.lang.Streams;

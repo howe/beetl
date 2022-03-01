@@ -49,6 +49,7 @@ import org.beetl.core.event.EventListener;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.impl.function.FunctionWrapper;
+import org.beetl.core.util.IOUtils;
 import org.beetl.core.util.SystemUtils;
 import org.beetl.core.util.obj.ObjectUtil;
 import org.beetl.core.misc.BeetlUtil;
@@ -550,11 +551,7 @@ public class GroupTemplate {
             ep.setException(ex);
             return ep;
         }finally {
-			try {
-				scriptReader.close();
-			} catch (IOException ioException) {
-				//忽略这个异常处理，交给用户
-			}
+            IOUtils.closeSafely(scriptReader);
 		}
 
     }
