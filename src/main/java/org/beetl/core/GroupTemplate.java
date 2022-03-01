@@ -49,6 +49,7 @@ import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.impl.function.FunctionWrapper;
 import org.beetl.core.util.IOUtils;
 import org.beetl.core.util.SystemUtils;
+import org.beetl.core.util.TextUtils;
 import org.beetl.core.util.obj.ObjectUtil;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.misc.ClassSearch;
@@ -57,7 +58,7 @@ import org.beetl.core.impl.DefaultAttributeAccessManager;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
 import org.beetl.core.runtime.ITagFactory;
-import org.beetl.core.text.AttributeNameConvert;
+import org.beetl.core.runtime.IAttributeNameConvert;
 import org.beetl.core.text.TextParser;
 
 /**
@@ -101,7 +102,7 @@ public class GroupTemplate {
     /** 缓冲区 */
     ContextBufferPool mContextBufferPool = null;
     /** 用于解析html tag得属性，转化为符合js变量名字 */
-    AttributeNameConvert htmlTagAttrNameConvert = null;
+    IAttributeNameConvert htmlTagAttrNameConvert = null;
 
     DelimeterConfig delimeterConfig = null;
 
@@ -189,7 +190,7 @@ public class GroupTemplate {
             errorHandler = (IErrorHandler) ObjectUtil.instance(conf.errorHandlerClass, classLoader);
         }
 
-        htmlTagAttrNameConvert = (AttributeNameConvert) ObjectUtil.instance(conf.htmlTagAttributeConvert, classLoader);
+        htmlTagAttrNameConvert = (IAttributeNameConvert) ObjectUtil.instance(conf.htmlTagAttributeConvert, classLoader);
 
         if(conf.delimeterClass!=null){
         	this.delimeterConfig = (DelimeterConfig)ObjectUtil.instance(conf.delimeterClass,classLoader);
@@ -516,16 +517,16 @@ public class GroupTemplate {
             return engine.createProgram(res, scriptReader, text.getTextVars(), text.getTextCr(), this);
 
         } catch (HTMLTagParserException e) {
-            ErrorGrammarProgram ep = new ErrorGrammarProgram(res, text.systemCrStr);
+            ErrorGrammarProgram ep = new ErrorGrammarProgram(res, SystemUtils.LINE_SEPARATOR);
             ep.setException(e);
             e.pushResource(res);
             return ep;
         } catch (IOException e) {
-            ErrorGrammarProgram ep = new ErrorGrammarProgram(res, String.valueOf(text.cr1));
+            ErrorGrammarProgram ep = new ErrorGrammarProgram(res, String.valueOf(TextUtils.CR1));
             ep.setException(new BeetlException(BeetlException.TEMPLATE_LOAD_ERROR).pushResource(res));
             return ep;
         } catch (BeetlException ex) {
-            ErrorGrammarProgram ep = new ErrorGrammarProgram(res, text.systemCrStr);
+            ErrorGrammarProgram ep = new ErrorGrammarProgram(res, SystemUtils.LINE_SEPARATOR);
             ex.pushResource(res);
             ep.setException(ex);
             return ep;
@@ -839,7 +840,7 @@ public class GroupTemplate {
         }
     }
 
-    public AttributeNameConvert getHtmlTagAttrNameConvert() {
+    public IAttributeNameConvert getHtmlTagAttrNameConvert() {
         return htmlTagAttrNameConvert;
     }
 }

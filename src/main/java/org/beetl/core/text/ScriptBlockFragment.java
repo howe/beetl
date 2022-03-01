@@ -1,10 +1,12 @@
 package org.beetl.core.text;
 
+import org.beetl.core.util.TextUtils;
+
 public class ScriptBlockFragment extends ScriptFragment {
 
     public ScriptBlockFragment(Source source) {
         super(source);
-        this.source = source;
+        this.mSource = source;
     }
 
     @Override
@@ -14,15 +16,15 @@ public class ScriptBlockFragment extends ScriptFragment {
 
     @Override
     public Fragment consumeAndReturnNext() {
-        while (!source.isEof() && !source.isScriptEnd(script)) {
-            script.append(source.consumeAndGet());
+        while (!mSource.isEof() && !mSource.isScriptEnd(script)) {
+            script.append(mSource.consumeAndGet());
         }
-        this.setEndLine();
-        return source.isEof() ? null : this.findNext();
+        this.markEndLine();
+        return mSource.isEof() ? null : this.findNext();
     }
 
     public void appendCr() {
-        script.append(TextParser.cr1);
+        script.append(TextUtils.CR1);
 
     }
 

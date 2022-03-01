@@ -120,7 +120,7 @@ public class BeetlConfig {
             /** 默认的错误处理方式 */
             String DEFAULT_ERROR_HANDLER_CLASS_NAME = "org.beetl.core.impl.errorhandler.ConsoleErrorHandler";
             /** 默认的参数名称转换工具 */
-            String DEFAULT_ATTRIBUTE_NAME_CONVERT = "org.beetl.core.text.DefaultAttributeNameConvert";
+            String DEFAULT_ATTRIBUTE_NAME_CONVERT = "org.beetl.core.impl.text.DefaultAttributeNameConvert";
             /** 默认的运行时引擎 */
             String DEFAULT_RUNTIME_ENGINE = "org.beetl.core.impl.engine.FastRuntimeEngine";
             /** 默认的本地调用安全管理器 */

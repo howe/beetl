@@ -5,9 +5,7 @@ package org.beetl.core.text;
  */
 public abstract class BeetlFragment extends Fragment {
 
-
-
-    /*script 脚本*/
+    /** 脚本内容 */
     protected StringBuilder script = new StringBuilder();
 
     public BeetlFragment(Source source) {

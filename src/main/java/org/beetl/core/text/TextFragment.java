@@ -1,17 +1,19 @@
 package org.beetl.core.text;
 
+import org.beetl.core.util.TextUtils;
+
 public class TextFragment extends Fragment {
     StringBuilder text = new StringBuilder();
     int crCount = 0;
 
     public TextFragment(Source source) {
         super(source);
-        this.endLine = this.startLine;
+        this.mEndLine = this.mStartLine;
         source.lastTextFragment = this;
 
     }
 
-    public void appendTextFragment(Fragment fr) {
+    public void appendTextFragment(IFragment fr) {
         if (fr instanceof TextFragment) {
             text.append(((TextFragment) fr).text);
         } else if (fr instanceof CRFragment) {
@@ -28,37 +30,37 @@ public class TextFragment extends Fragment {
         if (text.length() == 0) {
             return script;
         }
-        Integer varName = source.getParser().getRandomeTextVarName();
+        Integer varName = mSource.getParser().getRandomeTextVarName();
 		script.append(TEXT_START).append(varName).append(RIGHT_END);
         for (int i = 0; i < crCount; i++) {
-            script.append(TextParser.cr1);
+            script.append(TextUtils.CR1);
         }
 
         // 添加一个静态变量
-        source.parser.getTextVars().put(varName, text.toString());
+        mSource.parser.getTextVars().put(varName, text.toString());
         return script;
     }
 
     @Override
     public Fragment consumeAndReturnNext() {
 
-        while (!source.isEof()) {
-            if (source.isPlaceHolderStart()) {
-                this.setEndLine();
-                return new PlaceHolderFragment(source);
-            } else if (source.isScriptStart()) {
-                this.setEndLine();
-                return new ScriptBlockFragment(source);
-            } else if (source.isHtmlTagStart()) {
-                this.setEndLine();
-                return new HtmlTagStartFragment(source);
-            } else if (source.isHtmlTagEnd()) {
-                this.setEndLine();
-                return new HtmlTagEndFragment(source);
-            } else if (source.isCrStart()) {
-                return new CRFragment(source);
+        while (!mSource.isEof()) {
+            if (mSource.isPlaceHolderStart()) {
+                this.markEndLine();
+                return new PlaceHolderFragment(mSource);
+            } else if (mSource.isScriptStart()) {
+                this.markEndLine();
+                return new ScriptBlockFragment(mSource);
+            } else if (mSource.isHtmlTagStart()) {
+                this.markEndLine();
+                return new HtmlTagStartFragment(mSource);
+            } else if (mSource.isHtmlTagEnd()) {
+                this.markEndLine();
+                return new HtmlTagEndFragment(mSource);
+            } else if (mSource.isCrStart()) {
+                return new CRFragment(mSource);
             } else {
-                char c = source.consumeAndGet();
+                char c = mSource.consumeAndGet();
                 text.append(c);
             }
         }

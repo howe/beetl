@@ -8,6 +8,7 @@ import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.statement.GrammarToken;
+import org.beetl.core.util.TextUtils;
 
 public class HtmlTagStartFragment extends ScriptFragment implements BeetlConfig.PropertiesKey {
     HTMLTagContentParser html = null;
@@ -20,7 +21,7 @@ public class HtmlTagStartFragment extends ScriptFragment implements BeetlConfig.
     @Override
     public StringBuilder getScript() {
         String tagName = null;
-        Stack<String> htmlTagStack = source.htmlTagConfig.htmlTagStack;
+        Stack<String> htmlTagStack = mSource.htmlTagConfig.htmlTagStack;
         try {
             if (html.hasVarBinding && html.hasExportBinding) {
                 throw new RuntimeException("不能同时有var 和 export ，只能选一个");
@@ -51,7 +52,7 @@ public class HtmlTagStartFragment extends ScriptFragment implements BeetlConfig.
                 String key = entry.getKey();
                 String value = entry.getValue();
                 if (html.crKey.contains(key)) {
-                    script.append(TextParser.cr1);
+                    script.append(TextUtils.CR1);
                 }
                 // ThinkGem 2017-4-4  增加双引号，支持特殊符号的属性名
                 script.append("\"").append(key).append("\"").append(":");
@@ -98,7 +99,7 @@ public class HtmlTagStartFragment extends ScriptFragment implements BeetlConfig.
             }
 
             if (this.appendCr) {
-                script.append(TextParser.cr1);
+                script.append(TextUtils.CR1);
             }
             return script;
         } catch (RuntimeException re) {
@@ -106,11 +107,11 @@ public class HtmlTagStartFragment extends ScriptFragment implements BeetlConfig.
             if (tagName == null) {
                 tagName = "未知标签";
             }
-            GrammarToken token = GrammarToken.createToken(tagName, this.startLine + 1);
+            GrammarToken token = GrammarToken.createToken(tagName, this.mStartLine + 1);
             HTMLTagParserException ex = new HTMLTagParserException(re.getMessage());
             ex.pushToken(token);
 
-            ex.line = source.curLine + 1;
+            ex.line = mSource.curLine + 1;
             throw ex;
 
         }
@@ -118,8 +119,8 @@ public class HtmlTagStartFragment extends ScriptFragment implements BeetlConfig.
 
     @Override
     public Fragment consumeAndReturnNext() {
-        String htmlTagBindingAttribute = source.htmlTagConfig.htmlTagBindingAttribute;
-        html = new HTMLTagContentParser(source.getParser().attributeNameConvert, source.cs, source.p, htmlTagBindingAttribute, true);
+        String htmlTagBindingAttribute = mSource.htmlTagConfig.htmlTagBindingAttribute;
+        html = new HTMLTagContentParser(mSource.getParser().attributeNameConvert, mSource.cs, mSource.p, htmlTagBindingAttribute, true);
         try {
             html.parser();
         } catch (RuntimeException ex) {
@@ -127,17 +128,17 @@ public class HtmlTagStartFragment extends ScriptFragment implements BeetlConfig.
                     ? "<>"
                     : "<" + html.tagName + ">";
             throw new BeetlException(BeetlException.PARSER_HTML_TAG_ERROR, ex.getMessage(), ex)
-                    .pushToken(GrammarToken.createToken(tagName, source.curLine + 1));
+                    .pushToken(GrammarToken.createToken(tagName, mSource.curLine + 1));
         }
 
-        source.move(html.index);
-        this.endLine = this.startLine + html.crKey.size();
+        mSource.move(html.index);
+        this.mEndLine = this.mStartLine + html.crKey.size();
         return super.findNext();
     }
 
     public String parseAttr(char q, String attr) {
-        String phStart = source.htmlTagConfig.phStart;
-        String phEnd = source.htmlTagConfig.phEnd;
+        String phStart = mSource.htmlTagConfig.phStart;
+        String phEnd = mSource.htmlTagConfig.phEnd;
         // return attr;
         // attr="aa{bb}cc" => ("aa"+(bb)+"cc") todo:
         // 太难看了，会有很多潜在问题，需要一个专门的解析器，类似字符串模版,或者正则表达式

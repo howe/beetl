@@ -27,6 +27,8 @@
  */
 package org.beetl.core.text;
 
+import org.beetl.core.impl.text.DefaultAttributeNameConvert;
+import org.beetl.core.runtime.IAttributeNameConvert;
 import org.beetl.core.util.Log;
 
 import java.util.*;
@@ -69,9 +71,9 @@ class HTMLTagContentParser {
     static char[] ENT_TAGS = new char[]
             {'/', '>'};
 
-    AttributeNameConvert attributeNameConvert = null;
+    IAttributeNameConvert attributeNameConvert = null;
 
-    public HTMLTagContentParser(AttributeNameConvert attributeNameConvert, char[] cs, int index, String bindingAttr, boolean isStart) {
+    public HTMLTagContentParser(IAttributeNameConvert attributeNameConvert, char[] cs, int index, String bindingAttr, boolean isStart) {
         this.attributeNameConvert = attributeNameConvert;
         this.cs = cs;
         parseBindingAttr(bindingAttr);

@@ -34,6 +34,8 @@ public class TextUtils {
     public static final String COMMA = ",";
     /** 点号 */
     public static final String DOT = ".";
+    /** 脚本的回车符，antlr解析会忽略掉 */
+    public final static char CR1 = '\n';
 
     private static final int LINE_FEED_CODE_POINT = 10;
     private static final int NBSP_CODE_POINT = 160;

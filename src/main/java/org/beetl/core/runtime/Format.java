@@ -53,7 +53,7 @@ package org.beetl.core.runtime;
 public interface Format {
 
     /**
-     * 按照 {@param pattern} 指定的模式对 {@param data} 对象进行格式化
+     * 按照 {@code pattern} 指定的模式对 {@code data} 对象进行格式化
      *
      * @param data    格式化对象
      * @param pattern 模式，格式换函数需要考虑到 pattern 为 null 的情况

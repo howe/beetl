@@ -1,11 +1,13 @@
 package org.beetl.core.runtime;
 
+import org.beetl.core.GroupTemplate;
 import org.beetl.core.impl.DefaultAttributeAccessManager;
 import org.beetl.core.impl.DefaultBeetlConfigManager;
 import org.beetl.core.impl.DefaultBeetlMemoryManager;
 import org.beetl.core.impl.cache.DefaultBeetlCacheFactory;
 import org.beetl.core.impl.json.DefaultJsonToolManager;
 import org.beetl.core.impl.tag.TagFactoryManager;
+import org.beetl.core.impl.text.DefaultAttributeNameConvert;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -80,5 +82,16 @@ public class BeetlRuntime {
      */
     public static IJsonTool getJsonTool() {
         return DefaultJsonToolManager.getJsonTool();
+    }
+
+    /**
+     * 获取属性名称转换的一个实现类
+     *
+     * @return 属性名称转换的实现类
+     */
+    public static IAttributeNameConvert getAttributeNameConvert(GroupTemplate groupTemplate) {
+        return groupTemplate == null
+                ? new DefaultAttributeNameConvert()
+                : groupTemplate.getHtmlTagAttrNameConvert();
     }
 }

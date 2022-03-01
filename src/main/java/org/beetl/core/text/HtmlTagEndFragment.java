@@ -4,6 +4,7 @@ import java.util.Stack;
 
 import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.statement.GrammarToken;
+import org.beetl.core.util.TextUtils;
 
 public class HtmlTagEndFragment extends ScriptFragment {
     HTMLTagContentParser html = null;
@@ -16,7 +17,7 @@ public class HtmlTagEndFragment extends ScriptFragment {
     @Override
     public StringBuilder getScript() {
         String tagName = null;
-        Stack<String> htmlTagStack = source.htmlTagConfig.htmlTagStack;
+        Stack<String> htmlTagStack = mSource.htmlTagConfig.htmlTagStack;
 
         try {
             tagName = html.getTagName();
@@ -32,7 +33,7 @@ public class HtmlTagEndFragment extends ScriptFragment {
             }
 
             if (this.appendCr) {
-                script.append(TextParser.cr1);
+                script.append(TextUtils.CR1);
             }
             return script;
         } catch (RuntimeException re) {
@@ -40,22 +41,22 @@ public class HtmlTagEndFragment extends ScriptFragment {
             if (tagName == null) {
                 tagName = "未知标签";
             }
-            GrammarToken token = GrammarToken.createToken(tagName, source.curLine + 1);
+            GrammarToken token = GrammarToken.createToken(tagName, mSource.curLine + 1);
             HTMLTagParserException ex = new HTMLTagParserException(re.getMessage());
             ex.pushToken(token);
             //ex.token = token;
-            ex.line = source.curLine + 1;
+            ex.line = mSource.curLine + 1;
             throw ex;
         }
     }
 
     @Override
     public Fragment consumeAndReturnNext() {
-        String htmlTagBindingAttribute = source.htmlTagConfig.htmlTagBindingAttribute;
-        html = new HTMLTagContentParser(source.getParser().attributeNameConvert, source.cs, source.p, htmlTagBindingAttribute, false);
+        String htmlTagBindingAttribute = mSource.htmlTagConfig.htmlTagBindingAttribute;
+        html = new HTMLTagContentParser(mSource.getParser().attributeNameConvert, mSource.cs, mSource.p, htmlTagBindingAttribute, false);
         html.parser();
-        source.move(html.index);
-        this.endLine = this.startLine;
+        mSource.move(html.index);
+        this.mEndLine = this.mStartLine;
         return super.findNext();
     }
 

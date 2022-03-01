@@ -12,32 +12,32 @@ public class CRFragment extends Fragment {
     @Override
     public StringBuilder getScript() {
         StringBuilder script = new StringBuilder();
-        Integer varName = source.getParser().getRandomeTextVarName();
+        Integer varName = mSource.getParser().getRandomeTextVarName();
         script.append(TEXT_START).append(varName).append(RIGHT_END);
         script.append(cr);
 
         // 添加一个静态变量
-        source.parser.getTextVars().put(varName, new String(cr));
+        mSource.parser.getTextVars().put(varName, new String(cr));
         return script;
     }
 
     @Override
     public Fragment consumeAndReturnNext() {
         //回车算上一行内容
-        this.endLine = this.source.curLine - 1;
-        while (!source.isEof()) {
-            if (source.isPlaceHolderStart()) {
-                return new PlaceHolderFragment(source);
-            } else if (source.isScriptStart()) {
-                return new ScriptBlockFragment(source);
-            } else if (source.isHtmlTagStart()) {
-                return new HtmlTagStartFragment(source);
-            } else if (source.isHtmlTagEnd()) {
-                return new HtmlTagEndFragment(source);
-            } else if (source.isCrStart()) {
-                return new CRFragment(source);
+        this.mEndLine = this.mSource.curLine - 1;
+        while (!mSource.isEof()) {
+            if (mSource.isPlaceHolderStart()) {
+                return new PlaceHolderFragment(mSource);
+            } else if (mSource.isScriptStart()) {
+                return new ScriptBlockFragment(mSource);
+            } else if (mSource.isHtmlTagStart()) {
+                return new HtmlTagStartFragment(mSource);
+            } else if (mSource.isHtmlTagEnd()) {
+                return new HtmlTagEndFragment(mSource);
+            } else if (mSource.isCrStart()) {
+                return new CRFragment(mSource);
             } else {
-                return new TextFragment(source);
+                return new TextFragment(mSource);
             }
         }
         return null;

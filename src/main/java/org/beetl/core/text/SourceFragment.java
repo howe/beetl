@@ -6,12 +6,12 @@ import java.util.List;
 /**
  * 存储的Beetl片段内容
  */
-public class SourceFragement {
-    List<Fragment> list = new ArrayList<Fragment>();
+public class SourceFragment {
+    List<IFragment> list = new ArrayList<>();
     int startLineIndex = 0;
     int startLine = 0;
 
-    public void add(Fragment fr) {
+    public void add(IFragment fr) {
         list.add(fr);
         if (fr instanceof CRFragment) {
             trimSpace();
@@ -19,7 +19,7 @@ public class SourceFragement {
             return;
         }
 
-        if (fr.endLine != startLine) {
+        if (fr.getEndLine() != startLine) {
             //跨行的script
             trimSpace();
             moveNext(fr);
@@ -29,9 +29,9 @@ public class SourceFragement {
     /**
      * 下一次要比較的
      */
-    protected void moveNext(Fragment fr) {
+    protected void moveNext(IFragment fr) {
         startLineIndex = list.size();
-        startLine = fr instanceof CRFragment ? fr.endLine + 1 : fr.endLine;
+        startLine = fr instanceof CRFragment ? fr.getEndLine() + 1 : fr.getEndLine();
     }
 
     /**
@@ -40,8 +40,8 @@ public class SourceFragement {
     public void merge() {
         check();
         for (int i = 0; i < list.size(); i++) {
-            Fragment fr = list.get(i);
-            if (fr.getStatus() == FragmentStatus.del) {
+            IFragment fr = list.get(i);
+            if (fr.getStatus() == IFragment.Status.DEL) {
                 continue;
             }
             if (fr instanceof TextFragment) {
@@ -49,15 +49,15 @@ public class SourceFragement {
 
                 //往后看，合并CR和TextFragment
                 for (int z = i + 1; z < list.size(); z++) {
-                    Fragment nextFr = list.get(z);
+                    IFragment nextFr = list.get(z);
                     if (nextFr instanceof BeetlFragment) {
                         i = z;
                         break;
                     }
-                    if (nextFr.getStatus() == FragmentStatus.del) {
+                    if (nextFr.getStatus() == IFragment.Status.DEL) {
                         continue;
                     }
-                    nextFr.setStatus(FragmentStatus.del);
+                    nextFr.setStatus(IFragment.Status.DEL);
                     //合并
                     text.appendTextFragment(nextFr);
 
@@ -80,7 +80,7 @@ public class SourceFragement {
     protected void trimSpace() {
         boolean hasScript = false;
         for (int i = startLineIndex; i < list.size(); i++) {
-            Fragment fr = list.get(i);
+            IFragment fr = list.get(i);
             if (fr instanceof CRFragment) {
                 continue;
             }
@@ -106,14 +106,14 @@ public class SourceFragement {
         }
 
         //脚本和文本混合
-        Fragment lastScript = null;
+        IFragment lastScript = null;
         for (int i = startLineIndex; i < list.size(); i++) {
-            Fragment fr = list.get(i);
+            IFragment fr = list.get(i);
             if (fr instanceof TextFragment) {
-                fr.setStatus(FragmentStatus.del);
+                fr.setStatus(IFragment.Status.DEL);
             } else if (fr instanceof CRFragment) {
                 if (lastScript != null) {
-                    fr.setStatus(FragmentStatus.del);
+                    fr.setStatus(IFragment.Status.DEL);
                     ((ScriptFragment) lastScript).appendCr();
                 }
 

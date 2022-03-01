@@ -1,69 +1,76 @@
 package org.beetl.core.text;
 
-public abstract class Fragment {
-	public static  final String RIGHT_END ="~>";
-	public static  final String PS_START_1 ="<~";
-	public static  final String PS_START_2 ="<#";
-	public static  final String TEXT_START ="<^";
+/**
+ * Fragment 的实现基类
+ */
+public abstract class Fragment implements IFragment {
 
-	
-    protected Source source;
-    protected int startLine;
-    protected int endLine;
-    private FragmentStatus status = FragmentStatus.normal;
+    private Status mStatus = Status.NORMAL;
+    protected Source mSource;
+    protected int mStartLine;
+    protected int mEndLine;
 
     public Fragment(Source source) {
-        this.source = source;
-        this.setStartLine();
+        mSource = source;
+        this.markStartLine();
     }
 
-    public abstract StringBuilder getScript();
+    @Override
+    public int getStartLine() {
+        return mStartLine;
+    }
 
-    public abstract Fragment consumeAndReturnNext();
+    @Override
+    public int getEndLine() {
+        return mEndLine;
+    }
 
     protected Fragment findNext() {
+        Source source = mSource;
         if (source.isEof()) {
             return null;
         }
         if (source.isScriptStart()) {
-            this.setEndLine();
+            markEndLine();
             return new ScriptBlockFragment(source);
         } else if (source.isPlaceHolderStart()) {
-            this.setEndLine();
+            markEndLine();
             return new PlaceHolderFragment(source);
         } else if (source.isHtmlTagStart()) {
-            this.setEndLine();
+            markEndLine();
             return new HtmlTagStartFragment(source);
         } else if (source.isHtmlTagEnd()) {
-            this.setEndLine();
+            markEndLine();
             return new HtmlTagEndFragment(source);
         } else if (source.isCrStart()) {
             return new CRFragment(source);
         } else {
-            this.setEndLine();
+            markEndLine();
             return new TextFragment(source);
         }
     }
 
-    protected void setStartLine() {
-        this.startLine = source.curLine;
+    protected void markStartLine() {
+        mStartLine = mSource.curLine;
     }
 
-    protected void setEndLine() {
-        this.endLine = source.curLine;
+    protected void markEndLine() {
+        mEndLine = mSource.curLine;
     }
 
-    public FragmentStatus getStatus() {
-        return status;
+    @Override
+    public Status getStatus() {
+        return mStatus;
     }
 
-    public void setStatus(FragmentStatus status) {
-        this.status = status;
+    @Override
+    public void setStatus(Status status) {
+        mStatus = status;
     }
 
     @Override
     public String toString() {
-        return this.getClass().getSimpleName() + " from " + this.startLine + " to " + this.endLine;
+        return this.getClass().getSimpleName() + " from " + this.mStartLine + " to " + this.mEndLine;
     }
 
 }

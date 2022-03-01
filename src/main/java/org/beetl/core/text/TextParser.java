@@ -3,6 +3,8 @@ package org.beetl.core.text;
 import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.config.BeetlConfig;
+import org.beetl.core.runtime.BeetlRuntime;
+import org.beetl.core.runtime.IAttributeNameConvert;
 import org.beetl.core.util.Log;
 import org.beetl.core.util.SystemUtils;
 
@@ -31,24 +33,18 @@ public class TextParser {
     ScriptDelimeter sd;
     Source source = null;
     StringBuilder script = new StringBuilder(64);
-    //脚本的回车符，antlr解析会忽略掉
-    public final static char cr1 = '\n';
-    // 操作系统回车换行符号
-    public final static String systemCrStr = SystemUtils.LINE_SEPARATOR;
 
-    SourceFragement sourceFragement = new SourceFragement();
+    SourceFragment sourceFragement = new SourceFragment();
     HtmlTagConfig htmlTagConfig = null;
     //文本里的回车
     String textCr = null;
 
-    AttributeNameConvert attributeNameConvert;
+    IAttributeNameConvert attributeNameConvert;
 
     public TextParser(GroupTemplate groupTemplate,
                       Configuration.DelimeterHolder pdConfig,
                       Configuration.DelimeterHolder sdConfig) {
-        attributeNameConvert = (groupTemplate == null)
-                ? new DefaultAttributeNameConvert()
-                : groupTemplate.getHtmlTagAttrNameConvert();
+        attributeNameConvert = BeetlRuntime.getAttributeNameConvert(groupTemplate);
         this.pd = pdConfig.createPhd();
         this.sd = sdConfig.createSd();
     }
@@ -78,15 +74,15 @@ public class TextParser {
         sourceFragement.merge();
 
         //得到beetl脚本
-        for (Fragment f : sourceFragement.list) {
-            if (f.getStatus() == FragmentStatus.del) {
+        for (IFragment f : sourceFragement.list) {
+            if (f.getStatus() == IFragment.Status.DEL) {
                 continue;
             }
             script.append(f.getScript());
         }
 
         String cr = source.findCr();
-        this.textCr = cr != null ? cr : systemCrStr;
+        this.textCr = cr != null ? cr : SystemUtils.LINE_SEPARATOR;
     }
 
     protected void scan1(Reader orginal) throws IOException {
@@ -100,8 +96,8 @@ public class TextParser {
         cs = temp.toString().toCharArray();
         source = new Source(cs);
         source.init(this, pd, sd, htmlTagConfig);
-        Fragment test = new TextFragment(source);
-        Fragment next = null;
+        IFragment test = new TextFragment(source);
+        IFragment next = null;
         while (true) {
             next = test.consumeAndReturnNext();
             sourceFragement.add(test);

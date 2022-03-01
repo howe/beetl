@@ -5,7 +5,7 @@ public class PlaceHolderFragment extends BeetlFragment {
 
     public PlaceHolderFragment(Source source) {
         super(source);
-        this.setEndLine();
+        this.markEndLine();
     }
 
     @Override
@@ -17,18 +17,18 @@ public class PlaceHolderFragment extends BeetlFragment {
     @Override
     public Fragment consumeAndReturnNext() {
         // 不同占位符，返回不同的标识，beetl支持俩种占位符，能表达不同语义
-        script = new StringBuilder(source.pd.isMatchFirstGroup ? PS_START_1 : PS_START_2);
+        script = new StringBuilder(mSource.pd.isMatchFirstGroup ? PS_START_1 : PS_START_2);
 
-        while (!source.isEof()) {
-            if (source.isPlaceHolderEnd(script)) {
+        while (!mSource.isEof()) {
+            if (mSource.isPlaceHolderEnd(script)) {
                 script.append(RIGHT_END);
                 break;
             } else {
-                script.append(source.consumeAndGet());
+                script.append(mSource.consumeAndGet());
             }
         }
 
-        return source.isEof() ? null : super.findNext();
+        return mSource.isEof() ? null : super.findNext();
     }
 
 }

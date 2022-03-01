@@ -92,7 +92,7 @@ public class Configuration implements BeetlConfig.PropertiesKey {
 
     /** html 绑定的属性，如&lt;aa var="customer"> */
     String htmlTagBindingAttribute = BeetlConfig.Default.TAG_BINDING_ATTRIBUTE;
-    /** {@link org.beetl.core.text.DefaultAttributeNameConvert} */
+    /** 属性名称转换的实现类 */
     String htmlTagAttributeConvert = BeetlConfig.Default.ClassName.DEFAULT_ATTRIBUTE_NAME_CONVERT;
 
     /** 类搜索的包名列表 */
