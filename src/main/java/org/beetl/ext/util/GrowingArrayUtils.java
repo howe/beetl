@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.beetl.core.util;
+package org.beetl.ext.util;
 
 /**
  * A helper class that aims to provide comparable growth performance to ArrayList, but on primitive

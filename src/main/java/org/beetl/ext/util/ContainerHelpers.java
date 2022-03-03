@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.beetl.core.util;
+package org.beetl.ext.util;
 
 class ContainerHelpers {
 

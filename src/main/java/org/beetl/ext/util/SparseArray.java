@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.beetl.core.util;
+package org.beetl.ext.util;
 
 /**
  * SparseArray 的内部是通过两个数组对数据进行存储的， key 为 int 数组， value 为 Object 数组

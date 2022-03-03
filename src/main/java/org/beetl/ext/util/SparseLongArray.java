@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2006 The Android Open Source Project
+ * Copyright (C) 2011 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,16 +14,14 @@
  * limitations under the License.
  */
 
-package org.beetl.core.util;
-
-import java.util.Arrays;
+package org.beetl.ext.util;
 
 /**
- * SparseIntArray 的内部是通过两个数组对数据进行存储的， key 为 int 数组， value 为 int 数组
+ * SparseLongArray 的内部是通过两个数组对数据进行存储的， key 为 int 数组， value 为 long 数组
  *
- * SparseIntArrays map integers to integers.  Unlike a normal array of integers,
+ * SparseLongArrays map integers to longs.  Unlike a normal array of longs,
  * there can be gaps in the indices.  It is intended to be more memory efficient
- * than using a HashMap to map Integers to Integers, both because it avoids
+ * than using a HashMap to map Integers to Longs, both because it avoids
  * auto-boxing keys and values and its data structure doesn't rely on an extra entry object
  * for each mapping.
  *
@@ -41,44 +39,41 @@ import java.util.Arrays;
  * keys in ascending order, or the values corresponding to the keys in ascending
  * order in the case of <code>valueAt(int)</code>.</p>
  */
-public class SparseIntArray implements Cloneable {
-    // Use keyAt(int)
+public class SparseLongArray implements Cloneable {
     private int[] mKeys;
-    // Use valueAt(int), setValueAt(int, int)
-    private int[] mValues;
-    // Use size()
+    private long[] mValues;
     private int mSize;
 
     /**
-     * Creates a new SparseIntArray containing no mappings.
+     * Creates a new SparseLongArray containing no mappings.
      */
-    public SparseIntArray() {
+    public SparseLongArray() {
         this(10);
     }
 
     /**
-     * Creates a new SparseIntArray containing no mappings that will not
+     * Creates a new SparseLongArray containing no mappings that will not
      * require any additional memory allocation to store the specified
      * number of mappings.  If you supply an initial capacity of 0, the
      * sparse array will be initialized with a light-weight representation
      * not requiring any additional array allocations.
      */
-    public SparseIntArray(int initialCapacity) {
+    public SparseLongArray(int initialCapacity) {
         if (initialCapacity == 0) {
             mKeys = EmptyArray.INT;
-            mValues = EmptyArray.INT;
+            mValues = EmptyArray.LONG;
         } else {
-            mKeys = ArrayUtils.newUnpaddedIntArray(initialCapacity);
-            mValues = new int[mKeys.length];
+            mValues = ArrayUtils.newUnpaddedLongArray(initialCapacity);
+            mKeys = new int[mValues.length];
         }
         mSize = 0;
     }
 
     @Override
-    public SparseIntArray clone() {
-        SparseIntArray clone = null;
+    public SparseLongArray clone() {
+        SparseLongArray clone = null;
         try {
-            clone = (SparseIntArray) super.clone();
+            clone = (SparseLongArray) super.clone();
             clone.mKeys = mKeys.clone();
             clone.mValues = mValues.clone();
         } catch (CloneNotSupportedException cnse) {
@@ -88,18 +83,18 @@ public class SparseIntArray implements Cloneable {
     }
 
     /**
-     * Gets the int mapped from the specified key, or <code>0</code>
+     * Gets the long mapped from the specified key, or <code>0</code>
      * if no such mapping has been made.
      */
-    public int get(int key) {
+    public long get(int key) {
         return get(key, 0);
     }
 
     /**
-     * Gets the int mapped from the specified key, or the specified value
+     * Gets the long mapped from the specified key, or the specified value
      * if no such mapping has been made.
      */
-    public int get(int key, int valueIfKeyNotFound) {
+    public long get(int key, long valueIfKeyNotFound) {
         int i = ContainerHelpers.binarySearch(mKeys, mSize, key);
 
         if (i < 0) {
@@ -121,6 +116,23 @@ public class SparseIntArray implements Cloneable {
     }
 
     /**
+     * @hide
+     * Remove a range of mappings as a batch.
+     *
+     * @param index Index to begin at
+     * @param size Number of mappings to remove
+     *
+     * <p>For indices outside of the range <code>0...size()-1</code>,
+     * the behavior is undefined.</p>
+     */
+    public void removeAtRange(int index, int size) {
+        size = Math.min(size, mSize - index);
+        System.arraycopy(mKeys, index + size, mKeys, index, mSize - (index + size));
+        System.arraycopy(mValues, index + size, mValues, index, mSize - (index + size));
+        mSize -= size;
+    }
+
+    /**
      * Removes the mapping at the given index.
      */
     public void removeAt(int index) {
@@ -134,7 +146,7 @@ public class SparseIntArray implements Cloneable {
      * replacing the previous mapping from the specified key if there
      * was one.
      */
-    public void put(int key, int value) {
+    public void put(int key, long value) {
         int i = ContainerHelpers.binarySearch(mKeys, mSize, key);
 
         if (i >= 0) {
@@ -159,7 +171,7 @@ public class SparseIntArray implements Cloneable {
     /**
      * Given an index in the range <code>0...size()-1</code>, returns
      * the key from the <code>index</code>th key-value mapping that this
-     * SparseIntArray stores.
+     * SparseLongArray stores.
      *
      * <p>The keys corresponding to indices in ascending order are guaranteed to
      * be in ascending order, e.g., <code>keyAt(0)</code> will return the
@@ -178,7 +190,7 @@ public class SparseIntArray implements Cloneable {
     /**
      * Given an index in the range <code>0...size()-1</code>, returns
      * the value from the <code>index</code>th key-value mapping that this
-     * SparseIntArray stores.
+     * SparseLongArray stores.
      *
      * <p>The values corresponding to indices in ascending order are guaranteed
      * to be associated with keys in ascending order, e.g.,
@@ -186,25 +198,13 @@ public class SparseIntArray implements Cloneable {
      * smallest key and <code>valueAt(size()-1)</code> will return the value
      * associated with the largest key.</p>
      */
-    public int valueAt(int index) {
+    public long valueAt(int index) {
         if (index >= mSize && UtilConfig.sThrowExceptionForUpperArrayOutOfBounds) {
             // The array might be slightly bigger than mSize, in which case, indexing won't fail.
             // Check if exception should be thrown outside of the critical path.
             throw new ArrayIndexOutOfBoundsException(index);
         }
         return mValues[index];
-    }
-
-    /**
-     * Directly set the value at a particular index.
-     */
-    public void setValueAt(int index, int value) {
-        if (index >= mSize && UtilConfig.sThrowExceptionForUpperArrayOutOfBounds) {
-            // The array might be slightly bigger than mSize, in which case, indexing won't fail.
-            // Check if exception should be thrown outside of the critical path.
-            throw new ArrayIndexOutOfBoundsException(index);
-        }
-        mValues[index] = value;
     }
 
     /**
@@ -224,7 +224,7 @@ public class SparseIntArray implements Cloneable {
      * and that multiple keys can map to the same value and this will
      * find only one of them.
      */
-    public int indexOfValue(int value) {
+    public int indexOfValue(long value) {
         for (int i = 0; i < mSize; i++)
             if (mValues[i] == value)
                 return i;
@@ -243,7 +243,7 @@ public class SparseIntArray implements Cloneable {
      * Puts a key/value pair into the array, optimizing for the case where
      * the key is greater than all existing keys in the array.
      */
-    public void append(int key, int value) {
+    public void append(int key, long value) {
         if (mSize != 0 && key <= mKeys[mSize - 1]) {
             put(key, value);
             return;
@@ -252,18 +252,6 @@ public class SparseIntArray implements Cloneable {
         mKeys = GrowingArrayUtils.append(mKeys, mSize, key);
         mValues = GrowingArrayUtils.append(mValues, mSize, value);
         mSize++;
-    }
-
-    /**
-     * Provides a copy of keys.
-     *
-     * @hide
-     * */
-    public int[] copyKeys() {
-        if (size() == 0) {
-            return null;
-        }
-        return Arrays.copyOf(mKeys, size());
     }
 
     /**
@@ -286,7 +274,7 @@ public class SparseIntArray implements Cloneable {
             int key = keyAt(i);
             buffer.append(key);
             buffer.append('=');
-            int value = valueAt(i);
+            long value = valueAt(i);
             buffer.append(value);
         }
         buffer.append('}');

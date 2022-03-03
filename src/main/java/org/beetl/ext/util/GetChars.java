@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.beetl.core.util;
+package org.beetl.ext.util;
 
 /**
  * Please implement this interface if your CharSequence has a

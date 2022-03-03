@@ -14,9 +14,10 @@
  * limitations under the License.
  */
 
-package org.beetl.core.util;
+package org.beetl.ext.util;
 
 import org.beetl.core.runtime.BeetlRuntime;
+import org.beetl.core.util.Log;
 
 import java.lang.reflect.Array;
 import java.util.Collection;

@@ -17,6 +17,9 @@
 package org.beetl.core.util;
 
 
+import org.beetl.ext.util.ArrayUtils;
+import org.beetl.ext.util.EmptyArray;
+import org.beetl.ext.util.GetChars;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Range;

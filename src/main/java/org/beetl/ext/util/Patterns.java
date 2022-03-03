@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.beetl.core.util;
+package org.beetl.ext.util;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

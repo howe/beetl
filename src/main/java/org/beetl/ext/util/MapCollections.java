@@ -1,4 +1,4 @@
-package org.beetl.core.util;
+package org.beetl.ext.util;
 
 /*
  * Copyright (C) 2013 The Android Open Source Project

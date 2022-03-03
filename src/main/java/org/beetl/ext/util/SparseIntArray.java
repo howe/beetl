@@ -14,15 +14,16 @@
  * limitations under the License.
  */
 
-package org.beetl.core.util;
+package org.beetl.ext.util;
+
+import java.util.Arrays;
 
 /**
- * SparseBooleanArray 的内部是通过两个数组对数据进行存储的， key 为 int 数组， value 为 boolean 数组
+ * SparseIntArray 的内部是通过两个数组对数据进行存储的， key 为 int 数组， value 为 int 数组
  *
- * SparseBooleanArrays map integers to booleans.
- * Unlike a normal array of booleans
+ * SparseIntArrays map integers to integers.  Unlike a normal array of integers,
  * there can be gaps in the indices.  It is intended to be more memory efficient
- * than using a HashMap to map Integers to Booleans, both because it avoids
+ * than using a HashMap to map Integers to Integers, both because it avoids
  * auto-boxing keys and values and its data structure doesn't rely on an extra entry object
  * for each mapping.
  *
@@ -40,45 +41,44 @@ package org.beetl.core.util;
  * keys in ascending order, or the values corresponding to the keys in ascending
  * order in the case of <code>valueAt(int)</code>.</p>
  */
-public class SparseBooleanArray implements Cloneable {
-
+public class SparseIntArray implements Cloneable {
     // Use keyAt(int)
     private int[] mKeys;
-    // Use valueAt(int), setValueAt(int, boolean)
-    private boolean[] mValues;
+    // Use valueAt(int), setValueAt(int, int)
+    private int[] mValues;
     // Use size()
     private int mSize;
 
     /**
-     * Creates a new SparseBooleanArray containing no mappings.
+     * Creates a new SparseIntArray containing no mappings.
      */
-    public SparseBooleanArray() {
+    public SparseIntArray() {
         this(10);
     }
 
     /**
-     * Creates a new SparseBooleanArray containing no mappings that will not
+     * Creates a new SparseIntArray containing no mappings that will not
      * require any additional memory allocation to store the specified
      * number of mappings.  If you supply an initial capacity of 0, the
      * sparse array will be initialized with a light-weight representation
      * not requiring any additional array allocations.
      */
-    public SparseBooleanArray(int initialCapacity) {
+    public SparseIntArray(int initialCapacity) {
         if (initialCapacity == 0) {
             mKeys = EmptyArray.INT;
-            mValues = EmptyArray.BOOLEAN;
+            mValues = EmptyArray.INT;
         } else {
             mKeys = ArrayUtils.newUnpaddedIntArray(initialCapacity);
-            mValues = new boolean[mKeys.length];
+            mValues = new int[mKeys.length];
         }
         mSize = 0;
     }
 
     @Override
-    public SparseBooleanArray clone() {
-        SparseBooleanArray clone = null;
+    public SparseIntArray clone() {
+        SparseIntArray clone = null;
         try {
-            clone = (SparseBooleanArray) super.clone();
+            clone = (SparseIntArray) super.clone();
             clone.mKeys = mKeys.clone();
             clone.mValues = mValues.clone();
         } catch (CloneNotSupportedException cnse) {
@@ -88,18 +88,18 @@ public class SparseBooleanArray implements Cloneable {
     }
 
     /**
-     * Gets the boolean mapped from the specified key, or <code>false</code>
+     * Gets the int mapped from the specified key, or <code>0</code>
      * if no such mapping has been made.
      */
-    public boolean get(int key) {
-        return get(key, false);
+    public int get(int key) {
+        return get(key, 0);
     }
 
     /**
-     * Gets the boolean mapped from the specified key, or the specified value
+     * Gets the int mapped from the specified key, or the specified value
      * if no such mapping has been made.
      */
-    public boolean get(int key, boolean valueIfKeyNotFound) {
+    public int get(int key, int valueIfKeyNotFound) {
         int i = ContainerHelpers.binarySearch(mKeys, mSize, key);
 
         if (i < 0) {
@@ -116,16 +116,12 @@ public class SparseBooleanArray implements Cloneable {
         int i = ContainerHelpers.binarySearch(mKeys, mSize, key);
 
         if (i >= 0) {
-            System.arraycopy(mKeys, i + 1, mKeys, i, mSize - (i + 1));
-            System.arraycopy(mValues, i + 1, mValues, i, mSize - (i + 1));
-            mSize--;
+            removeAt(i);
         }
     }
 
     /**
-     * Removes the mapping at the specified index.
-     * <p>
-     * For indices outside of the range {@code 0...size()-1}, the behavior is undefined.
+     * Removes the mapping at the given index.
      */
     public void removeAt(int index) {
         System.arraycopy(mKeys, index + 1, mKeys, index, mSize - (index + 1));
@@ -138,7 +134,7 @@ public class SparseBooleanArray implements Cloneable {
      * replacing the previous mapping from the specified key if there
      * was one.
      */
-    public void put(int key, boolean value) {
+    public void put(int key, int value) {
         int i = ContainerHelpers.binarySearch(mKeys, mSize, key);
 
         if (i >= 0) {
@@ -153,7 +149,7 @@ public class SparseBooleanArray implements Cloneable {
     }
 
     /**
-     * Returns the number of key-value mappings that this SparseBooleanArray
+     * Returns the number of key-value mappings that this SparseIntArray
      * currently stores.
      */
     public int size() {
@@ -163,7 +159,7 @@ public class SparseBooleanArray implements Cloneable {
     /**
      * Given an index in the range <code>0...size()-1</code>, returns
      * the key from the <code>index</code>th key-value mapping that this
-     * SparseBooleanArray stores.
+     * SparseIntArray stores.
      *
      * <p>The keys corresponding to indices in ascending order are guaranteed to
      * be in ascending order, e.g., <code>keyAt(0)</code> will return the
@@ -182,7 +178,7 @@ public class SparseBooleanArray implements Cloneable {
     /**
      * Given an index in the range <code>0...size()-1</code>, returns
      * the value from the <code>index</code>th key-value mapping that this
-     * SparseBooleanArray stores.
+     * SparseIntArray stores.
      *
      * <p>The values corresponding to indices in ascending order are guaranteed
      * to be associated with keys in ascending order, e.g.,
@@ -190,7 +186,7 @@ public class SparseBooleanArray implements Cloneable {
      * smallest key and <code>valueAt(size()-1)</code> will return the value
      * associated with the largest key.</p>
      */
-    public boolean valueAt(int index) {
+    public int valueAt(int index) {
         if (index >= mSize && UtilConfig.sThrowExceptionForUpperArrayOutOfBounds) {
             // The array might be slightly bigger than mSize, in which case, indexing won't fail.
             // Check if exception should be thrown outside of the critical path.
@@ -202,22 +198,13 @@ public class SparseBooleanArray implements Cloneable {
     /**
      * Directly set the value at a particular index.
      */
-    public void setValueAt(int index, boolean value) {
+    public void setValueAt(int index, int value) {
         if (index >= mSize && UtilConfig.sThrowExceptionForUpperArrayOutOfBounds) {
             // The array might be slightly bigger than mSize, in which case, indexing won't fail.
             // Check if exception should be thrown outside of the critical path.
             throw new ArrayIndexOutOfBoundsException(index);
         }
         mValues[index] = value;
-    }
-
-    /** @hide */
-    public void setKeyAt(int index, int key) {
-        if (index >= mSize) {
-            // The array might be slightly bigger than mSize, in which case, indexing won't fail.
-            throw new ArrayIndexOutOfBoundsException(index);
-        }
-        mKeys[index] = key;
     }
 
     /**
@@ -237,7 +224,7 @@ public class SparseBooleanArray implements Cloneable {
      * and that multiple keys can map to the same value and this will
      * find only one of them.
      */
-    public int indexOfValue(boolean value) {
+    public int indexOfValue(int value) {
         for (int i = 0; i < mSize; i++)
             if (mValues[i] == value)
                 return i;
@@ -246,7 +233,7 @@ public class SparseBooleanArray implements Cloneable {
     }
 
     /**
-     * Removes all key-value mappings from this SparseBooleanArray.
+     * Removes all key-value mappings from this SparseIntArray.
      */
     public void clear() {
         mSize = 0;
@@ -256,7 +243,7 @@ public class SparseBooleanArray implements Cloneable {
      * Puts a key/value pair into the array, optimizing for the case where
      * the key is greater than all existing keys in the array.
      */
-    public void append(int key, boolean value) {
+    public void append(int key, int value) {
         if (mSize != 0 && key <= mKeys[mSize - 1]) {
             put(key, value);
             return;
@@ -267,39 +254,16 @@ public class SparseBooleanArray implements Cloneable {
         mSize++;
     }
 
-    @Override
-    public int hashCode() {
-        int hashCode = mSize;
-        for (int i = 0; i < mSize; i++) {
-            hashCode = 31 * hashCode + mKeys[i] | (mValues[i] ? 1 : 0);
+    /**
+     * Provides a copy of keys.
+     *
+     * @hide
+     * */
+    public int[] copyKeys() {
+        if (size() == 0) {
+            return null;
         }
-        return hashCode;
-    }
-
-    @Override
-    public boolean equals(Object that) {
-        if (this == that) {
-            return true;
-        }
-
-        if (!(that instanceof SparseBooleanArray)) {
-            return false;
-        }
-
-        SparseBooleanArray other = (SparseBooleanArray) that;
-        if (mSize != other.mSize) {
-            return false;
-        }
-
-        for (int i = 0; i < mSize; i++) {
-            if (mKeys[i] != other.mKeys[i]) {
-                return false;
-            }
-            if (mValues[i] != other.mValues[i]) {
-                return false;
-            }
-        }
-        return true;
+        return Arrays.copyOf(mKeys, size());
     }
 
     /**
@@ -322,7 +286,7 @@ public class SparseBooleanArray implements Cloneable {
             int key = keyAt(i);
             buffer.append(key);
             buffer.append('=');
-            boolean value = valueAt(i);
+            int value = valueAt(i);
             buffer.append(value);
         }
         buffer.append('}');
