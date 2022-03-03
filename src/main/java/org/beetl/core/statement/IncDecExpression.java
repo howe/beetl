@@ -28,7 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
-import org.beetl.core.util.misc.ALU;
+import org.beetl.core.util.AluUtils;
 
 /**
  * ++i 或者 i++ 或者--i 或者i--
@@ -47,11 +47,11 @@ public class IncDecExpression extends Expression implements IVarIndex {
 
     public Object evaluate(Context ctx) {
         Object c = ctx.vars[index];
-        Object newValue = isInc ? ALU.plusOne(c, this) : ALU.minusOne(c, this);
+        Object newValue = isInc ? AluUtils.plusOne(c, this) : AluUtils.minusOne(c, this);
         if (isInc) {
-            newValue = ALU.plusOne(c, this);
+            newValue = AluUtils.plusOne(c, this);
         } else {
-            newValue = ALU.minusOne(c, this);
+            newValue = AluUtils.minusOne(c, this);
         }
         ctx.vars[index] = newValue;
         return returnOrginal ? c : newValue;

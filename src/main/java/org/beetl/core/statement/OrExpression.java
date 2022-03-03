@@ -1,7 +1,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
-import org.beetl.core.util.misc.ALU;
+import org.beetl.core.util.AluUtils;
 
 /**
  * exp1 or exp2
@@ -19,7 +19,7 @@ public class OrExpression extends Expression {
     }
 
     public Object evaluate(Context ctx) {
-        return ALU.isTrue(exp1.evaluate(ctx), exp1) ? Boolean.TRUE : ALU.isTrue(exp2.evaluate(ctx), exp2);
+        return AluUtils.isTrue(exp1.evaluate(ctx), exp1) ? Boolean.TRUE : AluUtils.isTrue(exp2.evaluate(ctx), exp2);
     }
 
 }

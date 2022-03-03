@@ -28,7 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
-import org.beetl.core.util.misc.ALU;
+import org.beetl.core.util.AluUtils;
 
 /**
  * if()else{}
@@ -60,7 +60,7 @@ public class IfStatement extends Statement {
         }
     }
 	protected boolean isSuccess(Object value){
-		return ALU.isTrue(value, this);
+		return AluUtils.isTrue(value, this);
 	}
 
 

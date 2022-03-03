@@ -1,4 +1,4 @@
-package org.beetl.core.util.misc;
+package org.beetl.core.util;
 
 import java.io.Closeable;
 import java.io.IOException;
@@ -6,7 +6,7 @@ import java.io.IOException;
 /**
  * IO操作工具类
  */
-public class IOUtils {
+public class IoUtils {
 
     /**
      * 安全关闭

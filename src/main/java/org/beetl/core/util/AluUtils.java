@@ -25,7 +25,7 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core.util.misc;
+package org.beetl.core.util;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -42,7 +42,7 @@ import org.intellij.lang.annotations.MagicConstant;
  *
  * @author xiandafu
  */
-public class ALU {
+public class AluUtils {
 
     public static final int NULL = 0;
     public static final int OBJECT = 1;
@@ -64,7 +64,7 @@ public class ALU {
     public static int round = BigDecimal.ROUND_HALF_DOWN;
 
     /**
-     * 获取 ALU 的类型
+     * 获取 AluUtils 的类型
      *
      * @param left  左值
      * @param right 右值
@@ -100,7 +100,7 @@ public class ALU {
     }
 
     /**
-     * 获取 ALU 的类型
+     * 获取 AluUtils 的类型
      *
      * @param cls1 左值的类型
      * @param cls2 右值的类型
@@ -163,7 +163,7 @@ public class ALU {
     }
 
     /**
-     * 获取 Number 实例的 ALU 类型
+     * 获取 Number 实例的 AluUtils 类型
      *
      * @param num {@link Number} 类型的实例
      * @return {@link AluType} 类型
@@ -190,7 +190,7 @@ public class ALU {
     }
 
     /**
-     * 获取 Object 实例的 ALU 类型
+     * 获取 Object 实例的 AluUtils 类型
      *
      * @param obj {@link Object} 类型的实例
      * @return {@link AluType} 类型

@@ -29,7 +29,7 @@ package org.beetl.core.statement;
 
 import org.beetl.core.Context;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.util.misc.ALU;
+import org.beetl.core.util.AluUtils;
 
 /**
  * same with switch-case
@@ -79,7 +79,7 @@ public class SelectStatement extends Statement {
                     throw be;
                 }
             } else {
-                if (ALU.equals(base, condValue)) {
+                if (AluUtils.equals(base, condValue)) {
                     isMatch = true;
                 }
             }

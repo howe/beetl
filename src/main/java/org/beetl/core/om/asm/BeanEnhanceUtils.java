@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.Set;
 
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.util.misc.IOUtils;
+import org.beetl.core.util.IoUtils;
 import org.beetl.ow2.asm.ClassReader;
 import org.beetl.ow2.asm.Type;
 import org.beetl.ow2.asm.tree.ClassNode;
@@ -65,7 +65,7 @@ final class BeanEnhanceUtils implements Constants {
         } catch (IOException | IntrospectionException e) {
             throw new BeetlException(BeetlException.ERROR, "ASM增强功能，生成类:" + beanClass.getName() + "时发生错误", e);
         } finally {
-            IOUtils.closeSafely(in);
+            IoUtils.closeSafely(in);
         }
         return classDesc;
     }

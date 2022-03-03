@@ -28,7 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
-import org.beetl.core.util.misc.ALU;
+import org.beetl.core.util.AluUtils;
 
 /**
  * exp1+exp2
@@ -46,7 +46,7 @@ public class AndExpression extends Expression {
     }
 
     public Object evaluate(Context ctx) {
-        return ALU.isTrue(exp1.evaluate(ctx), exp1) ? ALU.isTrue(exp2.evaluate(ctx), exp2) : Boolean.FALSE;
+        return AluUtils.isTrue(exp1.evaluate(ctx), exp1) ? AluUtils.isTrue(exp2.evaluate(ctx), exp2) : Boolean.FALSE;
     }
 
 }

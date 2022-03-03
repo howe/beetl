@@ -28,7 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
-import org.beetl.core.util.misc.ALU;
+import org.beetl.core.util.AluUtils;
 
 /**
  * a+b,a-b,a*b,a/b,a%b
@@ -59,15 +59,15 @@ public class ArthExpression extends Expression {
         Object y = b.evaluate(ctx);
         switch (arthMode) {
             case PLUS:
-                return ALU.plus(x, y, a, b);
+                return AluUtils.plus(x, y, a, b);
             case MIN:
-                return ALU.minus(x, y, a, b);
+                return AluUtils.minus(x, y, a, b);
             case MUL:
-                return ALU.mult(x, y, a, b);
+                return AluUtils.mult(x, y, a, b);
             case DIV:
-                return ALU.div(x, y, a, b);
+                return AluUtils.div(x, y, a, b);
             case MOD:
-                return ALU.mod(x, y, a, b);
+                return AluUtils.mod(x, y, a, b);
 
             default:
                 throw new RuntimeException("不可能发生");

@@ -29,7 +29,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
-import org.beetl.core.util.misc.ALU;
+import org.beetl.core.util.AluUtils;
 
 /**
  * a&gt; b,a&gt;=b,a==b,a&gt;b,a&gt;=b
@@ -63,19 +63,19 @@ public class CompareExpression extends Expression {
         int r = 0;
         switch (compareMode) {
             case EQUAL:
-                return ALU.equals(x, y);
+                return AluUtils.equals(x, y);
 
             case NOT_EQUAL:
-                return !ALU.equals(x, y);
+                return !AluUtils.equals(x, y);
             case LARGE_EQUAL:
-                return !ALU.less(x, y, a, b);
+                return !AluUtils.less(x, y, a, b);
 
             case LARGE:
-                return !ALU.lessEquals(x, y, a, b);
+                return !AluUtils.lessEquals(x, y, a, b);
             case LESS:
-                return ALU.less(x, y, a, b);
+                return AluUtils.less(x, y, a, b);
             case LESS_EQUAL:
-                return ALU.lessEquals(x, y, a, b);
+                return AluUtils.lessEquals(x, y, a, b);
             default:
                 throw new RuntimeException("不可能发生");
 

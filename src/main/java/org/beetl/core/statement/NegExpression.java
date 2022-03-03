@@ -28,7 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
-import org.beetl.core.util.misc.ALU;
+import org.beetl.core.util.AluUtils;
 
 /**
  * -exp
@@ -46,7 +46,7 @@ public class NegExpression extends Expression {
     }
 
     public final Object evaluate(Context ctx) {
-        return ALU.negative(exp.evaluate(ctx), exp);
+        return AluUtils.negative(exp.evaluate(ctx), exp);
 
     }
 

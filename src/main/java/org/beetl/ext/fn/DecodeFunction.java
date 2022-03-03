@@ -29,7 +29,7 @@ package org.beetl.ext.fn;
 
 import org.beetl.core.Context;
 import org.beetl.core.Function;
-import org.beetl.core.util.misc.ALU;
+import org.beetl.core.util.AluUtils;
 import org.beetl.core.statement.ExpressionRuntime;
 import org.beetl.core.statement.ExpressionRuntime.ExpressionRuntimeObject;
 
@@ -73,7 +73,7 @@ public class DecodeFunction implements Function {
 
     private boolean same(Object a, Object b, Context ctx) {
         Object real = unwrap(b, ctx);
-        return ALU.equals(a, real);
+        return AluUtils.equals(a, real);
 
     }
 

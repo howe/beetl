@@ -40,7 +40,7 @@ import org.beetl.core.runtime.IErrorHandler;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.runtime.ResourceLoader;
 import org.beetl.ext.resource.WebAppResourceLoader;
-import org.beetl.core.util.misc.IOUtils;
+import org.beetl.core.util.IoUtils;
 import org.springframework.core.io.Resource;
 import org.springframework.web.context.ServletContextAware;
 
@@ -157,7 +157,7 @@ public class BeetlGroupUtilConfiguration extends AbstractGroupTemplateConfig imp
                     in = configFileResource.getInputStream();
                     properties.load(in);
                 } finally {
-                    IOUtils.closeSafely(in);
+                    IoUtils.closeSafely(in);
                 }
             }
 

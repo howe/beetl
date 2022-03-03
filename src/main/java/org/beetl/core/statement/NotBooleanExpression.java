@@ -28,7 +28,7 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
-import org.beetl.core.util.misc.ALU;
+import org.beetl.core.util.AluUtils;
 
 /**
  * !exp
@@ -46,7 +46,7 @@ public class NotBooleanExpression extends Expression {
     }
 
     public  Object evaluate(Context ctx) {
-        return !ALU.isTrue(exp.evaluate(ctx), exp);
+        return !AluUtils.isTrue(exp.evaluate(ctx), exp);
 
     }
 

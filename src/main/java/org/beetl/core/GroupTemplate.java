@@ -47,7 +47,7 @@ import org.beetl.core.impl.buffer.ContextBufferPool;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.impl.function.FunctionWrapper;
-import org.beetl.core.util.misc.IOUtils;
+import org.beetl.core.util.IoUtils;
 import org.beetl.core.util.misc.SystemUtils;
 import org.beetl.core.util.TextUtils;
 import org.beetl.core.util.obj.ObjectUtil;
@@ -546,7 +546,7 @@ public class GroupTemplate {
             ep.setException(ex);
             return ep;
         }finally {
-            IOUtils.closeSafely(scriptReader);
+            IoUtils.closeSafely(scriptReader);
 		}
 
     }

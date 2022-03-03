@@ -31,7 +31,7 @@ import java.util.LinkedHashMap;
 
 import org.beetl.core.Context;
 import org.beetl.core.exception.BeetlException;
-import org.beetl.core.util.misc.ALU;
+import org.beetl.core.util.AluUtils;
 
 /**
  * 类似go语言的switch
@@ -68,7 +68,7 @@ public class SwitchStatement extends Statement {
 
         boolean isMatch = false;
         for (Expression exp : condtionsList) {
-            if (isMatch || ALU.equals(o, exp.evaluate(ctx))) {
+            if (isMatch || AluUtils.equals(o, exp.evaluate(ctx))) {
                 isMatch = true;
                 BlockStatement block = map.get(exp);
                 if (block != null) {
