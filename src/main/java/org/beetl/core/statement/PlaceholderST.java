@@ -11,18 +11,17 @@ import org.beetl.core.exception.BeetlException;
  * @author xiandafu
  */
 public class PlaceholderST extends Statement {
-
+    /** 表达式 */
     public Expression expression;
-
+    /** 格式化表达式 */
     protected FormatExpression format;
-    // 用户定义输出
+    /** 用户定义输出 TODO：封装为方法 */
     public static Output output = null;
 
     public PlaceholderST(Expression exp, FormatExpression format, GrammarToken token) {
         super(token);
         this.format = format;
         this.expression = exp;
-
     }
 
     @Override
@@ -36,35 +35,38 @@ public class PlaceholderST extends Statement {
                 output.write(ctx, value);
                 return;
             }
-            if (value != null) {
-                if (value instanceof String) {
-                    ctx.byteWriter.writeString((String) value);
-                    return;
-                } else {
-                    if (value instanceof Number) {
-                        Class c = value.getClass();
-                        if (c == Integer.class) {
-                            ctx.byteWriter.writeInteger((Integer) value);
-                            return;
-                        } else if (c == Long.class) {
-                            ctx.byteWriter.writeLong((Long) value);
-                            return;
-                        } else if (c == Double.class) {
-                            ctx.byteWriter.writeDouble((Double) value);
-                            return;
-                        } else if (c == Float.class) {
-                            ctx.byteWriter.writeFloat((Float) value);
-                            return;
-                        } else if (c == Short.class) {
-                            ctx.byteWriter.writeShort((Short) value);
-                            return;
-                        }
-                    }
-
-                }
-                ctx.byteWriter.writeString(value.toString());
+            if (value == null) {
+                // ctx.byteWriter.writeObject(value);
+                return;
             }
-            // ctx.byteWriter.writeObject(value);
+            if (value instanceof String) {
+                ctx.byteWriter.writeString((String) value);
+                return;
+            }
+            if (value instanceof Number) {
+                Class<?> c = value.getClass();
+                if (c == Integer.class) {
+                    ctx.byteWriter.writeInteger((Integer) value);
+                    return;
+                }
+                if (c == Long.class) {
+                    ctx.byteWriter.writeLong((Long) value);
+                    return;
+                }
+                if (c == Double.class) {
+                    ctx.byteWriter.writeDouble((Double) value);
+                    return;
+                }
+                if (c == Float.class) {
+                    ctx.byteWriter.writeFloat((Float) value);
+                    return;
+                }
+                if (c == Short.class) {
+                    ctx.byteWriter.writeShort((Short) value);
+                    return;
+                }
+            }
+            ctx.byteWriter.writeString(value.toString());
         } catch (IOException e) {
             BeetlException be = new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
             be.pushToken(this.token);

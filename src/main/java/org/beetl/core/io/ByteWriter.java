@@ -44,34 +44,32 @@ import org.beetl.core.runtime.IContextBuffer;
  */
 public abstract class ByteWriter {
 
-    protected IContextBuffer localBuffer;
-    protected Context ctx;
-    protected ByteWriter parent;
+    protected Context mCtx;
+    protected ByteWriter mParent;
 
     public ByteWriter(Context ctx) {
-        this.ctx = ctx;
-        this.localBuffer = ctx.localBuffer;
+        mCtx = ctx;
     }
 
     /**
      * 创建一个新的 ByteWriter 实例
      */
     public static ByteWriter create(OutputStream out, String charsetName, Context ctx, ByteWriter parent) {
-        return new ByteWriterForByte(out, charsetName, ctx, parent);
+        return new ByteImpl(out, charsetName, ctx, parent);
     }
 
     /**
      * 创建一个新的 ByteWriter 实例
      */
     public static ByteWriter create(OutputStream out, String charsetName, Context ctx) {
-        return new ByteWriterForByte(out, charsetName, ctx);
+        return new ByteImpl(out, charsetName, ctx);
     }
 
     /**
      * 创建一个新的 ByteWriter 实例
      */
     public static ByteWriter create(Writer out, String charsetName, Context ctx) {
-        return new ByteWriterForChar(out, charsetName, ctx);
+        return new CharImpl(out, charsetName, ctx);
     }
 
     /**
@@ -87,12 +85,12 @@ public abstract class ByteWriter {
         }
 
         Writer writer = null;
-        if (byteWriter instanceof ByteWriterForChar) {
-            writer = ((ByteWriterForChar) byteWriter).getWriter();
-        } else if (byteWriter instanceof ByteWriterForByte) {
-            ByteWriterForByte bw = (ByteWriterForByte) byteWriter;
+        if (byteWriter instanceof CharImpl) {
+            writer = ((CharImpl) byteWriter).mWriter;
+        } else if (byteWriter instanceof ByteImpl) {
+            ByteImpl bw = (ByteImpl) byteWriter;
             try {
-                writer = new OutputStreamWriter(bw.getOutputStream(), bw.getCharset());
+                writer = new OutputStreamWriter(bw.mOutputStream, bw.mCharset);
             } catch (Exception ex) {
                 throw new RuntimeException(ex);
             }
@@ -107,7 +105,9 @@ public abstract class ByteWriter {
      * @return Writer 实例
      */
     public static Writer toWriter(ByteWriter byteWriter) {
-        return byteWriter == null ? null : byteWriter.toWriter();
+        return byteWriter == null
+                ? null
+                : byteWriter.toWriter();
     }
 
     public abstract void write(char[] cbuf) throws IOException;
@@ -144,12 +144,12 @@ public abstract class ByteWriter {
 
     public void writeDouble(Double d) throws IOException {
         FloatingIOWriter fd = new FloatingIOWriter(d);
-        fd.write(this, localBuffer.getCharBuffer());
+        fd.write(this, mCtx.localBuffer.getCharBuffer());
     }
 
     public void writeFloat(Float d) throws IOException {
         FloatingIOWriter fd = new FloatingIOWriter(d);
-        fd.write(this, localBuffer.getCharBuffer());
+        fd.write(this, mCtx.localBuffer.getCharBuffer());
     }
 
     public void writeInteger(Integer i) throws IOException {
@@ -172,11 +172,195 @@ public abstract class ByteWriter {
     }
 
     public IContextBuffer getLocalBuffer() {
-        return localBuffer;
+        return mCtx.localBuffer;
     }
 
     public ByteWriter getParent() {
-        return parent;
+        return mParent;
     }
 
+    /**
+     * 字节类型的实现
+     */
+    static class ByteImpl extends ByteWriter {
+
+        protected OutputStream mOutputStream;
+        protected String mCharset;
+        DefaultEncoder mEncoder;
+
+        /**
+         * 构造方法
+         *
+         * @param outputStream 输出流
+         * @param charset      字符集
+         * @param ctx          上下文
+         */
+        public ByteImpl(OutputStream outputStream, String charset, Context ctx) {
+            super(ctx);
+            mOutputStream = outputStream;
+            mCharset = charset;
+            mEncoder = new DefaultEncoder(charset, mCtx.localBuffer);
+        }
+
+        public ByteImpl(OutputStream os, String cs, Context ctx, ByteWriter parent) {
+            this(os, cs, ctx);
+            mParent = parent;
+        }
+
+        @Override
+        public final void write(final char[] cbuf) throws IOException {
+            this.write(cbuf, cbuf.length);
+            // TODO:性能如何？
+        }
+
+        @Override
+        public final void write(final char[] cbuf, final int len) throws IOException {
+            byte[] bs = new String(cbuf, 0, len).getBytes(mCharset);
+            write(bs);
+        }
+
+        @Override
+        public final void write(final byte[] bs) throws IOException {
+            mOutputStream.write(bs);
+        }
+
+        @Override
+        public void write(byte[] bs, int count) throws IOException {
+            mOutputStream.write(bs, 0, count);
+        }
+
+        @Override
+        public void writeString(String str) throws IOException {
+            if (str != null) {
+                mEncoder.write(str, mOutputStream);
+            }
+        }
+
+        @Override
+        public ByteWriter getTempWriter(ByteWriter parent) {
+            return new ByteImpl(new NoLockByteArrayOutputStream(), mCharset, mCtx, parent);
+        }
+
+        @Override
+        public void flush() throws IOException {
+            if (mParent != null) {
+                mParent.flush();
+            }
+            mOutputStream.flush();
+        }
+
+        @Override
+        public void fill(ByteWriter bw) throws IOException {
+            ByteImpl bwb = (ByteImpl) bw;
+            NoLockByteArrayOutputStream byteArray = (NoLockByteArrayOutputStream) bwb.mOutputStream;
+            this.write(byteArray.buf, byteArray.pos);
+        }
+
+        @Override
+        public BodyContent getTempContent() {
+            NoLockByteArrayOutputStream byteArray = (NoLockByteArrayOutputStream) mOutputStream;
+            return new ByteBodyContent(byteArray.buf, byteArray.pos, mCharset);
+        }
+
+        @Override
+        public void writeNumberChars(char[] chars, int len) throws IOException {
+            byte[] bs = mCtx.localBuffer.getByteBuffer(len);
+            for (int i = 0; i < len; i++) {
+                bs[i] = (byte) chars[i];
+            }
+            mOutputStream.write(bs, 0, len);
+        }
+
+    }
+
+    /**
+     * 字符类型的实现
+     */
+    static final class CharImpl extends ByteWriter {
+
+        Writer mWriter;
+        String mCharset;
+
+        public CharImpl(Writer writer, String charset, Context ctx) {
+            super(ctx);
+            mWriter = writer;
+            mCharset = charset;
+        }
+
+        public CharImpl(Writer w, String cs, Context ctx, ByteWriter parent) {
+            this(w, cs, ctx);
+            this.mParent = parent;
+        }
+
+        @Override
+        public final void write(char[] cbuf) throws IOException {
+            mWriter.write(cbuf);
+        }
+
+        @Override
+        public void write(char[] cbuf, int len) throws IOException {
+            mWriter.write(cbuf, 0, len);
+        }
+
+        @Override
+        public void writeString(String str) throws IOException {
+            if (str != null) {
+                int len = str.length();
+                char[] buf = mCtx.localBuffer.getCharBuffer(len);
+                if (buf.length != 0) {
+                    str.getChars(0, len, buf, 0);
+                    this.write(buf, len);
+                } else {
+                    mWriter.write(str);
+                }
+            }
+        }
+
+        @Override
+        public final void write(byte[] bs) throws IOException {
+            this.writeString(new String(bs, mCharset));
+        }
+
+        @Override
+        public final void write(byte[] bs, int count) throws IOException {
+            this.writeString(new String(bs, 0, count, mCharset));
+        }
+
+        @Override
+        public ByteWriter getTempWriter(ByteWriter parent) {
+            return new CharImpl(new NoLockStringWriter(), mCharset, mCtx, parent);
+        }
+
+        @Override
+        public void flush() throws IOException {
+            if (mParent != null) {
+                mParent.flush();
+            }
+            mWriter.flush();
+
+        }
+
+        @Override
+        public String toString() {
+            return mWriter.toString();
+        }
+
+        @Override
+        public void fill(ByteWriter bw) throws IOException {
+            NoLockStringWriter blw = ((NoLockStringWriter) ((CharImpl) bw).mWriter);
+            char[] buf = blw.buf;
+            this.write(buf, blw.pos);
+        }
+
+        @Override
+        public BodyContent getTempContent() {
+            NoLockStringWriter blw = (NoLockStringWriter) mWriter;
+            return new CharBodyContent(blw.buf, blw.pos);
+        }
+
+        @Override
+        public void writeNumberChars(char[] chars, int len) throws IOException {
+            mWriter.write(chars, 0, len);
+        }
+    }
 }
