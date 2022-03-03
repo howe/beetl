@@ -718,26 +718,6 @@ public class GroupTemplate {
     }
 
     /**
-     * 已废弃
-     *
-     * @deprecated 使用 {@link #getNativeSecurityManager}
-     */
-    @Deprecated
-    public INativeSecurityManager getNativeSecurity() {
-        return mNativeSecurityManager;
-    }
-
-    /**
-     * 已废弃
-     *
-     * @deprecated 使用 {@link #setNativeSecurityManager}
-     */
-    @Deprecated
-    public void setNativeSecurity(INativeSecurityManager nativeSecurity) {
-        this.mNativeSecurityManager = nativeSecurity;
-    }
-
-    /**
      * 获取Java方法调用的安全管理器
      *
      * @return Java方法调用的安全管理器
@@ -752,7 +732,7 @@ public class GroupTemplate {
      * @param nativeSecurityManager 自定义的Java方法调用的安全管理器
      */
     public void setNativeSecurityManager(INativeSecurityManager nativeSecurityManager) {
-        this.mNativeSecurityManager = nativeSecurityManager;
+        mNativeSecurityManager = nativeSecurityManager;
     }
 
     public IErrorHandler getErrorHandler() {
