@@ -49,7 +49,6 @@ import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.impl.function.FunctionWrapper;
 import org.beetl.core.util.IoUtils;
 import org.beetl.core.util.misc.SystemUtils;
-import org.beetl.core.util.TextUtils;
 import org.beetl.core.util.obj.ObjectUtil;
 import org.beetl.core.util.misc.BeetlUtil;
 import org.beetl.core.util.misc.ClassSearch;
@@ -192,8 +191,8 @@ public class GroupTemplate {
 
         htmlTagAttrNameConvert = (IAttributeNameConvert) ObjectUtil.instance(conf.mHtmlTagAttributeConvertClass, classLoader);
 
-        if(conf.delimeterClass!=null){
-        	this.delimeterConfig = (DelimeterConfig)ObjectUtil.instance(conf.delimeterClass,classLoader);
+        if(conf.mDelimiterConfig !=null){
+        	this.delimeterConfig = (DelimeterConfig)ObjectUtil.instance(conf.mDelimiterConfig,classLoader);
 		}else{
 			this.delimeterConfig = new DelimeterConfig.DefaultDelimeterConfig(conf);
 		}
@@ -201,20 +200,20 @@ public class GroupTemplate {
     }
 
     protected  void initCache(){
-    	String cacheClass = conf.getCacheClass();
+    	String cacheClass = conf.getCache();
 		IBeetlCache cache = this.programCache = BeetlRuntime.getCache(cacheClass);
 		cache.init(conf);
 	}
 
     protected void initFunction() {
-        Map<String, String> fnMap = this.conf.fnMap;
+        Map<String, String> fnMap = this.conf.mFnMap;
         for (Entry<String, String> entry : fnMap.entrySet()) {
             String name = entry.getKey();
             String clsName = entry.getValue();
             this.registerFunction(name, (Function) ObjectUtil.instance(clsName, classLoader));
         }
 
-        Map<String, String> fnpMap = this.conf.fnPkgMap;
+        Map<String, String> fnpMap = this.conf.mFnpMap;
         for (Entry<String, String> entry : fnpMap.entrySet()) {
             String name = entry.getKey();
             String clsName = entry.getValue();
@@ -225,14 +224,14 @@ public class GroupTemplate {
     }
 
     protected void initFormatter() {
-        Map<String, String> formatMap = this.conf.formatMap;
+        Map<String, String> formatMap = this.conf.mFtMap;
         for (Entry<String, String> entry : formatMap.entrySet()) {
             String name = entry.getKey();
             String clsName = entry.getValue();
             this.registerFormat(name, (Format) ObjectUtil.instance(clsName, classLoader));
         }
 
-        Map<String, String> defaultFormatMap = this.conf.defaultFormatMap;
+        Map<String, String> defaultFormatMap = this.conf.mFtcMap;
         Map<String, Format> temp = new HashMap<>();
         for (Entry<String, String> entry : defaultFormatMap.entrySet()) {
             String defaultType = entry.getKey();
@@ -257,14 +256,14 @@ public class GroupTemplate {
 
     protected void initTag() {
 
-        Map<String, String> tagMap = this.conf.tagMap;
+        Map<String, String> tagMap = this.conf.mTagMap;
         for (Entry<String, String> entry : tagMap.entrySet()) {
             String name = entry.getKey();
             String clsName = entry.getValue();
             this.registerTag(name, ObjectUtil.getClassByName(clsName, this.classLoader));
         }
 
-        Map<String, String> tagFactoryMap = this.conf.tagFactoryMap;
+        Map<String, String> tagFactoryMap = this.conf.mTagfMap;
         for (Entry<String, String> entry : tagFactoryMap.entrySet()) {
             String name = entry.getKey();
             String clsName = entry.getValue();
@@ -275,7 +274,7 @@ public class GroupTemplate {
 
     protected void initVirtual() {
 
-        Map<String, String> map = conf.getVirtualClass();
+        Map<String, String> map = conf.getVirtualMap();
         for (Entry<String, String> entry : map.entrySet()) {
             String attr = entry.getKey();
             Class clz = ObjectUtil.getClassByName(entry.getValue(), this.classLoader);
@@ -285,7 +284,7 @@ public class GroupTemplate {
     }
 
     protected void initBuffers() {
-        mContextBufferPool = new ContextBufferPool(conf.bufferNum, conf.bufferSize);
+        mContextBufferPool = new ContextBufferPool(conf.mBufferNum, conf.mBufferSize);
     }
 
     /**
@@ -522,7 +521,7 @@ public class GroupTemplate {
             e.pushResource(res);
             return ep;
         } catch (IOException e) {
-            ErrorGrammarProgram ep = new ErrorGrammarProgram(res, String.valueOf(TextUtils.CR1));
+            ErrorGrammarProgram ep = new ErrorGrammarProgram(res, String.valueOf(BeetlConfig.CR1));
             ep.setException(new BeetlException(BeetlException.TEMPLATE_LOAD_ERROR).pushResource(res));
             return ep;
         } catch (BeetlException ex) {

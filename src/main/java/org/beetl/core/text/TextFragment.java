@@ -1,6 +1,6 @@
 package org.beetl.core.text;
 
-import org.beetl.core.util.TextUtils;
+import org.beetl.core.config.BeetlConfig;
 
 public class TextFragment extends Fragment {
     StringBuilder text = new StringBuilder();
@@ -33,7 +33,7 @@ public class TextFragment extends Fragment {
         Integer varName = mSource.getParser().getRandomeTextVarName();
 		script.append(TEXT_START).append(varName).append(RIGHT_END);
         for (int i = 0; i < crCount; i++) {
-            script.append(TextUtils.CR1);
+            script.append(BeetlConfig.CR1);
         }
 
         // 添加一个静态变量

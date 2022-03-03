@@ -2,9 +2,9 @@ package org.beetl.core.text;
 
 import java.util.Stack;
 
+import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.statement.GrammarToken;
-import org.beetl.core.util.TextUtils;
 
 public class HtmlTagEndFragment extends ScriptFragment {
     HTMLTagContentParser html = null;
@@ -33,7 +33,7 @@ public class HtmlTagEndFragment extends ScriptFragment {
             }
 
             if (this.appendCr) {
-                script.append(TextUtils.CR1);
+                script.append(BeetlConfig.CR1);
             }
             return script;
         } catch (RuntimeException re) {

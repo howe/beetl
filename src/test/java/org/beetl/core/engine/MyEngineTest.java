@@ -76,7 +76,7 @@ public class MyEngineTest extends BasicTestCase
 		try
 		{
 			cfg = Configuration.defaultConfiguration();
-			cfg.setDelimeterClass("org.beetl.core.engine.MyDelimeterConfig");
+			cfg.setDelimiterConfig("org.beetl.core.engine.MyDelimeterConfig");
 		}
 		catch (IOException e)
 		{

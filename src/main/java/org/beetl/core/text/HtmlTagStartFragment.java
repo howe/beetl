@@ -8,7 +8,6 @@ import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.HTMLTagParserException;
 import org.beetl.core.statement.GrammarToken;
-import org.beetl.core.util.TextUtils;
 
 public class HtmlTagStartFragment extends ScriptFragment implements BeetlConfig.PropertiesKey {
     HTMLTagContentParser html = null;
@@ -52,7 +51,7 @@ public class HtmlTagStartFragment extends ScriptFragment implements BeetlConfig.
                 String key = entry.getKey();
                 String value = entry.getValue();
                 if (html.crKey.contains(key)) {
-                    script.append(TextUtils.CR1);
+                    script.append(BeetlConfig.CR1);
                 }
                 // ThinkGem 2017-4-4  增加双引号，支持特殊符号的属性名
                 script.append("\"").append(key).append("\"").append(":");
@@ -99,7 +98,7 @@ public class HtmlTagStartFragment extends ScriptFragment implements BeetlConfig.
             }
 
             if (this.appendCr) {
-                script.append(TextUtils.CR1);
+                script.append(BeetlConfig.CR1);
             }
             return script;
         } catch (RuntimeException re) {

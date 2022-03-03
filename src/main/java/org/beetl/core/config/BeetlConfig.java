@@ -1,7 +1,6 @@
 package org.beetl.core.config;
 
 import org.beetl.core.runtime.BeetlRuntime;
-import org.beetl.core.util.TextUtils;
 
 /**
  * Beetl 配置类
@@ -10,6 +9,13 @@ import org.beetl.core.util.TextUtils;
  * @since 2020-09-21
  */
 public interface BeetlConfig {
+
+    /** 点号 */
+    String DOT = ".";
+    /** 脚本的回车符，antlr解析会忽略掉 */
+    char CR1 = '\n';
+    /** 英文逗号 */
+    String COMMA = ",";
 
     /**
      * 例如 beetl-default.properties 文件内的 key
@@ -31,15 +37,15 @@ public interface BeetlConfig {
          * key的前缀，使用点号分隔
          */
         interface Prefix {
-            String FN_DOT = "FN" + TextUtils.DOT;
-            String FNP_DOT = "FNP" + TextUtils.DOT;
-            String FT_DOT = "FT" + TextUtils.DOT;
-            String FTC_DOT = "FTC" + TextUtils.DOT;
-            String VIRTUAL_DOT = "VIRTUAL" + TextUtils.DOT;
-            String GENERAL_VIRTUAL_DOT = "GENERAL_VIRTUAL" + TextUtils.DOT;
-            String TAG_DOT = "TAG" + TextUtils.DOT;
-            String TAGF_DOT = "TAGF" + TextUtils.DOT;
-            String RESOURCE_DOT = "RESOURCE" + TextUtils.DOT;
+            String FN_DOT = "FN" + DOT;
+            String FNP_DOT = "FNP" + DOT;
+            String FT_DOT = "FT" + DOT;
+            String FTC_DOT = "FTC" + DOT;
+            String VIRTUAL_DOT = "VIRTUAL" + DOT;
+            String GENERAL_VIRTUAL_DOT = "GENERAL_VIRTUAL" + DOT;
+            String TAG_DOT = "TAG" + DOT;
+            String TAGF_DOT = "TAGF" + DOT;
+            String RESOURCE_DOT = "RESOURCE" + DOT;
         }
 
 

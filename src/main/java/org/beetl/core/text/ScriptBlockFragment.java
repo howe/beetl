@@ -1,6 +1,6 @@
 package org.beetl.core.text;
 
-import org.beetl.core.util.TextUtils;
+import org.beetl.core.config.BeetlConfig;
 
 public class ScriptBlockFragment extends ScriptFragment {
 
@@ -24,7 +24,7 @@ public class ScriptBlockFragment extends ScriptFragment {
     }
 
     public void appendCr() {
-        script.append(TextUtils.CR1);
+        script.append(BeetlConfig.CR1);
 
     }
 

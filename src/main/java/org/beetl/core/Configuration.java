@@ -101,51 +101,57 @@ public class Configuration implements BeetlConfig {
     /** 渲染web 前执行的代码，需要实现WebRenderExt接口，如果为空，则不做操作 */
     String mWebAppExt = null;
 
-    /** html方法和html标签是否使用特殊的定界符，如模板使用简介的@和回车,html 标签和html tag使用<%%> */
-    boolean hasFunctionLimiter = false;
-    String functionLimiterStart = null;
-    String functionLimiterEnd = null;
+//    /** html方法和html标签是否使用特殊的定界符，如模板使用简介的@和回车,html 标签和html tag使用<%%> */
+//    boolean hasFunctionLimiter = false;
+//    String functionLimiterStart = null;
+//    String functionLimiterEnd = null;
 
-    // 关于引擎的设置
-
-    /** {@code String engine = "org.beetl.core.DefaultTemplateEngine";} */
+    /** 类名 - 运行时引擎 */
     String mEngine = BeetlConfig.Default.ClassName.ENGINE;
+    /** 类名 - 安全管理器 */
     String mNativeSecurityManager = BeetlConfig.Default.ClassName.NATIVE_SECURITY_MANAGER;
+    /** 类名 - 资源加载器 */
     String mResourceLoader = BeetlConfig.Default.ClassName.RESOURCE_LOADER;
 
-    // 扩展资源
-    Map<String, String> fnMap = new HashMap<>();
-    Map<String, String> fnPkgMap = new HashMap<>();
-
-    Map<String, String> formatMap = new HashMap<>();
-    Map<String, String> defaultFormatMap = new HashMap<>(0);
-    Set<String> generalVirtualAttributeSet = new HashSet<>();
-    Map<String, String> virtualClass = new HashMap<>();
-    Map<String, String> tagFactoryMap = new HashMap<>();
-    Map<String, String> tagMap = new HashMap<>();
+    /** 扩展资源 */
+    Map<String, String> mFnMap = new HashMap<>();
+    /** FN Pkg Map */
+    Map<String, String> mFnpMap = new HashMap<>();
+    /** format Map */
+    Map<String, String> mFtMap = new HashMap<>();
+    /** default format Map */
+    Map<String, String> mFtcMap = new HashMap<>(0);
+    /** generalVirtualAttribute Set */
+    Set<String> mGeneralVirtualSet = new HashSet<>();
+    /** Virtual Class Map */
+    Map<String, String> mVirtualMap = new HashMap<>();
+    /** tagFactory Map */
+    Map<String, String> mTagfMap = new HashMap<>();
+    /** Tag Map */
+    Map<String, String> mTagMap = new HashMap<>();
     /** 资源loader配置 */
-    Map<String, String> resourceMap = new HashMap<>();
+    Map<String, String> mResourceMap = new HashMap<>();
 
     /** 缓冲数组的长度 */
-    int bufferSize = BeetlConfig.Default.BUFFER_SIZE;
+    int mBufferSize = BeetlConfig.Default.BUFFER_SIZE;
     /** buffer元素的个数 */
-    int bufferNum = BeetlConfig.Default.BUFFER_NUM;
+    int mBufferNum = BeetlConfig.Default.BUFFER_NUM;
 
     /** 模板是否整体使用安全输出功能，如果是，则不存在的值返回空，而不是报错 */
     boolean safeOutput = false;
     /** 使用类来动态决定定界符，而不是通过配置『DELIMITER_PLACEHOLDER_START』 */
-    String delimeterClass = null;
-    /*保存模板编译结果的缓存*/
-    String cacheClass = BeetlConfig.Default.ClassName.CACHE;
+    String mDelimiterConfig = null;
+    /** 类名 - 保存模板编译结果的缓存 */
+    String mCache = BeetlConfig.Default.ClassName.CACHE;
 
     /** 配置文件 */
-    Properties ps = null;
+    Properties mProperties = null;
 
     DelimeterHolder pd = null;
     DelimeterHolder sd = null;
     HtmlTagHolder tagConf = null;
 
-    ClassLoader classLoader = Thread.currentThread().getContextClassLoader() != null
+    ClassLoader mClassLoader = Thread.currentThread().getContextClassLoader() != null
             ? Thread.currentThread().getContextClassLoader()
             : Configuration.class.getClassLoader();
 
@@ -176,7 +182,7 @@ public class Configuration implements BeetlConfig {
      * @see "issue: https://gitee.com/xiandafu/beetl/issues/I2AQXA"
      */
     public Configuration(ClassLoader classLoader) throws IOException {
-        this.classLoader = classLoader;
+        this.mClassLoader = classLoader;
         initDefault();
     }
 
@@ -241,16 +247,16 @@ public class Configuration implements BeetlConfig {
         mPkgList.add("java.util.");
         mPkgList.add("java.lang.");
         // beetl默认
-        ps = new Properties();
-        ps.load(Configuration.class.getResourceAsStream("/org/beetl/core/beetl-default.properties"));
-        parseProperties(ps);
+        mProperties = new Properties();
+        mProperties.load(Configuration.class.getResourceAsStream("/org/beetl/core/beetl-default.properties"));
+        parseProperties(mProperties);
         // 应用默认
         // 有问题，在eclipse环境下
         InputStream ins = Configuration.class.getResourceAsStream("/beetl.properties");
         if (ins != null) {
-            ps.clear();
-            ps.load(ins);
-            parseProperties(ps);
+            mProperties.clear();
+            mProperties.load(ins);
+            parseProperties(mProperties);
         }
     }
 
@@ -289,130 +295,130 @@ public class Configuration implements BeetlConfig {
 
     protected void setValue(String key, String value) {
         if (key.equalsIgnoreCase(PropertiesKey.KEY_TEMPLATE_CHARSET)) {
-            this.mCharset = value;
+            mCharset = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMETER_CONFIG)) {
-            this.delimeterClass = value;
+            mDelimiterConfig = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_PLACEHOLDER_START)) {
-            this.mPlaceholderStart = value;
+            mPlaceholderStart = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_PLACEHOLDER_END)) {
-            this.mPlaceholderEnd = value;
+            mPlaceholderEnd = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_STATEMENT_START)) {
-            this.mStatementStart = value;
+            mStatementStart = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_STATEMENT_END)) {
-            this.mStatementEnd = (TextUtils.isEmpty(value) || TextUtils.equals(value, "null"))
+            mStatementEnd = (TextUtils.isEmpty(value) || TextUtils.equals(value, "null"))
                     ? null
                     : value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_PLACEHOLDER_START2)) { // 第二组定界符号
-            this.mPlaceholderStart2 = value;
+            mPlaceholderStart2 = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_PLACEHOLDER_END2)) {
-            this.mPlaceholderEnd2 = value;
+            mPlaceholderEnd2 = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_STATEMENT_START2)) {
-            this.mStatementStart2 = value;
+            mStatementStart2 = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_STATEMENT_END2)) {
-            this.mStatementEnd2 = (TextUtils.isBlank(value) || TextUtils.equals(value, "null"))
+            mStatementEnd2 = (TextUtils.isBlank(value) || TextUtils.equals(value, "null"))
                     ? null
                     : value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_NATIVE_CALL)) {
-            this.mNativeCall = Boolean.parseBoolean(value);
+            mNativeCall = Boolean.parseBoolean(value);
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_SAFE_OUTPUT)) {
-            this.safeOutput = Boolean.parseBoolean(value);
+            safeOutput = Boolean.parseBoolean(value);
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_IGNORE_CLIENT_IO_ERROR)) {
-            this.mIgnoreClientIOError = Boolean.parseBoolean(value);
+            mIgnoreClientIOError = Boolean.parseBoolean(value);
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DIRECT_BYTE_OUTPUT)) {
-            this.mDirectByteOutput = Boolean.parseBoolean(value);
+            mDirectByteOutput = Boolean.parseBoolean(value);
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_ERROR_HANDLER)) {
-            this.mErrorHandlerClass = (TextUtils.isBlank(value) || value.equals("null"))
+            mErrorHandlerClass = (TextUtils.isBlank(value) || value.equals("null"))
                     ? null
                     : value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_WEBAPP_EXT)) {
-            this.mWebAppExt = TextUtils.isEmpty(value)
+            mWebAppExt = TextUtils.isEmpty(value)
                     ? null
                     : value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_MVC_STRICT)) {
-            this.mMvcStrict = Boolean.parseBoolean(value);
+            mMvcStrict = Boolean.parseBoolean(value);
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_HTML_TAG_SUPPORT)) {
-            this.mHtmlTagSupport = Boolean.parseBoolean(value);
+            mHtmlTagSupport = Boolean.parseBoolean(value);
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_HTML_TAG_ATTR_CONVERT)) {
             if (!TextUtils.isBlank(value)) {
-                this.mHtmlTagAttributeConvertClass = value;
+                mHtmlTagAttributeConvertClass = value;
             }
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_HTML_TAG_FLAG)) {
-            this.mHtmlTagFlag = value;
+            mHtmlTagFlag = value;
             resetHtmlTag();
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_HTML_TAG_BINDING_ATTRIBUTE)) {
-            this.mHtmlTagBindingAttribute = value;
+            mHtmlTagBindingAttribute = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_IMPORT_PACKAGE)) {
-            this.mPkgList.addAll(Arrays.asList(TextUtils.split(value, ",|;")));
+            mPkgList.addAll(Arrays.asList(TextUtils.split(value, ",|;")));
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_ENGINE)) {
-            this.mEngine = value;
+            mEngine = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_NATIVE_SECUARTY_MANAGER)) {
-            this.mNativeSecurityManager = value;
+            mNativeSecurityManager = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_RESOURCE_LOADER)) {
-            this.mResourceLoader = value;
+            mResourceLoader = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_RESOURCE_LOADER)) {
-            this.mResourceLoader = value;
+            mResourceLoader = value;
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_BUFFER_MAX_SIZE)) {
-            this.bufferSize = Integer.parseInt(value);
-            if (bufferSize < BeetlConfig.Default.BUFFER_MIN_SIZE) {
+            this.mBufferSize = Integer.parseInt(value);
+            if (mBufferSize < BeetlConfig.Default.BUFFER_MIN_SIZE) {
                 throw new IllegalStateException("GLOBAL." + PropertiesKey.KEY_BUFFER_MAX_SIZE
                         + " 配置不能小于" + BeetlConfig.Default.BUFFER_MIN_SIZE);
             }
         } else if (key.equalsIgnoreCase(PropertiesKey.KEY_BUFFER_NUM)) {
-            this.bufferNum = Integer.parseInt(value);
+            this.mBufferNum = Integer.parseInt(value);
         } else {
             // 扩展
             if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.FN_DOT)) {
                 String fn = checkValue(value);
                 if (fn != null) {
-                    this.fnMap.put(getExtName(key), fn);
+                    this.mFnMap.put(getExtName(key), fn);
                 }
             } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.FNP_DOT)) {
                 String fnPkg = checkValue(value);
                 if (fnPkg != null) {
-                    this.fnPkgMap.put(getExtName(key), fnPkg);
+                    this.mFnpMap.put(getExtName(key), fnPkg);
                 }
             } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.FT_DOT)) {
                 String format = checkValue(value);
                 if (format != null) {
-                    this.formatMap.put(getExtName(key), format);
+                    this.mFtMap.put(getExtName(key), format);
                 }
             } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.FTC_DOT)) {
                 String defaultFormat = checkValue(value);
                 if (value != null) {
-                    this.defaultFormatMap.put(getExtName(key), defaultFormat);
+                    this.mFtcMap.put(getExtName(key), defaultFormat);
                 }
             } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.VIRTUAL_DOT)) {
                 String virtual = checkValue(value);
                 if (virtual != null) {
-                    this.virtualClass.put(getExtName(key), virtual);
+                    this.mVirtualMap.put(getExtName(key), virtual);
                 }
             } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.GENERAL_VIRTUAL_DOT)) {
-                this.generalVirtualAttributeSet.addAll(Arrays.asList(TextUtils.split(value, ";")));
+                this.mGeneralVirtualSet.addAll(Arrays.asList(TextUtils.split(value, ";")));
             } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.TAG_DOT)) {
                 String tag = checkValue(value);
                 if (tag != null) {
-                    this.tagMap.put(getExtName(key), tag);
+                    this.mTagMap.put(getExtName(key), tag);
                 }
             } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.TAGF_DOT)) {
-                this.tagFactoryMap.put(getExtName(key), value);
+                this.mTagfMap.put(getExtName(key), value);
             } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.RESOURCE_DOT)) {
-                this.resourceMap.put(getExtName(key), value);
+                this.mResourceMap.put(getExtName(key), value);
             } else if (key.equalsIgnoreCase(PropertiesKey.KEY_CACHE)) {
-                this.cacheClass = value;
+                this.mCache = value;
             }
         }
 
     }
 
     protected String checkValue(String value) {
-        String[] vals = TextUtils.split(value, TextUtils.COMMA);
+        String[] vals = TextUtils.split(value, COMMA);
         if (vals.length == 1) {
             return value;
         }
         String cls = vals[1];
         try {
             // 如果此类不存在，则不加入配置
-            Class.forName(cls, false, classLoader);
+            Class.forName(cls, false, mClassLoader);
         } catch (ClassNotFoundException e) {
             return null;
         }
@@ -420,13 +426,13 @@ public class Configuration implements BeetlConfig {
     }
 
     private static String getExtName(@NotNull String key) {
-        return key.substring(key.indexOf(TextUtils.DOT) + 1);
+        return key.substring(key.indexOf(DOT) + 1);
     }
 
     public int getIntProperty(String name, int defaultValue) {
-        String value = this.ps.getProperty(name.toUpperCase());
+        String value = this.mProperties.getProperty(name.toUpperCase());
         if (value == null) {
-            value = this.ps.getProperty(name.toLowerCase());
+            value = this.mProperties.getProperty(name.toLowerCase());
         }
         if (value == null) {
             return defaultValue;
@@ -651,71 +657,71 @@ public class Configuration implements BeetlConfig {
     }
 
     public Map<String, String> getFnMap() {
-        return fnMap;
+        return mFnMap;
     }
 
     public void setFnMap(Map<String, String> fnMap) {
-        this.fnMap = fnMap;
+        this.mFnMap = fnMap;
     }
 
-    public Map<String, String> getFnPkgMap() {
-        return fnPkgMap;
+    public Map<String, String> getFnpMap() {
+        return mFnpMap;
     }
 
-    public void setFnPkgMap(Map<String, String> fnPkgMap) {
-        this.fnPkgMap = fnPkgMap;
+    public void setFnpMap(Map<String, String> fnpMap) {
+        this.mFnpMap = fnpMap;
     }
 
-    public Map<String, String> getFormatMap() {
-        return formatMap;
+    public Map<String, String> getFtMap() {
+        return mFtMap;
     }
 
-    public void setFormatMap(Map<String, String> formatMap) {
-        this.formatMap = formatMap;
+    public void setFtMap(Map<String, String> ftMap) {
+        this.mFtMap = ftMap;
     }
 
-    public Map<String, String> getDefaultFormatMap() {
-        return defaultFormatMap;
+    public Map<String, String> getFtcMap() {
+        return mFtcMap;
     }
 
-    public void setDefaultFormatMap(Map<String, String> defaultFormatMap) {
-        this.defaultFormatMap = defaultFormatMap;
+    public void setFtcMap(Map<String, String> ftcMap) {
+        this.mFtcMap = ftcMap;
     }
 
-    public Set<String> getGeneralVirtualAttributeSet() {
-        return generalVirtualAttributeSet;
+    public Set<String> getGeneralVirtualSet() {
+        return mGeneralVirtualSet;
     }
 
-    public void setGeneralVirtualAttributeSet(Set<String> generalVirtualAttributeSet) {
-        this.generalVirtualAttributeSet = generalVirtualAttributeSet;
+    public void setGeneralVirtualSet(Set<String> generalVirtualSet) {
+        this.mGeneralVirtualSet = generalVirtualSet;
     }
 
-    public Map<String, String> getVirtualClass() {
-        return virtualClass;
+    public Map<String, String> getVirtualMap() {
+        return mVirtualMap;
     }
 
-    public void setVirtualClass(Map<String, String> virtualClass) {
-        this.virtualClass = virtualClass;
+    public void setVirtualMap(Map<String, String> virtualMap) {
+        this.mVirtualMap = virtualMap;
     }
 
-    public Map<String, String> getTagFactoryMap() {
-        return tagFactoryMap;
+    public Map<String, String> getTagfMap() {
+        return mTagfMap;
     }
 
-    public void setTagFactoryMap(Map<String, String> tagFactoryMap) {
-        this.tagFactoryMap = tagFactoryMap;
+    public void setTagfMap(Map<String, String> tagfMap) {
+        this.mTagfMap = tagfMap;
     }
 
     public Map<String, String> getTagMap() {
-        return tagMap;
+        return mTagMap;
     }
 
     public void setTagMap(Map<String, String> tagMap) {
-        this.tagMap = tagMap;
+        this.mTagMap = tagMap;
     }
 
     public String getProperty(String name) {
-        return this.ps.getProperty(name);
+        return this.mProperties.getProperty(name);
     }
 
     public String getResourceLoader() {
@@ -727,19 +733,19 @@ public class Configuration implements BeetlConfig {
     }
 
     public Map<String, String> getResourceMap() {
-        return resourceMap;
+        return mResourceMap;
     }
 
     public void setResourceMap(Map<String, String> resourceMap) {
-        this.resourceMap = resourceMap;
+        this.mResourceMap = resourceMap;
     }
 
-    public Properties getPs() {
-        return ps;
+    public Properties getProperties() {
+        return mProperties;
     }
 
-    public void setPs(Properties ps) {
-        this.ps = ps;
+    public void setProperties(Properties properties) {
+        this.mProperties = properties;
     }
 
     public boolean isSafeOutput() {
@@ -750,20 +756,20 @@ public class Configuration implements BeetlConfig {
         this.safeOutput = safeOutput;
     }
 
-    public String getDelimeterClass() {
-        return delimeterClass;
+    public String getDelimiterConfig() {
+        return mDelimiterConfig;
     }
 
-    public void setDelimeterClass(String delimeterClass) {
-        this.delimeterClass = delimeterClass;
+    public void setDelimiterConfig(String delimiterConfig) {
+        mDelimiterConfig = delimiterConfig;
     }
 
-    public String getCacheClass() {
-        return cacheClass;
+    public String getCache() {
+        return mCache;
     }
 
-    public void setCacheClass(String cacheClass) {
-        this.cacheClass = cacheClass;
+    public void setCache(String cache) {
+        mCache = cache;
     }
 
     public static class HtmlTagHolder {
