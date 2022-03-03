@@ -248,11 +248,11 @@ public class Configuration implements BeetlConfig {
         mPkgList.add("java.lang.");
         // beetl默认
         mProperties = new Properties();
-        mProperties.load(Configuration.class.getResourceAsStream("/org/beetl/core/beetl-default.properties"));
+        mProperties.load(Configuration.class.getResourceAsStream(Path.BEETL_DEFAULT_PROPERTIES));
         parseProperties(mProperties);
         // 应用默认
         // 有问题，在eclipse环境下
-        InputStream ins = Configuration.class.getResourceAsStream("/beetl.properties");
+        InputStream ins = Configuration.class.getResourceAsStream(Path.BEETL_PROPERTIES);
         if (ins != null) {
             mProperties.clear();
             mProperties.load(ins);

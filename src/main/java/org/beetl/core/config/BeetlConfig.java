@@ -18,6 +18,16 @@ public interface BeetlConfig {
     String COMMA = ",";
 
     /**
+     * 约定不变的文件路径
+     */
+    interface Path {
+        /** 路径 - 默认的配置(较全) */
+        String BEETL_DEFAULT_PROPERTIES = "/org/beetl/core/beetl-default.properties";
+        /** 路径 - 用户自定义的配置(用于覆盖) */
+        String BEETL_PROPERTIES = "/beetl.properties";
+    }
+
+    /**
      * 例如 beetl-default.properties 文件内的 key
      */
     interface PropertiesKey {
