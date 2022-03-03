@@ -28,6 +28,7 @@
 package org.beetl.core.runtime;
 
 import org.beetl.core.Configuration;
+import org.beetl.core.config.BeetlConfig;
 
 import java.util.function.Function;
 
@@ -36,7 +37,7 @@ import java.util.function.Function;
  *
  * @author xiandafu
  */
-public interface IBeetlCache {
+public interface IBeetlCache extends BeetlConfig {
 
 	void init(Configuration configuration);
 

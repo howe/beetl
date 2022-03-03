@@ -71,7 +71,7 @@ public class CacheTest extends BasicTestCase
 		try
 		{
 			cfg = Configuration.defaultConfiguration();
-			cfg.setCacheClass("org.beetl.core.impl.cache.LRUBeetlCache");
+			cfg.setCacheClass("org.beetl.ext.cache.LRUBeetlCache");
 			cfg.getPs().setProperty("cache.size",String.valueOf(size));
 		}
 		catch (IOException e)
@@ -89,7 +89,7 @@ public class CacheTest extends BasicTestCase
 		try
 		{
 			cfg = Configuration.defaultConfiguration();
-			cfg.setCacheClass("org.beetl.core.impl.cache.CaffeineCache");
+			cfg.setCacheClass("org.beetl.ext.cache.CaffeineCache");
 			cfg.getPs().setProperty("cache.size",String.valueOf(size));
 		}
 		catch (IOException e)

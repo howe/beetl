@@ -167,7 +167,7 @@ public class GroupTemplate {
 
     protected void initResourceLoader() {
         if (this.resourceLoader == null) {
-            this.resourceLoader = (ResourceLoader) ObjectUtil.instance(conf.resourceLoader, classLoader);
+            this.resourceLoader = (ResourceLoader) ObjectUtil.instance(conf.mResourceLoader, classLoader);
         }
         resourceLoader.init(this);
     }
@@ -183,14 +183,14 @@ public class GroupTemplate {
         this.initBuffers();
 
         classSearch = new ClassSearch(conf.getPkgList(), this);
-        mNativeSecurityManager = (INativeSecurityManager) ObjectUtil.instance(conf.getNativeSecurity(), this.classLoader);
-        if (conf.errorHandlerClass == null) {
+        mNativeSecurityManager = (INativeSecurityManager) ObjectUtil.instance(conf.getNativeSecurityManager(), this.classLoader);
+        if (conf.mErrorHandlerClass == null) {
             errorHandler = null;
         } else {
-            errorHandler = (IErrorHandler) ObjectUtil.instance(conf.errorHandlerClass, classLoader);
+            errorHandler = (IErrorHandler) ObjectUtil.instance(conf.mErrorHandlerClass, classLoader);
         }
 
-        htmlTagAttrNameConvert = (IAttributeNameConvert) ObjectUtil.instance(conf.htmlTagAttributeConvert, classLoader);
+        htmlTagAttrNameConvert = (IAttributeNameConvert) ObjectUtil.instance(conf.mHtmlTagAttributeConvertClass, classLoader);
 
         if(conf.delimeterClass!=null){
         	this.delimeterConfig = (DelimeterConfig)ObjectUtil.instance(conf.delimeterClass,classLoader);
@@ -246,7 +246,7 @@ public class GroupTemplate {
         }
 
         // 原始类型无法通过反射获取，因此不再配置文件里
-        Format numberFormat = temp.get(BeetlConfig.Default.ClassName.DEFAULT_NUMBER_FORMAT);
+        Format numberFormat = temp.get(BeetlConfig.Default.ClassName.NUMBER_FORMAT);
         this.registerDefaultFormat(short.class, numberFormat);
         this.registerDefaultFormat(long.class, numberFormat);
         this.registerDefaultFormat(int.class, numberFormat);
@@ -794,7 +794,7 @@ public class GroupTemplate {
     }
 
     public void enableStrict() {
-        this.conf.setStrict(true);
+        this.conf.setMvcStrict(true);
     }
 
     /**

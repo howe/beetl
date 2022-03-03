@@ -1,4 +1,4 @@
-package org.beetl.core.impl.cache;
+package org.beetl.ext.cache;
 
 import org.beetl.core.Configuration;
 import org.beetl.core.runtime.IBeetlCache;
@@ -22,7 +22,7 @@ public class LRUBeetlCache implements IBeetlCache {
 
 	@Override
 	public void init(Configuration configuration) {
-		int size = configuration.getIntProperty("cache.size",256);
+		int size = configuration.getIntProperty(PropertiesKey.KEY_CACHE_SIZE, Default.CACHE_SIZE);
 		lruCache = Collections.synchronizedMap(new LRUCache(size));
 	}
 

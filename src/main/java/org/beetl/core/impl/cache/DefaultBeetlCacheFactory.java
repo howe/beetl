@@ -43,10 +43,7 @@ public class DefaultBeetlCacheFactory {
     /** DEBUG flag */
     private static final boolean DEBUG = BeetlConfig.DEBUG;
     /** Log TAG */
-    private static final String TAG = "ProgramCacheFactory";
-
-    /** 缓存实现类的类名 */
-    static  String DEFAULT_CACHE_CLASS_NAME = "org.beetl.core.impl.cache.DefaultBeetlCache";
+    private static final String TAG = "DefaultBeetlCacheFactory";
 
     /**
      * 不允许实例化
@@ -57,17 +54,18 @@ public class DefaultBeetlCacheFactory {
     /**
      * 默认的缓存实现
      *
-     * @return 如果通过 {@link #DEFAULT_CACHE_CLASS_NAME} 获取缓存实例失败，则返回一个 {@link DefaultBeetlCache} 类型的新实例
+     * @return 如果通过 {@link BeetlConfig.Default.ClassName#CACHE} 获取缓存实例失败，则返回一个 {@link DefaultBeetlCache} 类型的新实例
      */
     @NotNull
     public static IBeetlCache defaultCache() {
-        return loadCache(DEFAULT_CACHE_CLASS_NAME);
+        return loadCache(BeetlConfig.Default.ClassName.CACHE);
     }
 
     /**
      * 默认的缓存实现
      *
-     * @return 如果通过 {@link #DEFAULT_CACHE_CLASS_NAME} 获取缓存实例失败，则返回一个 {@link DefaultBeetlCache} 类型的新实例
+     * TODO： 在 BeetlRuntime 中改为通用的
+     * @return 如果通过 {@link BeetlConfig.Default.ClassName#CACHE} 获取缓存实例失败，则返回一个 {@link DefaultBeetlCache} 类型的新实例
      */
     @NotNull
     public static IBeetlCache loadCache(String className) {
@@ -79,8 +77,7 @@ public class DefaultBeetlCacheFactory {
             return (IBeetlCache) ObjectUtil.instance(className, loader);
         } catch (Exception ex) {
             if (DEBUG) {
-                Log.d(TAG, "#loadCache fail."
-                        + " className=" + className + " classLoader=" + loader + " ex=\n" + ex.toString());
+                Log.d(TAG, "#loadCache fail. className=" + className + " classLoader=" + loader + " ex=\n" + ex);
             }
             return new DefaultBeetlCache();
         }

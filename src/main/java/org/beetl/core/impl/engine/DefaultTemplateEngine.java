@@ -10,7 +10,7 @@ import org.antlr.v4.runtime.CommonTokenStream;
 import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
-import org.beetl.core.TemplateEngine;
+import org.beetl.core.runtime.TemplateEngine;
 import org.beetl.core.parser.BeetlAntlrErrorStrategy;
 import org.beetl.core.parser.BeetlLexer;
 import org.beetl.core.parser.BeetlParser;
@@ -127,7 +127,7 @@ public class DefaultTemplateEngine implements TemplateEngine, IGrammarConstants 
      * @param groupTemplate  组模板
      */
     protected void setStrictDisableGrammars(GrammarCreator grammarCreator, GroupTemplate groupTemplate) {
-        if (groupTemplate.getConf().isStrict()) {
+        if (groupTemplate.getConf().isMvcStrict()) {
             for (String disableGrammar : STRICT_DISABLE_GRAMMARS) {
                 grammarCreator.addDisableGrammar(disableGrammar);
             }

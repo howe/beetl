@@ -91,21 +91,21 @@ public class Template {
      * 获取模板输出的文本,输出到Writer里.可以使用{@code CachedStringWriter}来提高极限性能
      */
     public void renderTo(Writer writer) throws BeetlException {
-        this.renderTo(ByteWriter.create(writer, cf.charset, ctx));
+        this.renderTo(ByteWriter.create(writer, cf.mCharset, ctx));
     }
 
     /**
      * 获取模板输出的文本,输出到OutputStream里,tempalte必须在二进制输出模式下才能使用
      */
     public void renderTo(OutputStream os) throws BeetlException {
-        this.renderTo(ByteWriter.create(os, cf.charset, ctx));
+        this.renderTo(ByteWriter.create(os, cf.mCharset, ctx));
     }
 
     public void renderTo(ByteWriter byteWriter) {
 
         try {
             ctx.byteWriter = byteWriter;
-            ctx.byteOutputMode = cf.directByteOutput;
+            ctx.byteOutputMode = cf.mDirectByteOutput;
             ctx.gt = this.gt;
             ctx.template = this;
             if (gt.sharedVars != null) {
@@ -151,7 +151,7 @@ public class Template {
             // 是否打印异常，只有根模板才能打印异常
             if (!isRoot) throw e;
 
-            if (e.detailCode == BeetlException.CLIENT_IO_ERROR_ERROR && ctx.gt.conf.isIgnoreClientIOError) {
+            if (e.detailCode == BeetlException.CLIENT_IO_ERROR_ERROR && ctx.gt.conf.mIgnoreClientIOError) {
                 return;
             }
 
@@ -171,7 +171,7 @@ public class Template {
             }
 
         } catch (IOException e) {
-            if (!ctx.gt.conf.isIgnoreClientIOError) {
+            if (!ctx.gt.conf.mIgnoreClientIOError) {
 
                 BeetlException be = new BeetlException(BeetlException.CLIENT_IO_ERROR_ERROR, e.getMessage(), e);
                 be.pushResource(this.resource);

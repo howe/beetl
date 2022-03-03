@@ -132,14 +132,14 @@ public class Script<T>  extends Template{
      * 获取模板输出的文本,输出到Writer里
      */
     public void renderTo(Writer writer) throws BeetlException {
-        this.renderTo(ByteWriter.create(writer, cf.charset, ctx));
+        this.renderTo(ByteWriter.create(writer, cf.mCharset, ctx));
     }
 
     public void renderTo(ByteWriter byteWriter) {
 
         try {
             ctx.byteWriter = byteWriter;
-            ctx.byteOutputMode = cf.directByteOutput;
+            ctx.byteOutputMode = cf.mDirectByteOutput;
             ctx.gt = this.gt;
 
             program.metaData.initContext(ctx);

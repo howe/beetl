@@ -45,61 +45,61 @@ import org.jetbrains.annotations.NotNull;
  *
  * @author xiandafu
  */
-public class Configuration implements BeetlConfig.PropertiesKey {
+public class Configuration implements BeetlConfig {
 
     /** 模板字符集 */
-    String charset = BeetlConfig.Default.CHARSET_NAME;
+    String mCharset = BeetlConfig.Default.CHARSET_NAME;
 
     /** 模板占位起始符号 */
-    String placeholderStart = BeetlConfig.Default.PLACEHOLDER_START;
+    String mPlaceholderStart = BeetlConfig.Default.PLACEHOLDER_START;
     /** 模板占位结束符号 */
-    String placeholderEnd = BeetlConfig.Default.PLACEHOLDER_END;
+    String mPlaceholderEnd = BeetlConfig.Default.PLACEHOLDER_END;
     /** 模板占位起始符号 */
-    String placeholderStart2 = null;
+    String mPlaceholderStart2 = null;
     /** 模板占位结束符号 */
-    String placeholderEnd2 = null;
+    String mPlaceholderEnd2 = null;
 
     /** 控制语句起始符号 */
-    String statementStart = BeetlConfig.Default.STATEMENT_START;
+    String mStatementStart = BeetlConfig.Default.STATEMENT_START;
     /** 控制语句结束符号 */
-    String statementEnd = BeetlConfig.Default.STATEMENT_END;
+    String mStatementEnd = BeetlConfig.Default.STATEMENT_END;
     /** 控制语句起始符号 */
-    String statementStart2 = null;
+    String mStatementStart2 = null;
     /** 控制语句结束符号 */
-    String statementEnd2 = null;
+    String mStatementEnd2 = null;
 
     /** html tag 标识符号 */
-    String htmlTagFlag = BeetlConfig.Default.TAG_FLAG;
+    String mHtmlTagFlag = BeetlConfig.Default.HTML_TAG_FLAG;
     /** 是否允许html tag，在web编程中，有可能用到html tag，最好允许 */
-    boolean isHtmlTagSupport = BeetlConfig.Default.TAG_ENABLE;
+    boolean mHtmlTagSupport = BeetlConfig.Default.HTML_TAG_SUPPORT;
     /** HTML标签开始符号 */
-    String htmlTagStart;
+    String mHtmlTagStart;
     /** HTML标签结束符号 */
-    String htmlTagEnd;
+    String mHtmlTagEnd;
 
     /** 是否允许直接调用class */
-    boolean nativeCall = BeetlConfig.Default.NATIVE_CALL_ENABLE;
+    boolean mNativeCall = BeetlConfig.Default.NATIVE_CALL;
     /** 输出模式，默认是字符集输出，改成byte输出提高性能 */
-    boolean directByteOutput = BeetlConfig.Default.DIRECT_BYTE_OUTPUT_ENABLE;
+    boolean mDirectByteOutput = BeetlConfig.Default.DIRECT_BYTE_OUTPUT;
     /** 严格mvc应用，只有变态的的人才打开此选项 */
-    boolean isStrict = BeetlConfig.Default.STRICT_ENABLE;
+    boolean mMvcStrict = BeetlConfig.Default.MVC_STRICT;
 
     /** 是否忽略客户端的网络异常 */
-    boolean isIgnoreClientIOError = BeetlConfig.Default.IGNORE_CLIENT_IO_ERROR;
+    boolean mIgnoreClientIOError = BeetlConfig.Default.IGNORE_CLIENT_IO_ERROR;
 
     /** 错误处理类 */
-    String errorHandlerClass = BeetlConfig.Default.ClassName.DEFAULT_ERROR_HANDLER_CLASS_NAME;
+    String mErrorHandlerClass = BeetlConfig.Default.ClassName.ERROR_HANDLER;
 
     /** html 绑定的属性，如&lt;aa var="customer"> */
-    String htmlTagBindingAttribute = BeetlConfig.Default.TAG_BINDING_ATTRIBUTE;
+    String mHtmlTagBindingAttribute = BeetlConfig.Default.TAG_BINDING_ATTRIBUTE;
     /** 属性名称转换的实现类 */
-    String htmlTagAttributeConvert = BeetlConfig.Default.ClassName.DEFAULT_ATTRIBUTE_NAME_CONVERT;
+    String mHtmlTagAttributeConvertClass = BeetlConfig.Default.ClassName.ATTRIBUTE_NAME_CONVERT;
 
     /** 类搜索的包名列表 */
-    Set<String> pkgList = new HashSet<>();
+    Set<String> mPkgList = new HashSet<>();
 
     /** 渲染web 前执行的代码，需要实现WebRenderExt接口，如果为空，则不做操作 */
-    String webAppExt = null;
+    String mWebAppExt = null;
 
     /** html方法和html标签是否使用特殊的定界符，如模板使用简介的@和回车,html 标签和html tag使用<%%> */
     boolean hasFunctionLimiter = false;
@@ -109,9 +109,9 @@ public class Configuration implements BeetlConfig.PropertiesKey {
     // 关于引擎的设置
 
     /** {@code String engine = "org.beetl.core.DefaultTemplateEngine";} */
-    String engine = BeetlConfig.Default.ClassName.DEFAULT_RUNTIME_ENGINE;
-    String nativeSecurity = BeetlConfig.Default.ClassName.DEFAULT_NATIVE_SECURITY_MANAGER;
-    String resourceLoader = BeetlConfig.Default.ClassName.DEFAULT_RESOURCE_LOADER;
+    String mEngine = BeetlConfig.Default.ClassName.ENGINE;
+    String mNativeSecurityManager = BeetlConfig.Default.ClassName.NATIVE_SECURITY_MANAGER;
+    String mResourceLoader = BeetlConfig.Default.ClassName.RESOURCE_LOADER;
 
     // 扩展资源
     Map<String, String> fnMap = new HashMap<>();
@@ -136,7 +136,7 @@ public class Configuration implements BeetlConfig.PropertiesKey {
     /** 使用类来动态决定定界符，而不是通过配置『DELIMITER_PLACEHOLDER_START』 */
     String delimeterClass = null;
     /*保存模板编译结果的缓存*/
-    String cacheClass = BeetlConfig.Default.ClassName.DEFAULT_BEETL_CACHE;
+    String cacheClass = BeetlConfig.Default.ClassName.CACHE;
 
     /** 配置文件 */
     Properties ps = null;
@@ -196,50 +196,50 @@ public class Configuration implements BeetlConfig.PropertiesKey {
     }
 
     private void buildDelimeter() {
-        if (TextUtils.isBlank(placeholderStart) || TextUtils.isBlank(placeholderEnd)) {
+        if (TextUtils.isBlank(mPlaceholderStart) || TextUtils.isBlank(mPlaceholderEnd)) {
             throw new IllegalArgumentException("占位符不能为空");
         }
 
-        if (this.placeholderStart2 != null) {
-            if (TextUtils.isBlank(placeholderStart2) || TextUtils.isBlank(placeholderEnd2)) {
+        if (this.mPlaceholderStart2 != null) {
+            if (TextUtils.isBlank(mPlaceholderStart2) || TextUtils.isBlank(mPlaceholderEnd2)) {
                 throw new IllegalArgumentException("定义了2对占位符配置，但占位符2不能为空");
             }
-            pd = new DelimeterHolder(placeholderStart.toCharArray(), placeholderEnd.toCharArray(),
-                    placeholderStart2.toCharArray(), placeholderEnd2.toCharArray());
+            pd = new DelimeterHolder(mPlaceholderStart.toCharArray(), mPlaceholderEnd.toCharArray(),
+                    mPlaceholderStart2.toCharArray(), mPlaceholderEnd2.toCharArray());
         } else {
-            pd = new DelimeterHolder(placeholderStart.toCharArray(), placeholderEnd.toCharArray());
+            pd = new DelimeterHolder(mPlaceholderStart.toCharArray(), mPlaceholderEnd.toCharArray());
         }
 
-        if (TextUtils.isBlank(statementStart)) {
+        if (TextUtils.isBlank(mStatementStart)) {
             throw new IllegalArgumentException("定界符起始符号不能为空");
         }
-        if (this.statementStart2 != null) {
-            if (TextUtils.isBlank(statementStart2)) {
+        if (this.mStatementStart2 != null) {
+            if (TextUtils.isBlank(mStatementStart2)) {
                 throw new IllegalArgumentException("定义了2对定界符配置，但定界符起始符号不能为空");
             }
-            sd = new DelimeterHolder(statementStart.toCharArray(),
-                    statementEnd != null
-                            ? statementEnd.toCharArray()
+            sd = new DelimeterHolder(mStatementStart.toCharArray(),
+                    mStatementEnd != null
+                            ? mStatementEnd.toCharArray()
                             : null,
-                    statementStart2.toCharArray(),
-                    statementEnd2 != null
-                            ? statementEnd2.toCharArray()
+                    mStatementStart2.toCharArray(),
+                    mStatementEnd2 != null
+                            ? mStatementEnd2.toCharArray()
                             : null);
         } else {
-            sd = new DelimeterHolder(statementStart.toCharArray(),
-                    statementEnd != null
-                            ? statementEnd.toCharArray()
+            sd = new DelimeterHolder(mStatementStart.toCharArray(),
+                    mStatementEnd != null
+                            ? mStatementEnd.toCharArray()
                             : null);
         }
 
-        tagConf = new HtmlTagHolder(htmlTagStart, htmlTagEnd, htmlTagBindingAttribute, isHtmlTagSupport);
+        tagConf = new HtmlTagHolder(mHtmlTagStart, mHtmlTagEnd, mHtmlTagBindingAttribute, mHtmlTagSupport);
     }
 
     private void initDefault() throws IOException {
         resetHtmlTag();
         // 总是添加这俩个
-        pkgList.add("java.util.");
-        pkgList.add("java.lang.");
+        mPkgList.add("java.util.");
+        mPkgList.add("java.lang.");
         // beetl默认
         ps = new Properties();
         ps.load(Configuration.class.getResourceAsStream("/org/beetl/core/beetl-default.properties"));
@@ -255,8 +255,8 @@ public class Configuration implements BeetlConfig.PropertiesKey {
     }
 
     private void resetHtmlTag() {
-        htmlTagStart = "<" + htmlTagFlag;
-        htmlTagEnd = "</" + htmlTagFlag;
+        mHtmlTagStart = "<" + mHtmlTagFlag;
+        mHtmlTagEnd = "</" + mHtmlTagFlag;
     }
 
     public void add(File file) throws IOException {
@@ -288,115 +288,116 @@ public class Configuration implements BeetlConfig.PropertiesKey {
     }
 
     protected void setValue(String key, String value) {
-        if (key.equalsIgnoreCase(KEY_TEMPLATE_CHARSET)) {
-            this.charset = value;
-        } else if (key.equalsIgnoreCase(KEY_DELIMETER_CONFIG)) {
+        if (key.equalsIgnoreCase(PropertiesKey.KEY_TEMPLATE_CHARSET)) {
+            this.mCharset = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMETER_CONFIG)) {
             this.delimeterClass = value;
-        } else if (key.equalsIgnoreCase(KEY_DELIMITER_PLACEHOLDER_START)) {
-            this.placeholderStart = value;
-        } else if (key.equalsIgnoreCase(KEY_DELIMITER_PLACEHOLDER_END)) {
-            this.placeholderEnd = value;
-        } else if (key.equalsIgnoreCase(KEY_DELIMITER_STATEMENT_START)) {
-            this.statementStart = value;
-        } else if (key.equalsIgnoreCase(KEY_DELIMITER_STATEMENT_END)) {
-            this.statementEnd = (TextUtils.isEmpty(value) || TextUtils.equals(value, "null"))
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_PLACEHOLDER_START)) {
+            this.mPlaceholderStart = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_PLACEHOLDER_END)) {
+            this.mPlaceholderEnd = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_STATEMENT_START)) {
+            this.mStatementStart = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_STATEMENT_END)) {
+            this.mStatementEnd = (TextUtils.isEmpty(value) || TextUtils.equals(value, "null"))
                     ? null
                     : value;
-        } else if (key.equalsIgnoreCase(KEY_DELIMITER_PLACEHOLDER_START2)) { // 第二组定界符号
-            this.placeholderStart2 = value;
-        } else if (key.equalsIgnoreCase(KEY_DELIMITER_PLACEHOLDER_END2)) {
-            this.placeholderEnd2 = value;
-        } else if (key.equalsIgnoreCase(KEY_DELIMITER_STATEMENT_START2)) {
-            this.statementStart2 = value;
-        } else if (key.equalsIgnoreCase(KEY_DELIMITER_STATEMENT_END2)) {
-            this.statementEnd2 = (TextUtils.isBlank(value) || TextUtils.equals(value, "null"))
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_PLACEHOLDER_START2)) { // 第二组定界符号
+            this.mPlaceholderStart2 = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_PLACEHOLDER_END2)) {
+            this.mPlaceholderEnd2 = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_STATEMENT_START2)) {
+            this.mStatementStart2 = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DELIMITER_STATEMENT_END2)) {
+            this.mStatementEnd2 = (TextUtils.isBlank(value) || TextUtils.equals(value, "null"))
                     ? null
                     : value;
-        } else if (key.equalsIgnoreCase(KEY_NATIVE_CALL)) {
-            this.nativeCall = Boolean.parseBoolean(value);
-        } else if (key.equalsIgnoreCase(KEY_SAFE_OUTPUT)) {
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_NATIVE_CALL)) {
+            this.mNativeCall = Boolean.parseBoolean(value);
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_SAFE_OUTPUT)) {
             this.safeOutput = Boolean.parseBoolean(value);
-        } else if (key.equalsIgnoreCase(KEY_IGNORE_CLIENT_IO_ERROR)) {
-            this.isIgnoreClientIOError = Boolean.parseBoolean(value);
-        } else if (key.equalsIgnoreCase(KEY_DIRECT_BYTE_OUTPUT)) {
-            this.directByteOutput = Boolean.parseBoolean(value);
-        } else if (key.equalsIgnoreCase(KEY_ERROR_HANDLER)) {
-            this.errorHandlerClass = (TextUtils.isBlank(value) || value.equals("null"))
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_IGNORE_CLIENT_IO_ERROR)) {
+            this.mIgnoreClientIOError = Boolean.parseBoolean(value);
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_DIRECT_BYTE_OUTPUT)) {
+            this.mDirectByteOutput = Boolean.parseBoolean(value);
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_ERROR_HANDLER)) {
+            this.mErrorHandlerClass = (TextUtils.isBlank(value) || value.equals("null"))
                     ? null
                     : value;
-        } else if (key.equalsIgnoreCase(KEY_WEBAPP_EXT)) {
-            this.webAppExt = TextUtils.isEmpty(value)
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_WEBAPP_EXT)) {
+            this.mWebAppExt = TextUtils.isEmpty(value)
                     ? null
                     : value;
-        } else if (key.equalsIgnoreCase(KEY_MVC_STRICT)) {
-            this.isStrict = Boolean.parseBoolean(value);
-        } else if (key.equalsIgnoreCase(KEY_HTML_TAG_SUPPORT)) {
-            this.isHtmlTagSupport = Boolean.parseBoolean(value);
-        } else if (key.equalsIgnoreCase(KEY_HTML_TAG_ATTR_CONVERT)) {
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_MVC_STRICT)) {
+            this.mMvcStrict = Boolean.parseBoolean(value);
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_HTML_TAG_SUPPORT)) {
+            this.mHtmlTagSupport = Boolean.parseBoolean(value);
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_HTML_TAG_ATTR_CONVERT)) {
             if (!TextUtils.isBlank(value)) {
-                this.htmlTagAttributeConvert = value;
+                this.mHtmlTagAttributeConvertClass = value;
             }
-        } else if (key.equalsIgnoreCase(KEY_HTML_TAG_FLAG)) {
-            this.htmlTagFlag = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_HTML_TAG_FLAG)) {
+            this.mHtmlTagFlag = value;
             resetHtmlTag();
-        } else if (key.equalsIgnoreCase(KEY_HTML_TAG_BINDING_ATTRIBUTE)) {
-            this.htmlTagBindingAttribute = value;
-        } else if (key.equalsIgnoreCase(KEY_IMPORT_PACKAGE)) {
-            this.pkgList.addAll(Arrays.asList(TextUtils.split(value, ",|;")));
-        } else if (key.equalsIgnoreCase(KEY_ENGINE)) {
-            this.engine = value;
-        } else if (key.equalsIgnoreCase(KEY_NATIVE_SECUARTY_MANAGER)) {
-            this.nativeSecurity = value;
-        } else if (key.equalsIgnoreCase(KEY_RESOURCE_LOADER)) {
-            this.resourceLoader = value;
-        } else if (key.equalsIgnoreCase(KEY_RESOURCE_LOADER)) {
-            this.resourceLoader = value;
-        } else if (key.equalsIgnoreCase(KEY_BUFFER_MAX_SIZE)) {
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_HTML_TAG_BINDING_ATTRIBUTE)) {
+            this.mHtmlTagBindingAttribute = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_IMPORT_PACKAGE)) {
+            this.mPkgList.addAll(Arrays.asList(TextUtils.split(value, ",|;")));
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_ENGINE)) {
+            this.mEngine = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_NATIVE_SECUARTY_MANAGER)) {
+            this.mNativeSecurityManager = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_RESOURCE_LOADER)) {
+            this.mResourceLoader = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_RESOURCE_LOADER)) {
+            this.mResourceLoader = value;
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_BUFFER_MAX_SIZE)) {
             this.bufferSize = Integer.parseInt(value);
             if (bufferSize < BeetlConfig.Default.BUFFER_MIN_SIZE) {
-                throw new IllegalStateException("GLOBAL." + KEY_BUFFER_MAX_SIZE + " 配置不能小于" + BeetlConfig.Default.BUFFER_MIN_SIZE);
+                throw new IllegalStateException("GLOBAL." + PropertiesKey.KEY_BUFFER_MAX_SIZE
+                        + " 配置不能小于" + BeetlConfig.Default.BUFFER_MIN_SIZE);
             }
-        } else if (key.equalsIgnoreCase(KEY_BUFFER_NUM)) {
+        } else if (key.equalsIgnoreCase(PropertiesKey.KEY_BUFFER_NUM)) {
             this.bufferNum = Integer.parseInt(value);
         } else {
             // 扩展
-            if (TextUtils.startsWithIgnoreCase(key, Prefix.FN_DOT)) {
+            if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.FN_DOT)) {
                 String fn = checkValue(value);
                 if (fn != null) {
                     this.fnMap.put(getExtName(key), fn);
                 }
-            } else if (TextUtils.startsWithIgnoreCase(key, Prefix.FNP_DOT)) {
+            } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.FNP_DOT)) {
                 String fnPkg = checkValue(value);
                 if (fnPkg != null) {
                     this.fnPkgMap.put(getExtName(key), fnPkg);
                 }
-            } else if (TextUtils.startsWithIgnoreCase(key, Prefix.FT_DOT)) {
+            } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.FT_DOT)) {
                 String format = checkValue(value);
                 if (format != null) {
                     this.formatMap.put(getExtName(key), format);
                 }
-            } else if (TextUtils.startsWithIgnoreCase(key, Prefix.FTC_DOT)) {
+            } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.FTC_DOT)) {
                 String defaultFormat = checkValue(value);
                 if (value != null) {
                     this.defaultFormatMap.put(getExtName(key), defaultFormat);
                 }
-            } else if (TextUtils.startsWithIgnoreCase(key, Prefix.VIRTUAL_DOT)) {
+            } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.VIRTUAL_DOT)) {
                 String virtual = checkValue(value);
                 if (virtual != null) {
                     this.virtualClass.put(getExtName(key), virtual);
                 }
-            } else if (TextUtils.startsWithIgnoreCase(key, Prefix.GENERAL_VIRTUAL_DOT)) {
+            } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.GENERAL_VIRTUAL_DOT)) {
                 this.generalVirtualAttributeSet.addAll(Arrays.asList(TextUtils.split(value, ";")));
-            } else if (TextUtils.startsWithIgnoreCase(key, Prefix.TAG_DOT)) {
+            } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.TAG_DOT)) {
                 String tag = checkValue(value);
                 if (tag != null) {
                     this.tagMap.put(getExtName(key), tag);
                 }
-            } else if (TextUtils.startsWithIgnoreCase(key, Prefix.TAGF_DOT)) {
+            } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.TAGF_DOT)) {
                 this.tagFactoryMap.put(getExtName(key), value);
-            } else if (TextUtils.startsWithIgnoreCase(key, Prefix.RESOURCE_DOT)) {
+            } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.RESOURCE_DOT)) {
                 this.resourceMap.put(getExtName(key), value);
-            } else if (key.equalsIgnoreCase(KEY_CACHE)) {
+            } else if (key.equalsIgnoreCase(PropertiesKey.KEY_CACHE)) {
                 this.cacheClass = value;
             }
         }
@@ -422,84 +423,95 @@ public class Configuration implements BeetlConfig.PropertiesKey {
         return key.substring(key.indexOf(TextUtils.DOT) + 1);
     }
 
+    public int getIntProperty(String name, int defaultValue) {
+        String value = this.ps.getProperty(name.toUpperCase());
+        if (value == null) {
+            value = this.ps.getProperty(name.toLowerCase());
+        }
+        if (value == null) {
+            return defaultValue;
+        }
+        return Integer.parseInt(value.trim());
+    }
+
     // =================================================================================================================
     //                                          getter / setter 方法
     // =================================================================================================================
 
     public String getCharset() {
-        return charset;
+        return mCharset;
     }
 
     public String getPlaceholderStart() {
-        return placeholderStart;
+        return mPlaceholderStart;
     }
 
     public void setPlaceholderStart(String placeholderStart) {
-        this.placeholderStart = placeholderStart;
+        this.mPlaceholderStart = placeholderStart;
     }
 
     public String getPlaceholderEnd() {
-        return placeholderEnd;
+        return mPlaceholderEnd;
     }
 
     public void setPlaceholderEnd(String placeholderEnd) {
-        this.placeholderEnd = placeholderEnd;
+        this.mPlaceholderEnd = placeholderEnd;
     }
 
     public String getStatementStart() {
-        return statementStart;
+        return mStatementStart;
     }
 
     public void setStatementStart(String statementStart) {
-        this.statementStart = statementStart;
+        this.mStatementStart = statementStart;
     }
 
     public String getStatementEnd() {
-        return statementEnd;
+        return mStatementEnd;
     }
 
     public void setStatementEnd(String statementEnd) {
-        this.statementEnd = statementEnd;
+        this.mStatementEnd = statementEnd;
     }
 
     public String getPlaceholderStart2() {
-        return placeholderStart2;
+        return mPlaceholderStart2;
     }
 
     public void setPlaceholderStart2(String placeholderStart2) {
-        this.placeholderStart2 = placeholderStart2;
+        this.mPlaceholderStart2 = placeholderStart2;
     }
 
     public String getPlaceholderEnd2() {
-        return placeholderEnd2;
+        return mPlaceholderEnd2;
     }
 
     public void setPlaceholderEnd2(String placeholderEnd2) {
-        this.placeholderEnd2 = placeholderEnd2;
+        this.mPlaceholderEnd2 = placeholderEnd2;
     }
 
     public String getStatementStart2() {
-        return statementStart2;
+        return mStatementStart2;
     }
 
     public void setStatementStart2(String statementStart2) {
-        this.statementStart2 = statementStart2;
+        this.mStatementStart2 = statementStart2;
     }
 
     public String getStatementEnd2() {
-        return statementEnd2;
+        return mStatementEnd2;
     }
 
     public void setStatementEnd2(String statementEnd2) {
-        this.statementEnd2 = statementEnd2;
+        this.mStatementEnd2 = statementEnd2;
     }
 
     public String getHtmlTagFlag() {
-        return htmlTagFlag;
+        return mHtmlTagFlag;
     }
 
     public void setHtmlTagFlag(String htmlTagFlag) {
-        this.htmlTagFlag = htmlTagFlag;
+        this.mHtmlTagFlag = htmlTagFlag;
     }
 
     public DelimeterHolder getPlaceHolderDelimeter() {
@@ -519,123 +531,123 @@ public class Configuration implements BeetlConfig.PropertiesKey {
     }
 
     public boolean isHtmlTagSupport() {
-        return isHtmlTagSupport;
+        return mHtmlTagSupport;
     }
 
     public void setHtmlTagSupport(boolean isHtmlTagSupport) {
-        this.isHtmlTagSupport = isHtmlTagSupport;
+        this.mHtmlTagSupport = isHtmlTagSupport;
     }
 
     public boolean isNativeCall() {
-        return nativeCall;
+        return mNativeCall;
     }
 
     public void setNativeCall(boolean nativeCall) {
-        this.nativeCall = nativeCall;
+        this.mNativeCall = nativeCall;
     }
 
     public boolean isDirectByteOutput() {
-        return directByteOutput;
+        return mDirectByteOutput;
     }
 
     public void setDirectByteOutput(boolean directByteOutput) {
-        this.directByteOutput = directByteOutput;
+        this.mDirectByteOutput = directByteOutput;
     }
 
-    public boolean isStrict() {
-        return isStrict;
+    public boolean isMvcStrict() {
+        return mMvcStrict;
     }
 
-    public void setStrict(boolean isStrict) {
-        this.isStrict = isStrict;
+    public void setMvcStrict(boolean isStrict) {
+        this.mMvcStrict = isStrict;
     }
 
     public String getHtmlTagStart() {
-        return htmlTagStart;
+        return mHtmlTagStart;
     }
 
     public void setHtmlTagStart(String htmlTagStart) {
-        this.htmlTagStart = htmlTagStart;
+        this.mHtmlTagStart = htmlTagStart;
     }
 
     public String getHtmlTagEnd() {
-        return htmlTagEnd;
+        return mHtmlTagEnd;
     }
 
     public void setHtmlTagEnd(String htmlTagEnd) {
-        this.htmlTagEnd = htmlTagEnd;
+        this.mHtmlTagEnd = htmlTagEnd;
     }
 
     public String getHtmlTagBindingAttribute() {
-        return htmlTagBindingAttribute;
+        return mHtmlTagBindingAttribute;
     }
 
     public void setHtmlTagBindingAttribute(String htmlTagBindingAttribute) {
-        this.htmlTagBindingAttribute = htmlTagBindingAttribute;
+        this.mHtmlTagBindingAttribute = htmlTagBindingAttribute;
     }
 
-    public String getHtmlTagAttributeConvert() {
-        return htmlTagAttributeConvert;
+    public String getHtmlTagAttributeConvertClass() {
+        return mHtmlTagAttributeConvertClass;
     }
 
-    public void setHtmlTagAttributeConvert(String htmlTagAttributeConvert) {
-        this.htmlTagAttributeConvert = htmlTagAttributeConvert;
+    public void setHtmlTagAttributeConvertClass(String htmlTagAttributeConvertClass) {
+        this.mHtmlTagAttributeConvertClass = htmlTagAttributeConvertClass;
     }
 
     public void setCharset(String charset) {
-        this.charset = charset;
+        this.mCharset = charset;
     }
 
     public Set<String> getPkgList() {
-        return pkgList;
+        return mPkgList;
     }
 
     public void addPkg(String pkg) {
-        this.pkgList.add(pkg.concat("."));
+        this.mPkgList.add(pkg.concat("."));
     }
 
     public void setPkgList(Set<String> pkgList) {
-        this.pkgList = pkgList;
+        this.mPkgList = pkgList;
     }
 
     public String getEngine() {
-        return engine;
+        return mEngine;
     }
 
     public void setEngine(String engine) {
-        this.engine = engine;
+        this.mEngine = engine;
     }
 
-    public String getNativeSecurity() {
-        return nativeSecurity;
+    public String getNativeSecurityManager() {
+        return mNativeSecurityManager;
     }
 
-    public void setNativeSecurity(String nativeSecurity) {
-        this.nativeSecurity = nativeSecurity;
+    public void setNativeSecurityManager(String nativeSecurityManager) {
+        this.mNativeSecurityManager = nativeSecurityManager;
     }
 
     public String getWebAppExt() {
-        return webAppExt;
+        return mWebAppExt;
     }
 
     public void setWebAppExt(String webAppExt) {
-        this.webAppExt = webAppExt;
+        this.mWebAppExt = webAppExt;
     }
 
     public boolean isIgnoreClientIOError() {
-        return isIgnoreClientIOError;
+        return mIgnoreClientIOError;
     }
 
     public void setIgnoreClientIOError(boolean isIgnoreClientIOError) {
-        this.isIgnoreClientIOError = isIgnoreClientIOError;
+        this.mIgnoreClientIOError = isIgnoreClientIOError;
     }
 
     public String getErrorHandlerClass() {
-        return errorHandlerClass;
+        return mErrorHandlerClass;
     }
 
     public void setErrorHandlerClass(String errorHandlerClass) {
-        this.errorHandlerClass = errorHandlerClass;
+        this.mErrorHandlerClass = errorHandlerClass;
     }
 
     public Map<String, String> getFnMap() {
@@ -706,23 +718,12 @@ public class Configuration implements BeetlConfig.PropertiesKey {
         return this.ps.getProperty(name);
     }
 
-    public int getIntProperty(String name, int defaultValue) {
-        String value = this.ps.getProperty(name.toUpperCase());
-        if (value == null) {
-            value = this.ps.getProperty(name.toLowerCase());
-        }
-        if (value == null) {
-            return defaultValue;
-        }
-        return Integer.parseInt(value.trim());
-    }
-
     public String getResourceLoader() {
-        return resourceLoader;
+        return mResourceLoader;
     }
 
     public void setResourceLoader(String resourceLoader) {
-        this.resourceLoader = resourceLoader;
+        this.mResourceLoader = resourceLoader;
     }
 
     public Map<String, String> getResourceMap() {

@@ -25,11 +25,13 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.core;
+package org.beetl.core.runtime;
 
 import java.io.Reader;
 import java.util.Map;
 
+import org.beetl.core.GroupTemplate;
+import org.beetl.core.Resource;
 import org.beetl.core.statement.Program;
 
 /**
@@ -48,7 +50,6 @@ public interface TemplateEngine {
      * @param gt       模板组
      * @return 脚本运行程序
      */
-    Program createProgram(Resource resource, Reader input, Map<Integer, String> textMap, String cr,
-                          GroupTemplate gt);
+    Program createProgram(Resource resource, Reader input, Map<Integer, String> textMap, String cr, GroupTemplate gt);
 
 }

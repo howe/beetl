@@ -931,7 +931,7 @@ public class AntlrProgramBuilder {
             return this.parseVarRefExpression(((VarRefExpContext) ctx).varRef());
         } else if (ctx instanceof CompareExpContext) {
             CompareExpression compare = parseCompareExpression((CompareExpContext) ctx);
-            if (gt.getConf().isStrict()) {
+            if (gt.getConf().isMvcStrict()) {
                 throw new MVCStrictException(compare.token);
             }
             return compare;
@@ -939,7 +939,7 @@ public class AntlrProgramBuilder {
             return this.parseTernaryExpression((TernaryExpContext) ctx);
         } else if (ctx instanceof MuldivmodExpContext) {
             ArthExpression arth = this.parseMuldivmodExpression((MuldivmodExpContext) ctx);
-            if (gt.getConf().isStrict()) {
+            if (gt.getConf().isMvcStrict()) {
                 throw new MVCStrictException(arth.token);
             }
             return arth;
@@ -951,7 +951,7 @@ public class AntlrProgramBuilder {
         } else if (ctx instanceof FunctionCallExpContext) {
             FunctionCallExpContext fceCtx = (FunctionCallExpContext) ctx;
             FunctionExpression fun = parseFunExp(fceCtx.functionCall());
-            if (gt.getConf().isStrict()) {
+            if (gt.getConf().isMvcStrict()) {
                 throw new MVCStrictException(fun.token);
             }
             return fun;
@@ -961,7 +961,7 @@ public class AntlrProgramBuilder {
         } else if (ctx instanceof NativeCallExpContext) {
             NativeCallContext ncc = ((NativeCallExpContext) ctx).nativeCall();
             NativeCallExpression nativeCall = this.parseNativeCallExpression(ncc);
-            if (!gt.getConf().isNativeCall() || gt.getConf().isStrict()) {
+            if (!gt.getConf().isNativeCall() || gt.getConf().isMvcStrict()) {
                 throw new NativeNotAllowedException(nativeCall.token);
             }
             return nativeCall;
@@ -980,14 +980,14 @@ public class AntlrProgramBuilder {
         } else if (ctx instanceof IncDecOneContext) {
             IncDecOneContext oneCtx = (IncDecOneContext) ctx;
             IncDecExpression exp = this.parseIncDecOneContext(oneCtx);
-            if (gt.getConf().isStrict()) {
+            if (gt.getConf().isMvcStrict()) {
                 throw new NativeNotAllowedException(exp.token);
             }
             return exp;
         } else if (ctx instanceof OneIncDecContext) {
             OneIncDecContext oneCtx = (OneIncDecContext) ctx;
             IncDecExpression exp = this.parseOneIncDecContext(oneCtx);
-            if (gt.getConf().isStrict()) {
+            if (gt.getConf().isMvcStrict()) {
                 throw new NativeNotAllowedException(exp.token);
             }
             return exp;

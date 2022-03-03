@@ -1,18 +1,25 @@
 package org.beetl.core.runtime;
 
 import org.beetl.core.GroupTemplate;
+import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.impl.DefaultAttributeAccessManager;
 import org.beetl.core.impl.DefaultBeetlConfigManager;
 import org.beetl.core.impl.cache.DefaultBeetlCacheFactory;
+import org.beetl.core.impl.engine.FastRuntimeEngine;
 import org.beetl.core.impl.json.DefaultJsonToolManager;
 import org.beetl.core.impl.tag.TagFactoryManager;
 import org.beetl.core.impl.text.DefaultAttributeNameConvert;
+import org.beetl.ext.cache.CaffeineCache;
+import org.beetl.ext.cache.LRUBeetlCache;
+import org.beetl.ext.cache.NoCache;
 import org.jetbrains.annotations.NotNull;
+
+import javax.inject.Inject;
 
 /**
  * Beetl运行时，用于获取各种运行时
  */
-public class BeetlRuntime {
+public class BeetlRuntime implements BeetlConfig {
 
     /**
      * 获取Beetl的运行时配置信息
@@ -37,9 +44,9 @@ public class BeetlRuntime {
      *
      * @param className 全限定类名
      * @return 根据类名加载缓存类，返回其实例
-     * @see org.beetl.core.impl.cache.NoCache
-     * @see org.beetl.core.impl.cache.LRUBeetlCache
-     * @see org.beetl.core.impl.cache.CaffeineCache
+     * @see NoCache
+     * @see LRUBeetlCache
+     * @see CaffeineCache
      */
     public static IBeetlCache getCache(String className) {
         return DefaultBeetlCacheFactory.loadCache(className);

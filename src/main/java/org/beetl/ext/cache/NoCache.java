@@ -1,4 +1,4 @@
-package org.beetl.core.impl.cache;
+package org.beetl.ext.cache;
 
 import org.beetl.core.Configuration;
 import org.beetl.core.runtime.IBeetlCache;

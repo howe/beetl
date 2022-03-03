@@ -9,12 +9,12 @@ import org.beetl.core.util.TextUtils;
  * @author z8g
  * @since 2020-09-21
  */
-public class BeetlConfig {
+public interface BeetlConfig {
 
     /**
      * 例如 beetl-default.properties 文件内的 key
      */
-    public interface PropertiesKey {
+    interface PropertiesKey {
 
         // —————————————— key: TAG.XXX ————————————————
         String KEY_HTML_TAG = "htmltag";
@@ -73,13 +73,17 @@ public class BeetlConfig {
 
         String KEY_SAFE_OUTPUT = "SAFE_OUTPUT";
         String KEY_DELIMETER_CONFIG = "DELIMETER_CONFIG";
+
         String KEY_CACHE = "CACHE";
+        String KEY_CACHE_SIZE = "cache.size";
+        String KEY_CACHE_DURATION = "cache.duration";
+
     }
 
     /**
      * 默认值
      */
-    public interface Default {
+    interface Default {
 
         /** 默认值 - 模板字符集 */
         String CHARSET_NAME = "UTF-8";
@@ -92,15 +96,15 @@ public class BeetlConfig {
         /** 默认值 - 语句结束符号 */
         String STATEMENT_END = "%>";
         /** 默认值 - tag 标识符号 */
-        String TAG_FLAG = "#";
+        String HTML_TAG_FLAG = "#";
         /** 默认值 - 是否支持tag */
-        boolean TAG_ENABLE = false;
+        boolean HTML_TAG_SUPPORT = false;
         /** 默认值 - 是否支持nativeCall */
-        boolean NATIVE_CALL_ENABLE = false;
+        boolean NATIVE_CALL = false;
         /** 默认值 - 是否使用字节形式输出 */
-        boolean DIRECT_BYTE_OUTPUT_ENABLE = false;
+        boolean DIRECT_BYTE_OUTPUT = false;
         /** 默认值 - 是否严格mvc应用 */
-        boolean STRICT_ENABLE = false;
+        boolean MVC_STRICT = false;
         /** 默认值 - 是否忽略客户端的网络异常 */
         boolean IGNORE_CLIENT_IO_ERROR = true;
         /** 默认值 - 绑定属性 */
@@ -112,33 +116,35 @@ public class BeetlConfig {
         int BUFFER_SIZE = 4096;
         /** 默认值 - buffer 元素的个数 */
         int BUFFER_NUM = 64;
+        /** 默认值 - cache.size */
+        int CACHE_SIZE = 256;
 
         /**
          * 类名
          */
         interface ClassName {
             /** 默认的错误处理方式 */
-            String DEFAULT_ERROR_HANDLER_CLASS_NAME = "org.beetl.core.impl.errorhandler.ConsoleErrorHandler";
+            String ERROR_HANDLER = "org.beetl.core.impl.errorhandler.ConsoleErrorHandler";
             /** 默认的参数名称转换工具 */
-            String DEFAULT_ATTRIBUTE_NAME_CONVERT = "org.beetl.core.impl.text.DefaultAttributeNameConvert";
+            String ATTRIBUTE_NAME_CONVERT = "org.beetl.core.impl.text.DefaultAttributeNameConvert";
             /** 默认的运行时引擎 */
-            String DEFAULT_RUNTIME_ENGINE = "org.beetl.core.impl.engine.FastRuntimeEngine";
+            String ENGINE = "org.beetl.core.impl.engine.FastRuntimeEngine";
             /** 默认的本地调用安全管理器 */
-            String DEFAULT_NATIVE_SECURITY_MANAGER = "org.beetl.core.impl.DefaultNativeSecurityManager";
+            String NATIVE_SECURITY_MANAGER = "org.beetl.core.impl.DefaultNativeSecurityManager";
             /** 默认的资源加载器 */
-            String DEFAULT_RESOURCE_LOADER = "org.beetl.core.impl.resource.ClasspathResourceLoader";
+            String RESOURCE_LOADER = "org.beetl.core.impl.resource.ClasspathResourceLoader";
             /** 默认的kv缓存 */
-            String DEFAULT_BEETL_CACHE = "org.beetl.core.impl.cache.DefaultBeetlCache";
+            String CACHE = "org.beetl.core.impl.cache.DefaultBeetlCache";
             /** 内置的数字格式化函数 */
-            String DEFAULT_NUMBER_FORMAT = "org.beetl.ext.format.NumberFormat";
+            String NUMBER_FORMAT = "org.beetl.ext.format.NumberFormat";
         }
     }
 
     /** DEBUG flag */
-    public static final boolean DEBUG = BeetlRuntime.getConfigManager().isDebug();
+    boolean DEBUG = BeetlRuntime.getConfigManager().isDebug();
     /** RELEASE flag */
-    public static final boolean RELEASE = BeetlRuntime.getConfigManager().isRelease();
+    boolean RELEASE = BeetlRuntime.getConfigManager().isRelease();
     /** Beetl 版本号 */
-    public static final String BEETL_VERSION = BeetlRuntime.getConfigManager().getBeetlVersion();
+    String BEETL_VERSION = BeetlRuntime.getConfigManager().getBeetlVersion();
 
 }

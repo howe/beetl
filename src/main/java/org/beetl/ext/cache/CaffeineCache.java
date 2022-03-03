@@ -1,8 +1,9 @@
-package org.beetl.core.impl.cache;
+package org.beetl.ext.cache;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import org.beetl.core.Configuration;
+import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.runtime.IBeetlCache;
 
 import java.util.concurrent.TimeUnit;
@@ -21,8 +22,8 @@ public class CaffeineCache implements IBeetlCache {
 
 	@Override
 	public void init(Configuration configuration) {
-		int size = configuration.getIntProperty("cache.size",256);
-		int duration = configuration.getIntProperty("cache.duration",30);
+		int size = configuration.getIntProperty(PropertiesKey.KEY_CACHE_SIZE, Default.CACHE_SIZE);
+		int duration = configuration.getIntProperty(PropertiesKey.KEY_CACHE_DURATION, 30);
 		cache =  Caffeine.newBuilder()
 				.expireAfterAccess(duration, TimeUnit.MINUTES)
 				.maximumSize(size)
