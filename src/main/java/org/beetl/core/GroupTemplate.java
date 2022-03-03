@@ -53,7 +53,6 @@ import org.beetl.core.util.obj.ObjectUtil;
 import org.beetl.core.util.misc.BeetlUtil;
 import org.beetl.core.util.misc.ClassSearch;
 import org.beetl.core.util.misc.PrimitiveArrayUtil;
-import org.beetl.core.impl.DefaultAttributeAccessManager;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
 import org.beetl.core.runtime.ITagFactory;
@@ -72,7 +71,6 @@ public class GroupTemplate {
             ? Thread.currentThread().getContextClassLoader()
             : GroupTemplate.class.getClassLoader();
 
-    DefaultAttributeAccessManager attributeAccessFactory = new DefaultAttributeAccessManager();
     ResourceLoader resourceLoader = null;
     Configuration conf = null;
     TemplateEngine engine = null;
@@ -91,7 +89,7 @@ public class GroupTemplate {
     /** 标签函数 */
     Map<String, ITagFactory> tagFactoryMap = new HashMap<>();
     /** 用于查找类的工具 */
-    ClassSearch classSearch = null;
+    ClassSearch mClassSearch = null;
     /** 本地调用(这里就是Java)安全管理器 */
     INativeSecurityManager mNativeSecurityManager = null;
     /** 错误处理类 */
@@ -181,7 +179,7 @@ public class GroupTemplate {
         this.initVirtual();
         this.initBuffers();
 
-        classSearch = new ClassSearch(conf.getPkgList(), this);
+        mClassSearch = new ClassSearch(conf.getPkgList(), this);
         mNativeSecurityManager = (INativeSecurityManager) ObjectUtil.instance(conf.getNativeSecurityManager(), this.classLoader);
         if (conf.mErrorHandlerClass == null) {
             errorHandler = null;
@@ -714,7 +712,7 @@ public class GroupTemplate {
      * 通过class的简单名字找到class
      */
     public Class loadClassBySimpleName(String simpleName) {
-        return this.classSearch.getClassByName(simpleName);
+        return mClassSearch.getClassByName(simpleName);
     }
 
     /**
@@ -765,15 +763,7 @@ public class GroupTemplate {
     }
 
     public ClassSearch getClassSearch() {
-        return classSearch;
-    }
-
-    public DefaultAttributeAccessManager getAttributeAccessFactory() {
-        return attributeAccessFactory;
-    }
-
-    public void enableStrict() {
-        this.conf.setMvcStrict(true);
+        return mClassSearch;
     }
 
     /**

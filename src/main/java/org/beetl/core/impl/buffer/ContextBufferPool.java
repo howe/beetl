@@ -12,9 +12,9 @@ import java.util.concurrent.ArrayBlockingQueue;
 public class ContextBufferPool {
 
     /** ContextBuffer 队列 */
-    private final ArrayBlockingQueue<IContextBuffer> mContextBufferQueue;
+    private final ArrayBlockingQueue<IContextBuffer> mQueue;
     /** 字节数组与字符数组的最大容量 */
-    private final int mBufferCapacity;
+    private final int mCap;
 
     /**
      * 构造方法
@@ -23,11 +23,10 @@ public class ContextBufferPool {
      * @param bufferCapacity 每个ContextBuffer中，字节数组与字符数组的最大容量
      */
     public ContextBufferPool(int queueCapacity, int bufferCapacity) {
-        this.mBufferCapacity = bufferCapacity;
-        mContextBufferQueue = new ArrayBlockingQueue<>(queueCapacity);
+        mCap = bufferCapacity;
+        mQueue = new ArrayBlockingQueue<>(queueCapacity);
         for (int i = 0; i < queueCapacity; i++) {
-            IContextBuffer buffer = new ContextBuffer(mBufferCapacity, true);
-            mContextBufferQueue.add(buffer);
+            mQueue.add(new ContextBuffer(mCap, true));
         }
     }
 
@@ -37,9 +36,11 @@ public class ContextBufferPool {
      * @return 从队列中返回一个实例，如果没有则创建一个
      */
     @NotNull
-    public IContextBuffer obtainsContextBuffer() {
-        IContextBuffer buffer = mContextBufferQueue.poll();
-        return buffer == null ? new ContextBuffer(mBufferCapacity, false) : buffer;
+    public IContextBuffer obtains() {
+        IContextBuffer buffer = mQueue.poll();
+        return buffer == null
+                ? new ContextBuffer(mCap, false)
+                : buffer;
     }
 
     /**
@@ -47,11 +48,10 @@ public class ContextBufferPool {
      *
      * @param buffer 一个 ContextBuffer 实例
      */
-    public void recoveryContextBuffer(@NotNull IContextBuffer buffer) {
-        if (!buffer.isInner()) {
-            return; // 放弃，这是临时生成的
+    public void recovery(@NotNull IContextBuffer buffer) {
+        if (buffer.isInner()) {
+            mQueue.add(buffer);
         }
-        mContextBufferQueue.add(buffer);
     }
 
 }

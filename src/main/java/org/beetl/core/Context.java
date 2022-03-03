@@ -69,16 +69,12 @@ public class Context {
 
     protected Context(GroupTemplate gt) {
         this.gt = gt;
-        this.localBuffer = gt.mContextBufferPool.obtainsContextBuffer();
+        this.localBuffer = gt.mContextBufferPool.obtains();
     }
 
     protected Context(GroupTemplate gt, IContextBuffer buffer) {
         this.gt = gt;
         this.localBuffer = buffer;
-    }
-
-    public void completed() {
-
     }
 
     /**
@@ -123,7 +119,6 @@ public class Context {
         if (map == null) {
             map = new HashMap();
             this.set("$page", map);
-
         }
         map.put("$parentTag", tag);
     }
@@ -137,6 +132,6 @@ public class Context {
     }
 
     public void destroy() {
-        this.gt.mContextBufferPool.recoveryContextBuffer(this.localBuffer);
+        this.gt.mContextBufferPool.recovery(this.localBuffer);
     }
 }
