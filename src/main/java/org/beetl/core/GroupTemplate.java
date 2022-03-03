@@ -27,6 +27,7 @@
  */
 package org.beetl.core;
 
+import java.io.Closeable;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
@@ -64,7 +65,7 @@ import org.beetl.core.text.TextParser;
  *
  * @author xiangdafu
  */
-public class GroupTemplate {
+public class GroupTemplate implements Closeable {
 
     /* 模板在运行过程中,class方法，accessory调用等需要的classLoader */
     ClassLoader classLoader = Thread.currentThread().getContextClassLoader() != null
@@ -74,7 +75,7 @@ public class GroupTemplate {
     ResourceLoader resourceLoader = null;
     Configuration conf = null;
     TemplateEngine engine = null;
-    IBeetlCache programCache ;
+    IBeetlCache programCache;
 
     /** 所有注册的方法 */
     Map<String, Function> fnMap = new HashMap<>();
@@ -143,16 +144,19 @@ public class GroupTemplate {
         this(loader, conf, null);
     }
 
-	/**
-	 *  beetl加载类都通过classloader加载，在某些框架，需要显示设置一个classloader
-	 * @param loader
-	 * @param conf
-	 * @param classLoader  默认是 Thread.currentThread().getContextClassLoader() 或者GroupTemplate的加载类
-	 */
+    /**
+     * beetl加载类都通过classloader加载，在某些框架，需要显示设置一个classloader
+     *
+     * @param loader
+     * @param conf
+     * @param classLoader 默认是 Thread.currentThread().getContextClassLoader() 或者GroupTemplate的加载类
+     */
     public GroupTemplate(ResourceLoader loader, Configuration conf, ClassLoader classLoader) {
         try {
             this.resourceLoader = loader;
-            this.classLoader = classLoader == null ? this.classLoader : classLoader;
+            this.classLoader = classLoader == null
+                    ? this.classLoader
+                    : classLoader;
             this.conf = conf;
             init();
             initResourceLoader();
@@ -189,19 +193,19 @@ public class GroupTemplate {
 
         htmlTagAttrNameConvert = (IAttributeNameConvert) ObjectUtil.instance(conf.mHtmlTagAttributeConvertClass, classLoader);
 
-        if(conf.mDelimiterConfig !=null){
-        	this.delimeterConfig = (DelimeterConfig)ObjectUtil.instance(conf.mDelimiterConfig,classLoader);
-		}else{
-			this.delimeterConfig = new DelimeterConfig.DefaultDelimeterConfig(conf);
-		}
+        if (conf.mDelimiterConfig != null) {
+            this.delimeterConfig = (DelimeterConfig) ObjectUtil.instance(conf.mDelimiterConfig, classLoader);
+        } else {
+            this.delimeterConfig = new DelimeterConfig.DefaultDelimeterConfig(conf);
+        }
 
     }
 
-    protected  void initCache(){
-    	String cacheClass = conf.getCache();
-		IBeetlCache cache = this.programCache = BeetlRuntime.getCache(cacheClass);
-		cache.init(conf);
-	}
+    protected void initCache() {
+        String cacheClass = conf.getCache();
+        IBeetlCache cache = this.programCache = BeetlRuntime.getCache(cacheClass);
+        cache.init(conf);
+    }
 
     protected void initFunction() {
         Map<String, String> fnMap = this.conf.mFnMap;
@@ -320,16 +324,12 @@ public class GroupTemplate {
         return this.runScript(key, paras, new StringWriter());
     }
 
-
-
     /**
      * 执行某个脚本，参数是paras，返回的是顶级变量 ,如果script有输出，则输出到writer里
      */
     public Map runScript(Object key, Map<String, Object> paras, Writer w) throws BeetlException {
         return this.runScript(key, paras, w, this.resourceLoader);
     }
-
-
 
     /**
      * 执行某个脚本，参数是paras，返回的是顶级变量
@@ -338,41 +338,29 @@ public class GroupTemplate {
             throws BeetlException {
         Script t = loadScriptTemplate(key, loader);
         t.fastBinding(paras);
-
         t.renderTo(w);
         if (t.isSuccess()) {
-            Map map = t.getResult();
-            return map;
+            return t.getResult();
         } else {
             throw t.ex;
         }
-
     }
-
-
-    public BeetlException validateTemplate(Object key, ResourceLoader loader) {
-        Template t = getTemplate(key, loader);
-        return t.validate();
-    }
-
-
 
     public BeetlException validateTemplate(Object key) {
-        Template t = getTemplate(key, this.resourceLoader);
-        return t.validate();
+        return getTemplate(key, resourceLoader).validate();
     }
 
+    public BeetlException validateTemplate(Object key, ResourceLoader loader) {
+        return getTemplate(key, loader).validate();
+    }
 
     public BeetlException validateScript(Object key, ResourceLoader loader) {
         return loadScriptTemplate(key, loader).validate();
     }
 
-
-
     public BeetlException validateScript(Object key) {
-        return loadScriptTemplate(key, this.resourceLoader).validate();
+        return loadScriptTemplate(key, resourceLoader).validate();
     }
-
 
     private Map getScriptTopScopeVars(Template t) {
         Map<String, Integer> idnexMap = t.program.metaData.getTemplateRootScopeIndexMap();
@@ -396,14 +384,14 @@ public class GroupTemplate {
     }
 
     private Script loadScriptTemplate(Object key, ResourceLoader loader) {
-    	Resource resource = loader.getResource(key);
+        Resource resource = loader.getResource(key);
         Program program = (Program) this.programCache.get(key, k -> this.loadScript(resource));
 
         if (resourceLoader.isModified(resource)) {
             program = this.loadScript(resource);
             this.programCache.set(key, program);
         }
-        return new Script(this, program,resource, this.conf);
+        return new Script(this, program, resource, this.conf);
     }
 
     /**
@@ -470,18 +458,18 @@ public class GroupTemplate {
     }
 
     private Template getTemplateByLoader(Object key, ResourceLoader loader, IContextBuffer buffers) {
-		Resource templateResource = loader.getResource(key);
-		//取缓存，如果不存在，创建Program
+        Resource templateResource = loader.getResource(key);
+        //取缓存，如果不存在，创建Program
         Program program = (Program) this.programCache.get(key, k -> this.loadTemplate(templateResource));
-		Resource resource  = program.res;
+        Resource resource = program.res;
         if (resourceLoader.isModified(resource)) {
             program = this.loadTemplate(resource);
             this.programCache.set(key, program);
         }
 
         return buffers == null
-                ? new Template(this, program,resource, this.conf)
-                : new Template(this, program, resource,this.conf, buffers);
+                ? new Template(this, program, resource, this.conf)
+                : new Template(this, program, resource, this.conf, buffers);
     }
 
     public Program getProgram(String key) {
@@ -492,10 +480,8 @@ public class GroupTemplate {
      * 判断是否加载过模板
      */
     public boolean hasTemplate(Object key) {
-        Program program = (Program) this.programCache.get(key);
-        return program != null;
+        return programCache.get(key) instanceof Program;
     }
-
 
     /**
      * 手工删除加载过的模板
@@ -504,11 +490,10 @@ public class GroupTemplate {
         programCache.remove(key);
     }
 
-
     private Program loadTemplate(Resource res) {
         TextParser text = null;
-        try( Reader reader = res.openReader()) {
-            text = new TextParser(this,delimeterConfig.getPlaceHolder(res.id), delimeterConfig.getStatement(res.id), conf.getTagConf());
+        try (Reader reader = res.openReader()) {
+            text = new TextParser(this, delimeterConfig.getPlaceHolder(res.id), delimeterConfig.getStatement(res.id), conf.getTagConf());
             text.doParse(reader);
             Reader scriptReader = new StringReader(text.getScript().toString());
             return engine.createProgram(res, scriptReader, text.getTextVars(), text.getTextCr(), this);
@@ -531,29 +516,26 @@ public class GroupTemplate {
 
     }
 
-    private Program loadScript(Resource res)  {
-		Reader scriptReader = res.openReader();
+    private Program loadScript(Resource res) {
+        Reader scriptReader = res.openReader();
         try {
-
-            return engine.createProgram(res, scriptReader, Collections.EMPTY_MAP,
-                    SystemUtils.LINE_SEPARATOR, this);
+            return engine.createProgram(res, scriptReader, Collections.EMPTY_MAP, SystemUtils.LINE_SEPARATOR, this);
         } catch (BeetlException ex) {
             ErrorGrammarProgram ep = new ErrorGrammarProgram(res, SystemUtils.LINE_SEPARATOR);
             ex.pushResource(res);
             ep.setException(ex);
             return ep;
-        }finally {
+        } finally {
             IoUtils.closeSafely(scriptReader);
-		}
-
+        }
     }
 
     /**
      * 关闭GroupTemplate，清理所有的资源
      */
+    @Override
     public void close() {
         this.resourceLoader.close();
-
     }
 
     public ResourceLoader getResourceLoader() {
@@ -698,7 +680,9 @@ public class GroupTemplate {
 
     public VirtualClassAttribute getVirtualAttributeEval(Class c, String attributeName) {
         VirtualClassAttribute attr = virtualClass.get(c);
-        if (attr != null) return attr;
+        if (attr != null) {
+            return attr;
+        }
 
         for (VirtualAttributeEval eval : virtualAttributeList) {
             if (eval.isSupport(c, attributeName)) {
