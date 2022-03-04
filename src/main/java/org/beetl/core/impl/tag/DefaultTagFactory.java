@@ -35,7 +35,7 @@ import org.beetl.core.runtime.ITagFactory;
  *
  * @author xiandafu
  */
-final class DefaultTagFactory implements ITagFactory {
+public class DefaultTagFactory implements ITagFactory {
 
     /** 标签类型 */
     private final Class<?> mTagClass;

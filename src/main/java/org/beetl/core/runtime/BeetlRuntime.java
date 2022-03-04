@@ -6,7 +6,7 @@ import org.beetl.core.impl.DefaultAttributeAccessManager;
 import org.beetl.core.impl.DefaultBeetlConfigManager;
 import org.beetl.core.impl.cache.DefaultBeetlCacheFactory;
 import org.beetl.core.impl.json.DefaultJsonToolManager;
-import org.beetl.core.impl.tag.TagFactoryManager;
+import org.beetl.core.impl.tag.DefaultTagFactory;
 import org.beetl.core.impl.text.DefaultAttributeNameConvert;
 import org.beetl.ext.cache.CaffeineCache;
 import org.beetl.ext.cache.LRUBeetlCache;
@@ -66,7 +66,7 @@ public class BeetlRuntime implements BeetlConfig {
      * @return 工厂实例
      */
     public static ITagFactory newTagFactory(Class<?> tagClass) {
-        return TagFactoryManager.createTagFactory(tagClass);
+        return new DefaultTagFactory(tagClass);
     }
 
     /**

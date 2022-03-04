@@ -44,7 +44,7 @@ import java.util.Map.Entry;
  *
  * @author xiandafu
  */
-public class Script<T>  extends Template{
+public class Script<T> extends Template {
 
     protected boolean success = false;
     protected Map result = null;
@@ -52,9 +52,9 @@ public class Script<T>  extends Template{
     protected BeetlException ex = null;
     private boolean done = false;
 
-    protected Script(GroupTemplate gt, Program program, Resource resource,Configuration cf) {
-    	super(gt,program,resource,cf);
-    	this.ctx.template = this;
+    protected Script(GroupTemplate gt, Program program, Resource resource, Configuration cf) {
+        super(gt, program, resource, cf);
+        this.ctx.template = this;
     }
 
     /**
@@ -64,17 +64,17 @@ public class Script<T>  extends Template{
         if (done) {
             return;
         }
-        StringWriter sw = new StringWriter();
         try {
+            StringWriter sw = new StringWriter();
             renderTo(sw);
             success = true;
         } catch (BeetlException ex) {
             success = false;
             this.ex = ex;
             this.errorInfo = new ErrorInfo(ex);
+        } finally {
+            done = true;
         }
-        done = true;
-
     }
 
     public boolean isSuccess() {
@@ -102,16 +102,16 @@ public class Script<T>  extends Template{
 
     public ErrorInfo getErrorInfo() {
         if (isSuccess()) {
-            throw new IllegalStateException("脚本运行成功");
+            throw new IllegalStateException("脚本已运行成功");
         }
         return this.errorInfo;
     }
 
     protected Map parseResult() {
-        Map<String, Integer> idnexMap = program.metaData.getTemplateRootScopeIndexMap();
+        Map<String, Integer> indexMap = program.metaData.getTemplateRootScopeIndexMap();
         Object[] values = ctx.vars;
-        Map<String, Object> result = new HashMap<String, Object>();
-        for (Entry<String, Integer> entry : idnexMap.entrySet()) {
+        Map<String, Object> result = new HashMap<>();
+        for (Entry<String, Integer> entry : indexMap.entrySet()) {
             String name = entry.getKey();
             int index = entry.getValue();
             Object value = values[index];
@@ -131,10 +131,12 @@ public class Script<T>  extends Template{
     /**
      * 获取模板输出的文本,输出到Writer里
      */
+    @Override
     public void renderTo(Writer writer) throws BeetlException {
         this.renderTo(ByteWriter.create(writer, cf.mCharset, ctx));
     }
 
+    @Override
     public void renderTo(ByteWriter byteWriter) {
 
         try {
@@ -151,7 +153,6 @@ public class Script<T>  extends Template{
                 e.pushResource(this.resource);
             }
             Writer w = ByteWriter.toWriter(ctx.byteWriter);
-
             e.cr = this.program.metaData.lineSeparator;
             throw e;
 
@@ -173,12 +174,13 @@ public class Script<T>  extends Template{
      * 为脚本绑定多个变量，map的key，value对应了变量名称和变量值。key必须符合javascript命名规范
      */
     public void binding(Map map) {
+        if (map == null) {
+            return;
+        }
         Map<String, Object> values = map;
-        if (values == null) return;
         for (Entry<String, Object> entry : values.entrySet()) {
             this.binding(entry.getKey(), entry.getValue());
         }
-
     }
 
     public void fastBinding(Map map) {
@@ -193,11 +195,11 @@ public class Script<T>  extends Template{
      * 语法校验，如果返回ErrorInfo，则表示语法有错，返回null，语法无错误
      */
     public BeetlException validate() {
-        if (!(program instanceof ErrorGrammarProgram)) {
-            return null;
+        if (program instanceof ErrorGrammarProgram) {
+            ErrorGrammarProgram error = (ErrorGrammarProgram) program;
+            return error.getException();
         }
-        ErrorGrammarProgram error = (ErrorGrammarProgram) program;
-        return error.getException();
+        return null;
     }
 
 }

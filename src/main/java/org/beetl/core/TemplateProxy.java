@@ -51,12 +51,12 @@ public class TemplateProxy extends Template {
      */
     @NotNull
     protected Template current() {
-        Template template = local.get();
-        if (template == null) {
-            template = new Template(gt, program, resource, cf);
-            local.set(template);
+        Template curr = local.get();
+        if (curr == null) {
+            curr = new Template(gt, program, resource, cf);
+            local.set(curr);
         }
-        return template;
+        return curr;
     }
 
 }

@@ -1,17 +1,13 @@
 package org.beetl.ext.spring;
 
-import java.util.Collection;
-import java.util.Collections;
-
-import javax.servlet.http.Cookie;
-
-import org.beetl.core.Context;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.PatternMatchUtils;
 import org.springframework.util.StringUtils;
 import org.springframework.web.util.HtmlUtils;
 import org.springframework.web.util.JavaScriptUtils;
-import org.springframework.web.util.WebUtils;
+
+import java.util.Collection;
+import java.util.Collections;
 
 /**
  * 整合了Spring自带静态工具类功能的FP类

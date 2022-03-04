@@ -225,13 +225,12 @@ public class Template {
      * 为模板绑定多个变量，map的key，value对应了变量名称和变量值。key必须符合javascript命名规范
      */
     public void binding(Map map) {
-        if ((Map<String, Object>) map == null) {
+        if (map == null) {
             return;
         }
         for (Entry<String, Object> entry : ((Map<String, Object>) map).entrySet()) {
             this.binding(entry.getKey(), entry.getValue());
         }
-
     }
 
     public void fastBinding(Map map) {
@@ -248,11 +247,11 @@ public class Template {
      * 可以是使用ErrorInfo 来解析此错误
      */
     public BeetlException validate() {
-        if (!(program instanceof ErrorGrammarProgram)) {
-            return null;
+        if (program instanceof ErrorGrammarProgram) {
+            ErrorGrammarProgram error = (ErrorGrammarProgram) program;
+            return error.getException();
         }
-        ErrorGrammarProgram error = (ErrorGrammarProgram) program;
-        return error.getException();
+        return null;
     }
 
 }
