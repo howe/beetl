@@ -139,6 +139,9 @@ public interface BeetlConfig {
          * 类名
          */
         interface ClassName {
+
+            // —————————————————————— 以下为核心包 ——————————————————————————
+
             /** 默认的错误处理方式 */
             String ERROR_HANDLER = "org.beetl.core.impl.errorhandler.ConsoleErrorHandler";
             /** 默认的参数名称转换工具 */
@@ -151,6 +154,9 @@ public interface BeetlConfig {
             String RESOURCE_LOADER = "org.beetl.core.impl.resource.ClasspathResourceLoader";
             /** 默认的kv缓存 */
             String CACHE = "org.beetl.core.impl.cache.DefaultBeetlCache";
+
+            // —————————————————————— 以下为扩展包 ——————————————————————————
+
             /** 内置的数字格式化函数 */
             String NUMBER_FORMAT = "org.beetl.ext.format.NumberFormat";
         }

@@ -16,10 +16,6 @@
 
 package org.beetl.core.util;
 
-
-import org.beetl.ext.util.ArrayUtils;
-import org.beetl.ext.util.EmptyArray;
-import org.beetl.ext.util.GetChars;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Range;
@@ -33,8 +29,29 @@ import java.util.regex.Pattern;
  */
 public class TextUtils {
 
+    /**
+     * Please implement this interface if your CharSequence has a
+     * getChars() method like the one in String that is faster than
+     * calling charAt() multiple times.
+     */
+    public interface GetChars extends CharSequence {
+        /**
+         * Exactly like String.getChars(): copy chars <code>start</code>
+         * through <code>end - 1</code> from this CharSequence into <code>dest</code>
+         * beginning at offset <code>destoff</code>.
+         */
+        void getChars(int start, int end, char[] dest, int destoff);
+    }
+
     private static final int LINE_FEED_CODE_POINT = 10;
     private static final int NBSP_CODE_POINT = 160;
+
+    /** 锁 {@link #obtain} {@link #recycle} */
+    private static Object sLock = new Object();
+    /** 避免重复创建 char 数组 */
+    private static char[] sTemp = null;
+    /** 空的 String 数组 */
+    private static String[] EMPTY_STRING_ARRAY = EmptyArray.STRING;
 
     private TextUtils() { /* cannot be instantiated */ }
 
@@ -621,7 +638,7 @@ public class TextUtils {
         }
 
         if (buf == null || buf.length < len) {
-            buf = ArrayUtils.newUnpaddedCharArray(len);
+            buf = new char[len];
         }
 
         return buf;
@@ -876,13 +893,6 @@ public class TextUtils {
                 ? str.substring(prefix.length())
                 : str;
     }
-
-    /** 锁 {@link #obtain} {@link #recycle} */
-    private static Object sLock = new Object();
-    /** 避免重复创建 char 数组 */
-    private static char[] sTemp = null;
-    /** 空的 String 数组 */
-    private static String[] EMPTY_STRING_ARRAY = EmptyArray.STRING;
 
     // =================================================================================================================
     //                                      以下是  Beetl 中定义的方法

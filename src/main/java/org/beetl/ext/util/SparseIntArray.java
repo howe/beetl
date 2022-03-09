@@ -16,6 +16,8 @@
 
 package org.beetl.ext.util;
 
+import org.beetl.core.util.EmptyArray;
+
 import java.util.Arrays;
 
 /**

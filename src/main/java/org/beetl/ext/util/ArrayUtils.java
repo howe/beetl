@@ -16,6 +16,7 @@
 
 package org.beetl.ext.util;
 
+import org.beetl.core.util.EmptyArray;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

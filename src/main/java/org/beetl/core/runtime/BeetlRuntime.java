@@ -8,9 +8,6 @@ import org.beetl.core.impl.cache.DefaultBeetlCacheFactory;
 import org.beetl.core.impl.json.DefaultJsonToolManager;
 import org.beetl.core.impl.tag.DefaultTagFactory;
 import org.beetl.core.impl.text.DefaultAttributeNameConvert;
-import org.beetl.ext.cache.CaffeineCache;
-import org.beetl.ext.cache.LRUBeetlCache;
-import org.beetl.ext.cache.NoCache;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -41,9 +38,9 @@ public class BeetlRuntime implements BeetlConfig {
      *
      * @param className 全限定类名
      * @return 根据类名加载缓存类，返回其实例
-     * @see NoCache
-     * @see LRUBeetlCache
-     * @see CaffeineCache
+     * @see org.beetl.ext.cache.CaffeineCache
+     * @see org.beetl.ext.cache.LRUBeetlCache
+     * @see org.beetl.ext.cache.NoCache
      */
     public static IBeetlCache getCache(String className) {
         return DefaultBeetlCacheFactory.loadCache(className);

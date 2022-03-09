@@ -3,7 +3,6 @@ package org.beetl.ext.cache;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import org.beetl.core.Configuration;
-import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.runtime.IBeetlCache;
 
 import java.util.concurrent.TimeUnit;

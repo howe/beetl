@@ -16,6 +16,8 @@
 
 package org.beetl.ext.util;
 
+import org.beetl.core.util.EmptyArray;
+
 /**
  * SparseIntArray 的内部是通过两个数组对数据进行存储的， key 为 long 数组， value 为 Object 数组
  *
