@@ -29,6 +29,7 @@ package org.beetl.ext.resource;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
+import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.runtime.ResourceLoader;
 import org.beetl.core.impl.function.FileFunctionWrapper;
 import org.beetl.core.util.misc.BeetlUtil;
@@ -42,7 +43,7 @@ import java.util.Map;
  *
  * @author xiandafu
  */
-public class FileResourceLoader implements ResourceLoader<String> {
+public class FileResourceLoader implements ResourceLoader<String>, BeetlConfig {
 
     String root;
     String charset = "UTF-8";
@@ -111,21 +112,18 @@ public class FileResourceLoader implements ResourceLoader<String> {
     @Override
     public void init(GroupTemplate gt) {
         Map<String, String> resourceMap = gt.getConf().getResourceMap();
-        if (resourceMap.get("root") != null) {
-
-            String temp = resourceMap.get("root");
-            File test = new File(root, temp);
-
+        String resourceRoot = resourceMap.get(PropertiesKey.KEY_RESOURCE_ROOT);
+        if (resourceRoot != null) {
+            File test = new File(root, resourceRoot);
             this.root = test.toString();
         }
 
         if (this.charset == null) {
-            this.charset = resourceMap.get("charset");
-
+            this.charset = resourceMap.get(PropertiesKey.KEY_RESOURCE_CHARSET);
         }
-        this.functionSuffix = resourceMap.get("functionSuffix");
-        this.autoCheck = Boolean.parseBoolean(resourceMap.get("autoCheck"));
-        this.functionRoot = resourceMap.get("functionRoot");
+        this.functionSuffix = resourceMap.get(PropertiesKey.KEY_RESOURCE_FUNCTION_SUFFIX);
+        this.autoCheck = Boolean.parseBoolean(resourceMap.get(PropertiesKey.KEY_RESOURCE_AUTO_CHECK));
+        this.functionRoot = resourceMap.get(PropertiesKey.KEY_RESOURCE_FUNCTION_ROOT);
         File root = new File(this.root, this.functionRoot);
         this.gt = gt;
         if (root.exists()) {

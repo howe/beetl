@@ -94,6 +94,20 @@ public interface BeetlConfig {
         String KEY_CACHE_SIZE = "cache.size";
         String KEY_CACHE_DURATION = "cache.duration";
 
+        /** RESOURCE.root = / */
+        String KEY_RESOURCE_ROOT = "root";
+        /** RESOURCE.autoCheck = TRUE */
+        String KEY_RESOURCE_AUTO_CHECK = "autoCheck";
+        /** RESOURCE.functionRoot = functions */
+        String KEY_RESOURCE_FUNCTION_ROOT = "functionRoot";
+        /** RESOURCE.functionSuffix */
+        String KEY_RESOURCE_FUNCTION_SUFFIX = "functionSuffix";
+        /** RESOURCE.tagRoot = htmltag */
+        String KEY_RESOURCE_TAG_ROOT = "tagRoot";
+        /** RESOURCE.tagSuffix = tag */
+        String KEY_RESOURCE_TAG_SUFFIX = "tagSuffix";
+        /** RESOURCE.charset */
+        String KEY_RESOURCE_CHARSET = "charset";
     }
 
     /**
