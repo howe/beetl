@@ -1,6 +1,7 @@
-package org.beetl.core.io;
+package org.beetl.ext.io;
 
-import java.io.IOException;
+import org.beetl.core.io.NoLockStringWriter;
+
 import java.lang.ref.SoftReference;
 
 /**
@@ -14,7 +15,7 @@ import java.lang.ref.SoftReference;
  * </pre>
  * @see SoftReferenceWriter#clearCache
  */
-public class SoftReferenceWriter extends  NoLockStringWriter{
+public class SoftReferenceWriter extends NoLockStringWriter {
 
 	public static int INIT_SIZE = 128;
 	//最大值，buf长度超过此，恢复长度到	INIT_SIZE

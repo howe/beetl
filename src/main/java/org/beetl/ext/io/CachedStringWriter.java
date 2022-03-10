@@ -1,4 +1,6 @@
-package org.beetl.core.io;
+package org.beetl.ext.io;
+
+import org.beetl.core.io.NoLockStringWriter;
 
 /**
  * 提供某些高速场景下的writer，无需分配char[]
@@ -24,10 +26,5 @@ public class CachedStringWriter extends NoLockStringWriter {
         return str;
     }
 
-    public static ThreadLocal<CachedStringWriter> buffers = new ThreadLocal<CachedStringWriter>() {
-        @Override
-        public CachedStringWriter initialValue() {
-            return new CachedStringWriter();
-        }
-    };
+    public static ThreadLocal<CachedStringWriter> buffers = ThreadLocal.withInitial(CachedStringWriter::new);
 }

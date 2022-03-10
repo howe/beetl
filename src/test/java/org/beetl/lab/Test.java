@@ -4,7 +4,7 @@ import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Template;
 import org.beetl.core.config.BeetlConfig;
-import org.beetl.core.io.SoftReferenceWriter;
+import org.beetl.ext.io.SoftReferenceWriter;
 import org.beetl.core.impl.resource.ClasspathResourceLoader;
 
 /**
