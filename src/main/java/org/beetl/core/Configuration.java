@@ -384,7 +384,7 @@ public class Configuration implements BeetlConfig {
                 }
             } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.FTC_DOT)) {
                 String defaultFormat = checkValue(value);
-                if (value != null) {
+                if (defaultFormat != null) {
                     this.mFtcMap.put(getExtName(key), defaultFormat);
                 }
             } else if (TextUtils.startsWithIgnoreCase(key, PropertiesKey.Prefix.VIRTUAL_DOT)) {
