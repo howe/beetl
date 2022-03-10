@@ -64,16 +64,22 @@ public class DefaultTemplateEngine implements TemplateEngine, IGrammarConstants 
         program.metaData.staticTextArray = new Object[textMap.size()];
 
         // 模板静态数据
-        int index = 0;
         Configuration conf = gt.getConf();
         boolean directByteOutput = conf.isDirectByteOutput();
         String charset = conf.getCharset();
-        try {
-            for (String v : textMap.values()) {
-                program.metaData.staticTextArray[index++] = directByteOutput ? v.getBytes(charset) : v.toCharArray();
+        int index = 0;
+        if (directByteOutput) {
+            try {
+                for (String v : textMap.values()) {
+                    program.metaData.staticTextArray[index++] = v.getBytes(charset);
+                }
+            } catch (UnsupportedEncodingException e) {
+                throw new RuntimeException(e);
             }
-        } catch (UnsupportedEncodingException e) {
-            throw new RuntimeException(e);
+        } else {
+            for (String v : textMap.values()) {
+                program.metaData.staticTextArray[index++] = v.toCharArray();
+            }
         }
 
         // AJAX 元数据

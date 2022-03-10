@@ -1,13 +1,14 @@
 package org.beetl.core.impl.engine;
 
-import java.io.Reader;
-import java.util.Map;
-
 import org.beetl.core.GroupTemplate;
-import org.beetl.core.Resource;
 import org.beetl.core.om.AsmAAFactory;
 import org.beetl.core.runtime.BeetlRuntime;
-import org.beetl.core.statement.*;
+import org.beetl.core.statement.BlockStatement;
+import org.beetl.core.statement.Expression;
+import org.beetl.core.statement.GrammarToken;
+import org.beetl.core.statement.Statement;
+import org.beetl.core.statement.VarAttribute;
+import org.beetl.core.statement.VarRef;
 import org.beetl.core.statement.optimal.BlockStatementOptimal;
 import org.beetl.core.statement.optimal.VarRefOptimal;
 
@@ -23,12 +24,6 @@ public class FastRuntimeEngine extends DefaultTemplateEngine {
     public FastRuntimeEngine() {
         super();
         BeetlRuntime.getAttributeAccessManager().setAttributeAccessFactory(new AsmAAFactory());
-    }
-
-    @Override
-    public Program createProgram(Resource rs, Reader reader, Map<Integer, String> textMap, String cr,
-                                 GroupTemplate gt) {
-        return super.createProgram(rs, reader, textMap, cr, gt);
     }
 
     @Override

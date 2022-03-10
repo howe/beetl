@@ -1,12 +1,7 @@
 package org.beetl.ext.engine;
 
-import java.io.IOException;
-import java.io.Reader;
-import java.util.Map;
-
 import org.beetl.core.Context;
 import org.beetl.core.GroupTemplate;
-import org.beetl.core.Resource;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.impl.engine.DefaultTemplateEngine;
 import org.beetl.core.impl.engine.GrammarCreator;
@@ -14,10 +9,11 @@ import org.beetl.core.statement.Expression;
 import org.beetl.core.statement.GeneralForStatement;
 import org.beetl.core.statement.GrammarToken;
 import org.beetl.core.statement.IGoto;
-import org.beetl.core.statement.Program;
 import org.beetl.core.statement.Statement;
 import org.beetl.core.statement.VarAssignSeqStatement;
 import org.beetl.core.statement.WhileStatement;
+
+import java.io.IOException;
 
 /**
  * 在线运行的模板引擎，为了防止用户胡乱输入，对循环，安全调用做了限制
@@ -30,12 +26,6 @@ public class OnlineTemplateEngine extends DefaultTemplateEngine {
     public static int sMaxNumLoop = 5;
     /** 错误信息 */
     public static String sMaxNumLoopError = "错误:在线引擎不允许循环次数超过  " + sMaxNumLoop;
-
-    @Override
-    public Program createProgram(Resource rs, Reader reader, Map<Integer, String> textMap, String cr,
-                                 GroupTemplate gt) {
-        return super.createProgram(rs, reader, textMap, cr, gt);
-    }
 
     @Override
     protected GrammarCreator getGrammarCreator(GroupTemplate groupTemplate) {
