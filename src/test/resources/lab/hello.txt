@@ -1,6 +1,9 @@
 <%
-var c = {"a":{"b":1}};
-for( var<tt> t in [1,2,3]){
-println(t);
-}
+var data= "4.58";
+var doubleData = @Double.parseDouble(data);
+var decimalData = @java.math.BigDecimal.valueOf(doubleData);
+var c =  @decimalData.setScale(0,@BigDecimal.ROUND_HALF_UP).intValue();
+
 %>
+
+${c}

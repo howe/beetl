@@ -1,4 +1,4 @@
-// Generated from BeetlParser.g4 by ANTLR 4.9.2
+// Generated from BeetlParser.g4 by ANTLR 4.5.3
 package org.beetl.core.parser;
 import org.antlr.v4.runtime.atn.*;
 import org.antlr.v4.runtime.dfa.DFA;
@@ -11,7 +11,7 @@ import java.util.ArrayList;
 
 @SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast"})
 public class BeetlParser extends Parser {
-	static { RuntimeMetaData.checkVersion("4.9.2", RuntimeMetaData.VERSION); }
+	static { RuntimeMetaData.checkVersion("4.5.3", RuntimeMetaData.VERSION); }
 
 	protected static final DFA[] _decisionToDFA;
 	protected static final PredictionContextCache _sharedContextCache =
@@ -42,49 +42,40 @@ public class BeetlParser extends Parser {
 		RULE_nativeCall = 36, RULE_nativeMethod = 37, RULE_nativeArray = 38, RULE_nativeVarRefChain = 39, 
 		RULE_json = 40, RULE_jsonKeyValue = 41, RULE_literal = 42, RULE_booleanLiteral = 43, 
 		RULE_arguments = 44, RULE_typeArgs = 45, RULE_typeArg = 46, RULE_classType = 47;
-	private static String[] makeRuleNames() {
-		return new String[] {
-			"prog", "block", "statement", "directiveExp", "directiveExpIDList", "g_switchStatment", 
-			"g_caseStatment", "g_defaultStatment", "varDeclareList", "assignMent", 
-			"switchBlock", "switchBlockStatementGroup", "switchLabel", "forControl", 
-			"forInControl", "generalForControl", "forInit", "forUpdate", "parExpression", 
-			"expressionList", "statementExpression", "textStatment", "textVar", "textformat", 
-			"constantsTextStatment", "constantExpression", "expression", "generalAssignExp", 
-			"varRef", "generalAssingSelfExp", "varAttribute", "safe_output", "safe_allow_exp", 
-			"functionCall", "functionTagCall", "functionNs", "nativeCall", "nativeMethod", 
-			"nativeArray", "nativeVarRefChain", "json", "jsonKeyValue", "literal", 
-			"booleanLiteral", "arguments", "typeArgs", "typeArg", "classType"
-		};
-	}
-	public static final String[] ruleNames = makeRuleNames();
+	public static final String[] ruleNames = {
+		"prog", "block", "statement", "directiveExp", "directiveExpIDList", "g_switchStatment", 
+		"g_caseStatment", "g_defaultStatment", "varDeclareList", "assignMent", 
+		"switchBlock", "switchBlockStatementGroup", "switchLabel", "forControl", 
+		"forInControl", "generalForControl", "forInit", "forUpdate", "parExpression", 
+		"expressionList", "statementExpression", "textStatment", "textVar", "textformat", 
+		"constantsTextStatment", "constantExpression", "expression", "generalAssignExp", 
+		"varRef", "generalAssingSelfExp", "varAttribute", "safe_output", "safe_allow_exp", 
+		"functionCall", "functionTagCall", "functionNs", "nativeCall", "nativeMethod", 
+		"nativeArray", "nativeVarRefChain", "json", "jsonKeyValue", "literal", 
+		"booleanLiteral", "arguments", "typeArgs", "typeArg", "classType"
+	};
 
-	private static String[] makeLiteralNames() {
-		return new String[] {
-			null, "'if'", "'for'", "'elsefor'", "'else'", "'while'", "'switch'", 
-			"'select'", "'return'", "'break'", "'continue'", "'var'", null, "'case'", 
-			"'default'", "'try'", "'catch'", "'#ajax'", "'#fragment'", "'{'", "'}'", 
-			"'('", "')'", "'['", "']'", "'++'", "'--'", "'.~'", "'+'", "'-'", "'*'", 
-			"'/'", "'%'", "'=='", "'!='", "'='", "'>='", "'>'", "'<='", "'<'", "'!'", 
-			"'&&'", "'||'", "'?'", "'@'", "'null'", "'true'", "'false'", "';'", "','", 
-			"':'", "'.'", "'in'", "'<~'", "'<#'", "'~>'", "'<^'"
-		};
-	}
-	private static final String[] _LITERAL_NAMES = makeLiteralNames();
-	private static String[] makeSymbolicNames() {
-		return new String[] {
-			null, "If", "For", "Elsefor", "Else", "While", "Switch", "Select", "Return", 
-			"Break", "Continue", "Var", "Directive", "Case", "Default", "Try", "Catch", 
-			"Ajax", "Fragment", "LEFT_BRACE", "RIGHT_BRACE", "LEFT_PAR", "RIGHT_PAR", 
-			"LEFT_SQBR", "RIGHT_SQBR", "INCREASE", "DECREASE", "VIRTUAL", "ADD", 
-			"MIN", "MUlTIP", "DIV", "MOD", "EQUAL", "NOT_EQUAL", "ASSIN", "LARGE_EQUAL", 
-			"LARGE", "LESS_EQUAL", "LESS", "NOT", "AND", "OR", "QUESTOIN", "AT", 
-			"NULL", "TRUE", "FALSE", "END", "COMMA", "COLON", "PERIOD", "FOR_IN", 
-			"LEFT_TOKEN", "LEFT_TOKEN2", "RIGHT_TOKEN", "LEFT_TEXT_TOKEN", "HexLiteral", 
-			"DecimalLiteral", "OctalLiteral", "FloatingPointLiteral", "StringLiteral", 
-			"Identifier", "WS", "LINE_COMMENT", "COMMENT"
-		};
-	}
-	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
+	private static final String[] _LITERAL_NAMES = {
+		null, "'if'", "'for'", "'elsefor'", "'else'", "'while'", "'switch'", "'select'", 
+		"'return'", "'break'", "'continue'", "'var'", null, "'case'", "'default'", 
+		"'try'", "'catch'", "'#ajax'", "'#fragment'", "'{'", "'}'", "'('", "')'", 
+		"'['", "']'", "'++'", "'--'", "'.~'", "'+'", "'-'", "'*'", "'/'", "'%'", 
+		"'=='", "'!='", "'='", "'>='", "'>'", "'<='", "'<'", "'!'", "'&&'", "'||'", 
+		"'?'", "'@'", "'null'", "'true'", "'false'", "';'", "','", "':'", "'.'", 
+		"'in'", "'<~'", "'<#'", "'~>'", "'<^'"
+	};
+	private static final String[] _SYMBOLIC_NAMES = {
+		null, "If", "For", "Elsefor", "Else", "While", "Switch", "Select", "Return", 
+		"Break", "Continue", "Var", "Directive", "Case", "Default", "Try", "Catch", 
+		"Ajax", "Fragment", "LEFT_BRACE", "RIGHT_BRACE", "LEFT_PAR", "RIGHT_PAR", 
+		"LEFT_SQBR", "RIGHT_SQBR", "INCREASE", "DECREASE", "VIRTUAL", "ADD", "MIN", 
+		"MUlTIP", "DIV", "MOD", "EQUAL", "NOT_EQUAL", "ASSIN", "LARGE_EQUAL", 
+		"LARGE", "LESS_EQUAL", "LESS", "NOT", "AND", "OR", "QUESTOIN", "AT", "NULL", 
+		"TRUE", "FALSE", "END", "COMMA", "COLON", "PERIOD", "FOR_IN", "LEFT_TOKEN", 
+		"LEFT_TOKEN2", "RIGHT_TOKEN", "LEFT_TEXT_TOKEN", "HexLiteral", "DecimalLiteral", 
+		"OctalLiteral", "FloatingPointLiteral", "StringLiteral", "Identifier", 
+		"WS", "LINE_COMMENT", "COMMENT"
+	};
 	public static final Vocabulary VOCABULARY = new VocabularyImpl(_LITERAL_NAMES, _SYMBOLIC_NAMES);
 
 	/**
@@ -134,7 +125,6 @@ public class BeetlParser extends Parser {
 		super(input);
 		_interp = new ParserATNSimulator(this,_ATN,_decisionToDFA,_sharedContextCache);
 	}
-
 	public static class ProgContext extends ParserRuleContext {
 		public TerminalNode EOF() { return getToken(BeetlParser.EOF, 0); }
 		public List<StatementContext> statement() {
@@ -539,7 +529,6 @@ public class BeetlParser extends Parser {
 				setState(143);
 				block();
 				setState(151);
-				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==Catch) {
 					{
@@ -548,7 +537,6 @@ public class BeetlParser extends Parser {
 					setState(145);
 					match(LEFT_PAR);
 					setState(147);
-					_errHandler.sync(this);
 					_la = _input.LA(1);
 					if (_la==Identifier) {
 						{
@@ -573,7 +561,6 @@ public class BeetlParser extends Parser {
 				setState(153);
 				match(Return);
 				setState(155);
-				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 					{
@@ -613,7 +600,6 @@ public class BeetlParser extends Parser {
 				setState(162);
 				match(Var);
 				setState(164);
-				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==LESS) {
 					{
@@ -674,16 +660,12 @@ public class BeetlParser extends Parser {
 				_la = _input.LA(1);
 				if ( !(_la==Ajax || _la==Fragment) ) {
 				_errHandler.recoverInline(this);
-				}
-				else {
-					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-					_errHandler.reportMatch(this);
+				} else {
 					consume();
 				}
 				setState(179);
 				match(Identifier);
 				setState(181);
-				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==Identifier) {
 					{
@@ -741,7 +723,6 @@ public class BeetlParser extends Parser {
 			setState(188);
 			match(Identifier);
 			setState(191);
-			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case StringLiteral:
 				{
@@ -758,7 +739,7 @@ public class BeetlParser extends Parser {
 			case END:
 				break;
 			default:
-				break;
+				throw new NoViableAltException(this);
 			}
 			setState(193);
 			match(END);
@@ -860,7 +841,6 @@ public class BeetlParser extends Parser {
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(207);
-			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==LEFT_PAR) {
 				{
@@ -890,7 +870,6 @@ public class BeetlParser extends Parser {
 				_la = _input.LA(1);
 			}
 			setState(217);
-			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==Default) {
 				{
@@ -1326,7 +1305,6 @@ public class BeetlParser extends Parser {
 		enterRule(_localctx, 24, RULE_switchLabel);
 		try {
 			setState(286);
-			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case Case:
 				enterOuterAlt(_localctx, 1);
@@ -1434,14 +1412,12 @@ public class BeetlParser extends Parser {
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(296);
-			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==Var) {
 				{
 				setState(292);
 				match(Var);
 				setState(294);
-				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==LESS) {
 					{
@@ -1473,10 +1449,6 @@ public class BeetlParser extends Parser {
 	}
 
 	public static class GeneralForControlContext extends ParserRuleContext {
-		public List<TerminalNode> END() { return getTokens(BeetlParser.END); }
-		public TerminalNode END(int i) {
-			return getToken(BeetlParser.END, i);
-		}
 		public ForInitContext forInit() {
 			return getRuleContext(ForInitContext.class,0);
 		}
@@ -1500,7 +1472,6 @@ public class BeetlParser extends Parser {
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(303);
-			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << Var) | (1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
@@ -1512,7 +1483,6 @@ public class BeetlParser extends Parser {
 			setState(305);
 			match(END);
 			setState(307);
-			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
@@ -1524,7 +1494,6 @@ public class BeetlParser extends Parser {
 			setState(309);
 			match(END);
 			setState(311);
-			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
@@ -1569,7 +1538,6 @@ public class BeetlParser extends Parser {
 		int _la;
 		try {
 			setState(319);
-			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case Var:
 				enterOuterAlt(_localctx, 1);
@@ -1577,7 +1545,6 @@ public class BeetlParser extends Parser {
 				setState(313);
 				match(Var);
 				setState(315);
-				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==LESS) {
 					{
@@ -1799,7 +1766,6 @@ public class BeetlParser extends Parser {
 		enterRule(_localctx, 42, RULE_textStatment);
 		try {
 			setState(345);
-			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case LEFT_TOKEN:
 				enterOuterAlt(_localctx, 1);
@@ -1863,7 +1829,6 @@ public class BeetlParser extends Parser {
 			setState(347);
 			((TextVarContext)_localctx).b = expression(0);
 			setState(350);
-			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==COMMA) {
 				{
@@ -1906,7 +1871,6 @@ public class BeetlParser extends Parser {
 		int _la;
 		try {
 			setState(358);
-			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case Identifier:
 				enterOuterAlt(_localctx, 1);
@@ -1914,7 +1878,6 @@ public class BeetlParser extends Parser {
 				setState(352);
 				((TextformatContext)_localctx).fm = functionNs();
 				setState(355);
-				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==ASSIN) {
 					{
@@ -2252,10 +2215,7 @@ public class BeetlParser extends Parser {
 				_la = _input.LA(1);
 				if ( !(_la==INCREASE || _la==DECREASE) ) {
 				_errHandler.recoverInline(this);
-				}
-				else {
-					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-					_errHandler.reportMatch(this);
+				} else {
 					consume();
 				}
 				}
@@ -2269,10 +2229,7 @@ public class BeetlParser extends Parser {
 				_la = _input.LA(1);
 				if ( !(_la==ADD || _la==MIN) ) {
 				_errHandler.recoverInline(this);
-				}
-				else {
-					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-					_errHandler.reportMatch(this);
+				} else {
 					consume();
 				}
 				setState(376);
@@ -2288,10 +2245,7 @@ public class BeetlParser extends Parser {
 				_la = _input.LA(1);
 				if ( !(_la==INCREASE || _la==DECREASE) ) {
 				_errHandler.recoverInline(this);
-				}
-				else {
-					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-					_errHandler.reportMatch(this);
+				} else {
 					consume();
 				}
 				setState(378);
@@ -2363,10 +2317,7 @@ public class BeetlParser extends Parser {
 						_la = _input.LA(1);
 						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << MUlTIP) | (1L << DIV) | (1L << MOD))) != 0)) ) {
 						_errHandler.recoverInline(this);
-						}
-						else {
-							if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-							_errHandler.reportMatch(this);
+						} else {
 							consume();
 						}
 						setState(391);
@@ -2383,10 +2334,7 @@ public class BeetlParser extends Parser {
 						_la = _input.LA(1);
 						if ( !(_la==ADD || _la==MIN) ) {
 						_errHandler.recoverInline(this);
-						}
-						else {
-							if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-							_errHandler.reportMatch(this);
+						} else {
 							consume();
 						}
 						setState(394);
@@ -2403,10 +2351,7 @@ public class BeetlParser extends Parser {
 						_la = _input.LA(1);
 						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << EQUAL) | (1L << NOT_EQUAL) | (1L << LARGE_EQUAL) | (1L << LARGE) | (1L << LESS_EQUAL) | (1L << LESS))) != 0)) ) {
 						_errHandler.recoverInline(this);
-						}
-						else {
-							if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-							_errHandler.reportMatch(this);
+						} else {
 							consume();
 						}
 						setState(397);
@@ -2632,10 +2577,7 @@ public class BeetlParser extends Parser {
 			_la = _input.LA(1);
 			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << ADD) | (1L << MIN) | (1L << MUlTIP) | (1L << DIV))) != 0)) ) {
 			_errHandler.recoverInline(this);
-			}
-			else {
-				if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-				_errHandler.reportMatch(this);
+			} else {
 				consume();
 			}
 			setState(436);
@@ -2690,7 +2632,6 @@ public class BeetlParser extends Parser {
 		enterRule(_localctx, 60, RULE_varAttribute);
 		try {
 			setState(447);
-			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case PERIOD:
 				_localctx = new VarAttributeGeneralContext(_localctx);
@@ -2914,7 +2855,6 @@ public class BeetlParser extends Parser {
 			setState(466);
 			match(LEFT_PAR);
 			setState(468);
-			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
@@ -2994,7 +2934,6 @@ public class BeetlParser extends Parser {
 			setState(481);
 			match(LEFT_PAR);
 			setState(483);
-			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
@@ -3118,7 +3057,6 @@ public class BeetlParser extends Parser {
 				if ( _alt==1 ) {
 					{
 					setState(501);
-					_errHandler.sync(this);
 					switch (_input.LA(1)) {
 					case LEFT_PAR:
 						{
@@ -3191,7 +3129,6 @@ public class BeetlParser extends Parser {
 			setState(506);
 			match(LEFT_PAR);
 			setState(515);
-			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
@@ -3356,7 +3293,6 @@ public class BeetlParser extends Parser {
 		int _la;
 		try {
 			setState(555);
-			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case LEFT_SQBR:
 				enterOuterAlt(_localctx, 1);
@@ -3364,7 +3300,6 @@ public class BeetlParser extends Parser {
 				setState(531);
 				match(LEFT_SQBR);
 				setState(540);
-				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 					{
@@ -3399,7 +3334,6 @@ public class BeetlParser extends Parser {
 				setState(543);
 				match(LEFT_BRACE);
 				setState(552);
-				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==StringLiteral || _la==Identifier) {
 					{
@@ -3461,7 +3395,6 @@ public class BeetlParser extends Parser {
 		enterRule(_localctx, 82, RULE_jsonKeyValue);
 		try {
 			setState(563);
-			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case StringLiteral:
 				enterOuterAlt(_localctx, 1);
@@ -3519,7 +3452,6 @@ public class BeetlParser extends Parser {
 		enterRule(_localctx, 84, RULE_literal);
 		try {
 			setState(570);
-			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case DecimalLiteral:
 				enterOuterAlt(_localctx, 1);
@@ -3592,10 +3524,7 @@ public class BeetlParser extends Parser {
 			_la = _input.LA(1);
 			if ( !(_la==TRUE || _la==FALSE) ) {
 			_errHandler.recoverInline(this);
-			}
-			else {
-				if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-				_errHandler.reportMatch(this);
+			} else {
 				consume();
 			}
 			}
@@ -3633,7 +3562,6 @@ public class BeetlParser extends Parser {
 			setState(574);
 			match(LEFT_PAR);
 			setState(576);
-			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
@@ -3793,7 +3721,6 @@ public class BeetlParser extends Parser {
 				_la = _input.LA(1);
 			}
 			setState(601);
-			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==LESS) {
 				{
@@ -3841,7 +3768,7 @@ public class BeetlParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\3\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786\u5964\3C\u025e\4\2\t\2\4"+
+		"\3\u0430\ud6d1\u8206\uad2d\u4417\uaef1\u8d80\uaadd\3C\u025e\4\2\t\2\4"+
 		"\3\t\3\4\4\t\4\4\5\t\5\4\6\t\6\4\7\t\7\4\b\t\b\4\t\t\t\4\n\t\n\4\13\t"+
 		"\13\4\f\t\f\4\r\t\r\4\16\t\16\4\17\t\17\4\20\t\20\4\21\t\21\4\22\t\22"+
 		"\4\23\t\23\4\24\t\24\4\25\t\25\4\26\t\26\4\27\t\27\4\30\t\30\4\31\t\31"+
@@ -3887,11 +3814,11 @@ public class BeetlParser extends Parser {
 		"\60\f\60\16\60\u0251\13\60\3\61\3\61\3\61\7\61\u0256\n\61\f\61\16\61\u0259"+
 		"\13\61\3\61\5\61\u025c\n\61\3\61\2\3\66\62\2\4\6\b\n\f\16\20\22\24\26"+
 		"\30\32\34\36 \"$&(*,.\60\62\64\668:<>@BDFHJLNPRTVXZ\\^`\2\t\3\2\23\24"+
-		"\3\2\33\34\3\2\36\37\3\2 \"\4\2#$&)\3\2\36!\3\2\60\61\2\u029c\2e\3\2\2"+
-		"\2\4j\3\2\2\2\6\u00bc\3\2\2\2\b\u00be\3\2\2\2\n\u00c5\3\2\2\2\f\u00d1"+
-		"\3\2\2\2\16\u00df\3\2\2\2\20\u00ef\3\2\2\2\22\u00f7\3\2\2\2\24\u0104\3"+
-		"\2\2\2\26\u0106\3\2\2\2\30\u0110\3\2\2\2\32\u0120\3\2\2\2\34\u0124\3\2"+
-		"\2\2\36\u012a\3\2\2\2 \u0131\3\2\2\2\"\u0141\3\2\2\2$\u0143\3\2\2\2&\u0145"+
+		"\3\2\33\34\3\2\36\37\3\2 \"\4\2#$&)\3\2\36!\3\2\60\61\u029c\2e\3\2\2\2"+
+		"\4j\3\2\2\2\6\u00bc\3\2\2\2\b\u00be\3\2\2\2\n\u00c5\3\2\2\2\f\u00d1\3"+
+		"\2\2\2\16\u00df\3\2\2\2\20\u00ef\3\2\2\2\22\u00f7\3\2\2\2\24\u0104\3\2"+
+		"\2\2\26\u0106\3\2\2\2\30\u0110\3\2\2\2\32\u0120\3\2\2\2\34\u0124\3\2\2"+
+		"\2\36\u012a\3\2\2\2 \u0131\3\2\2\2\"\u0141\3\2\2\2$\u0143\3\2\2\2&\u0145"+
 		"\3\2\2\2(\u0149\3\2\2\2*\u0151\3\2\2\2,\u015b\3\2\2\2.\u015d\3\2\2\2\60"+
 		"\u0168\3\2\2\2\62\u016a\3\2\2\2\64\u016e\3\2\2\2\66\u0185\3\2\2\28\u01a6"+
 		"\3\2\2\2:\u01aa\3\2\2\2<\u01b4\3\2\2\2>\u01c1\3\2\2\2@\u01c3\3\2\2\2B"+

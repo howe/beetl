@@ -6,7 +6,8 @@ import java.io.UnsupportedEncodingException;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import org.antlr.v4.runtime.CharStreams;
+
+import org.antlr.v4.runtime.ANTLRInputStream;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.beetl.core.AntlrProgramBuilder;
 import org.beetl.core.Configuration;
@@ -43,7 +44,7 @@ public class DefaultTemplateEngine implements TemplateEngine, IGrammarConstants 
 
         BeetlLexer lexer;
         try {
-            lexer = new BeetlLexer(CharStreams.fromReader(reader));
+            lexer = new BeetlLexer(new ANTLRInputStream(reader));
         } catch (IOException ex) {
             throw new IllegalStateException(ex); // 不可能发生
         }

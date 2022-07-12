@@ -18,21 +18,21 @@ import java.io.ObjectOutputStream;
  */
 class Test {
 
-    /** DEBUG flag */
-    private static final boolean DEBUG = BeetlConfig.DEBUG;
-    /** Log TAG */
-    private static final String TAG = "org.beetl.core.lab.Test";
+	/** DEBUG flag */
+	private static final boolean DEBUG = BeetlConfig.DEBUG;
+	/** Log TAG */
+	private static final String TAG = "org.beetl.core.lab.Test";
 
-    public static void main(String[] args) throws Exception {
+	public static void main(String[] args) throws Exception {
 
-        ClasspathResourceLoader resourceLoader = new ClasspathResourceLoader("lab/");
-        Configuration cfg = Configuration.defaultConfiguration();
+		ClasspathResourceLoader resourceLoader = new ClasspathResourceLoader("lab/");
+		Configuration cfg = Configuration.defaultConfiguration();
 
-        GroupTemplate gt = new GroupTemplate(resourceLoader, cfg);
+		GroupTemplate gt = new GroupTemplate(resourceLoader, cfg);
 
 
-        for (int i = 0; i < 2; i++) {
-            Template t = gt.getTemplate("/hello.txt");
+		for (int i = 0; i < 2; i++) {
+			Template t = gt.getTemplate("/hello.txt");
 			t.binding("a",new TestUser());
 			try(SoftReferenceWriter sw = SoftReferenceWriter.local()){
 				t.renderTo(sw);
@@ -41,9 +41,9 @@ class Test {
 			}
 
 
-        }
-        int a = 1;
+		}
+		int a = 1;
 
-    }
+	}
 
 }
