@@ -8,8 +8,8 @@
 	<packaging>jar</packaging>
 	<name>com.ibeetl:beetl</name>
 	<description>java template language</description>
-	<url>ibeetl.com</url>
-
+	<url>ibeetl.com</url>AA
+A
 	<licenses>
 		<license>
 			<name>BSD License</name>
