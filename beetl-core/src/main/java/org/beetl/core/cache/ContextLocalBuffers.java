@@ -4,6 +4,7 @@ import org.beetl.core.annotation.NonThreadSafety;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.ArrayBlockingQueue;
+import java.util.function.Supplier;
 
 /**
  * TODO3，需要性能压测
@@ -13,9 +14,16 @@ import java.util.concurrent.ArrayBlockingQueue;
 public class ContextLocalBuffers {
 
     /** ContextBuffer 队列 */
-    private final ArrayBlockingQueue<ContextBuffer> queue;
+    private final ArrayBlockingQueue<ContextBuffer> queue  ;
     /** 字节数组与字符数组的最大容量 */
     private final int bufferMax;
+
+    ThreadLocal<ContextBuffer> local = ThreadLocal.withInitial(new Supplier<ContextBuffer>() {
+        @Override
+        public ContextBuffer get() {
+            return new ContextBuffer(256);
+        }
+    });
 
     /**
      * 构造方法
@@ -24,12 +32,18 @@ public class ContextLocalBuffers {
      * @param bufferMax 字节数组与字符数组的最大容量
      */
     public ContextLocalBuffers(int num, int bufferMax) {
-        this.bufferMax = bufferMax;
-        queue = new ArrayBlockingQueue<>(num);
-        for (int i = 0; i < num; i++) {
-            ContextBuffer buffer = new ContextBuffer(bufferMax, true);
-            queue.add(buffer);
+        if(num!=0){
+            this.bufferMax = bufferMax;
+            queue = new ArrayBlockingQueue<>(num);
+            for (int i = 0; i < num; i++) {
+                ContextBuffer buffer = new ContextBuffer(bufferMax, true);
+                queue.add(buffer);
+            }
+        }else{
+            this.queue =null;
+            this.bufferMax = bufferMax;
         }
+
     }
 
     /**
@@ -39,8 +53,13 @@ public class ContextLocalBuffers {
      */
     @NotNull
     public ContextBuffer getContextLocalBuffer() {
-        ContextBuffer buffer = queue.poll();
-        return buffer == null ? new ContextBuffer(bufferMax, false) : buffer;
+        if(queue==null){
+            return local.get();
+        }else{
+            ContextBuffer buffer = queue.poll();
+            return buffer == null ? new ContextBuffer(bufferMax, false) : buffer;
+        }
+
     }
 
     /**
@@ -53,7 +72,11 @@ public class ContextLocalBuffers {
             // 放弃，这是临时生成的
             return;
         }
-        queue.add(buffer);
+        if(queue!=null){
+            queue.add(buffer);
+        }
+        //thread local
+
     }
 
 }

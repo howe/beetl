@@ -30,13 +30,7 @@
             <artifactId>beetl-ext</artifactId>
             <version>3.13.0.RELEASE</version>
         </dependency>
-        <!-- 单元测试用于测试正确性 -->
-        <dependency>
-            <groupId>org.testng</groupId>
-            <artifactId>testng</artifactId>
-            <scope>test</scope>
-            <version>6.1.1</version>
-        </dependency>
+
         <dependency>
             <groupId>org.nutz</groupId>
             <artifactId>nutz</artifactId>

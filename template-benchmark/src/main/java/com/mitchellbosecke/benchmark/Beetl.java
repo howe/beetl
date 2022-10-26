@@ -6,6 +6,7 @@ import java.io.StringWriter;
 import java.io.Writer;
 import java.net.URL;
 import java.util.Map;
+import java.util.Properties;
 
 import com.jfinal.template.io.WriterBuffer;
 import com.mitchellbosecke.benchmark.io.CharStream;
@@ -28,7 +29,9 @@ public class Beetl extends BaseBenchmark {
 	@Setup
 	public void setup() throws IOException {
 		ClasspathResourceLoader resourceLoader = new MyClasspathResourceLoader("/");
-		Configuration cfg = Configuration.defaultConfiguration();
+		Properties ps = new Properties();
+		ps.setProperty("buffer.num","0");
+		Configuration cfg = new Configuration(ps);
 		cfg.setStatementStart("@");
 		cfg.setStatementEnd(null);
 		context = this.getContext();
