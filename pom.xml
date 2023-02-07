@@ -14,6 +14,7 @@
 		<module>beetl-ext</module>
 		<module>beetl-servlet-ext</module>
 		<module>beetl-jakarta-ext</module>
+		<module>beetl-integration-spring</module>
 		<module>beetl-test</module>
 		<!-- 默认选项，采用antlr4.9，兼容antlr4.7，4.8-->
         <module>beetl</module>

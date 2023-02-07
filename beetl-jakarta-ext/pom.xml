@@ -9,10 +9,26 @@
         <artifactId>beetl-parent</artifactId>
         <version>3.13.0.RELEASE</version>
     </parent>
+    <properties>
+    </properties>
 
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-jakarta-ext</artifactId>
     <version>3.13.0.RELEASE</version>
+    <dependencies>
+        <dependency>
+            <groupId>com.ibeetl</groupId>
+            <artifactId>beetl-core</artifactId>
+            <version>3.13.0.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>5.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+    </dependencies>
 
     
 </project>
