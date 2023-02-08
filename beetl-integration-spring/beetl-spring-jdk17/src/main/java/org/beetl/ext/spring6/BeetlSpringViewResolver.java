@@ -25,7 +25,7 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.ext.spring;
+package org.beetl.ext.spring6;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -51,7 +51,7 @@ public class BeetlSpringViewResolver extends AbstractTemplateViewResolver implem
 
     private String beanName = null;
 
-    private com.example.demo.spring.BeetlGroupUtilConfiguration config;
+    private BeetlGroupUtilConfiguration config;
 
     /**
      * 这个GroupTemplate的BeanName
@@ -82,7 +82,7 @@ public class BeetlSpringViewResolver extends AbstractTemplateViewResolver implem
      * 缺省构造函数
      */
     public BeetlSpringViewResolver() {
-        setViewClass(com.example.demo.spring.BeetlSpringView.class);
+        setViewClass(BeetlSpringView.class);
     }
 
     /**
@@ -97,7 +97,7 @@ public class BeetlSpringViewResolver extends AbstractTemplateViewResolver implem
             SecurityException, NoSuchFieldException {
         // 如果未指定groupTemplate，取上下文中唯一的GroupTemplate对象
         if (config == null) {
-            config = getApplicationContext().getBean(com.example.demo.spring.BeetlGroupUtilConfiguration.class);
+            config = getApplicationContext().getBean(BeetlGroupUtilConfiguration.class);
             this.groupTemplate = config.getGroupTemplate();
         }
 
@@ -115,8 +115,8 @@ public class BeetlSpringViewResolver extends AbstractTemplateViewResolver implem
      * 视图类
      */
     @Override
-    protected Class<com.example.demo.spring.BeetlSpringView> requiredViewClass() {
-        return com.example.demo.spring.BeetlSpringView.class;
+    protected Class<BeetlSpringView> requiredViewClass() {
+        return BeetlSpringView.class;
     }
 
     /**
@@ -125,7 +125,7 @@ public class BeetlSpringViewResolver extends AbstractTemplateViewResolver implem
     @Override
     protected AbstractUrlBasedView buildView(String viewName) throws Exception {
 
-        com.example.demo.spring.BeetlSpringView beetlView = (com.example.demo.spring.BeetlSpringView) super.buildView(viewName);
+        BeetlSpringView beetlView = (BeetlSpringView) super.buildView(viewName);
         beetlView.setGroupTemplate(groupTemplate);
         String suffix = getSuffix();
         //如果配置有后缀，需要重新设定视图
@@ -156,11 +156,11 @@ public class BeetlSpringViewResolver extends AbstractTemplateViewResolver implem
         return "forward:" + url;
     }
 
-    public com.example.demo.spring.BeetlGroupUtilConfiguration getConfig() {
+    public BeetlGroupUtilConfiguration getConfig() {
         return config;
     }
 
-    public void setConfig(com.example.demo.spring.BeetlGroupUtilConfiguration config) {
+    public void setConfig(BeetlGroupUtilConfiguration config) {
         this.config = config;
         this.groupTemplate = config.getGroupTemplate();
     }
