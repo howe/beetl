@@ -16,8 +16,9 @@
     <modules>
         <module>spring-jdk8</module>
         <module>spring-boot-starter-jdk8</module>
-<!--        <module>jfinal</module>-->
-<!--        <module>nuts</module>-->
+        <module>jfinal4</module>
+        <module>nuts</module>
+        <module>jodd</module>
 <!--        <module>strtus</module>-->
 <!--        <module>servlet</module>-->
 <!--        <module>jodd</module>-->

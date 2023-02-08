@@ -44,7 +44,7 @@
         </dependency>
         <dependency>
             <groupId>com.ibeetl</groupId>
-            <artifactId>beetl-spring</artifactId>
+            <artifactId>beetl-spring-jdk17</artifactId>
             <version>3.13.0.RELEASE</version>
         </dependency>
     </dependencies>
