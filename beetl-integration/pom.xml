@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.ibeetl</groupId>
+        <artifactId>beetl-parent</artifactId>
+        <version>3.13.0.RELEASE</version>
+    </parent>
+    <packaging>pom</packaging>
+    <groupId>com.ibeetl</groupId>
+    <artifactId>beetl-integration</artifactId>
+    <version>3.13.0.RELEASE</version>
+    <modules>
+        <module>spring-jdk8</module>
+        <module>spring-boot-starter-jdk8</module>
+<!--        <module>jfinal</module>-->
+<!--        <module>nuts</module>-->
+<!--        <module>strtus</module>-->
+<!--        <module>servlet</module>-->
+<!--        <module>jodd</module>-->
+    </modules>
+    <dependencies>
+        <dependency>
+            <groupId>com.ibeetl</groupId>
+            <artifactId>beetl-core</artifactId>
+            <version>3.13.0.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>com.ibeetl</groupId>
+            <artifactId>beetl-ext</artifactId>
+            <version>3.13.0.RELEASE</version>
+        </dependency>
+    </dependencies>
+    
+</project>

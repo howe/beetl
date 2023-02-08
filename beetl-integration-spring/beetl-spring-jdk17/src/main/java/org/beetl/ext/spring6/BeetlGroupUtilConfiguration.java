@@ -25,7 +25,7 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.ext.spring;
+package org.beetl.ext.spring6;
 
 import jakarta.servlet.ServletContext;
 import org.beetl.core.Configuration;

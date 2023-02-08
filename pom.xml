@@ -15,6 +15,7 @@
 		<module>beetl-servlet-ext</module>
 		<module>beetl-jakarta-ext</module>
 		<module>beetl-integration-spring</module>
+        <module>beetl-integration</module>
 		<module>beetl-test</module>
 		<!-- 默认选项，采用antlr4.9，兼容antlr4.7，4.8-->
         <module>beetl</module>
@@ -22,10 +23,10 @@
         <module>beetl-antlr4.5-support</module>
         <module>beetl-default-antlr4.9-support</module>
         <!-- beetl+antlr 打包在一起-->
-<!--        <module>beetl-dependency-all</module>-->
+        <module>beetl-dependency-all</module>
 
 		<module>template-benchmark</module>
-		<module>express-benchmark</module>
+<!--		<module>express-benchmark</module>-->
 
 		<!-- 兼容antlr4.10，4.11  -->
 <!--		<module>beetl-antlr4.11-support</module>-->
