@@ -29,7 +29,8 @@ package org.beetl.ext.spring;
 
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Template;
-import org.beetl.ext.web.WebRender;
+
+import org.beetl.ext.servlet.WebRender;
 import org.springframework.beans.factory.NoSuchBeanDefinitionException;
 import org.springframework.beans.factory.NoUniqueBeanDefinitionException;
 import org.springframework.web.servlet.view.AbstractTemplateView;

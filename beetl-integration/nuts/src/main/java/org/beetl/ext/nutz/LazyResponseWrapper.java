@@ -1,6 +1,7 @@
 package org.beetl.ext.nutz;
 
 import javax.servlet.ServletOutputStream;
+import javax.servlet.WriteListener;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpServletResponseWrapper;
 import java.io.IOException;
@@ -17,6 +18,16 @@ public class LazyResponseWrapper extends HttpServletResponseWrapper {
      */
     public ServletOutputStream getOutputStream() throws IOException {
         return new ServletOutputStream() {
+            @Override
+            public boolean isReady() {
+                return false;
+            }
+
+            @Override
+            public void setWriteListener(WriteListener writeListener) {
+
+            }
+
             protected OutputStream proxy;
 
             public void write(int b) throws IOException {

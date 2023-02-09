@@ -2,7 +2,8 @@ package org.beetl.ext.spring;
 
 import org.beetl.core.Context;
 import org.beetl.core.Function;
-import org.beetl.ext.web.WebVariable;
+
+import org.beetl.ext.servlet.WebVariable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.expression.Expression;
 import org.springframework.security.access.expression.ExpressionUtils;

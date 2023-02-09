@@ -1,6 +1,6 @@
 package org.beetl.ext.nutz;
 
-import org.beetl.ext.web.WebRender;
+import org.beetl.ext.servlet.WebRender;
 import org.nutz.mvc.Mvcs;
 import org.nutz.mvc.view.AbstractPathView;
 

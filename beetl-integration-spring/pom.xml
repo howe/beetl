@@ -21,7 +21,7 @@
     <dependencies>
         <dependency>
             <groupId>com.ibeetl</groupId>
-            <artifactId>beetl-core</artifactId>
+            <artifactId>beetl</artifactId>
             <version>3.13.0.RELEASE</version>
         </dependency>
         <dependency>

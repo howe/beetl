@@ -29,7 +29,7 @@
 <!--		<module>express-benchmark</module>-->
 
 		<!-- 兼容antlr4.10，4.11  -->
-<!--		<module>beetl-antlr4.11-support</module>-->
+		<module>beetl-antlr4.11-support</module>
 	</modules>
 
 	<licenses>
@@ -60,6 +60,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.8.1</version>
                 <configuration>
+                    <!-- 默认采用jdk8 ，少量模块采用的JDK17-->
                     <source>8</source>
                     <target>8</target>
                     <encoding>UTF-8</encoding>

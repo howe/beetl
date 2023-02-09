@@ -4,7 +4,8 @@ import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.resource.WebAppResourceLoader;
-import org.beetl.ext.web.WebRender;
+
+import org.beetl.ext.servlet.WebRender;
 import org.nutz.ioc.Ioc;
 import org.nutz.lang.Streams;
 import org.nutz.lang.Strings;

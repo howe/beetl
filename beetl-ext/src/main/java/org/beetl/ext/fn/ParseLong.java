@@ -37,7 +37,7 @@ import org.beetl.core.Function;
  * @author chengql
  */
 public class ParseLong implements Function {
-
+    Pattern pattern = Pattern.compile("-?[0-9]*");
     @Override
     public Object call(Object[] paras, Context ctx) {
         Object o = paras[0];
@@ -50,7 +50,7 @@ public class ParseLong implements Function {
         if (str.contains(".")) {
             str = str.split("\\.")[0];
         }
-        Pattern pattern = Pattern.compile("-?[0-9]*");
+
         Matcher isNum = pattern.matcher(str);
         if (o.equals("") || !isNum.matches()) {
             throw new RuntimeException("无法正确转换至long格式");

@@ -1,26 +1,22 @@
 package org.beetl.ext.nutz;
 
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
-
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
+import junit.framework.TestCase;
 import org.beetl.core.resource.MapResourceLoader;
 import org.nutz.lang.util.NutMap;
 import org.nutz.mvc.View;
 
-import junit.framework.TestCase;
+import javax.servlet.ServletOutputStream;
+import javax.servlet.WriteListener;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.*;
+
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
 // jdk17 没有测试通过
 public class BeetlViewMakerTest extends TestCase {
 
@@ -68,6 +64,16 @@ public class BeetlViewMakerTest extends TestCase {
     protected HttpServletResponse mockResp(final OutputStream out) throws IOException {
         HttpServletResponse resp = mock(HttpServletResponse.class);
         when(resp.getOutputStream()).thenReturn(new ServletOutputStream() {
+            @Override
+            public boolean isReady() {
+                return false;
+            }
+
+            @Override
+            public void setWriteListener(WriteListener writeListener) {
+
+            }
+
             public void write(int b) throws IOException {
                 out.write(b);
             }

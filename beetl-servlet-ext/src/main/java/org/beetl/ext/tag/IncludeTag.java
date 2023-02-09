@@ -1,6 +1,6 @@
 /*
  [The "BSD license"]
- Copyright (c) 2011-2013  闲大赋 (李家智)
+ Copyright (c) 2011-2022  闲大赋 (李家智)
  All rights reserved.
 
  Redistribution and use in source and binary forms, with or without
@@ -25,42 +25,44 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.ext.fn;
+package org.beetl.ext.tag;
 
-import org.beetl.core.Context;
-import org.beetl.core.Function;
-import org.beetl.ext.web.WebVariable;
+import org.beetl.core.ByteWriter;
+import org.beetl.core.Resource;
+import org.beetl.core.Template;
+import org.beetl.core.tag.Tag;
 
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
+import java.util.Map;
+import java.util.Map.Entry;
 
-/**
- * <pre>
- * var allArray = cookie()；
- * var cookie= cookie("userName");
- * </pre>
- *
- * @author xiandafu
- */
-public class CookieFunction implements Function {
+public class IncludeTag extends Tag {
 
-    public Object call(Object[] paras, Context ctx) {
+    @Override
+    public void render() {
+        Object resourceId = getRelResourceId();
 
-        HttpServletRequest request = (HttpServletRequest) ctx.getGlobal(WebVariable.REQUEST);
-        Cookie[] cookies = request.getCookies();
-        if (paras.length == 0) {
-            return cookies;
-        } else {
-            String name = (String) paras[0];
-            for (Cookie cookie : cookies) {
-                if (cookie.getName().equals(name)) {
-                    return cookie;
-                }
+        Template t = gt.getTemplate(resourceId, ctx);
+        // 快速复制父模板的变量
+        t.binding(this.ctx.globalVar);
+        if (this.args.length == 2) {
+            @SuppressWarnings("unchecked")
+            Map<String, Object> map = (Map<String, Object>) this.args[1];
+            for (Entry<String, Object> entry : map.entrySet()) {
+                Object value = entry.getValue();
+                t.binding(entry.getKey(), value);
             }
-            return null;
-
         }
+
+        ByteWriter bw = ctx.byteWriter;
+        t.renderTo(bw);
 
     }
 
+    protected Object getRelResourceId() {
+
+        Resource sibling = ctx.getResource();
+        // 不要使用resource的loder，因为有可能是
+        return gt.getResourceLoader().getResourceId(sibling, (String) this.args[0]);
+
+    }
 }

@@ -19,19 +19,17 @@
         <module>jfinal4</module>
         <module>nuts</module>
         <module>jodd</module>
-<!--        <module>strtus</module>-->
-<!--        <module>servlet</module>-->
-<!--        <module>jodd</module>-->
+        <module>strtus</module>
     </modules>
     <dependencies>
         <dependency>
             <groupId>com.ibeetl</groupId>
-            <artifactId>beetl-core</artifactId>
+            <artifactId>beetl</artifactId>
             <version>3.13.0.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>com.ibeetl</groupId>
-            <artifactId>beetl-ext</artifactId>
+            <artifactId>beetl-servlet-ext</artifactId>
             <version>3.13.0.RELEASE</version>
         </dependency>
     </dependencies>

@@ -5,7 +5,8 @@ import jodd.madvoc.result.ActionResult;
 import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.resource.WebAppResourceLoader;
-import org.beetl.ext.web.WebRender;
+import org.beetl.ext.servlet.WebRender;
+
 
 import java.io.IOException;
 

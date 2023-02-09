@@ -3,7 +3,6 @@ package org.beetl.ext.servlet;
 import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.resource.WebAppResourceLoader;
-import org.beetl.ext.web.WebRender;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;

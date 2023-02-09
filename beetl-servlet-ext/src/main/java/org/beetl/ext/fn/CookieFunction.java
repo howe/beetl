@@ -1,6 +1,6 @@
 /*
  [The "BSD license"]
- Copyright (c) 2011-2022  闲大赋 (李家智)
+ Copyright (c) 2011-2013  闲大赋 (李家智)
  All rights reserved.
 
  Redistribution and use in source and binary forms, with or without
@@ -25,57 +25,42 @@
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.beetl.ext.servlet;
+package org.beetl.ext.fn;
 
-import org.beetl.core.GroupTemplate;
-import org.beetl.ext.simulate.WebSimulate;
+import org.beetl.core.Context;
+import org.beetl.core.Function;
+import org.beetl.ext.servlet.WebVariable;
 
-import javax.servlet.*;
+import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import java.io.IOException;
 
 /**
- * 用于直接访问模板页面，此fitler会根据只要要访问的模板页面，运行同样同路径下的var文件，获取模板需要的全局变量，然后渲染模板
+ * <pre>
+ * var allArray = cookie()；
+ * var cookie= cookie("userName");
+ * </pre>
  *
  * @author xiandafu
- * @since 2.1.0
  */
-public abstract class SimpleCrossFilter implements Filter {
-    WebSimulate simulate = null;
+public class CookieFunction implements Function {
 
-    public SimpleCrossFilter() {
-        simulate = new WebSimulate(getGroupTemplate());
-    }
+    public Object call(Object[] paras, Context ctx) {
 
-    public void destroy() {
-        // TODO Auto-generated method stub
-    }
-
-    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException,
-            ServletException {
-        HttpServletRequest req = (HttpServletRequest) request;
-        HttpServletResponse rsp = (HttpServletResponse) response;
-        if (canProcceed(req, response)) {
-
-            simulate.execute(req, rsp);
+        HttpServletRequest request = (HttpServletRequest) ctx.getGlobal(WebVariable.REQUEST);
+        Cookie[] cookies = request.getCookies();
+        if (paras.length == 0) {
+            return cookies;
         } else {
+            String name = (String) paras[0];
+            for (Cookie cookie : cookies) {
+                if (cookie.getName().equals(name)) {
+                    return cookie;
+                }
+            }
+            return null;
 
-            chain.doFilter(request, response);
         }
 
-    }
-
-    /**
-     * 返回一个GroupTemlate
-     */
-    protected abstract GroupTemplate getGroupTemplate();
-
-    /**
-     * 是否处理此请求，默认总是处理
-     */
-    protected boolean canProcceed(ServletRequest request, ServletResponse response) {
-        return true;
     }
 
 }
