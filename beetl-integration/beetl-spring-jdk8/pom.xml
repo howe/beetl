@@ -7,22 +7,22 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>beetl-integration</artifactId>
-        <version>3.13.0.RELEASE</version>
+        <version>3.14.0.RELEASE</version>
     </parent>
 
     <groupId>com.ibeetl</groupId>
-    <artifactId>spring-jdk8</artifactId>
-    <version>3.13.0.RELEASE</version>
+    <artifactId>beetl-spring-jdk8</artifactId>
+    <version>3.14.0.RELEASE</version>
     <dependencies>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-core</artifactId>
-            <version>3.13.0.RELEASE</version>
+            <version>3.14.0.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-ext</artifactId>
-            <version>3.13.0.RELEASE</version>
+            <version>3.14.0.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>javax.servlet</groupId>

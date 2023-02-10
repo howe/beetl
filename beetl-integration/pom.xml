@@ -7,15 +7,15 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>beetl-parent</artifactId>
-        <version>3.13.0.RELEASE</version>
+        <version>3.14.0.RELEASE</version>
     </parent>
     <packaging>pom</packaging>
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-integration</artifactId>
-    <version>3.13.0.RELEASE</version>
+    <version>3.14.0.RELEASE</version>
     <modules>
-        <module>spring-jdk8</module>
-        <module>spring-boot-starter-jdk8</module>
+        <module>beetl-spring-jdk8</module>
+        <module>beetl-spring-boot-starter-jdk8</module>
         <module>jfinal4</module>
         <module>nuts</module>
         <module>jodd</module>
@@ -25,12 +25,12 @@
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl</artifactId>
-            <version>3.13.0.RELEASE</version>
+            <version>3.14.0.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-servlet-ext</artifactId>
-            <version>3.13.0.RELEASE</version>
+            <version>3.14.0.RELEASE</version>
         </dependency>
     </dependencies>
     

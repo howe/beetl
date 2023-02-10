@@ -7,17 +7,17 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>beetl-integration-spring-jdk17</artifactId>
-        <version>3.13.0.RELEASE</version>
+        <version>3.14.0.RELEASE</version>
     </parent>
 
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-springboot-starter-jdk17</artifactId>
-    <version>3.13.0.RELEASE</version>
+    <version>3.14.0.RELEASE</version>
     <dependencies>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-dependency-all</artifactId>
-            <version>3.13.0.RELEASE</version>
+            <version>3.14.0.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>org.antlr</groupId>
@@ -45,7 +45,7 @@
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-spring-jdk17</artifactId>
-            <version>3.13.0.RELEASE</version>
+            <version>3.14.0.RELEASE</version>
         </dependency>
     </dependencies>
 
