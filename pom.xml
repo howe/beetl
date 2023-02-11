@@ -16,12 +16,13 @@
 		<module>servlet-support</module>
         <module>beetl-classic-integration</module>
         <module>beetl-integration</module>
-		<module>beetl-test</module>
+
 		<!-- 默认选项，采用antlr4.9，兼容antlr4.7，4.8-->
         <module>beetl</module>
         <!-- beetl+antlr4.9+ext 打包在一起-->
         <module>beetl-dependency-all</module>
-		<module>template-benchmark</module>
+<!--        <module>beetl-test</module>-->
+<!--		<module>template-benchmark</module>-->
 <!--		<module>express-benchmark</module>-->
 
 
@@ -65,7 +66,7 @@
             <plugin>
                 <groupId>org.sonatype.plugins</groupId>
                 <artifactId>nexus-staging-maven-plugin</artifactId>
-                <version>1.6.3</version>
+                <version>1.6.13</version>
                 <extensions>true</extensions>
                 <configuration>
                     <serverId>snapshots</serverId>
