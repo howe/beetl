@@ -9,5 +9,5 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 @Import(BeetlTemplateConfig.class)
 @Documented
-public @interface BeetlEnable {
+public @interface EnableBeetl {
 }

@@ -6,13 +6,13 @@
 
     <parent>
         <groupId>com.ibeetl</groupId>
-        <artifactId>beetl-parent</artifactId>
-        <version>3.14.0.RELEASE</version>
+        <artifactId>antlr-support</artifactId>
+        <version>3.14.1.RELEASE</version>
     </parent>
 
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-default-antlr4.9-support</artifactId>
-    <version>3.14.0.RELEASE</version>
+    <version>3.14.1.RELEASE</version>
 
     <dependencies>
         <dependency>
