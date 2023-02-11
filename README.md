@@ -30,6 +30,32 @@ typora-root-url: ../beetl3.0
 - 脚本引擎 
 - 规则引擎
 
+### 模块
+
+* beetl-core: 核心模块
+* beetl-ext:  扩展模块
+* beetl-integration:  beetl和各个新框架集成，目前主要是springboot3
+* beetl-classic-integration beetl和各个框架集成，如springboot2，jfinal，nutz，struts等
+* beetl-test：beetl单元测试
+* express-benchmark: beetl 和其他表达式引擎性能测试比较
+* template-benchmark: beetl 和其他模板引擎性能测试比较
+* grammar:beetl的词法和语法文件
+* antlr-support: 支持antlr的各个版本
+* beetl 集成beetl-core，beetl-ext，antlr依赖，是大多数项目默认使用
+* beeetl-dependency-all： 同beetl，把所有依赖打包成一个flat jar
+
+
+### maven
+
+
+```xml
+ <dependency>
+    <groupId>com.ibeetl</groupId>
+    <artifactId>beetl</artifactId>
+    <version>3.14.1.RELEASE</version>
+</dependency>
+```
+
 ### 模板片段
 
 http://ibeetl.com/beetlonline/
