@@ -427,7 +427,7 @@ public class ObjectUtil {
         try {
             return Class.forName(clsName, true, loader).newInstance();
         } catch (InstantiationException | IllegalAccessException | ClassNotFoundException e) {
-            throw new RuntimeException("使用 loader "+loader+" 未加载类 "+clsName+" 请设置classloader");
+            throw new RuntimeException("使用 loader "+loader+" 未加载类 "+clsName+" 请设置classloader",e);
         }
     }
 

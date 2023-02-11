@@ -4,7 +4,7 @@
 
 	<groupId>com.ibeetl</groupId>
 	<artifactId>beetl-parent</artifactId>
-	<version>3.14.0.RELEASE</version>
+	<version>3.14.1.RELEASE</version>
 	<name>com.ibeetl:beetl</name>
 	<description>java template language</description>
 	<url>ibeetl.com</url>
@@ -12,24 +12,19 @@
 	<modules>
 		<module>beetl-core</module>
 		<module>beetl-ext</module>
-		<module>beetl-servlet-ext</module>
-		<module>beetl-jakarta-ext</module>
-		<module>beetl-integration-spring</module>
+		<module>antlr-support</module>
+		<module>servlet-support</module>
+        <module>beetl-classic-integration</module>
         <module>beetl-integration</module>
 		<module>beetl-test</module>
 		<!-- 默认选项，采用antlr4.9，兼容antlr4.7，4.8-->
         <module>beetl</module>
-		<!-- 采用antlr4.5，兼容antlr4.6-->
-        <module>beetl-antlr4.5-support</module>
-        <module>beetl-default-antlr4.9-support</module>
-        <!-- beetl+antlr 打包在一起-->
+        <!-- beetl+antlr4.9+ext 打包在一起-->
         <module>beetl-dependency-all</module>
-
 		<module>template-benchmark</module>
 <!--		<module>express-benchmark</module>-->
 
-		<!-- 兼容antlr4.10，4.11  -->
-		<module>beetl-antlr4.11-support</module>
+
 	</modules>
 
 	<licenses>

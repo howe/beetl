@@ -7,28 +7,34 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>beetl-parent</artifactId>
-        <version>3.14.0.RELEASE</version>
+        <version>3.14.1.RELEASE</version>
     </parent>
 
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-test</artifactId>
-    <version>3.14.0.RELEASE</version>
+    <version>3.14.1.RELEASE</version>
 
     <dependencies>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-core</artifactId>
-            <version>3.14.0.RELEASE</version>
+            <version>3.14.1.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-default-antlr4.9-support</artifactId>
-            <version>3.14.0.RELEASE</version>
+            <version>3.14.1.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-ext</artifactId>
-            <version>3.14.0.RELEASE</version>
+            <version>3.14.1.RELEASE</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.ibeetl</groupId>
+            <artifactId>beetl-ext</artifactId>
+            <version>3.14.1.RELEASE</version>
         </dependency>
 
         <dependency>
