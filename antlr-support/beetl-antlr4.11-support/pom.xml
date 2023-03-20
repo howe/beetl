@@ -11,7 +11,7 @@
     </parent>
 
     <groupId>com.ibeetl</groupId>
-    <artifactId>beetl-antlr4.11-suport</artifactId>
+    <artifactId>beetl-antlr4.11-support</artifactId>
     <version>3.14.1.RELEASE</version>
 
     <dependencies>
