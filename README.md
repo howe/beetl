@@ -21,7 +21,6 @@ typora-root-url: ../beetl3.0
 ### 功能 
 
 
-
 - 动态页面生成
 - 静态页面生成
 - 代码生成
@@ -41,7 +40,8 @@ typora-root-url: ../beetl3.0
 * template-benchmark: beetl 和其他模板引擎性能测试比较
 * grammar:beetl的词法和语法文件
 * antlr-support: 支持antlr的各个版本
-* beetl 集成beetl-core，beetl-ext，antlr依赖，是大多数项目默认使用
+* beetl-release, 集成beetl-core，beetl-ext，antlr依赖，包含了JDK8，JDK11，JDK17支持
+* antlr-support, 支持各个版本的antlr，以及JDK11，JDK17
 * beeetl-dependency-all： 同beetl，把所有依赖打包成一个flat jar
 
 

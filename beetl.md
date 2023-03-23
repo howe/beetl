@@ -2,6 +2,8 @@
 
 Beetl作者：李家智 &lt;[xiandafu@126.com](mailto:xiandafu@126.com)&gt;
 
+Beetl最新版本为3.x，文档 https://www.kancloud.cn/xiandafu/beetl3_guide
+
 ### 1. 什么是Beetl
 
 Beetl目前版本是2.7.3,相对于其他java模板引擎，具有功能齐全，语法直观,性能超高，以及编写的模板容易维护等特点。使得开发和维护模板有很好的体验。是新一代的模板引擎。总得来说，它的特性如下：
