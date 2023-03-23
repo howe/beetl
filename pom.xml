@@ -16,14 +16,12 @@
 		<module>servlet-support</module>
         <module>beetl-classic-integration</module>
         <module>beetl-integration</module>
-
-		<!-- 默认选项，采用antlr4.9，兼容antlr4.7，4.8-->
-        <module>beetl</module>
+        <module>beetl-release</module>
         <!-- beetl+antlr4.9+ext 打包在一起-->
         <module>beetl-dependency-all</module>
-<!--        <module>beetl-test</module>-->
-<!--		<module>template-benchmark</module>-->
-<!--		<module>express-benchmark</module>-->
+        <module>beetl-test</module>
+		<module>template-benchmark</module>
+		<module>express-benchmark</module>
 
 
 	</modules>
