@@ -7,12 +7,12 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>beetl-parent</artifactId>
-        <version>3.14.1.RELEASE</version>
+        <version>3.15.0.RELEASE</version>
     </parent>
     <packaging>pom</packaging>
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-integration</artifactId>
-    <version>3.14.1.RELEASE</version>
+    <version>3.15.0.RELEASE</version>
     <modules>
         <module>beetl-springboot-starter-jdk17</module>
         <module>beetl-spring-jdk17</module>
@@ -20,28 +20,13 @@
     <dependencies>
         <dependency>
             <groupId>com.ibeetl</groupId>
-            <artifactId>beetl-antlr4.11-support</artifactId>
-            <version>3.14.1.RELEASE</version>
-        </dependency>
-        <dependency>
-            <groupId>com.ibeetl</groupId>
-            <artifactId>beetl-core</artifactId>
-            <version>3.14.1.RELEASE</version>
-        </dependency>
-        <dependency>
-            <groupId>com.ibeetl</groupId>
-            <artifactId>beetl-ext</artifactId>
-            <version>3.14.1.RELEASE</version>
-        </dependency>
-        <dependency>
-            <groupId>com.ibeetl</groupId>
-            <artifactId>beetl-ext</artifactId>
-            <version>3.14.1.RELEASE</version>
+            <artifactId>beetl-antlr4.11</artifactId>
+            <version>3.15.0.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-jakarta-ext</artifactId>
-            <version>3.14.1.RELEASE</version>
+            <version>3.15.0.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
