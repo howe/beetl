@@ -498,7 +498,7 @@ class HTMLTagContentParser {
     }
 
     public static void main(String[] args) {
-        String input = "<#ab id=\"1>";
+        String input = "<ab id=\"1\">";
         HTMLTagContentParser htmltag = new HTMLTagContentParser(new DefaultAttributeNameConvert(), input.toCharArray(), 2, "var,export", true);
         htmltag.parser();
         Log.i(TAG, "tagName=" + htmltag.getTagName());

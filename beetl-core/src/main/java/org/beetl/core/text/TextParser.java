@@ -137,8 +137,8 @@ public class TextParser {
                 "}".toCharArray());
         Configuration.DelimeterHolder sd = new Configuration.DelimeterHolder("@".toCharArray(), null, "<%".toCharArray(), "%>".toCharArray());
 
-        Configuration.HtmlTagHolder htmlConfig = new Configuration.HtmlTagHolder();
-        String text = "h#{b}";
+        Configuration.HtmlTagHolder htmlConfig = new Configuration.HtmlTagHolder("<","</","var",true);
+        String text = "<if test=\"name!=null\">\n" + "\t\t\tand name &lt;#{name}\n" + "\t\t</if>";
 
         StringReader str = new StringReader(text);
         TextParser textParser = new TextParser(null, pd, sd, htmlConfig);

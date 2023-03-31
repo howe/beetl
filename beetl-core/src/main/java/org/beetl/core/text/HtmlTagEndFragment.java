@@ -36,7 +36,7 @@ public class HtmlTagEndFragment extends ScriptFragment {
             }
             return script;
         } catch (RuntimeException re) {
-
+			re.printStackTrace();
             if (tagName == null) {
                 tagName = "未知标签";
             }

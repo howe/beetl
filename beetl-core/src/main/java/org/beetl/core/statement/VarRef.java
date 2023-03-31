@@ -144,7 +144,7 @@ public class VarRef extends Expression implements IVarIndex {
                     value = aa.value(root, attr);
                 } catch (RuntimeException e) {
                     throw new BeetlException(BeetlException.ATTRIBUTE_INVALID,
-                            "访问 _root " + root.getClass() + "." + attr + " 属性访问错误")
+                            "试图访问 _root: " + root.getClass() + "的属性" + attr + " 属性访问错误")
                             .pushToken(this.firstToken);
                 }
 

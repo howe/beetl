@@ -49,13 +49,13 @@ public class TextFragment extends Fragment {
             } else if (source.isScriptStart()) {
                 this.setEndLine();
                 return new ScriptBlockFragment(source);
-            } else if (source.isHtmlTagStart()) {
-                this.setEndLine();
-                return new HtmlTagStartFragment(source);
             } else if (source.isHtmlTagEnd()) {
                 this.setEndLine();
                 return new HtmlTagEndFragment(source);
-            } else if (source.isCrStart()) {
+            } else if (source.isHtmlTagStart()) {
+				this.setEndLine();
+				return new HtmlTagStartFragment(source);
+			} else if (source.isCrStart()) {
                 return new CRFragment(source);
             } else {
                 char c = source.consumeAndGet();
