@@ -53,10 +53,16 @@ public class BeetlAntlrErrorStrategy extends DefaultErrorStrategy {
 
     static HashSet<String> keys = new HashSet<>();
     static Map<String, String> expects = new HashMap<>();
+    static String HOLDER_END = "'~>'";
+    static HashSet<String> HOLDER_START = new HashSet();
 
     static {
         expects.put("LEFT_PAR", "(");
         expects.put("RIGHT_PAR", ")");
+
+		HOLDER_START.add("<~");
+		HOLDER_START.add("<#");
+		HOLDER_START.add("<^");
 
     }
 
@@ -110,22 +116,52 @@ public class BeetlAntlrErrorStrategy extends DefaultErrorStrategy {
 
     protected void reportNoViableAlternative(Parser recognizer, NoViableAltException e) {
         TokenStream tokens = recognizer.getInputStream();
-        String input = tokens == null ? "<未知输入>"
-                : e.getStartToken().getType() == Token.EOF ? "<文件尾>"
-                : tokens.getText(e.getStartToken(), e.getOffendingToken());
-        String msg = keys.contains(e.getOffendingToken().getText())
-                ? "不允许" + e.getOffendingToken().getText() + "关键出现在这里" + ":" + escapeWSAndQuote(input)
-                : escapeWSAndQuote(input);
+		GrammarToken grammarToken = this.getGrammarToken(e.getOffendingToken());
+        String  msg ;
+		Token openHolderToken = isOnlyOpenHolder(tokens);
+		if(openHolderToken!=null){
+			msg = "未找到与'占位开始符号'匹配的'占位结束符号'";
+			grammarToken.text="占位符";
+			grammarToken.line = openHolderToken.getLine();
+		}else{
+			String input = tokens == null ? "<未知输入>"
+					: e.getStartToken().getType() == Token.EOF ? "<文件尾>"
+					: tokens.getText(e.getStartToken(), e.getOffendingToken());
+			msg = keys.contains(e.getOffendingToken().getText())
+					? "不允许" + e.getOffendingToken().getText() + "关键出现在这里" + ":" + escapeWSAndQuote(input)
+					: escapeWSAndQuote(input);
+		}
+
         throw new BeetlParserException(BeetlException.PARSER_VIABLE_ERROR, msg, e)
-                .pushToken(this.getGrammarToken(e.getOffendingToken()));
+                .pushToken(grammarToken);
     }
 
+
+
     protected void reportInputMismatch(Parser recognizer, InputMismatchException e) {
-        Token t1 = recognizer.getInputStream().LT(-1);
-        String msg = "缺少输入在 " + getTokenErrorDisplay(t1) + " 后面， 期望 "
-                + e.getExpectedTokens().toString(recognizer.getVocabulary());
+		TokenStream tokenStream = recognizer.getInputStream();
+        Token t1 = tokenStream.LT(-1);
+		GrammarToken grammarToken = this.getGrammarToken(t1);
+		String msg = null;
+        if(t1.getText().equals("~>")){
+			boolean isTextHolder = isTextHolder(tokenStream);
+			if(isTextHolder){
+				msg = "静态文本后，未找到匹配的符号 "
+						+ e.getExpectedTokens().toString(recognizer.getVocabulary());
+				grammarToken.text = "静态文本";
+			}else{
+				msg = "缺少输入在'占位结束符'后面， 期望 "
+						+ e.getExpectedTokens().toString(recognizer.getVocabulary());
+				grammarToken.text = "占位结束符";
+			}
+
+		}else{
+			msg = "缺少输入在 " + getTokenErrorDisplay(t1) + " 后面， 期望 "
+					+ e.getExpectedTokens().toString(recognizer.getVocabulary());
+		}
+
         throw new BeetlParserException(BeetlException.PARSER_MISS_ERROR, msg, e)
-                .pushToken(this.getGrammarToken(t1));
+                .pushToken(grammarToken);
 
     }
 
@@ -174,24 +210,28 @@ public class BeetlAntlrErrorStrategy extends DefaultErrorStrategy {
         beginErrorCondition(recognizer);
 
         Token t = recognizer.getTokenStream().LT(-1);
+
         IntervalSet expecting = getExpectedTokens(recognizer);
         String expect = expecting.toString(recognizer.getVocabulary());
         if (expects.containsKey(expect)) {
             expect = expects.get(expect);
         }
         if (expect.equals("'~>'")) {
-            expect = "'模板的占位结束符号'";
+            expect = "'占位结束符号'";
         }
 
         String tokenStr = getTokenErrorDisplay(t);
         String msg = null;
-        if (expect.equals("'}'") && tokenStr.equals("'>>'")) {
-            msg = "未找到 '{' 匹配的结束符号 '}'";
+		GrammarToken grammarToken = this.getGrammarToken(t);
+        if (expect.equals("'}'") && tokenStr.equals("'~>'")) {
+            msg = "未找到 '{' 匹配的符号 '}'";
+			grammarToken.text = "占位结束符号后";
         } else {
             //常规情况
             msg = "缺少输入 " + expect + " 在 " + tokenStr + " 后面";
         }
-        throw new BeetlParserException(BeetlException.PARSER_MISS_ERROR, msg).pushToken(this.getGrammarToken(t));
+
+        throw new BeetlParserException(BeetlException.PARSER_MISS_ERROR, msg).pushToken(grammarToken);
     }
 
     protected void reportUnwantedToken(Parser recognizer) {
@@ -220,4 +260,38 @@ public class BeetlAntlrErrorStrategy extends DefaultErrorStrategy {
         return GrammarToken.createToken(token.getText(), token.getLine());
     }
 
+	protected Token isOnlyOpenHolder(TokenStream tokens){
+		int index = tokens.index();
+		//往前看4个符号，是否自有占位开始符号，没有结束符号
+		if(index<4){
+			return null;
+		}
+		for(int i=index;i>=index-4;i--){
+			Token token = tokens.get(i);
+			String text = token.getText();
+			if(text.equals(HOLDER_END)){
+				return  null;
+			}
+			if (HOLDER_START.contains(text)) {
+				return token;
+			}
+
+		}
+		return null;
+	}
+
+	protected  boolean isTextHolder(TokenStream tokenStream){
+    	try{
+			Token t1 = tokenStream.LT(-3);
+			if("<^".equals(t1.getText())){
+				return true;
+			}else{
+				return false;
+			}
+
+		}catch (Exception ex){
+    		return false;
+		}
+
+	}
 }

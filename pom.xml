@@ -20,6 +20,7 @@
         <!-- beetl+antlr4.9+ext 打包在一起-->
         <module>beetl-dependency-all</module>
         <module>beetl-test</module>
+        <module>beetl-online</module>
 		<module>template-benchmark</module>
 		<module>express-benchmark</module>
 
