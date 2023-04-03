@@ -7,12 +7,12 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>antlr-support</artifactId>
-        <version>3.15.0.RELEASE</version>
+        <version>3.15.2.RELEASE</version>
     </parent>
 
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-antlr4.11-support</artifactId>
-    <version>3.15.0.RELEASE</version>
+    <version>3.15.2.RELEASE</version>
 
     <dependencies>
         <dependency>
@@ -107,7 +107,7 @@
                                 ${basedir}/src/main/java/org/beetl/core/parser
                             </outputDirectory>
                             <sourceDirectory>
-                                ${basedir}/../antlr4
+                                ${basedir}/../../grammar
                             </sourceDirectory>
                             <arguments>
                                 <argument>-package</argument>
@@ -133,12 +133,12 @@
                                 <artifactItem>
                                     <groupId>com.ibeetl</groupId>
                                     <artifactId>beetl-core</artifactId>
-                                    <version>3.15.0.RELEASE</version>
+                                    <version>3.15.2.RELEASE</version>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>com.ibeetl</groupId>
                                     <artifactId>beetl-ext</artifactId>
-                                    <version>3.15.0.RELEASE</version>
+                                    <version>3.15.2.RELEASE</version>
                                 </artifactItem>
                             </artifactItems>
                             <outputDirectory>${project.build.directory}/classes</outputDirectory>

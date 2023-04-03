@@ -28,45 +28,50 @@
 package org.beetl.core;
 
 /**
- * 默认的本地调用安全管理器，黑名单方式，不允许调用java.lang.Runtime和Process
+ * 默认的本地调用安全管理器，黑名单方式，不允许调用java.lang.Runtime和Process，以及Class,sun.misc
  *
  * @author xiandafu
  */
 public class DefaultNativeSecurityManager implements NativeSecurityManager {
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see org.beetl.core.NativeSecurityManager#permit(java.lang.String,
-     * java.lang.Class, java.lang.Object, java.lang.String)
-     */
-    @Override
-    public boolean permit(Object resourceId, Class c, Object target, String method) {
-        if (c.isArray()) {
-            // 允许调用，但实际上会在在其后调用中报错。不归此处管理
-            return true;
-        }
-        String name = c.getName();
-        String className = null;
-        String pkgName = null;
-        int i = name.lastIndexOf('.');
-        if (i != -1) {
-            pkgName = name.substring(0, i);
-            className = name.substring(i + 1);
+	/*
+	 * (non-Javadoc)
+	 *
+	 * @see org.beetl.core.NativeSecurityManager#permit(java.lang.String,
+	 * java.lang.Class, java.lang.Object, java.lang.String)
+	 */
+	@Override
+	public boolean permit(Object resourceId, Class c, Object target, String method) {
+		if (c.isArray()) {
+			// 允许调用，但实际上会在在其后调用中报错。不归此处管理
+			return true;
+		}
+		String name = c.getName();
+		String className = null;
+		String pkgName = null;
+		int i = name.lastIndexOf('.');
+		if (i != -1) {
+			pkgName = name.substring(0, i);
+			className = name.substring(i + 1);
 
-        } else {
-            // 无包名，允许调用
-            return true;
-        }
+		} else {
+			// 无包名，允许调用
+			return true;
+		}
 
-        if (pkgName.startsWith("java.lang")) {
-            return !className.equals("Runtime")
-                    && !className.equals("Process")
-                    && !className.equals("ProcessBuilder")
-                    && !className.equals("System");
-        }
+		if (pkgName.startsWith("java.lang")) {
+			return !className.equals("Runtime")
+					&& !className.equals("Process")
+					&& !className.equals("ProcessBuilder")
+					&& !className.equals("Class") //https://gitee.com/xiandafu/beetl/issues/I6RUIP#note_17223442
+					&& !className.equals("System");
+		}
 
-        return true;
-    }
+		if(pkgName.startsWith("sun.misc")){
+			return false;
+		}
+
+		return true;
+	}
 
 }

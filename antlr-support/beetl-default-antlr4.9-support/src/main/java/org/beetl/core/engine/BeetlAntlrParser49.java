@@ -28,6 +28,8 @@ public class BeetlAntlrParser49 {
         // 生成 prog 语法树
         CommonTokenStream tokens = new CommonTokenStream(lexer);
         BeetlParser parser = new BeetlParser(tokens);
+		parser.removeErrorListeners();
+		parser.addErrorListener(syntaxError);
         parser.setErrorHandler(antlrErrorStrategy);
         return parser.prog();
     }

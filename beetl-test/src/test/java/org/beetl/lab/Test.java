@@ -26,7 +26,7 @@ class Test {
 
         GroupTemplate gt = new GroupTemplate(resourceLoader, cfg);
 
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < 1; i++) {
             Template t = gt.getTemplate("/hello.txt");
 
 			t.binding("user",new TestUser());
