@@ -112,12 +112,12 @@ public class BeetlAntlrErrorStrategy extends DefaultErrorStrategy {
         TokenStream tokens = recognizer.getInputStream();
         String input = tokens == null ? "<未知输入>"
                 : e.getStartToken().getType() == Token.EOF ? "<文件尾>"
-                : tokens.getText(e.getStartToken(), e.getOffendingToken());
-        String msg = keys.contains(e.getOffendingToken().getText())
-                ? "不允许" + e.getOffendingToken().getText() + "关键出现在这里" + ":" + escapeWSAndQuote(input)
+                : e.getStartToken().getText();
+        String msg = keys.contains(e.getStartToken().getText())
+                ? "不允许" + e.getStartToken().getText() + "关键字出现在这里" + ":" + escapeWSAndQuote(input)
                 : escapeWSAndQuote(input);
         throw new BeetlParserException(BeetlException.PARSER_VIABLE_ERROR, msg, e)
-                .pushToken(this.getGrammarToken(e.getOffendingToken()));
+                .pushToken(this.getGrammarToken(e.getStartToken()));
     }
 
     protected void reportInputMismatch(Parser recognizer, InputMismatchException e) {
