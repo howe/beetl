@@ -7,17 +7,17 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>beetl-parent</artifactId>
-        <version>3.15.3.RELEASE</version>
+        <version>3.15.4.RELEASE</version>
     </parent>
 
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-ext</artifactId>
-    <version>3.15.3.RELEASE</version>
+    <version>3.15.4.RELEASE</version>
     <dependencies>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-core</artifactId>
-            <version>3.15.3.RELEASE</version>
+            <version>3.15.4.RELEASE</version>
         </dependency>
         <!-- 一下都是选配 -->
         <dependency>
