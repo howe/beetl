@@ -38,6 +38,7 @@ public class MyEngineTest extends BasicTestCase
 		MyPlaceHolderEngine myTemplateEngine = new MyPlaceHolderEngine();
 		newGt.setEngine(myTemplateEngine);
 		Template t = newGt.getTemplate("/engine/my_holder_engine_template.html");
+
 		t.binding("a",1);
 		String str = t.render();
 		AssertJUnit.assertEquals(this.getFileContent("/engine/my_holder_engine_expected.html"), str);

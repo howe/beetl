@@ -28,7 +28,9 @@
 package org.beetl.core;
 
 /**
- * 默认的本地调用安全管理器，黑名单方式，不允许调用java.lang.Runtime和Process，以及Class,sun.misc
+ * 默认的本地调用安全管理器，黑名单方式，不允许调用java.lang.Runtime和Process，以及Class,sun.misc等
+ *
+ * 在实际项目中，可以考虑白名单方式，只允许调用哪些类，这些类通常是项目封装好的类
  *
  * @author xiandafu
  */
@@ -63,11 +65,21 @@ public class DefaultNativeSecurityManager implements NativeSecurityManager {
 			return !className.equals("Runtime")
 					&& !className.equals("Process")
 					&& !className.equals("ProcessBuilder")
+					&& !className.equals("Thread") // https://gitee.com/xiandafu/beetl/issues/I6RUIP
 					&& !className.equals("Class") //https://gitee.com/xiandafu/beetl/issues/I6RUIP#note_17223442
 					&& !className.equals("System");
 		}
 
-		if(pkgName.startsWith("sun.misc")){
+		if(pkgName.startsWith("org.beetl.core")){
+			//https://gitee.com/xiandafu/beetl/issues/I6RUIP
+			return false;
+		}
+
+		if(pkgName.startsWith("javax.")){
+			return false;
+		}
+
+		if(pkgName.startsWith("sun.")){
 			return false;
 		}
 
