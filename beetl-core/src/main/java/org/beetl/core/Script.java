@@ -141,9 +141,16 @@ public class Script<T>  extends Template{
     public void renderTo(ByteWriter byteWriter) {
 
         try {
+
             ctx.byteWriter = byteWriter;
             ctx.byteOutputMode = cf.directByteOutput;
             ctx.gt = this.gt;
+
+			if (gt.sharedVars != null) {
+				for (Entry<String, Object> entry : gt.sharedVars.entrySet()) {
+					ctx.set(entry.getKey(), entry.getValue());
+				}
+			}
 
             program.metaData.initContext(ctx);
             program.execute(ctx);
