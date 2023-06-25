@@ -4,7 +4,7 @@
 
 	<groupId>com.ibeetl</groupId>
 	<artifactId>beetl-parent</artifactId>
-	<version>3.15.5.RELEASE</version>
+	<version>3.15.6.RELEASE</version>
 	<name>com.ibeetl:beetl</name>
 	<description>java template language</description>
 	<url>ibeetl.com</url>

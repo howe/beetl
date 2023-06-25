@@ -70,7 +70,7 @@ public class DefaultNativeSecurityManager implements NativeSecurityManager {
 					&& !className.equals("System");
 		}
 
-		if(pkgName.startsWith("org.beetl.core")){
+		if(pkgName.startsWith("org.beetl")){
 			//https://gitee.com/xiandafu/beetl/issues/I6RUIP
 			return false;
 		}
