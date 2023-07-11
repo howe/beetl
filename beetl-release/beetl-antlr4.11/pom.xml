@@ -6,11 +6,11 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>beetl-release</artifactId>
-        <version>3.15.6.RELEASE</version>
+        <version>3.15.7.RELEASE</version>
     </parent>
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-antlr4.11</artifactId>
-    <version>3.15.6.RELEASE</version>
+    <version>3.15.7.RELEASE</version>
 
     <properties>
         <maven.compiler.source>11</maven.compiler.source>
@@ -23,22 +23,22 @@
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-core</artifactId>
-            <version>3.15.6.RELEASE</version>
+            <version>3.15.7.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-antlr4.11-support</artifactId>
-            <version>3.15.6.RELEASE</version>
+            <version>3.15.7.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-ext</artifactId>
-            <version>3.15.6.RELEASE</version>
+            <version>3.15.7.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-ext</artifactId>
-            <version>3.15.6.RELEASE</version>
+            <version>3.15.7.RELEASE</version>
         </dependency>
     </dependencies>
     <build>

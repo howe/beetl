@@ -2,8 +2,10 @@ package org.beetl.core.exp;
 
 import java.math.BigDecimal;
 
-import org.beetl.core.BasicTestCase;
-import org.beetl.core.Template;
+import org.beetl.core.*;
+import org.beetl.core.misc.ALU;
+import org.beetl.core.resource.StringTemplateResourceLoader;
+import org.testng.Assert;
 import org.testng.AssertJUnit;
 import org.testng.annotations.Test;
 
@@ -63,6 +65,82 @@ public class BigNumberTest extends BasicTestCase {
 		String str = t.render();
 
 		AssertJUnit.assertEquals(this.getFileContent("/exp/bignumber/number_mul_expected.html"), str);
+
+	}
+
+	@Test
+	public void testAllBigDecimal() throws Exception{
+		Configuration configuration = Configuration.defaultConfiguration();
+		configuration.setBigDecimal(true);
+		GroupTemplate groupTemplate = new GroupTemplate(configuration);
+		StringTemplateResourceLoader loader = new StringTemplateResourceLoader();
+		{
+			Script script = groupTemplate.getScript("return 5;",loader);
+			script.execute();
+			if(script.isSuccess()){
+				Object value = script.getResult().get("return");
+				Assert.assertTrue(value instanceof  BigDecimal);
+				Assert.assertEquals(value,new BigDecimal(5));
+			}else{
+				Assert.fail();
+			}
+
+		}
+
+
+		{
+			Script script = groupTemplate.getScript("return 5/3;",loader);
+			script.execute();
+			if(script.isSuccess()){
+				Object value = script.getResult().get("return");
+				Assert.assertTrue(value instanceof  BigDecimal);
+				Assert.assertEquals(value,new BigDecimal(5).divide(new BigDecimal(3),ALU.scale, ALU.round ));
+			}else{
+				Assert.fail();
+			}
+
+		}
+
+
+		{
+			Script script = groupTemplate.getScript("return 1==1;",loader);
+			script.execute();
+			if(script.isSuccess()){
+				Object value = script.getResult().get("return");
+				Assert.assertTrue(value instanceof  Boolean);
+			}else{
+				Assert.fail();
+			}
+
+		}
+
+		{
+			Script script = groupTemplate.getScript("return 'hello'+1;",loader);
+			script.execute();
+			if(script.isSuccess()){
+				Object value = script.getResult().get("return");
+				Assert.assertTrue(value instanceof  String);
+				Assert.assertEquals(value,"hello1");
+			}else{
+				Assert.fail();
+			}
+
+		}
+
+
+		configuration.setBigDecimal(false);
+		{
+			Script script = groupTemplate.getScript("return 7/3;",loader);
+			script.execute();
+			if(script.isSuccess()){
+				Object value = script.getResult().get("return");
+				Assert.assertTrue(value instanceof  Double);
+
+			}else{
+				Assert.fail();
+			}
+
+		}
 
 	}
 

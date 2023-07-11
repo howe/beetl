@@ -1508,9 +1508,10 @@ public class AntlrProgramBuilder {
 
         ParseTree tree = ctx.getChild(0);
         Object value = null;
+		String strValue = null;
         if (tree instanceof TerminalNode) {
             Token node = ((TerminalNode) tree).getSymbol();
-            String strValue = node.getText();
+			strValue = node.getText();
 
             int type = node.getType();
             switch (type) {
@@ -1520,8 +1521,8 @@ public class AntlrProgramBuilder {
                 case BeetlParser.FloatingPointLiteral:
                     char c = strValue.charAt(strValue.length() - 1);
                     if (isHighScaleNumber(strValue)) {
-                        String newValue = strValue.substring(0, strValue.length() - 1);
-                        value = new BigDecimal(newValue);
+						strValue = strValue.substring(0, strValue.length() - 1);
+                        value = new BigDecimal(strValue);
                     } else {
                         value = Double.parseDouble(strValue);
                     }
@@ -1529,8 +1530,8 @@ public class AntlrProgramBuilder {
                     break;
                 case BeetlParser.DecimalLiteral:
                     if (isHighScaleNumber(strValue)) {
-                        String newValue = strValue.substring(0, strValue.length() - 1);
-                        value = new BigDecimal(newValue);
+                        strValue = strValue.substring(0, strValue.length() - 1);
+                        value = new BigDecimal(strValue);
                     } else {
                         if (strValue.length() < 10) {
                             value = Integer.parseInt(strValue);
@@ -1549,18 +1550,25 @@ public class AntlrProgramBuilder {
                 case BeetlParser.NULL:
                     value = null;
                     break;
-
             }
 
         } else {
             BooleanLiteralContext blc = (BooleanLiteralContext) tree;
-            String strValue = blc.getChild(0).getText();
+			strValue = blc.getChild(0).getText();
             value = Boolean.parseBoolean(strValue);
         }
         if (value == null) {
             return Literal.NULLLiteral;
         } else {
-            Literal literal = gc.createLiteral(value, this.getBTToken(ctx.getStart()));
+			Literal literal = null;
+			if(value instanceof  Number&&gt.getConf().isBigDecimal()){
+
+				literal = gc.createLiteral(value instanceof BigDecimal
+						?value:new BigDecimal(strValue), this.getBTToken(ctx.getStart()));
+
+			}else{
+				literal = gc.createLiteral(value, this.getBTToken(ctx.getStart()));
+			}
             return literal;
         }
 

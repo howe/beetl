@@ -136,6 +136,8 @@ public class Configuration {
 
 	int cacheOutPutBuffer = 0;
 
+	boolean isBigDecimal = false;
+
     /** 模板是否整体使用安全输出功能，如果是，则不存在的值返回空，而不是报错 */
     boolean safeOutput = false;
 	/** 使用类来动态决定定界符，而不是通过配置『DELIMITER_PLACEHOLDER_START』*/
@@ -174,6 +176,9 @@ public class Configuration {
     public static final String CACHE = "CACHE";
     public static final String CACHE_OUTPUT_BUFFER = "CACHE_OUTPUT_BUFFER";
 
+
+	public static final String BIGDECIMAL = "BIGDECIMAL";
+
     /** 配置文件的key */
     @MagicConstant(stringValues = {
             DELIMITER_PLACEHOLDER_START, DELIMITER_PLACEHOLDER_END,
@@ -185,7 +190,7 @@ public class Configuration {
             ERROR_HANDLER, MVC_STRICT, WEBAPP_EXT,
             HTML_TAG_SUPPORT, HTML_TAG_FLAG, HTML_TAG_ATTR_CONVERT, HTML_TAG_BINDING_ATTRIBUTE,
             IMPORT_PACKAGE, ENGINE, NATIVE_SECUARTY_MANAGER, RESOURCE_LOADER,
-            BUFFER_SIZE, BUFFER_NUM, SAFE_OUTPUT,DELIMETER_CONFIG,CACHE,CACHE_OUTPUT_BUFFER
+            BUFFER_SIZE, BUFFER_NUM, SAFE_OUTPUT,DELIMETER_CONFIG,CACHE,CACHE_OUTPUT_BUFFER,BIGDECIMAL
     })
     @Retention(RetentionPolicy.SOURCE)
     public @interface PropertiesKey {
@@ -398,6 +403,8 @@ public class Configuration {
             this.bufferNum = Integer.parseInt(value);
         }else if(key.equalsIgnoreCase(CACHE_OUTPUT_BUFFER)){
         	this.cacheOutPutBuffer = Integer.parseInt(value);
+		}else if(key.equalsIgnoreCase(BIGDECIMAL)){
+			this.isBigDecimal = Boolean.parseBoolean(value);
 		}
         else {
             // 扩展
@@ -812,6 +819,14 @@ public class Configuration {
 
 	public void setCacheOutPutBuffer(int cacheOutPutBuffer) {
 		this.cacheOutPutBuffer = cacheOutPutBuffer;
+	}
+
+	public boolean isBigDecimal() {
+		return isBigDecimal;
+	}
+
+	public void setBigDecimal(boolean bigDecimal) {
+		isBigDecimal = bigDecimal;
 	}
 
 	public static class HtmlTagHolder {
