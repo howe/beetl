@@ -1,4 +1,4 @@
-// Generated from java-escape by ANTLR 4.11.1
+// Generated from BeetlParser.g4 by ANTLR 4.10.1
 package org.beetl.core.parser;
 import org.antlr.v4.runtime.atn.*;
 import org.antlr.v4.runtime.dfa.DFA;
@@ -9,9 +9,9 @@ import java.util.List;
 import java.util.Iterator;
 import java.util.ArrayList;
 
-@SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast", "CheckReturnValue"})
+@SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast"})
 public class BeetlParser extends Parser {
-	static { RuntimeMetaData.checkVersion("4.11.1", RuntimeMetaData.VERSION); }
+	static { RuntimeMetaData.checkVersion("4.10.1", RuntimeMetaData.VERSION); }
 
 	protected static final DFA[] _decisionToDFA;
 	protected static final PredictionContextCache _sharedContextCache =
@@ -119,7 +119,7 @@ public class BeetlParser extends Parser {
 	}
 
 	@Override
-	public String getGrammarFileName() { return "java-escape"; }
+	public String getGrammarFileName() { return "BeetlParser.g4"; }
 
 	@Override
 	public String[] getRuleNames() { return ruleNames; }
@@ -135,7 +135,6 @@ public class BeetlParser extends Parser {
 		_interp = new ParserATNSimulator(this,_ATN,_decisionToDFA,_sharedContextCache);
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class ProgContext extends ParserRuleContext {
 		public TerminalNode EOF() { return getToken(BeetlParser.EOF, 0); }
 		public List<StatementContext> statement() {
@@ -168,7 +167,7 @@ public class BeetlParser extends Parser {
 			setState(99);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (((_la) & ~0x3f) == 0 && ((1L << _la) & 8458306558398210022L) != 0) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << If) | (1L << For) | (1L << While) | (1L << Switch) | (1L << Select) | (1L << Return) | (1L << Break) | (1L << Continue) | (1L << Var) | (1L << Directive) | (1L << Try) | (1L << Ajax) | (1L << Fragment) | (1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << END) | (1L << LEFT_TOKEN) | (1L << LEFT_TOKEN2) | (1L << LEFT_TEXT_TOKEN) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
 				{
 				setState(96);
@@ -194,7 +193,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class BlockContext extends ParserRuleContext {
 		public TerminalNode LEFT_BRACE() { return getToken(BeetlParser.LEFT_BRACE, 0); }
 		public TerminalNode RIGHT_BRACE() { return getToken(BeetlParser.RIGHT_BRACE, 0); }
@@ -230,7 +228,7 @@ public class BeetlParser extends Parser {
 			setState(108);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (((_la) & ~0x3f) == 0 && ((1L << _la) & 8458306558398210022L) != 0) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << If) | (1L << For) | (1L << While) | (1L << Switch) | (1L << Select) | (1L << Return) | (1L << Break) | (1L << Continue) | (1L << Var) | (1L << Directive) | (1L << Try) | (1L << Ajax) | (1L << Fragment) | (1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << END) | (1L << LEFT_TOKEN) | (1L << LEFT_TOKEN2) | (1L << LEFT_TEXT_TOKEN) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
 				{
 				setState(105);
@@ -256,7 +254,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class StatementContext extends ParserRuleContext {
 		public StatementContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -268,7 +265,6 @@ public class BeetlParser extends Parser {
 			super.copyFrom(ctx);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class StaticOutputStContext extends StatementContext {
 		public ConstantsTextStatmentContext constantsTextStatment() {
 			return getRuleContext(ConstantsTextStatmentContext.class,0);
@@ -283,7 +279,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitStaticOutputSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class ReturnStContext extends StatementContext {
 		public TerminalNode Return() { return getToken(BeetlParser.Return, 0); }
 		public TerminalNode END() { return getToken(BeetlParser.END, 0); }
@@ -300,7 +295,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitReturnSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class TryStContext extends StatementContext {
 		public TerminalNode Try() { return getToken(BeetlParser.Try, 0); }
 		public List<BlockContext> block() {
@@ -323,7 +317,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitTrySt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class VarStContext extends StatementContext {
 		public TerminalNode Var() { return getToken(BeetlParser.Var, 0); }
 		public VarDeclareListContext varDeclareList() {
@@ -343,7 +336,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitVarSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class AssignStContext extends StatementContext {
 		public AssignMentContext assignMent() {
 			return getRuleContext(AssignMentContext.class,0);
@@ -359,7 +351,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitAssignSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class WhileStContext extends StatementContext {
 		public TerminalNode While() { return getToken(BeetlParser.While, 0); }
 		public ParExpressionContext parExpression() {
@@ -378,7 +369,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitWhileSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class FunctionTagStContext extends StatementContext {
 		public FunctionTagCallContext functionTagCall() {
 			return getRuleContext(FunctionTagCallContext.class,0);
@@ -393,7 +383,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitFunctionTagSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class BreakStContext extends StatementContext {
 		public TerminalNode Break() { return getToken(BeetlParser.Break, 0); }
 		public TerminalNode END() { return getToken(BeetlParser.END, 0); }
@@ -407,7 +396,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitBreakSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class AjaxStContext extends StatementContext {
 		public List<TerminalNode> Identifier() { return getTokens(BeetlParser.Identifier); }
 		public TerminalNode Identifier(int i) {
@@ -429,7 +417,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitAjaxSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class StatmentExpStContext extends StatementContext {
 		public StatementExpressionContext statementExpression() {
 			return getRuleContext(StatementExpressionContext.class,0);
@@ -445,7 +432,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitStatmentExpSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class IfStContext extends StatementContext {
 		public TerminalNode If() { return getToken(BeetlParser.If, 0); }
 		public ParExpressionContext parExpression() {
@@ -468,7 +454,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitIfSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class DirectiveStContext extends StatementContext {
 		public TerminalNode Directive() { return getToken(BeetlParser.Directive, 0); }
 		public DirectiveExpContext directiveExp() {
@@ -484,7 +469,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitDirectiveSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class ContinueStContext extends StatementContext {
 		public TerminalNode Continue() { return getToken(BeetlParser.Continue, 0); }
 		public TerminalNode END() { return getToken(BeetlParser.END, 0); }
@@ -498,7 +482,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitContinueSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class SiwchStContext extends StatementContext {
 		public TerminalNode Switch() { return getToken(BeetlParser.Switch, 0); }
 		public ParExpressionContext parExpression() {
@@ -517,7 +500,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitSiwchSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class BlockStContext extends StatementContext {
 		public BlockContext block() {
 			return getRuleContext(BlockContext.class,0);
@@ -532,7 +514,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitBlockSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class SelectStContext extends StatementContext {
 		public TerminalNode Select() { return getToken(BeetlParser.Select, 0); }
 		public G_switchStatmentContext g_switchStatment() {
@@ -548,7 +529,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitSelectSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class EndContext extends StatementContext {
 		public TerminalNode END() { return getToken(BeetlParser.END, 0); }
 		public EndContext(StatementContext ctx) { copyFrom(ctx); }
@@ -561,7 +541,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitEnd(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class ForStContext extends StatementContext {
 		public TerminalNode For() { return getToken(BeetlParser.For, 0); }
 		public TerminalNode LEFT_PAR() { return getToken(BeetlParser.LEFT_PAR, 0); }
@@ -586,7 +565,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitForSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class TextOutputStContext extends StatementContext {
 		public TextStatmentContext textStatment() {
 			return getRuleContext(TextStatmentContext.class,0);
@@ -765,7 +743,7 @@ public class BeetlParser extends Parser {
 				setState(155);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-				if (((_la) & ~0x3f) == 0 && ((1L << _la) & 8358945891618914304L) != 0) {
+				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 					{
 					setState(154);
 					expression(0);
@@ -909,7 +887,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class DirectiveExpContext extends ParserRuleContext {
 		public TerminalNode Identifier() { return getToken(BeetlParser.Identifier, 0); }
 		public TerminalNode END() { return getToken(BeetlParser.END, 0); }
@@ -974,7 +951,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class DirectiveExpIDListContext extends ParserRuleContext {
 		public List<TerminalNode> Identifier() { return getTokens(BeetlParser.Identifier); }
 		public TerminalNode Identifier(int i) {
@@ -1036,7 +1012,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class G_switchStatmentContext extends ParserRuleContext {
 		public ExpressionContext base;
 		public TerminalNode LEFT_BRACE() { return getToken(BeetlParser.LEFT_BRACE, 0); }
@@ -1131,7 +1106,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class G_caseStatmentContext extends ParserRuleContext {
 		public TerminalNode Case() { return getToken(BeetlParser.Case, 0); }
 		public List<ExpressionContext> expression() {
@@ -1197,7 +1171,7 @@ public class BeetlParser extends Parser {
 			setState(234);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (((_la) & ~0x3f) == 0 && ((1L << _la) & 8458306558398210022L) != 0) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << If) | (1L << For) | (1L << While) | (1L << Switch) | (1L << Select) | (1L << Return) | (1L << Break) | (1L << Continue) | (1L << Var) | (1L << Directive) | (1L << Try) | (1L << Ajax) | (1L << Fragment) | (1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << END) | (1L << LEFT_TOKEN) | (1L << LEFT_TOKEN2) | (1L << LEFT_TEXT_TOKEN) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
 				{
 				setState(231);
@@ -1221,7 +1195,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class G_defaultStatmentContext extends ParserRuleContext {
 		public TerminalNode Default() { return getToken(BeetlParser.Default, 0); }
 		public TerminalNode COLON() { return getToken(BeetlParser.COLON, 0); }
@@ -1259,7 +1232,7 @@ public class BeetlParser extends Parser {
 			setState(242);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (((_la) & ~0x3f) == 0 && ((1L << _la) & 8458306558398210022L) != 0) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << If) | (1L << For) | (1L << While) | (1L << Switch) | (1L << Select) | (1L << Return) | (1L << Break) | (1L << Continue) | (1L << Var) | (1L << Directive) | (1L << Try) | (1L << Ajax) | (1L << Fragment) | (1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << END) | (1L << LEFT_TOKEN) | (1L << LEFT_TOKEN2) | (1L << LEFT_TEXT_TOKEN) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
 				{
 				setState(239);
@@ -1283,7 +1256,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class VarDeclareListContext extends ParserRuleContext {
 		public List<AssignMentContext> assignMent() {
 			return getRuleContexts(AssignMentContext.class);
@@ -1347,7 +1319,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class AssignMentContext extends ParserRuleContext {
 		public AssignMentContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -1359,7 +1330,6 @@ public class BeetlParser extends Parser {
 			super.copyFrom(ctx);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class AssignGeneralInStContext extends AssignMentContext {
 		public GeneralAssignExpContext generalAssignExp() {
 			return getRuleContext(GeneralAssignExpContext.class,0);
@@ -1374,7 +1344,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitAssignGeneralInSt(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class AssignTemplateVarContext extends AssignMentContext {
 		public TerminalNode Identifier() { return getToken(BeetlParser.Identifier, 0); }
 		public TerminalNode ASSIN() { return getToken(BeetlParser.ASSIN, 0); }
@@ -1391,7 +1360,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitAssignTemplateVar(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class AssignIdContext extends AssignMentContext {
 		public TerminalNode Identifier() { return getToken(BeetlParser.Identifier, 0); }
 		public AssignIdContext(AssignMentContext ctx) { copyFrom(ctx); }
@@ -1453,7 +1421,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class SwitchBlockContext extends ParserRuleContext {
 		public TerminalNode LEFT_BRACE() { return getToken(BeetlParser.LEFT_BRACE, 0); }
 		public TerminalNode RIGHT_BRACE() { return getToken(BeetlParser.RIGHT_BRACE, 0); }
@@ -1515,7 +1482,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class SwitchBlockStatementGroupContext extends ParserRuleContext {
 		public List<SwitchLabelContext> switchLabel() {
 			return getRuleContexts(SwitchLabelContext.class);
@@ -1574,7 +1540,7 @@ public class BeetlParser extends Parser {
 			setState(277);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (((_la) & ~0x3f) == 0 && ((1L << _la) & 8458306558398210022L) != 0) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << If) | (1L << For) | (1L << While) | (1L << Switch) | (1L << Select) | (1L << Return) | (1L << Break) | (1L << Continue) | (1L << Var) | (1L << Directive) | (1L << Try) | (1L << Ajax) | (1L << Fragment) | (1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << END) | (1L << LEFT_TOKEN) | (1L << LEFT_TOKEN2) | (1L << LEFT_TEXT_TOKEN) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
 				{
 				setState(274);
@@ -1598,7 +1564,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class SwitchLabelContext extends ParserRuleContext {
 		public TerminalNode Case() { return getToken(BeetlParser.Case, 0); }
 		public ExpressionContext expression() {
@@ -1662,7 +1627,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class ForControlContext extends ParserRuleContext {
 		public ForInControlContext forInControl() {
 			return getRuleContext(ForInControlContext.class,0);
@@ -1718,7 +1682,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class ForInControlContext extends ParserRuleContext {
 		public TerminalNode Identifier() { return getToken(BeetlParser.Identifier, 0); }
 		public TerminalNode FOR_IN() { return getToken(BeetlParser.FOR_IN, 0); }
@@ -1789,7 +1752,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class GeneralForControlContext extends ParserRuleContext {
 		public List<TerminalNode> END() { return getTokens(BeetlParser.END); }
 		public TerminalNode END(int i) {
@@ -1828,7 +1790,7 @@ public class BeetlParser extends Parser {
 			setState(303);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (((_la) & ~0x3f) == 0 && ((1L << _la) & 8358945891618916352L) != 0) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << Var) | (1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
 				setState(302);
 				forInit();
@@ -1840,7 +1802,7 @@ public class BeetlParser extends Parser {
 			setState(307);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (((_la) & ~0x3f) == 0 && ((1L << _la) & 8358945891618914304L) != 0) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
 				setState(306);
 				expression(0);
@@ -1852,7 +1814,7 @@ public class BeetlParser extends Parser {
 			setState(311);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (((_la) & ~0x3f) == 0 && ((1L << _la) & 8358945891618914304L) != 0) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
 				setState(310);
 				forUpdate();
@@ -1872,7 +1834,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class ForInitContext extends ParserRuleContext {
 		public TerminalNode Var() { return getToken(BeetlParser.Var, 0); }
 		public VarDeclareListContext varDeclareList() {
@@ -1962,7 +1923,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class ForUpdateContext extends ParserRuleContext {
 		public ExpressionListContext expressionList() {
 			return getRuleContext(ExpressionListContext.class,0);
@@ -2002,7 +1962,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class ParExpressionContext extends ParserRuleContext {
 		public TerminalNode LEFT_PAR() { return getToken(BeetlParser.LEFT_PAR, 0); }
 		public ExpressionContext expression() {
@@ -2048,7 +2007,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class ExpressionListContext extends ParserRuleContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -2112,7 +2070,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class StatementExpressionContext extends ParserRuleContext {
 		public ExpressionContext expression() {
 			return getRuleContext(ExpressionContext.class,0);
@@ -2152,7 +2109,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class TextStatmentContext extends ParserRuleContext {
 		public TerminalNode LEFT_TOKEN() { return getToken(BeetlParser.LEFT_TOKEN, 0); }
 		public TextVarContext textVar() {
@@ -2218,7 +2174,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class TextVarContext extends ParserRuleContext {
 		public ExpressionContext b;
 		public ExpressionContext expression() {
@@ -2276,7 +2231,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class TextformatContext extends ParserRuleContext {
 		public FunctionNsContext fm;
 		public FunctionNsContext functionNs() {
@@ -2347,7 +2301,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class ConstantsTextStatmentContext extends ParserRuleContext {
 		public TerminalNode LEFT_TEXT_TOKEN() { return getToken(BeetlParser.LEFT_TEXT_TOKEN, 0); }
 		public TerminalNode DecimalLiteral() { return getToken(BeetlParser.DecimalLiteral, 0); }
@@ -2412,7 +2365,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class ConstantExpressionContext extends ParserRuleContext {
 		public ExpressionContext expression() {
 			return getRuleContext(ExpressionContext.class,0);
@@ -2452,7 +2404,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class ExpressionContext extends ParserRuleContext {
 		public ExpressionContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -2464,7 +2415,6 @@ public class BeetlParser extends Parser {
 			super.copyFrom(ctx);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class IncDecOneContext extends ExpressionContext {
 		public TerminalNode Identifier() { return getToken(BeetlParser.Identifier, 0); }
 		public TerminalNode INCREASE() { return getToken(BeetlParser.INCREASE, 0); }
@@ -2479,7 +2429,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitIncDecOne(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class AddminExpContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -2499,7 +2448,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitAddminExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class NativeCallExpContext extends ExpressionContext {
 		public TerminalNode AT() { return getToken(BeetlParser.AT, 0); }
 		public NativeCallContext nativeCall() {
@@ -2515,7 +2463,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitNativeCallExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class AndExpContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -2534,7 +2481,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitAndExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class FunctionCallExpContext extends ExpressionContext {
 		public FunctionCallContext functionCall() {
 			return getRuleContext(FunctionCallContext.class,0);
@@ -2549,7 +2495,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitFunctionCallExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class AssignGeneralInExpContext extends ExpressionContext {
 		public GeneralAssignExpContext generalAssignExp() {
 			return getRuleContext(GeneralAssignExpContext.class,0);
@@ -2564,7 +2509,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitAssignGeneralInExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class OrExpContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -2583,7 +2527,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitOrExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class NotExpContext extends ExpressionContext {
 		public TerminalNode NOT() { return getToken(BeetlParser.NOT, 0); }
 		public ExpressionContext expression() {
@@ -2599,7 +2542,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitNotExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class MuldivmodExpContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -2620,7 +2562,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitMuldivmodExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class CompareExpContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -2644,7 +2585,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitCompareExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class LiteralExpContext extends ExpressionContext {
 		public LiteralContext literal() {
 			return getRuleContext(LiteralContext.class,0);
@@ -2659,7 +2599,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitLiteralExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class JsonExpContext extends ExpressionContext {
 		public JsonContext json() {
 			return getRuleContext(JsonContext.class,0);
@@ -2674,7 +2613,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitJsonExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class ParExpContext extends ExpressionContext {
 		public TerminalNode LEFT_PAR() { return getToken(BeetlParser.LEFT_PAR, 0); }
 		public ExpressionContext expression() {
@@ -2691,7 +2629,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitParExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class NegExpContext extends ExpressionContext {
 		public ExpressionContext expression() {
 			return getRuleContext(ExpressionContext.class,0);
@@ -2708,7 +2645,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitNegExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class OneIncDecContext extends ExpressionContext {
 		public TerminalNode Identifier() { return getToken(BeetlParser.Identifier, 0); }
 		public TerminalNode INCREASE() { return getToken(BeetlParser.INCREASE, 0); }
@@ -2723,7 +2659,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitOneIncDec(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class TernaryExpContext extends ExpressionContext {
 		public List<ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
@@ -2743,7 +2678,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitTernaryExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class VarRefExpContext extends ExpressionContext {
 		public VarRefContext varRef() {
 			return getRuleContext(VarRefContext.class,0);
@@ -2758,7 +2692,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitVarRefExp(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class AssingSelfExpContext extends ExpressionContext {
 		public GeneralAssingSelfExpContext generalAssingSelfExp() {
 			return getRuleContext(GeneralAssingSelfExpContext.class,0);
@@ -2961,7 +2894,7 @@ public class BeetlParser extends Parser {
 						if (!(precpred(_ctx, 9))) throw new FailedPredicateException(this, "precpred(_ctx, 9)");
 						setState(396);
 						_la = _input.LA(1);
-						if ( !(((_la) & ~0x3f) == 0 && ((1L << _la) & 7516192768L) != 0) ) {
+						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << MUlTIP) | (1L << DIV) | (1L << MOD))) != 0)) ) {
 						_errHandler.recoverInline(this);
 						}
 						else {
@@ -3001,7 +2934,7 @@ public class BeetlParser extends Parser {
 						if (!(precpred(_ctx, 7))) throw new FailedPredicateException(this, "precpred(_ctx, 7)");
 						setState(402);
 						_la = _input.LA(1);
-						if ( !(((_la) & ~0x3f) == 0 && ((1L << _la) & 1056561954816L) != 0) ) {
+						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << EQUAL) | (1L << NOT_EQUAL) | (1L << LARGE_EQUAL) | (1L << LARGE) | (1L << LESS_EQUAL) | (1L << LESS))) != 0)) ) {
 						_errHandler.recoverInline(this);
 						}
 						else {
@@ -3097,7 +3030,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class GeneralAssignExpContext extends ParserRuleContext {
 		public VarRefContext varRef() {
 			return getRuleContext(VarRefContext.class,0);
@@ -3145,7 +3077,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class VarRefContext extends ParserRuleContext {
 		public TerminalNode Identifier() { return getToken(BeetlParser.Identifier, 0); }
 		public List<VarAttributeContext> varAttribute() {
@@ -3219,7 +3150,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class GeneralAssingSelfExpContext extends ParserRuleContext {
 		public VarRefContext varRef() {
 			return getRuleContext(VarRefContext.class,0);
@@ -3257,7 +3187,7 @@ public class BeetlParser extends Parser {
 			varRef();
 			setState(441);
 			_la = _input.LA(1);
-			if ( !(((_la) & ~0x3f) == 0 && ((1L << _la) & 4026531840L) != 0) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << ADD) | (1L << MIN) | (1L << MUlTIP) | (1L << DIV))) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -3282,7 +3212,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class VarAttributeContext extends ParserRuleContext {
 		public VarAttributeContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -3294,7 +3223,6 @@ public class BeetlParser extends Parser {
 			super.copyFrom(ctx);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class VarAttributeVirtualContext extends VarAttributeContext {
 		public TerminalNode VIRTUAL() { return getToken(BeetlParser.VIRTUAL, 0); }
 		public TerminalNode Identifier() { return getToken(BeetlParser.Identifier, 0); }
@@ -3308,7 +3236,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitVarAttributeVirtual(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class VarAttributeGeneralContext extends VarAttributeContext {
 		public TerminalNode PERIOD() { return getToken(BeetlParser.PERIOD, 0); }
 		public TerminalNode Identifier() { return getToken(BeetlParser.Identifier, 0); }
@@ -3322,7 +3249,6 @@ public class BeetlParser extends Parser {
 			if ( listener instanceof BeetlParserListener ) ((BeetlParserListener)listener).exitVarAttributeGeneral(this);
 		}
 	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class VarAttributeArrayOrMapContext extends VarAttributeContext {
 		public TerminalNode LEFT_SQBR() { return getToken(BeetlParser.LEFT_SQBR, 0); }
 		public ExpressionContext expression() {
@@ -3394,7 +3320,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class Safe_outputContext extends ParserRuleContext {
 		public TerminalNode NOT() { return getToken(BeetlParser.NOT, 0); }
 		public Safe_allow_expContext safe_allow_exp() {
@@ -3445,7 +3370,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class Safe_allow_expContext extends ParserRuleContext {
 		public LiteralContext literal() {
 			return getRuleContext(LiteralContext.class,0);
@@ -3550,7 +3474,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class FunctionCallContext extends ParserRuleContext {
 		public FunctionNsContext functionNs() {
 			return getRuleContext(FunctionNsContext.class,0);
@@ -3598,7 +3521,7 @@ public class BeetlParser extends Parser {
 			setState(474);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (((_la) & ~0x3f) == 0 && ((1L << _la) & 8358945891618914304L) != 0) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
 				setState(473);
 				expressionList();
@@ -3646,7 +3569,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class FunctionTagCallContext extends ParserRuleContext {
 		public FunctionNsContext functionNs() {
 			return getRuleContext(FunctionNsContext.class,0);
@@ -3687,7 +3609,7 @@ public class BeetlParser extends Parser {
 			setState(489);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (((_la) & ~0x3f) == 0 && ((1L << _la) & 8358945891618914304L) != 0) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
 				setState(488);
 				expressionList();
@@ -3711,7 +3633,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class FunctionNsContext extends ParserRuleContext {
 		public List<TerminalNode> Identifier() { return getTokens(BeetlParser.Identifier); }
 		public TerminalNode Identifier(int i) {
@@ -3773,7 +3694,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class NativeCallContext extends ParserRuleContext {
 		public List<NativeVarRefChainContext> nativeVarRefChain() {
 			return getRuleContexts(NativeVarRefChainContext.class);
@@ -3871,7 +3791,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class NativeMethodContext extends ParserRuleContext {
 		public TerminalNode LEFT_PAR() { return getToken(BeetlParser.LEFT_PAR, 0); }
 		public TerminalNode RIGHT_PAR() { return getToken(BeetlParser.RIGHT_PAR, 0); }
@@ -3911,7 +3830,7 @@ public class BeetlParser extends Parser {
 			setState(521);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (((_la) & ~0x3f) == 0 && ((1L << _la) & 8358945891618914304L) != 0) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
 				setState(513);
 				expression(0);
@@ -3949,7 +3868,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class NativeArrayContext extends ParserRuleContext {
 		public TerminalNode LEFT_SQBR() { return getToken(BeetlParser.LEFT_SQBR, 0); }
 		public ExpressionContext expression() {
@@ -3995,7 +3913,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class NativeVarRefChainContext extends ParserRuleContext {
 		public List<TerminalNode> Identifier() { return getTokens(BeetlParser.Identifier); }
 		public TerminalNode Identifier(int i) {
@@ -4059,7 +3976,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class JsonContext extends ParserRuleContext {
 		public TerminalNode LEFT_SQBR() { return getToken(BeetlParser.LEFT_SQBR, 0); }
 		public TerminalNode RIGHT_SQBR() { return getToken(BeetlParser.RIGHT_SQBR, 0); }
@@ -4111,7 +4027,7 @@ public class BeetlParser extends Parser {
 				setState(546);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-				if (((_la) & ~0x3f) == 0 && ((1L << _la) & 8358945891618914304L) != 0) {
+				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 					{
 					setState(538);
 					expression(0);
@@ -4188,7 +4104,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class JsonKeyValueContext extends ParserRuleContext {
 		public TerminalNode StringLiteral() { return getToken(BeetlParser.StringLiteral, 0); }
 		public TerminalNode COLON() { return getToken(BeetlParser.COLON, 0); }
@@ -4254,7 +4169,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class LiteralContext extends ParserRuleContext {
 		public TerminalNode DecimalLiteral() { return getToken(BeetlParser.DecimalLiteral, 0); }
 		public TerminalNode FloatingPointLiteral() { return getToken(BeetlParser.FloatingPointLiteral, 0); }
@@ -4335,7 +4249,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class BooleanLiteralContext extends ParserRuleContext {
 		public TerminalNode TRUE() { return getToken(BeetlParser.TRUE, 0); }
 		public TerminalNode FALSE() { return getToken(BeetlParser.FALSE, 0); }
@@ -4383,7 +4296,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class ArgumentsContext extends ParserRuleContext {
 		public TerminalNode LEFT_PAR() { return getToken(BeetlParser.LEFT_PAR, 0); }
 		public TerminalNode RIGHT_PAR() { return getToken(BeetlParser.RIGHT_PAR, 0); }
@@ -4416,7 +4328,7 @@ public class BeetlParser extends Parser {
 			setState(582);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (((_la) & ~0x3f) == 0 && ((1L << _la) & 8358945891618914304L) != 0) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << LEFT_BRACE) | (1L << LEFT_PAR) | (1L << LEFT_SQBR) | (1L << INCREASE) | (1L << DECREASE) | (1L << ADD) | (1L << MIN) | (1L << NOT) | (1L << AT) | (1L << NULL) | (1L << TRUE) | (1L << FALSE) | (1L << DecimalLiteral) | (1L << FloatingPointLiteral) | (1L << StringLiteral) | (1L << Identifier))) != 0)) {
 				{
 				setState(581);
 				expressionList();
@@ -4438,7 +4350,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class TypeArgsContext extends ParserRuleContext {
 		public TerminalNode LESS() { return getToken(BeetlParser.LESS, 0); }
 		public TypeArgContext typeArg() {
@@ -4484,7 +4395,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class TypeArgContext extends ParserRuleContext {
 		public List<ClassTypeContext> classType() {
 			return getRuleContexts(ClassTypeContext.class);
@@ -4548,7 +4458,6 @@ public class BeetlParser extends Parser {
 		return _localctx;
 	}
 
-	@SuppressWarnings("CheckReturnValue")
 	public static class ClassTypeContext extends ParserRuleContext {
 		public List<TerminalNode> Identifier() { return getTokens(BeetlParser.Identifier); }
 		public TerminalNode Identifier(int i) {
