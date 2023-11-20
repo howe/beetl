@@ -55,8 +55,7 @@ import org.beetl.core.misc.ClassSearch;
 import org.beetl.core.misc.PrimitiveArrayUtil;
 import org.beetl.core.om.AABuilder;
 import org.beetl.core.resource.ClasspathResourceLoader;
-import org.beetl.core.statement.ErrorGrammarProgram;
-import org.beetl.core.statement.Program;
+import org.beetl.core.statement.*;
 import org.beetl.core.tag.TagFactory;
 import org.beetl.core.text.AttributeNameConvert;
 import org.beetl.core.text.TextParser;
@@ -541,8 +540,19 @@ public class GroupTemplate {
 		Reader scriptReader = res.openReader();
         try {
 
-            return engine.createProgram(res, scriptReader, Collections.EMPTY_MAP,
+            Program program =  engine.createProgram(res, scriptReader, Collections.EMPTY_MAP,
                     System.getProperty("line.separator"), this);
+            if(program.metaData.statements.length==1){
+                //简单表达式, "3+2；" -> "return 3=2；"
+                Statement statement = program.metaData.statements[0];
+                if(statement instanceof StatementExpression){
+                    StatementExpression statementExpression = (StatementExpression)statement;
+                    Expression expression = statementExpression.exp;
+                    ReturnStatement returnStatement = new ReturnStatement(expression,new GrammarToken("return",0,0));
+                    program.metaData.statements[0] = returnStatement;
+                }
+            }
+            return program;
         } catch (BeetlException ex) {
             ErrorGrammarProgram ep = new ErrorGrammarProgram(res, System.getProperty("line.separator"));
             ex.pushResource(res);

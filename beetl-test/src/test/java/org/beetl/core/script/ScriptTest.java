@@ -50,4 +50,23 @@ public class ScriptTest extends BasicTestCase
 
 	}
 
+
+	@Test
+	public void testScriptWithOutReturn() throws Exception
+	{
+		StringTemplateResourceLoader resourceLoader = new StringTemplateResourceLoader();
+		Script script = gt.getScript("a+b;",resourceLoader);
+		script.binding("a",10);
+		script.binding("b",3);
+		script.execute();;
+		if(script.isSuccess()){
+			Object o = script.getResult().get("return");
+			AssertJUnit.assertEquals(13,o);
+		}else{
+			AssertJUnit.fail();
+		}
+
+
+	}
+
 }
