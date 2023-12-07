@@ -55,6 +55,8 @@ public class ObjectMethodMatchConf {
     // 是否需要转化
     public boolean isNeedConvert;
 
+	public boolean contextRequired = false;
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder(method.toString());

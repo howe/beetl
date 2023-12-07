@@ -55,9 +55,9 @@ public class ScriptTest extends BasicTestCase
 	public void testScriptWithOutReturn() throws Exception
 	{
 		StringTemplateResourceLoader resourceLoader = new StringTemplateResourceLoader();
-		Script script = gt.getScript("a+b;",resourceLoader);
-		script.binding("a",10);
-		script.binding("b",3);
+		Script script = gt.getScript("e+f;",resourceLoader);
+		script.binding("e",10);
+		script.binding("f",3);
 		script.execute();;
 		if(script.isSuccess()){
 			Object o = script.getResult().get("return");
