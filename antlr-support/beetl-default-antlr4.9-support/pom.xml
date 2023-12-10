@@ -7,12 +7,12 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>antlr-support</artifactId>
-        <version>3.15.11.RELEASE</version>
+        <version>3.15.12.RELEASE</version>
     </parent>
 
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-default-antlr4.9-support</artifactId>
-    <version>3.15.11.RELEASE</version>
+    <version>3.15.12.RELEASE</version>
 
     <dependencies>
         <dependency>

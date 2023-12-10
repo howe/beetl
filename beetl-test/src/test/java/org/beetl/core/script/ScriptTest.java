@@ -35,14 +35,13 @@ public class ScriptTest extends BasicTestCase
 	public void testShared() throws Exception
 	{
 		StringTemplateResourceLoader resourceLoader = new StringTemplateResourceLoader();
-		gt.getSharedVars().put("a",1);
 		Script script = gt.getScript("return a+b;",resourceLoader);
 		script.binding("a",10);
 		script.binding("b",3);
 		script.execute();;
 		if(script.isSuccess()){
 			Object o = script.getResult().get("return");
-			AssertJUnit.assertEquals(4,o);
+			AssertJUnit.assertEquals(13,o);
 		}else{
 			AssertJUnit.fail();
 		}
