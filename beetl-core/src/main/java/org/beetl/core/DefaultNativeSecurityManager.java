@@ -1,6 +1,6 @@
 /*
  [The "BSD license"]
- Copyright (c) 2011-2022  闲大赋 (李家智)
+ Copyright (c) 2011-2024  闲大赋 (李家智)
  All rights reserved.
 
  Redistribution and use in source and binary forms, with or without
@@ -31,6 +31,8 @@ package org.beetl.core;
  * 默认的本地调用安全管理器，黑名单方式，不允许调用java.lang.Runtime和Process，以及Class,sun.misc等
  *
  * 在实际项目中，可以考虑白名单方式，只允许调用哪些类，这些类通常是项目封装好的类
+ * 
+ * <b>而不要使用此默认类</b>，尤其当你的应用是使用Beetl在线方式，用户可以任意输入表达式的时候
  *
  * @author xiandafu
  */
@@ -61,13 +63,19 @@ public class DefaultNativeSecurityManager implements NativeSecurityManager {
 			return true;
 		}
 
+		if (pkgName.startsWith("java.lang.reflect")) {
+			//反射类，不允许调用 https://gitee.com/xiandafu/beetl/issues/I8RU01
+			return false;
+		}
+
 		if (pkgName.startsWith("java.lang")) {
 			return !className.equals("Runtime")
 					&& !className.equals("Process")
 					&& !className.equals("ProcessBuilder")
 					&& !className.equals("Thread") // https://gitee.com/xiandafu/beetl/issues/I6RUIP
 					&& !className.equals("Class") //https://gitee.com/xiandafu/beetl/issues/I6RUIP#note_17223442
-					&& !className.equals("System");
+					&& !className.equals("System")
+					;
 		}
 
 		if(pkgName.startsWith("org.beetl")){
