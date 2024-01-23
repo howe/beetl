@@ -3,6 +3,8 @@ package org.beetl.core.statement;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Modifier;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 import org.beetl.core.Context;
 import org.beetl.core.NativeSecurityManager;
@@ -129,6 +131,11 @@ public class NativeCallExpression extends Expression {
                 }
 
                 try {
+					if(mf.contextRequired){
+						ArrayList tempList  = new ArrayList(Arrays.asList(args));
+						tempList.add(ctx);
+						args = tempList.toArray();
+					}
                     targetObj = ObjectUtil.invoke(targetObj, mf, args);
                     targetCls = targetObj == null ? null : targetObj.getClass();
                 } catch (SecurityException e) {

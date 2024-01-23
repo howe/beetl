@@ -1,6 +1,6 @@
 /*
  [The "BSD license"]
- Copyright (c) 2011-2022  闲大赋 (李家智)
+ Copyright (c) 2011-2024  闲大赋 (李家智)
  All rights reserved.
 
  Redistribution and use in source and binary forms, with or without
@@ -50,6 +50,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.beetl.core.Context;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.BeetlParserException;
 import org.beetl.core.misc.BeetlUtil;
@@ -193,12 +194,22 @@ public class ObjectUtil {
      */
     public static ObjectMethodMatchConf match(Method method, Class[] paras) {
         Class[] metodParaTypes = method.getParameterTypes();
-        if (paras.length < metodParaTypes.length) {
+		int parasLength = paras.length;
+		boolean contextRequired = false;
 
-            return null;
-        } else if (paras.length == metodParaTypes.length) {
+        if (parasLength< metodParaTypes.length) {
+			if(metodParaTypes.length!=0
+					&&metodParaTypes[metodParaTypes.length-1]== Context.class
+					&&parasLength==(metodParaTypes.length-1)){
+				// 最后参数有Context
+				contextRequired = true;
+			}else{
+				return null;
+			}
+
+        } else if (parasLength == metodParaTypes.length) {
             //精确匹配或者可变参数
-        } else if (paras.length > metodParaTypes.length && metodParaTypes.length != 0
+        } else if (parasLength > metodParaTypes.length && metodParaTypes.length != 0
                 && metodParaTypes[metodParaTypes.length - 1].isArray()) {
             //可变参数，
         } else {
@@ -313,6 +324,7 @@ public class ObjectUtil {
 
         }
         ObjectMethodMatchConf mc = new ObjectMethodMatchConf();
+		mc.contextRequired= contextRequired;
         mc.method = method;
         mc.convert = convert;
         for (int c : convert) {

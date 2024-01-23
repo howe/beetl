@@ -23,7 +23,7 @@ public class FastRuntimeEngine extends DefaultTemplateEngine {
     public FastRuntimeEngine() {
         super();
         // TODO: 改成非静态，跟引擎相关属性
-        AABuilder.defalutAAFactory = new AsmAAFactory();
+        AABuilder.defaultAAFactory = new AsmAAFactory();
     }
 
     @Override

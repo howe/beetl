@@ -1,15 +1,13 @@
 package org.beetl.lab;
 
-import org.beetl.core.Configuration;
-import org.beetl.core.Function;
-import org.beetl.core.GroupTemplate;
-import org.beetl.core.Template;
+import org.beetl.core.*;
 import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
 import org.beetl.core.resource.ClasspathResourceLoader;
 
 /**
+ * 用于不写单元测试，快速测试
  * @author xiandafu
  */
 class Test {
@@ -25,24 +23,21 @@ class Test {
         Configuration cfg = Configuration.defaultConfiguration();
 
         GroupTemplate gt = new GroupTemplate(resourceLoader, cfg);
+		gt.setNativeSecurity(null);
 
-        for (int i = 0; i < 1; i++) {
-            Template t = gt.getTemplate("/hello.txt");
-
-			t.binding("user",new TestUser());
-            try{
-                System.out.println(t.render());
-            }catch (BeetlException ex){
-                ErrorInfo errorInfo = new ErrorInfo(ex);
-                System.out.println(errorInfo.toString());
-
-            }
+		Template t = gt.getTemplate("/hello.txt");
+		t.binding("test",new Test());
+		t.render();
 
 
-
-        }
-        int a = 1;
 
     }
+	public static void print(String a){
+		System.out.println(a);
+	}
+
+	public void  set(String a,Context ctx){
+		System.out.println(a+ctx.gt);
+	}
 
 }

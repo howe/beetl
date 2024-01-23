@@ -1,6 +1,6 @@
 /*
 [The "BSD license"]
-Copyright (c) 2011-2022  闲大赋 (李家智)
+Copyright (c) 2011-2024  闲大赋 (李家智)
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -41,10 +41,10 @@ package org.beetl.core.om;
 public class AABuilder {
 
     /** 可以重新设置，做一些扩展点 */
-    public static DefaultAAFactory defalutAAFactory = new DefaultAAFactory();
+    public static DefaultAAFactory defaultAAFactory = new DefaultAAFactory();
 
     public static AttributeAccess buildFiledAccessor(Class<?> c) {
-        return defalutAAFactory.buildFiledAccessor(c);
+        return defaultAAFactory.buildFiledAccessor(c);
     }
 
 }

@@ -1,6 +1,6 @@
 /*
  [The "BSD license"]
- Copyright (c) 2011-2022  闲大赋 (李家智)
+ Copyright (c) 2011-2024  闲大赋 (李家智)
  All rights reserved.
 
  Redistribution and use in source and binary forms, with or without
@@ -54,6 +54,8 @@ public class ObjectMethodMatchConf {
     public int[] convert;
     // 是否需要转化
     public boolean isNeedConvert;
+
+	public boolean contextRequired = false;
 
     @Override
     public String toString() {
