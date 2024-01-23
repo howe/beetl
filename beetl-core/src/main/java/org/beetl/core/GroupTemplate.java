@@ -543,7 +543,7 @@ public class GroupTemplate {
             Program program =  engine.createProgram(res, scriptReader, Collections.EMPTY_MAP,
                     System.getProperty("line.separator"), this);
             if(program.metaData.statements.length==1){
-                //简单表达式, "3+2；" -> "return 3=2；"
+                //简单表达式, "3+2；" -> "return 3+2；"
                 Statement statement = program.metaData.statements[0];
                 if(statement instanceof StatementExpression){
                     StatementExpression statementExpression = (StatementExpression)statement;

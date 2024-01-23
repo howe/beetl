@@ -95,7 +95,7 @@ public interface Constants {
         /** 内部名：{@link  java.lang.Boolean} */
         String BOOLEAN = "java/lang/Boolean";
         /** 内部名：{@link java.lang.Character} */
-        String CHARACTER = "java.lang.Character";
+        String CHARACTER = "java/lang/Character";
         /** 内部名：{@link java.lang.Short} */
         String SHORT = "java/lang/Short";
         /** 内部名：{@link org.beetl.core.exception.BeetlException} */

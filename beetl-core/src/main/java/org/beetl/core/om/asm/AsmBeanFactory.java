@@ -131,4 +131,35 @@ public class AsmBeanFactory {
             e.printStackTrace();
         }
     }
+
+    public static void main(String[] args) {
+        AsmBeanFactory asmBeanFactory = new AsmBeanFactory(true);
+        AttributeAccess attributeAccess = asmBeanFactory.generateBean(TestBean.class);
+        TestBean testBean = new TestBean();
+        testBean.setCh('c');
+        Object value = attributeAccess.value(testBean,"ch");
+        System.out.println(value);
+    }
+
+
+    public static class TestBean {
+        private Integer id;
+        private char ch;
+
+        public Integer getId() {
+            return id;
+        }
+
+        public void setId(Integer id) {
+            this.id = id;
+        }
+
+        public char getCh() {
+            return ch;
+        }
+
+        public void setCh(char ch) {
+            this.ch = ch;
+        }
+    }
 }
