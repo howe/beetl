@@ -14,9 +14,10 @@ typora-root-url: ../beetl3.0
 
 ## Beetl3 高速模板引擎
 
-[iBeetl.com](iBeetl.com) © 2011 ~ 2022，国内流行模板引擎
+[iBeetl.com](http://ibeetl.com) © 2011 ~ 2022，国内流行模板引擎
 
 [![Maven Central](https://img.shields.io/maven-central/v/com.ibeetl/beetl.svg)](https://mvnrepository.com/search?q=g:com.ibeetl%20AND%20beetl)
+<a href="https://gitee.com/2016_12_21/beetl/blob/master/LICENSE"><img src="https://img.shields.io/:license-BSD%203-green.svg?style=flat-square"></a>
 
 ### 功能 
 
@@ -194,7 +195,7 @@ Beetl  ['biːtl]  3.0，从 [https://github.com/javamonkey/beetl2.0/](https://gi
 
 QQ交流群：636321496(满),219324263(满),252010126
 
-官网：[ibeetl.com](ibeetl.com) 
+官网：[ibeetl.com](http://ibeetl.com) 
 
 ### 性能 每秒处理量，score越大越好
 
@@ -326,7 +327,7 @@ Beetl 3 中文文档
 
 ### 如何贡献
 
-在您共享代码时，请遵循以下基本代码规范：
+在您贡献代码时，请遵循以下基本代码规范：
 - 每行代码不超过120个[等宽字符](https://baike.baidu.com/item/%E7%AD%89%E5%AE%BD%E5%AD%97%E4%BD%93/8434037?fr=aladdin)
 - 每个类(Class)、字段(Field)、方法(Method)都必须添加[javadoc注释](https://baike.baidu.com/item/javadoc/4640765?fr=aladdin)(@Override方法可以不加)
 - 不能省略if、while后面的大括号
