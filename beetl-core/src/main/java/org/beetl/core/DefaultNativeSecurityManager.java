@@ -32,9 +32,10 @@ package org.beetl.core;
  *
  * 在实际项目中，可以考虑白名单方式，只允许调用哪些类，这些类通常是项目封装好的类
  * 
- * <b>而不要使用此默认类</b>，尤其当你的应用是使用Beetl在线方式，用户可以任意输入表达式的时候
+ * <b>而不要使用此默认类</b>，尤其当你的应用类似用Beetl在线方式，C端用户可以任意输入表达式的时候
  *
  * @author xiandafu
+ * @see WhiteListNativeSecurityManager
  */
 public class DefaultNativeSecurityManager implements NativeSecurityManager {
 
@@ -78,6 +79,10 @@ public class DefaultNativeSecurityManager implements NativeSecurityManager {
 					;
 		}
 
+		if(pkgName.startsWith("java.beans")){
+			//https://gitee.com/xiandafu/beetl/issues/I914H3#note_24939039
+			return false;
+		}
 		if(pkgName.startsWith("org.beetl")){
 			//https://gitee.com/xiandafu/beetl/issues/I6RUIP
 			return false;
