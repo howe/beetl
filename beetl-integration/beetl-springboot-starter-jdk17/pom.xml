@@ -19,19 +19,19 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
             <scope>provided</scope>
-            <version>3.0.2</version>
+            <version>3.2.3</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
             <scope>provided</scope>
-            <version>3.0.2</version>
+            <version>3.2.3</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-autoconfigure</artifactId>
             <scope>provided</scope>
-            <version>3.0.2</version>
+            <version>3.2.3</version>
         </dependency>
         <dependency>
             <groupId>com.ibeetl</groupId>
@@ -43,7 +43,7 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-jdbc</artifactId>
             <scope>provided</scope>
-            <version>3.0.2</version>
+            <version>3.2.3</version>
         </dependency>
 
         <dependency>
@@ -72,7 +72,7 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
             <scope>provided</scope>
-            <version>3.0.2</version>
+            <version>3.2.3</version>
         </dependency>
 
 

@@ -64,7 +64,10 @@ public class DefaultTemplateEngine implements TemplateEngine, IGrammarConstants 
 		 * 当用户的系统有自己的antlr版本，与beetl自带的不匹配的时候
 		 */
 		try{
-			if(version.startsWith("4.10")||version.startsWith("4.11")||version.startsWith("4.12")){
+            if(version.startsWith("4.13")){
+                parserBuilder  = ObjectUtil.tryInstance("org.beetl.core.engine.BeetlAntlrParser413",classLoader);
+            }
+			else if(version.startsWith("4.10")||version.startsWith("4.11")||version.startsWith("4.12")){
 				parserBuilder  = ObjectUtil.tryInstance("org.beetl.core.engine.BeetlAntlrParser411",classLoader);
 			}else if(version.startsWith("4.9")||version.startsWith("4.8")||version.startsWith("4.7")){
 				parserBuilder  = ObjectUtil.tryInstance("org.beetl.core.engine.BeetlAntlrParser49",classLoader);

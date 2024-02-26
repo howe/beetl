@@ -17,6 +17,7 @@
         <module>beetl</module>
         <module>beetl-antlr4.5</module>
         <module>beetl-antlr4.11</module>
+        <module>beetl-antlr4.13</module>
     </modules>
 
     <properties>
