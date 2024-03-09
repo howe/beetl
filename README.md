@@ -17,7 +17,7 @@ typora-root-url: ../beetl3.0
 [iBeetl.com](http://ibeetl.com) © 2011 ~ 2022，国内流行模板引擎
 
 [![Maven Central](https://img.shields.io/maven-central/v/com.ibeetl/beetl.svg)](https://mvnrepository.com/search?q=g:com.ibeetl%20AND%20beetl)
-<a href="https://gitee.com/2016_12_21/beetl/blob/master/LICENSE"><img src="https://img.shields.io/:license-BSD%203-green.svg?style=flat-square"></a>
+<a href="https://gitee.com/xiandafu/beetl/blob/master/LICENSE"><img src="https://img.shields.io/:license-BSD%203-green.svg?style=flat-square"></a>
 
 ### 功能 
 
