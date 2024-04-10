@@ -44,6 +44,7 @@ public class BeetlTemplateConfig {
                 loader = BeetlTemplateConfig.class.getClassLoader();
             }
             beetlGroupUtilConfiguration.setConfigProperties(extProperties);
+
             ClasspathResourceLoader cploder = new ClasspathResourceLoader(loader,
                     templatesPath);
             beetlGroupUtilConfiguration.setResourceLoader(cploder);
