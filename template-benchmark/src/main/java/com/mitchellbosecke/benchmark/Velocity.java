@@ -10,6 +10,10 @@ import org.apache.velocity.VelocityContext;
 import org.apache.velocity.app.VelocityEngine;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.Setup;
+import org.openjdk.jmh.infra.Blackhole;
+import org.openjdk.jmh.runner.Runner;
+import org.openjdk.jmh.runner.RunnerException;
+import org.openjdk.jmh.runner.options.OptionsBuilder;
 
 public class Velocity extends BaseBenchmark {
 
@@ -26,14 +30,23 @@ public class Velocity extends BaseBenchmark {
 	}
 
 	@Benchmark
-	public String benchmark() {
+	public void benchmark(Blackhole blackhole) {
 
 		VelocityContext context = new VelocityContext(getContext());
 		Template template = engine.getTemplate("templates/stocks.velocity.html", "UTF-8");
-		Writer writer = new StringWriter();
-		template.merge(context, writer);
-		return writer.toString();
+		CharStream charStream =  new CharStream("UTF-8");
+		template.merge(context, charStream);
 
 	}
+
+	public static void main(String[] args) throws RunnerException {
+
+		org.openjdk.jmh.runner.options.Options opt = new
+				OptionsBuilder()
+				.include(Velocity.class.getSimpleName()).forks(0)
+				.build();
+		new Runner(opt).run();
+	}
+
 
 }

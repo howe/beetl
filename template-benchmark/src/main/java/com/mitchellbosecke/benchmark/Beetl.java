@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.StringWriter;
 import java.io.Writer;
 import java.net.URL;
+import java.nio.charset.Charset;
 import java.util.Map;
 import java.util.Properties;
 
@@ -20,6 +21,11 @@ import org.beetl.core.io.SoftReferenceWriter;
 import org.beetl.core.resource.ClasspathResourceLoader;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.Setup;
+import org.openjdk.jmh.infra.Blackhole;
+import org.openjdk.jmh.runner.Runner;
+import org.openjdk.jmh.runner.RunnerException;
+import org.openjdk.jmh.runner.options.Options;
+import org.openjdk.jmh.runner.options.OptionsBuilder;
 
 public class Beetl extends BaseBenchmark {
 
@@ -28,10 +34,10 @@ public class Beetl extends BaseBenchmark {
 
 	@Setup
 	public void setup() throws IOException {
-		ClasspathResourceLoader resourceLoader = new MyClasspathResourceLoader("/");
+		ClasspathResourceLoader resourceLoader = new ClasspathResourceLoader("/");
 		Properties ps = new Properties();
-		ps.setProperty("buffer.num","0");
 		Configuration cfg = new Configuration(ps);
+//		cfg.setDirectByteOutput(true);
 		cfg.setStatementStart("@");
 		cfg.setStatementEnd(null);
 		context = this.getContext();
@@ -40,53 +46,24 @@ public class Beetl extends BaseBenchmark {
 
 	}
 
+
+
 	@Benchmark
 	@Override
-	public String benchmark() throws IOException {
+	public void benchmark(Blackhole blackhole) throws IOException {
 		Template template = gt.getTemplate("/templates/stocks.beetl.html");
 		template.binding(context);
-		return template.render();
-//		try(SoftReferenceWriter sw = SoftReferenceWriter.local()){
-//			template.renderTo(sw);
-//			return sw.toString();
-//		}
+		template.renderTo(new CharStream("UTF-8"));
+		blackhole.consume(1);
 
 	}
+	public static void main(String[] args) throws RunnerException {
 
-
-
-	@Override
-	public String test() throws Exception {
-//		Template template = gt.getTemplate("/templates/stocks.beetl.html");
-//		template.binding(getContext());
-//		String str = template.render();
-//		return str;
-
-		Template template = gt.getTemplate("/templates/stocks.beetl.html");
-		template.binding(context);
-		try(SoftReferenceWriter sw = SoftReferenceWriter.local()){
-			template.renderTo(sw);
-			return sw.toString();
-		}
+		Options opt = new
+				OptionsBuilder()
+				.include(Beetl.class.getSimpleName()).forks(0)
+				.build();
+		new Runner(opt).run();
 	}
 
-	static class MyClasspathResourceLoader extends ClasspathResourceLoader {
-
-		public MyClasspathResourceLoader(String root) {
-			super(root);
-		}
-
-		@Override
-		public void init(GroupTemplate gt) {
-			Map<String, String> resourceMap = gt.getConf().getResourceMap();
-
-			if (this.charset == null) {
-				this.charset = resourceMap.get("charset");
-
-			}
-
-			this.setAutoCheck(false);
-
-		}
-	}
 }

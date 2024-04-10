@@ -101,7 +101,7 @@ public class Template {
      * 获取模板输出的文本,输出到Writer里.可以使用{@code CachedStringWriter}来提高极限性能
      */
     public void renderTo(Writer writer) throws BeetlException {
-        ByteWriter byteWriter = new ByteWriter_JDK8Char(writer, cf.charset, ctx);
+        ByteWriter byteWriter = new ByteWriter_Char(writer, cf.charset, ctx);
         this.renderTo(byteWriter);
 
     }

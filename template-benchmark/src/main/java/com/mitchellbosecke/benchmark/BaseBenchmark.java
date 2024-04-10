@@ -8,10 +8,11 @@ import java.util.concurrent.TimeUnit;
 import org.openjdk.jmh.annotations.*;
 
 import com.mitchellbosecke.benchmark.model.Stock;
+import org.openjdk.jmh.infra.Blackhole;
 
-@Fork(1)
-@Warmup(iterations = 5,time=1)
-@Measurement(iterations =10 ,time=2,timeUnit=TimeUnit.SECONDS )
+@Fork(0)
+@Warmup(iterations = 3,time=1)
+@Measurement(iterations =5 ,time=1,timeUnit=TimeUnit.SECONDS )
 @Threads(2)
 @BenchmarkMode(Mode.Throughput)
 @OutputTimeUnit(TimeUnit.SECONDS)
@@ -29,10 +30,8 @@ public abstract  class BaseBenchmark {
         context.put("items", Stock.dummyItems());
         return context;
     }
-	abstract String benchmark() throws Exception;
+	abstract void benchmark(Blackhole blackhole) throws Exception;
 
-    public  String test() throws Exception{
-		return benchmark();
-	}
+
 
 }

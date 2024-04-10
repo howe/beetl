@@ -14,6 +14,10 @@ import com.github.jknack.handlebars.Options;
 import com.github.jknack.handlebars.Template;
 import com.github.jknack.handlebars.io.ClassPathTemplateLoader;
 import com.mitchellbosecke.benchmark.model.Stock;
+import org.openjdk.jmh.infra.Blackhole;
+import org.openjdk.jmh.runner.Runner;
+import org.openjdk.jmh.runner.RunnerException;
+import org.openjdk.jmh.runner.options.OptionsBuilder;
 
 public class Handlebars extends BaseBenchmark {
 
@@ -35,17 +39,16 @@ public class Handlebars extends BaseBenchmark {
     }
 
     @Benchmark
-    public String benchmark() throws IOException {
-
-		StringWriter writer = new StringWriter();
+    public void benchmark(Blackhole blackhole) throws IOException {
 		template.apply(context,new CharStream("UTF-8"));
-		return writer.toString();
-
     }
+    public static void main(String[] args) throws RunnerException {
 
-	@Override
-	public String test() throws Exception {
-		return template.apply(context);
-	}
+        org.openjdk.jmh.runner.options.Options opt = new
+                OptionsBuilder()
+                .include(Handlebars.class.getSimpleName()).forks(0)
+                .build();
+        new Runner(opt).run();
+    }
 
 }

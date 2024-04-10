@@ -9,6 +9,10 @@ import com.mitchellbosecke.benchmark.model.Stock;
 import freemarker.template.TemplateException;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.Setup;
+import org.openjdk.jmh.infra.Blackhole;
+import org.openjdk.jmh.runner.Runner;
+import org.openjdk.jmh.runner.RunnerException;
+import org.openjdk.jmh.runner.options.OptionsBuilder;
 
 import java.io.IOException;
 import java.nio.charset.Charset;
@@ -32,20 +36,23 @@ public class Rocker extends BaseBenchmark {
     }
 
     @Benchmark
-	public String benchmark() throws TemplateException, IOException {
+	public void benchmark(Blackhole blackhole) throws TemplateException, IOException {
 
-		return templates.stocks
+		 templates.stocks
 				.template(this.items)
-				.render().toString();
+				.render( new EmptyCharRockerOutputFactory() );
 
     }
 
-	@Override
-	public String test() throws Exception {
-		return templates.stocks
-				.template(this.items)
-				.render().toString();
+	public static void main(String[] args) throws RunnerException {
+
+		org.openjdk.jmh.runner.options.Options opt = new
+				OptionsBuilder()
+				.include(Rocker.class.getSimpleName()).forks(0)
+				.build();
+		new Runner(opt).run();
 	}
+
 
 
 	class EmptyCharRockerOutputFactory implements RockerOutputFactory{

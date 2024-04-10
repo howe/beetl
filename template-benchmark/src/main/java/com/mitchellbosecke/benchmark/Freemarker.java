@@ -13,6 +13,11 @@ import freemarker.cache.ClassTemplateLoader;
 import freemarker.template.Configuration;
 import freemarker.template.Template;
 import freemarker.template.TemplateException;
+import org.openjdk.jmh.infra.Blackhole;
+import org.openjdk.jmh.runner.Runner;
+import org.openjdk.jmh.runner.RunnerException;
+import org.openjdk.jmh.runner.options.Options;
+import org.openjdk.jmh.runner.options.OptionsBuilder;
 
 public class Freemarker extends BaseBenchmark {
 
@@ -26,18 +31,22 @@ Configuration configuration ;
     }
 
     @Benchmark
-    public String benchmark() throws TemplateException, IOException {
-		StringWriter writer = new StringWriter();
+    public void benchmark(Blackhole blackhole) throws TemplateException, IOException {
+		CharStream charStream = new CharStream("UTF-8");
 		Template template = configuration.getTemplate("templates/stocks.freemarker.html");
-		template.process(getContext(), writer);
-		return writer.toString();
+		template.process(getContext(), charStream);
 
     }
 
-	public  String test() throws Exception{
-		Writer writer = new StringWriter();
-		Template template = configuration.getTemplate("templates/stocks.freemarker.html"); template.process(getContext(), writer);
-		return writer.toString();
-	}
+    public static void main(String[] args) throws RunnerException {
+
+        Options opt = new
+                OptionsBuilder()
+                .include(Freemarker.class.getSimpleName()).forks(0)
+                .build();
+        new Runner(opt).run();
+    }
+
+
 
 }
