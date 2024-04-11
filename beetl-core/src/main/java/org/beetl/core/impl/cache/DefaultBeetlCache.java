@@ -58,6 +58,10 @@ public class DefaultBeetlCache implements IBeetlCache {
 
     @Override
     public Object get(Object key, Function function) {
+        Object o = threadSafeCache.get(key);
+        if(o!=null){
+            return o;
+        }
         return threadSafeCache.computeIfAbsent(key, function);
     }
 

@@ -10,7 +10,7 @@ import org.openjdk.jmh.annotations.*;
 import com.mitchellbosecke.benchmark.model.Stock;
 import org.openjdk.jmh.infra.Blackhole;
 
-@Fork(0)
+@Fork(1)
 @Warmup(iterations = 3,time=1)
 @Measurement(iterations =5 ,time=1,timeUnit=TimeUnit.SECONDS )
 @Threads(2)

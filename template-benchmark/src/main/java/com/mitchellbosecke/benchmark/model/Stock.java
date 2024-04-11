@@ -26,9 +26,9 @@ public class Stock {
 
     private String symbol;
 
-    private double price;
+    private int price;
 
-    private double change;
+    private int change;
 
     private double ratio;
 
@@ -42,8 +42,8 @@ public class Stock {
         this.name2 = name2;
         this.url = url;
         this.symbol = symbol;
-        this.price = price;
-        this.change = change;
+        this.price = (int)price;
+        this.change = (int)change;
         this.ratio = ratio;
 
     }
@@ -72,11 +72,11 @@ public class Stock {
         return this.symbol;
     }
 
-    public double getPrice() {
+    public int getPrice() {
         return this.price;
     }
 
-    public double getChange() {
+    public int getChange() {
         return this.change;
     }
 
