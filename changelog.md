@@ -16,3 +16,7 @@
 * 增加Java调用白名单安全管理器WhiteListNativeSecurityManager
 * antlr 4.13 支持
 * SpringBoot3 +Spring6+JDK21 最新版本支持
+
+# 3.16.2
+* DefaultCache调整以略微优化并发性能
+* 调整模板引擎的性能测试

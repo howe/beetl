@@ -53,7 +53,7 @@ typora-root-url: ../beetl3.0
  <dependency>
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl</artifactId>
-    <version>3.16.0.RELEASE</version>
+    <version>3.16.1.RELEASE</version>
 </dependency>
 ```
 
@@ -201,17 +201,20 @@ QQ交流群：636321496(满),219324263(满),252010126
 
 * 模板性能（参考template-beanchmark)
 
-Beetl>Enjoy>Rocker>>Freemarker>>Thymeleaf==Velociy
+Beetl>Enjoy>>Rocker>Freemarker>>Thymeleaf==Velociy
 
 ```
-Benchmark              Mode  Cnt       Score      Error  Units
-Beetl.benchmark       thrpt   10  163259.294 ±  881.253  ops/s
-Enjoy.benchmark       thrpt   10  146012.967 ± 2158.580  ops/s
-Freemarker.benchmark  thrpt   10   45228.490 ±  185.590  ops/s
-Handlebars.benchmark  thrpt   10   42875.302 ±  189.893  ops/s
-Rocker.benchmark      thrpt   10   95740.184 ±  513.397  ops/s
-Thymeleaf.benchmark   thrpt   10   12981.396 ±  130.663  ops/s
-Velocity.benchmark    thrpt   10   14120.852 ±  291.371  ops/s
+Benchmark              Mode  Cnt       Score       Error  Units
+Beetl.benchmark       thrpt    5  109094.084 ± 13221.687  ops/s
+BeetlByte.benchmark   thrpt    5  235210.910 ±  6204.510  ops/s
+Enjoy.benchmark       thrpt    5   92064.407 ± 13404.914  ops/s
+EnjoyByte.benchmark   thrpt    5  196628.659 ± 30154.958  ops/s
+Freemarker.benchmark  thrpt    5   40307.550 ± 15198.073  ops/s
+Handlebars.benchmark  thrpt    5   44460.510 ±   432.669  ops/s
+Rocker.benchmark      thrpt    5   62356.035 ±  4387.079  ops/s
+Thymeleaf.benchmark   thrpt    5    9985.405 ±   677.451  ops/s
+Velocity.benchmark    thrpt    5   11754.864 ±  1909.509  ops/s
+
 
 ```
 

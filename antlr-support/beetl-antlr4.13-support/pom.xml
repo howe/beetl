@@ -7,12 +7,12 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>antlr-support</artifactId>
-        <version>3.16.0.RELEASE</version>
+        <version>3.16.1.RELEASE</version>
     </parent>
 
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-antlr4.13-support</artifactId>
-    <version>3.16.0.RELEASE</version>
+    <version>3.16.1.RELEASE</version>
     <dependencies>
         <dependency>
             <groupId>org.antlr</groupId>
@@ -132,12 +132,12 @@
                                 <artifactItem>
                                     <groupId>com.ibeetl</groupId>
                                     <artifactId>beetl-core</artifactId>
-                                    <version>3.16.0.RELEASE</version>
+                                    <version>3.16.1.RELEASE</version>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>com.ibeetl</groupId>
                                     <artifactId>beetl-ext</artifactId>
-                                    <version>3.16.0.RELEASE</version>
+                                    <version>3.16.1.RELEASE</version>
                                 </artifactItem>
                             </artifactItems>
                             <outputDirectory>${project.build.directory}/classes</outputDirectory>
