@@ -13,6 +13,9 @@
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-test</artifactId>
     <version>3.16.1.RELEASE</version>
+    <properties>
+
+    </properties>
 
     <dependencies>
         <dependency>

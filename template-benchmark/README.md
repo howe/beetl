@@ -26,7 +26,7 @@
 
 1. `mvn clean install`
 2. 运行 `java -jar target/benchmarks.jar`
-3. 单独运行 `java -jar target/benchmarks.jar org.beetl.express.Beetl`
+3. 单独运行 `java -jar target/benchmarks.jar Beetl Freemarker
 
 
 
@@ -35,15 +35,16 @@
 ```
 ```
 Benchmark              Mode  Cnt       Score       Error  Units
-Beetl.benchmark       thrpt    5  109094.084 ± 13221.687  ops/s
-BeetlByte.benchmark   thrpt    5  235210.910 ±  6204.510  ops/s
-Enjoy.benchmark       thrpt    5   92064.407 ± 13404.914  ops/s
-EnjoyByte.benchmark   thrpt    5  196628.659 ± 30154.958  ops/s
-Freemarker.benchmark  thrpt    5   40307.550 ± 15198.073  ops/s
-Handlebars.benchmark  thrpt    5   44460.510 ±   432.669  ops/s
-Rocker.benchmark      thrpt    5   62356.035 ±  4387.079  ops/s
-Thymeleaf.benchmark   thrpt    5    9985.405 ±   677.451  ops/s
-Velocity.benchmark    thrpt    5   11754.864 ±  1909.509  ops/s
+Beetl.benchmark       thrpt    5  109547.863 ± 17161.576  ops/s
+BeetlByte.benchmark   thrpt    5  237799.769 ±  5904.514  ops/s
+Enjoy.benchmark       thrpt    5   99695.440 ± 14083.595  ops/s
+EnjoyByte.benchmark   thrpt    5  223874.001 ±  7265.307  ops/s
+Freemarker.benchmark  thrpt    5   41452.634 ± 15917.119  ops/s
+Handlebars.benchmark  thrpt    5   40360.198 ± 24345.048  ops/s
+Rocker.benchmark      thrpt    5   63657.017 ±  4653.265  ops/s
+Thymeleaf.benchmark   thrpt    5    6457.169 ±   272.613  ops/s
+Velocity.benchmark    thrpt    5    8024.042 ±  2097.396  ops/s
+
 
 
 ```
