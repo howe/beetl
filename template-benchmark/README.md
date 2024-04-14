@@ -48,8 +48,6 @@ Velocity.benchmark    thrpt    5    8024.042 ±  2097.396  ops/s
 
 ```
 
-
-```
 > 注意，最新测试包含了二进制直接输出，BeetlByte.benchmark，EnjoyByte.benchmark支持且性能非常好
 
 ### 总结
