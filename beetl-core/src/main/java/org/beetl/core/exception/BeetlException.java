@@ -54,7 +54,7 @@ public class BeetlException extends RuntimeException {
             STRICK_MVC, NATIVE_NOT_ALLOWED, GET_CALL_ERROR, HAS_CALL_ILLEGAL, ERROR, TOKEN_ERROR,
             PARSER_UNKNOW_ERROR, PARSER_VIABLE_ERROR, PARSER_MISS_ERROR, PARSER_PREDICATE_ERROR,
             PARSER_HTML_TAG_ERROR, TYPE_SEARCH_ERROR, PARSER_NATIVE_ERROR, TEMPLATE_LOAD_ERROR,
-            CLIENT_IO_ERROR_ERROR, EXPRESSION_NOT_COMPATIBLE, GRAMMAR_NOT_ALLOWED
+            CLIENT_IO_ERROR_ERROR, EXPRESSION_NOT_COMPATIBLE, GRAMMAR_NOT_ALLOWED,TEMPLATE_REUSED_ERROR
     })
     @Retention(RetentionPolicy.SOURCE)
     public @interface BeetlErrorCode {
@@ -150,6 +150,8 @@ public class BeetlException extends RuntimeException {
     public static final String EXPRESSION_NOT_COMPATIBLE = "EXPRESSION_NOT_COMPATIBLE";
     /** 不允许的语法 */
     public static final String GRAMMAR_NOT_ALLOWED = "GRAMMAR_NOT_ALLOWED";
+
+    public static final String TEMPLATE_REUSED_ERROR = "TEMPLATE_REUSED_ERROR";
 
     /** 错误栈的初始容量 */
     private static final int DEFAULT_INITIAL_CAPACITY = 3;
