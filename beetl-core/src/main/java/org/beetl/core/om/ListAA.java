@@ -45,7 +45,7 @@ public class ListAA extends AttributeAccess {
         if (indexCheckResult.first) {
             return ((List) o).get(indexCheckResult.second);
         }
-        throw new BeetlException(BeetlException.ARRAY_INDEX_ERROR, "期望是整型或者是BigDecimal类型");
+        throw new BeetlException(BeetlException.ARRAY_INDEX_ERROR, "列表操作，期望参数是整型或者是BigDecimal类型");
     }
 
 }
