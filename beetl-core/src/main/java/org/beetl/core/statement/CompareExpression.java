@@ -91,7 +91,7 @@ public class CompareExpression extends Expression {
         //实际需要考虑很多情况，空值，非string，如果不符合期望类型，则需要抛出有意义的错误提示，参考ALU.equals
         String str1 = (String)x;
         String str2 = (String)y;
-        return str2.equalsIgnoreCase(str2);
+        return str1.equalsIgnoreCase(str2);
 
     }
 
