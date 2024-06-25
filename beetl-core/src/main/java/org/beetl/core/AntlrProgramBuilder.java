@@ -1391,6 +1391,8 @@ public class AntlrProgramBuilder {
             mode = 4;
         } else if (ctx.LESS_EQUAL() != null) {
             mode = 5;
+        }else if(ctx.IGNORE_EQUAL()!=null){
+            mode = 6;
         }
         return gc.createCompare(a, b, mode, this.getBTToken(tn.getSymbol()));
 

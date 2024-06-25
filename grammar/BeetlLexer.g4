@@ -41,6 +41,7 @@ DIV:'/';
 MOD:'%';
 EQUAL:'==';
 NOT_EQUAL:'!=';
+IGNORE_EQUAL:'=~';
 ASSIN:'=';
 LARGE_EQUAL:'>=';
 LARGE:'>';

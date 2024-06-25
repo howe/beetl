@@ -1,3 +1,9 @@
-${@org.beetl.lab.Test.print("1")} hello
-
-${@test.set("1")} hello
+<%
+var a1 = 12;
+var b1 = a1==12;
+var b2 = "asc"=="Asc"; // 区分大小写
+var b3 = "asc"=~"Asc"; // 不区分大小写
+%>
+${b1}
+${b2}
+${b3}

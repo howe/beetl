@@ -44,6 +44,7 @@ public class CompareExpression extends Expression {
     final short LARGE_EQUAL = 3;
     final short LESS = 4;
     final short LESS_EQUAL = 5;
+    final short IGNORE_EQUAL = 6;
 
     short compareMode = EQUAL;
 
@@ -76,10 +77,21 @@ public class CompareExpression extends Expression {
                 return ALU.less(x, y, a, b);
             case LESS_EQUAL:
                 return ALU.lessEquals(x, y, a, b);
+            case IGNORE_EQUAL:
+                return ignoreEquals(x,y,a,b);
             default:
                 throw new RuntimeException("不可能发生");
 
         }
+
+    }
+
+
+    protected boolean ignoreEquals(Object x,Object y,final ASTNode node1, final ASTNode node2){
+        //实际需要考虑很多情况，空值，非string，如果不符合期望类型，则需要抛出有意义的错误提示，参考ALU.equals
+        String str1 = (String)x;
+        String str2 = (String)y;
+        return str2.equalsIgnoreCase(str2);
 
     }
 
