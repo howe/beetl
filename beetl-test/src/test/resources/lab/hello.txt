@@ -1,3 +1,10 @@
-${@org.beetl.lab.Test.print("1")} hello
+<%
+for(i in [1]){
+}
+%>
+${a}
+<%
+if(a==1)
 
-${@test.set("1")} hello
+}
+%>

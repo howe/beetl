@@ -6,11 +6,11 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>beetl-parent</artifactId>
-        <version>3.16.1.RELEASE</version>
+        <version>3.17.0.RELEASE</version>
     </parent>
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-release</artifactId>
-    <version>3.16.1.RELEASE</version>
+    <version>3.17.0.RELEASE</version>
     <packaging>pom</packaging>
     <modules>
         <!-- 默认选项，采用antlr4.9，兼容antlr4.7，4.8-->

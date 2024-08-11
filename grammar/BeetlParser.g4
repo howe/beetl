@@ -122,8 +122,10 @@ textformat:
 
 constantsTextStatment: //提供勘误备选分支
 
-         LEFT_TEXT_TOKEN  DecimalLiteral RIGHT_TOKEN  RIGHT_BRACE   {notifyErrorListeners("遇到未能匹配的符号'}'，缺少'{'");}
-        |LEFT_TEXT_TOKEN  DecimalLiteral RIGHT_TOKEN  // 常量输出,代表数组搜应
+
+        LEFT_TEXT_TOKEN  DecimalLiteral RIGHT_TOKEN  // 常量输出,代表数组搜应
+//        |LEFT_TEXT_TOKEN  DecimalLiteral RIGHT_TOKEN  RIGHT_BRACE   {notifyErrorListeners("遇到未能匹配的符号'}'，缺少'{'");}
+
     ;
 
 constantExpression

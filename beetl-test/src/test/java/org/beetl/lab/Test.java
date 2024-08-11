@@ -5,7 +5,7 @@ import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
 import org.beetl.core.resource.ClasspathResourceLoader;
-import sun.misc.Unsafe;
+
 
 import java.lang.reflect.Field;
 
