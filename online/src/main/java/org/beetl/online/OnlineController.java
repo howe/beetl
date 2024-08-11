@@ -59,5 +59,6 @@ public class OnlineController {
 		groupTemplate = new GroupTemplate(loader, Configuration.defaultConfiguration());
 		groupTemplate.setEngine(new OnlineTemplateEngine());
 		groupTemplate.setErrorHandler(new ReThrowConsoleErrorHandler());
+		groupTemplate.setNativeSecurity(new WhiteListNativeSecurityManager());
 	}
 }

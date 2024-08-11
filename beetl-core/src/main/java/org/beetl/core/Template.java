@@ -52,6 +52,7 @@ public class Template {
     public String ajaxId = null;
 	public Context ctx = null;
 	public  Resource resource = null;
+    protected boolean hasRender = false;
 
     protected Template(GroupTemplate gt, Program program,Resource resource, Configuration cf) {
         this.program = program;
@@ -115,7 +116,9 @@ public class Template {
     }
 
     public void renderTo(ByteWriter byteWriter) {
-
+        if(hasRender){
+            throw new BeetlException(BeetlException.TEMPLATE_REUSED_ERROR,"Template不能重复调用");
+        }
         try {
             ctx.byteWriter = byteWriter;
             ctx.byteOutputMode = cf.directByteOutput;
@@ -206,6 +209,7 @@ public class Template {
             if (isRoot) {
                 this.ctx.destroy();
             }
+            hasRender = true;
 
         }
 

@@ -14,7 +14,7 @@ typora-root-url: ../beetl3.0
 
 ## Beetl3 高速模板引擎
 
-[iBeetl.com](http://ibeetl.com) © 2011 ~ 2022，国内流行模板引擎
+[iBeetl.com](http://ibeetl.com) © 2010 ~ 2024，国内流行模板引擎
 
 [![Maven Central](https://img.shields.io/maven-central/v/com.ibeetl/beetl.svg)](https://mvnrepository.com/search?q=g:com.ibeetl%20AND%20beetl)
 <a href="https://gitee.com/xiandafu/beetl/blob/master/LICENSE"><img src="https://img.shields.io/:license-BSD%203-green.svg?style=flat-square"></a>
@@ -203,6 +203,7 @@ QQ交流群：636321496(满),219324263(满),252010126
 
 Beetl>Enjoy>>Rocker>Freemarker>>Thymeleaf==Velociy
 
+```
 Benchmark              Mode  Cnt       Score       Error  Units
 Beetl.benchmark       thrpt    5  109547.863 ± 17161.576  ops/s
 BeetlByte.benchmark   thrpt    5  237799.769 ±  5904.514  ops/s
