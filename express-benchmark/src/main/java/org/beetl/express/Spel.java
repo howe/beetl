@@ -6,6 +6,8 @@ import org.openjdk.jmh.annotations.Setup;
 import org.springframework.expression.EvaluationContext;
 import org.springframework.expression.Expression;
 import org.springframework.expression.ExpressionParser;
+import org.springframework.expression.spel.SpelCompilerMode;
+import org.springframework.expression.spel.SpelParserConfiguration;
 import org.springframework.expression.spel.standard.SpelExpressionParser;
 import org.springframework.expression.spel.support.StandardEvaluationContext;
 
@@ -40,7 +42,7 @@ public class Spel extends BaseExpressBenchmark{
 
 	@Setup
 	public void init() throws ScriptException {
-		ExpressionParser parser = new SpelExpressionParser();
+		ExpressionParser parser = new SpelExpressionParser(new SpelParserConfiguration(SpelCompilerMode.IMMEDIATE, Spel.class.getClassLoader()));
 		addExpression = parser.parseExpression("#arg.age+(12+#arg.pay)");
 		ifExpression = parser.parseExpression("#arg.age==10?true:false");
 
