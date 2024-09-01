@@ -22,7 +22,7 @@
         <module>beetl-test</module>
         <!-- 模板性能测试和脚本性能测试 -->
 <!--		<module>template-benchmark</module>-->
-<!--		<module>express-benchmark</module>-->
+		<module>express-benchmark</module>
 
 
 	</modules>

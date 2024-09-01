@@ -27,41 +27,41 @@ Beetl 内核是脚本引擎，Beetl模板会被解析成脚本引擎执行渲染
 如果脚本语言没有如上测试项目，则是不支持
 
 ```
-Benchmark               Mode  Cnt         Score        Error  Units
-Aviator.forExpresss    thrpt    5    501413.321 ±   4657.336  ops/s
-Aviator.ifExpresss     thrpt    5   4699456.542 ± 266831.101  ops/s
-Aviator.simpleExpress  thrpt    5   3868701.018 ±  38439.986  ops/s
-Beetl.forExpresss      thrpt    5   1685875.017 ±  28454.020  ops/s
-Beetl.ifExpresss       thrpt    5   4461489.443 ±  78687.317  ops/s
-Beetl.reflect          thrpt    5     62972.088 ±  85785.390  ops/s
-Beetl.simpleExpress    thrpt    5   4328852.130 ± 144586.699  ops/s
-Groovy.ifExpresss      thrpt    5    119493.364 ±   1472.301  ops/s
-Groovy.simpleExpress   thrpt    5    121724.720 ±   1533.726  ops/s
-Jexl3.forExpresss      thrpt    5    789815.632 ±  42390.393  ops/s
-Jexl3.ifExpresss       thrpt    5   4500714.752 ± 138214.400  ops/s
-Jexl3.simpleExpress    thrpt    5   3901843.173 ± 125472.114  ops/s
-JfireEL.ifExpresss     thrpt    5  28337464.920 ± 291859.385  ops/s
-JfireEL.simpleExpress  thrpt    5  18824292.084 ± 103241.504  ops/s
-Mvel.forExpresss       thrpt    5     11954.857 ±     84.105  ops/s
-Mvel.ifExpresss        thrpt    5    230373.242 ±   1827.288  ops/s
-Mvel.simpleExpress     thrpt    5    316083.646 ±   1320.717  ops/s
-Nashorn.ifExpresss     thrpt    5     10010.541 ±    752.057  ops/s
-Nashorn.simpleExpress  thrpt    5      8993.022 ±    518.940  ops/s
-Spel.ifExpresss        thrpt    5    850338.540 ±  41826.542  ops/s
-Spel.simpleExpress     thrpt    5    636251.839 ±   2553.017  ops/s
+Benchmark               Mode  Cnt         Score         Error  Units
+Aviator.forExpresss    thrpt    5    518071.227 ±    5280.914  ops/s
+Aviator.ifExpresss     thrpt    5   4567236.184 ±   77926.870  ops/s
+Aviator.simpleExpress  thrpt    5   3895572.965 ±  122312.752  ops/s
+Beetl.forExpresss      thrpt    5   1668242.935 ±   49556.045  ops/s
+Beetl.ifExpresss       thrpt    5   4817121.278 ±   26476.428  ops/s
+Beetl.reflect          thrpt    5     71315.505 ±   83890.906  ops/s
+Beetl.simpleExpress    thrpt    5   4543885.622 ±   77284.180  ops/s
+Groovy.ifExpresss      thrpt    5    133003.287 ±   10138.614  ops/s
+Groovy.simpleExpress   thrpt    5    130663.096 ±   10418.386  ops/s
+Jexl3.forExpresss      thrpt    5    808670.245 ±   27524.246  ops/s
+Jexl3.ifExpresss       thrpt    5   4551823.110 ±  233010.462  ops/s
+Jexl3.simpleExpress    thrpt    5   3924971.013 ±  227515.425  ops/s
+JfireEL.ifExpresss     thrpt    5  28737922.784 ±  519869.413  ops/s
+JfireEL.simpleExpress  thrpt    5  20115090.852 ±  196684.220  ops/s
+Mvel.forExpresss       thrpt    5     12235.156 ±     232.227  ops/s
+Mvel.ifExpresss        thrpt    5    227280.913 ±    1658.583  ops/s
+Mvel.simpleExpress     thrpt    5    321672.904 ±   12462.139  ops/s
+Spel.ifExpresss        thrpt    5  18400071.085 ± 4892865.078  ops/s
+Spel.simpleExpress     thrpt    5  18539137.715 ±  480824.975  ops/s
+WastEl.ifExpresss      thrpt    5  43547633.745 ± 2808338.321  ops/s
+WastEl.simpleExpress   thrpt    5  43104381.348 ± 1533775.812  ops/s
+
 
 
 ```
 
 > score越大越快。如果以上测试方式有问题，请联系我，我不是对所有的脚本引擎熟悉使用
 
-# 测试结果
+# 测试结果(2024-)
 
-JfireEL>> Aviator=Beetl=Jexl3 >>Spel>>Mvel=Groovy>>Nashorn
+WastEl>JfireEL=Spel>> Aviator=Beetl=Jexl3 >>Mvel=Groovy>>Nashorn
 
 * Spel和JfireEL是纯表达式引擎，Beetl,和Aviator，Mvel则是脚本引擎.Groovy，Nashorn是一个新的语言
 * reflect 方法是获取表达式需要的外边变量，比如这个对有些业务场景很管用，比如根据表达式可以提示用户需要输入哪些变量，`x+y/2`, 提示用户需要输入x和y ，目前自有Beetl支持
-
 
 
 

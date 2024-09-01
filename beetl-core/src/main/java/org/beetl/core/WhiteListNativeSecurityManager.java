@@ -49,8 +49,6 @@ public class WhiteListNativeSecurityManager implements NativeSecurityManager {
 			return true;
 		}
 		String name = c.getName();
-		String className = null;
-		String pkgName = null;
 		int i = name.lastIndexOf('.');
 		if (i == -1) {
 			// 无包名，肯定安全，允许调用
@@ -59,7 +57,6 @@ public class WhiteListNativeSecurityManager implements NativeSecurityManager {
 		}
 
 		return  callPattern.matcher(name).matches();
-
 	}
 
 	/**
