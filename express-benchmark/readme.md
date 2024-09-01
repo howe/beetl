@@ -56,7 +56,7 @@ WastEl.simpleExpress   thrpt    5  43104381.348 ± 1533775.812  ops/s
 
 > score越大越快。如果以上测试方式有问题，请联系我，我不是对所有的脚本引擎熟悉使用
 
-# 测试结果(2024-)
+# 测试结果(2024-9)
 
 WastEl>JfireEL=Spel>> Aviator=Beetl=Jexl3 >>Mvel=Groovy>>Nashorn
 
