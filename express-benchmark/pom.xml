@@ -24,6 +24,11 @@
             <version>3.17.0.RELEASE</version>
         </dependency>
         <dependency>
+            <groupId>org.noear</groupId>
+            <artifactId>liquor-eval</artifactId>
+            <version>1.2.9</version>
+        </dependency>
+        <dependency>
             <groupId>com.googlecode.aviator</groupId>
             <artifactId>aviator</artifactId>
             <version>5.3.2</version>
