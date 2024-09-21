@@ -13,26 +13,27 @@ public class WastEl extends BaseExpressBenchmark{
 
     Expression addExpression = null;
     Expression ifExpression = null;
-
+    Expression forExpresss = null;
     @Benchmark
     public Object simpleExpress() {
-        Map map = new HashMap();
-        map.put("arg",getArg());
-        return addExpression.evaluate(map);
+//        Map map = new HashMap();
+//        map.put("arg",getArg());
+        return addExpression.evaluate(getArg());
     }
 
 
     @Benchmark
     @Override
     public Object ifExpresss() {
-        Map map = new HashMap();
-        map.put("arg",getArg());
-        return ifExpression.evaluate(map);
+//        Map map = new HashMap();
+//        map.put("arg",getArg());
+        return ifExpression.evaluate(getArg());
     }
 
+    @Benchmark
     @Override
     public Object forExpresss() {
-        return null;
+        return forExpresss.evaluate(getArg());
     }
 
     @Setup
@@ -44,12 +45,19 @@ public class WastEl extends BaseExpressBenchmark{
         // compile mode
         CompilerEnvironment compilerEnvironment = new CompilerEnvironment();
         compilerEnvironment.setVariableType(Arg.class, "arg");
+        // support context as the root
+        compilerEnvironment.setSupportedContextRoot(true);
         addExpression = Expression.compile("arg.age+(arg.pay+12)", compilerEnvironment);
         ifExpression = Expression.compile("arg.age==10?true:false", compilerEnvironment);
+
+        // 多行文本暂时需要跳过解析
+        compilerEnvironment.setSkipParse(true);
+        forExpresss = Expression.compile("int c = 0; for(int i = 0; i < arg.getAge(); ++i){c=c+1;} return c;", compilerEnvironment);
     }
 
-    public static void main(String[] args) throws ScriptException {
+    public static void main(String[] args) throws Exception {
         WastEl wastEl = new WastEl();
         wastEl.init();
+        org.openjdk.jmh.Main.main(args);
     }
 }
