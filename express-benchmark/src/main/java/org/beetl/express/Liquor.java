@@ -1,8 +1,8 @@
 package org.beetl.express;
 
 import org.noear.liquor.eval.CodeSpec;
+import org.noear.liquor.eval.Execable;
 import org.noear.liquor.eval.Exprs;
-import org.noear.liquor.eval.IExecutable;
 import org.noear.liquor.eval.ParamSpec;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.Setup;
@@ -12,9 +12,9 @@ import org.openjdk.jmh.annotations.Setup;
  * @author noear 2024/9/20 created
  */
 public class Liquor extends BaseExpressBenchmark {
-    IExecutable addCompiledExp2;
-    IExecutable ifCompiledExp;
-    IExecutable forCompiledExp;
+    Execable addCompiledExp2;
+    Execable ifCompiledExp;
+    Execable forCompiledExp;
 
     @Benchmark
     public Object simpleExpress() {
