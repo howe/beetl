@@ -1,22 +1,20 @@
 package org.beetl.express;
 
 import org.noear.liquor.eval.CodeSpec;
-import org.noear.liquor.eval.ExpressionEvaluator;
-import org.noear.liquor.eval.IExecutable;
+import org.noear.liquor.eval.Execable;
+import org.noear.liquor.eval.Exprs;
+import org.noear.liquor.eval.ParamSpec;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.Setup;
-
-import java.util.LinkedHashMap;
-import java.util.Map;
 
 
 /**
  * @author noear 2024/9/20 created
  */
 public class Liquor extends BaseExpressBenchmark {
-    IExecutable addCompiledExp2;
-    IExecutable ifCompiledExp;
-    IExecutable forCompiledExp;
+    Execable addCompiledExp2;
+    Execable ifCompiledExp;
+    Execable forCompiledExp;
 
     @Benchmark
     public Object simpleExpress() {
@@ -54,16 +52,15 @@ public class Liquor extends BaseExpressBenchmark {
     @Setup
     public void init() {
         //要 java 语法 //有 return 时（前后要有空隔），要自己补 ; 号
-        Map<String,Class<?>> parameters = new LinkedHashMap<>();
-        parameters.put("arg", Arg.class);
+        ParamSpec[] parameters = {new ParamSpec("arg", Arg.class)};
 
-        addCompiledExp2 = ExpressionEvaluator.getInstance().compile(new CodeSpec("arg.getAge() + (arg.getPay() + 12)").parameters(parameters));
-        ifCompiledExp = ExpressionEvaluator.getInstance().compile(new CodeSpec("arg.getAge() == 10 ? true : false").parameters(parameters));
-        forCompiledExp = ExpressionEvaluator.getInstance().compile(new CodeSpec("int c =0; for(int i=0; i<arg.getAge(); i++){c=c+1;} return c;").parameters(parameters));
+        addCompiledExp2 = Exprs.compile(new CodeSpec("arg.getAge() + (arg.getPay() + 12)").parameters(parameters));
+        ifCompiledExp = Exprs.compile(new CodeSpec("arg.getAge() == 10 ? true : false").parameters(parameters));
+        forCompiledExp = Exprs.compile(new CodeSpec("int c =0; for(int i=0; i<arg.getAge(); i++){c=c+1;} return c;").parameters(parameters));
     }
 
     public static void main(String[] args) {
-        Aviator aviator = new Aviator();
+        Liquor aviator = new Liquor();
         aviator.init();
         System.out.println(aviator.simpleExpress());
         System.out.println(aviator.ifExpresss());
