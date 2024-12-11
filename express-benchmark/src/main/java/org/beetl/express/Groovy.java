@@ -68,7 +68,7 @@ public class Groovy extends BaseExpressBenchmark{
 		engine = new GroovyScriptEngineImpl();
 		this.addJsScript2 = engine.compile(addJs2);
 		this.ifScript = engine.compile(ifJs);
-//		this.forScript = engine.compile(forJs);
+		this.forScript = engine.compile(forJs);
 	}
 
 	public static void main(String[] args) throws ScriptException {
