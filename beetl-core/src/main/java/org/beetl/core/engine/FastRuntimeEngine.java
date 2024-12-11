@@ -9,7 +9,6 @@ import org.beetl.core.om.AABuilder;
 import org.beetl.core.om.AsmAAFactory;
 import org.beetl.core.statement.*;
 import org.beetl.core.statement.optimal.BlockStatementOptimal;
-import org.beetl.core.statement.optimal.VarRefOptimal;
 
 /**
  * 快速运行时引擎
@@ -44,12 +43,11 @@ public class FastRuntimeEngine extends DefaultTemplateEngine {
      */
     private static class FastGrammarCreator extends GrammarCreator {
         @Override
+        @Deprecated /*取消对单个属性引用的优化，主要是报错体验不一致*/
         public VarRef createVarRef(VarAttribute[] attributes, boolean hasSafe, Expression safe, GrammarToken token,
                                    GrammarToken firstToken) {
-            disableSyntaxCheck(GrammarCreator.VarRefOptimal);
-            return (attributes.length == 1 && !hasSafe)
-                    ? new VarRefOptimal(attributes[0], token, firstToken)
-                    : new VarRef(attributes, hasSafe, safe, firstToken);
+            disableSyntaxCheck(GrammarCreator.VarRef);
+            return new VarRef(attributes, hasSafe, safe, firstToken);
         }
 
         @Override

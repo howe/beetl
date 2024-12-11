@@ -21,7 +21,7 @@ public interface IGrammarConstants {
     String Return = "Return";
     String Break = "Break";
     /* Express */
-    String VarRefOptimal = "VarRefOptimal";
+    String VarRef = "VarRef";
     String Format = "Format";
     String TemplateContent = "TemplateContent";
     String VarRefAssignExp = "VarRefAssignExp";

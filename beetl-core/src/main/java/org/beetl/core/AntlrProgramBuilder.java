@@ -1203,8 +1203,9 @@ public class AntlrProgramBuilder {
         } else {
             // 变量的属性引用,回到第一个，构造一个变量
             String varName = ids.get(0).getText();
+            GrammarToken varToken =  this.getBTToken(varName, ncc.start.getLine());
             VarRef ref = gc.createVarRef(new VarAttribute[0], false, null,
-                    this.getBTToken(varName, ncc.start.getLine()), null);
+                    varToken);
             this.pbCtx.setVarPosition(varName, ref);
             insNode = new InstanceNode(ref);
             i = 1;

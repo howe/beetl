@@ -35,9 +35,10 @@ import org.beetl.core.om.AttributeAccess;
 import org.beetl.core.statement.*;
 
 /**
- * user.name
+ * 针对最常见的，单个属性，无安全输出表岛是做代码优化，比如 user.name
  *
  * @author xiandafu
+ * @deprecated 取消，报错体验跟VarRef不一致，当变量不存在的时候，应该是NOT_DEFINED,而不是NULL
  */
 public class VarRefOptimal extends VarRef {
 

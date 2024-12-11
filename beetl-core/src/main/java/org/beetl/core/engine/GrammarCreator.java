@@ -269,8 +269,13 @@ public class GrammarCreator implements IGrammarConstants {
 
     public VarRef createVarRef(VarAttribute[] attributes, boolean hasSafe, Expression safe, GrammarToken token,
                                GrammarToken firstToken) {
-        disableSyntaxCheck(VarRefOptimal);
-        return new VarRef(attributes, hasSafe, safe, firstToken);
+        disableSyntaxCheck(VarRef);
+        return new VarRef(attributes, hasSafe, safe, token,firstToken);
+    }
+
+    public VarRef createVarRef(VarAttribute[] attributes, boolean hasSafe, Expression safe,
+                               GrammarToken token) {
+       return this.createVarRef(attributes,hasSafe,safe,token,token);
     }
 
     public VarRefAssignExpress createVarRefAssignExp(Expression exp, VarRef varRef) {
