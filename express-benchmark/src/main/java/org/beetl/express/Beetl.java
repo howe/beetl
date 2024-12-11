@@ -34,13 +34,13 @@ public class Beetl extends BaseExpressBenchmark{
 		Arg arg = getArg();
 		SimpleBindings simpleBindings = new SimpleBindings();
 		simpleBindings.put("arg",arg);
-        Map map = null;
-        try {
-            map = (Map)beetlEngine.eval("return arg.age+(arg.pay+12);",simpleBindings);
+		Map map = null;
+		try {
+			map = (Map)beetlEngine.eval("return arg.age+(arg.pay+12);",simpleBindings);
 			return map.get("return");
-        } catch (ScriptException e) {
-            throw new RuntimeException(e);
-        }
+		} catch (ScriptException e) {
+			throw new RuntimeException(e);
+		}
 
 	}
 
@@ -86,14 +86,7 @@ public class Beetl extends BaseExpressBenchmark{
 		}
 	}
 
-	//	@Benchmark
-//	public Object callFunction() {
-//		return null;
-//	}
-//	@Benchmark
-//	public Object complexCondition() {
-//		return null;
-//	}
+
 	@Setup
 	public void init() throws IOException {
 
@@ -102,6 +95,7 @@ public class Beetl extends BaseExpressBenchmark{
 	public  static void main(String[] args) throws IOException {
 		Beetl beetl = new Beetl();
 		beetl.init();
+		System.out.println(beetl.forExpresss());
 		System.out.println(beetl.forExpresss());
 	}
 }

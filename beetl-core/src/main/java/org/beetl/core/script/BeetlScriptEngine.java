@@ -65,4 +65,11 @@ public class BeetlScriptEngine extends AbstractScriptEngine {
     public ScriptEngineFactory getFactory() {
         return factory;
     }
+
+    @Override
+    protected ScriptContext getScriptContext(Bindings nn) {
+        BeetlScriptContext beetlScriptContext =  new BeetlScriptContext();
+        beetlScriptContext.setBindings(nn,0);
+        return beetlScriptContext;
+    }
 }
