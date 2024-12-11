@@ -8,9 +8,14 @@ import org.beetl.core.Script;
 import org.beetl.core.io.NoLockStringWriter;
 import org.beetl.core.resource.ClasspathResourceLoader;
 import org.beetl.core.resource.StringTemplateResourceLoader;
+import org.beetl.core.script.BeetlScriptEngine;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.Setup;
 
+import javax.script.ScriptEngine;
+import javax.script.ScriptEngineManager;
+import javax.script.ScriptException;
+import javax.script.SimpleBindings;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.io.Writer;
@@ -21,17 +26,22 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class Beetl extends BaseExpressBenchmark{
 
-	GroupTemplate gt ;
-	StringTemplateResourceLoader loader = new StringTemplateResourceLoader();
+	ScriptEngineManager scriptEngineManager = new ScriptEngineManager();
+	ScriptEngine beetlEngine = scriptEngineManager.getEngineByName("beetl");
 
 	@Benchmark
 	public Object simpleExpress() {
 		Arg arg = getArg();
-		Map map = new HashMap();
-		map.put("arg",arg);
-		Writer writer =  new NoLockStringWriter(0);
-		Map values = gt.runScript("return arg.age+(arg.pay+12);",map,writer,loader);
-		return  values.get("return");
+		SimpleBindings simpleBindings = new SimpleBindings();
+		simpleBindings.put("arg",arg);
+        Map map = null;
+        try {
+            map = (Map)beetlEngine.eval("return arg.age+(arg.pay+12);",simpleBindings);
+			return map.get("return");
+        } catch (ScriptException e) {
+            throw new RuntimeException(e);
+        }
+
 	}
 
 	AtomicInteger atomicInteger = new AtomicInteger(0);
@@ -39,7 +49,7 @@ public class Beetl extends BaseExpressBenchmark{
 	@Benchmark
 	public Set reflect() {
 		String newName = "kk"+atomicInteger.incrementAndGet();
-		Script script = gt.getScript("return arg.age+("+newName+".pay+12);",loader);
+		Script script = ((BeetlScriptEngine)(this.beetlEngine)).getScript("return arg.age+("+newName+".pay+12);");
 		//返回arg和newName，脚本中需要外部输入的变量
 		return script.program.metaData.globalIndexMap.keySet();
 	}
@@ -48,21 +58,32 @@ public class Beetl extends BaseExpressBenchmark{
 	@Benchmark
 	@Override
 	public Object ifExpresss() {
-		Map map = new HashMap();
-		map.put("arg",getArg());
-		Writer writer =  new StringWriter();
-		Map values = gt.runScript("if(arg.age==10) return true ; else return  false;",map,writer,loader);
-		return  values.get("return");
+
+		Arg arg = getArg();
+		SimpleBindings simpleBindings = new SimpleBindings();
+		simpleBindings.put("arg",arg);
+		Map map = null;
+		try {
+			map = (Map)beetlEngine.eval("if(arg.age==10) return true ; else return  false;",simpleBindings);
+			return map.get("return");
+		} catch (ScriptException e) {
+			throw new RuntimeException(e);
+		}
 	}
 
 	@Override
 	@Benchmark
 	public Object forExpresss() {
-		Map map = new HashMap();
-		map.put("arg",getArg());
-		Writer writer =  new StringWriter();
-		Map values = gt.runScript("var c =0; for(var i=0;i<arg.age;i++){ c=c+1;} ",map,writer,loader);
-		return  values.get("c");
+		Arg arg = getArg();
+		SimpleBindings simpleBindings = new SimpleBindings();
+		simpleBindings.put("arg",arg);
+		Map map = null;
+		try {
+			map = (Map)beetlEngine.eval("var c =0; for(var i=0;i<arg.age;i++){ c=c+1;}",simpleBindings);
+			return map.get("return");
+		} catch (ScriptException e) {
+			throw new RuntimeException(e);
+		}
 	}
 
 	//	@Benchmark
@@ -75,11 +96,6 @@ public class Beetl extends BaseExpressBenchmark{
 //	}
 	@Setup
 	public void init() throws IOException {
-		ClasspathResourceLoader resourceLoader = new ClasspathResourceLoader("/");
-		Configuration cfg = Configuration.defaultConfiguration();
-		cfg.setStatementStart("@");
-		cfg.setStatementEnd(null);
-		gt = new GroupTemplate(resourceLoader, cfg);
 
 	}
 

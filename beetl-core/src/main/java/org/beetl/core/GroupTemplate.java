@@ -404,7 +404,7 @@ public class GroupTemplate {
     	Resource resource = loader.getResource(key);
         Program program = (Program) this.programCache.get(key, k -> this.loadScript(resource));
 
-        if (resourceLoader.isModified(resource)) {
+        if (loader.isModified(resource)) {
             program = this.loadScript(resource);
             this.programCache.set(key, program);
         }

@@ -5,9 +5,14 @@ import org.beetl.core.config.BeetlConfig;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
 import org.beetl.core.resource.ClasspathResourceLoader;
+import org.beetl.core.script.BeetlScriptEngine;
 
 
+import javax.script.ScriptEngine;
+import javax.script.ScriptEngineManager;
+import javax.script.SimpleBindings;
 import java.lang.reflect.Field;
+import java.util.Map;
 
 /**
  * 用于不写单元测试，快速测试
@@ -21,37 +26,12 @@ class Test {
     private static final String TAG = "org.beetl.core.lab.Test";
 
     public static void main(String[] args) throws Exception {
-
-        ClasspathResourceLoader resourceLoader = new ClasspathResourceLoader("lab/");
-        Configuration cfg = Configuration.defaultConfiguration();
-
-        GroupTemplate gt = new GroupTemplate(resourceLoader, cfg);
-		gt.setNativeSecurity(null);
-
-		Template t = gt.getTemplate("/hello.txt");
-		t.binding("test",new Test());
-		System.out.println(t.render());
-
-
-
-//		Class klass = Unsafe.class;
-//		Field field = klass.getDeclaredField("theUnsafe");
-//		field.setAccessible(true);
-//		Unsafe unsafe = (Unsafe) field.get(null);
-//
-//		// 获取count域的Field
-//		Class unsafeTestClass = String.class;
-//		Field fieldCount = unsafeTestClass.getDeclaredField("value");
-//		fieldCount.setAccessible(true);
-//
-//		// 计算count的内存偏移量
-//		long countOffset = (int) unsafe.objectFieldOffset(fieldCount);
-//		System.out.println(countOffset);
-//
-//		String hello ="test12323";
-//		Object o = unsafe.getObject(hello,countOffset);
-//		System.out.println(o);
-
+		ScriptEngineManager scriptEngineManager = new ScriptEngineManager();
+		ScriptEngine beetlEngine = scriptEngineManager.getEngineByName("beetl");
+		SimpleBindings simpleBindings = new SimpleBindings();
+		simpleBindings.put("b",null);
+		Map ret = (Map)beetlEngine.eval("var a=1+b.c; return a;",simpleBindings);
+		System.out.println(ret);
 
 
 
