@@ -42,6 +42,7 @@ import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
+import org.beetl.core.debug.VarDescrption;
 import org.beetl.core.engine.GrammarCreator;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.MVCStrictException;
@@ -554,7 +555,7 @@ public class AntlrProgramBuilder {
         Expression condtion = this.parseExpress(condtionCtx);
         Statement body = this.parseStatment(bodyCtx);
         WhileStatement whileStat = gc.createWhile(condtion, body, this.getBTToken(wc.getStart()));
-        pbCtx.exitBlock();
+        pbCtx.exitBlock(whileStat);
         return whileStat;
     }
 
@@ -624,7 +625,8 @@ public class AntlrProgramBuilder {
                 BeetlParser.BlockContext blockCtx = fc.block();
                 block = parseBlock(blockCtx.statement(), blockCtx);
                 if (id.equals("htmltagvar")) {
-                    this.pbCtx.exitBlock();
+
+                    this.pbCtx.exitBlock(block);
                 }
             }
 
@@ -666,7 +668,7 @@ public class AntlrProgramBuilder {
 
             BlockContext catchBlockCtx = tryStCtx.block(1);
             catchPart = this.parseBlock(catchBlockCtx.statement(), catchBlockCtx);
-            this.pbCtx.exitBlock();
+            this.pbCtx.exitBlock(catchPart);
 
         }
 
@@ -903,7 +905,7 @@ public class AntlrProgramBuilder {
             ForStatement forStatement = gc.createForIn(forVar, exp, hasSafe, forPart, elseForPart);
 
             this.checkGoto(forStatement);
-            pbCtx.exitBlock();
+            pbCtx.exitBlock(forStatement);
             return forStatement;
         } else {
             GeneralForControlContext forCtx = forTypeCtx.generalForControl();
@@ -951,7 +953,7 @@ public class AntlrProgramBuilder {
             GeneralForStatement forStat = gc.createFor(varInitSeq, initExp, condtion, updateExp, forPart, elseForPart,
                     this.getBTToken(str, forTypeCtx.start.getLine()));
 
-            pbCtx.exitBlock();
+            pbCtx.exitBlock(forStat);
             return forStat;
 
         }
@@ -1651,7 +1653,7 @@ public class AntlrProgramBuilder {
         BlockStatement block = this.gc.createBlock(nodes.toArray(new Statement[0]), this.getBTToken(ctx.getStart()));
 
         this.checkGoto(block);
-        pbCtx.exitBlock();
+        pbCtx.exitBlock(block);
         return block;
     }
 
