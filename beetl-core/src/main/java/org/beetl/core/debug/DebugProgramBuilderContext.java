@@ -7,13 +7,13 @@ import org.beetl.core.statement.Statement;
 
 import java.util.*;
 
-public class ProgramDebugBuilderContext extends ProgramBuilderContext {
+public class DebugProgramBuilderContext extends ProgramBuilderContext {
 	/**
 	 * key为变量位置，value为Map，是所在block语句中的名称。因此，确定一个block，就可以知道
 	 */
-	Map<Integer,Map<Statement,String>> debugInfo = new HashMap<>();
-	Map<Statement,Integer> blockRange = new HashMap<>();
-	Map<Statement,BlockEnvContext> blockStatementMap = new HashMap<>();
+	public Map<Integer,Map<Statement,String>> debugInfo = new HashMap<>();
+	public Map<Statement,Integer> blockRange = new HashMap<>();
+	public Map<Statement,BlockEnvContext> blockStatementMap = new HashMap<>();
 
 	public void anzlyszeGlobal() {
 		int index = 0;

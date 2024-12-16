@@ -104,7 +104,7 @@ public class DefaultTemplateEngine implements TemplateEngine, IGrammarConstants 
 
 
         // 创建脚本运行程序
-        Program program = new Program();
+        Program program =this.getProgram();
         program.res = resource;
         program.metaData = getAntlrBuilder(gt).build(tree,resource);
         program.metaData.lineSeparator = cr;
@@ -153,6 +153,10 @@ public class DefaultTemplateEngine implements TemplateEngine, IGrammarConstants 
         GrammarCreator grammarCreator = this.getGrammarCreator(groupTemplate);
         return new AntlrProgramBuilder(groupTemplate, grammarCreator);
     }
+
+	protected Program getProgram(){
+		return  new Program();
+	}
 
     /**
      * 语法节点生成器，子类可以扩展射生成自己个性化节点解析，比如带有xss的输出的${}，限制循环个数的for语法

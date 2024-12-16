@@ -189,7 +189,7 @@ public class AntlrProgramBuilder {
         return local;
     }
 
-    private Statement parseStatment(ParserRuleContext node) {
+    protected Statement parseStatment(ParserRuleContext node) {
 
         if (node == null) {
             return null;
