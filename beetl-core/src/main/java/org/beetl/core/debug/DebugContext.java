@@ -8,6 +8,7 @@ import org.beetl.core.statement.Statement;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Stack;
+import java.util.TreeMap;
 
 public class DebugContext extends Context {
 	DebugLock debugLock = new DebugLock();
@@ -30,7 +31,27 @@ public class DebugContext extends Context {
 	}
 
 	public Map<String,Object> currentVars(){
+		Map<String,Object> map = new TreeMap<>();
+
 		Statement currentStatement  = currentBlock();
+		if(currentStatement==null){
+			//最外层
+			map.putAll(globalVar);
+			for(int i=tempVarStartIndex;i<blockRange.get(null);i++){
+				Map<Statement,String> index2VarMap = debugInfo.get(tempVarStartIndex);
+				String name = index2VarMap.get(null);
+				Object value = vars[i];
+				map.put(name,value);
+			}
+			return map;
+		}
+
+
+		for(int i=0;i<vars.length;i++){
+			if(vars[i]==NOT_EXIST_OBJECT){
+				break;
+			}
+		}
 		throw new UnsupportedOperationException();
 	}
 
