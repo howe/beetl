@@ -28,7 +28,9 @@
 package org.beetl.core.statement;
 
 import org.beetl.core.Context;
+import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
+import org.beetl.core.cache.ContextBuffer;
 
 /**
  * 脚本运行程序,代表了模板转化为beetl脚本语言
@@ -73,6 +75,14 @@ public class Program implements  java.io.Serializable {
                 return;
             }
         }
+    }
+
+    public Context newContext(GroupTemplate groupTemplate){
+        return new Context(groupTemplate);
+    }
+
+    public Context newContext(GroupTemplate groupTemplate, ContextBuffer buffer){
+        return new Context(groupTemplate,buffer);
     }
 
 }

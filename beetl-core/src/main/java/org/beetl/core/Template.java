@@ -58,7 +58,7 @@ public class Template {
         this.program = program;
         this.cf = cf;
         this.gt = gt;
-        ctx = new Context(gt);
+        ctx = program.newContext(gt);
         if (cf.safeOutput) {
             ctx.safeOutput = true;
         }
@@ -70,7 +70,7 @@ public class Template {
         this.program = program;
         this.cf = cf;
         this.gt = gt;
-        ctx = new Context(gt, buffer);
+        ctx = program.newContext(gt, buffer);
         if (cf.safeOutput) {
             ctx.safeOutput = true;
         }

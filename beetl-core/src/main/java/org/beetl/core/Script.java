@@ -210,4 +210,8 @@ public class Script<T>  extends Template{
         return error.getException();
     }
 
+    public Context getContext(){
+        return this.ctx;
+    }
+
 }

@@ -36,10 +36,10 @@ public class DebugAntlrProgramBuilder extends AntlrProgramBuilder {
 	}
 
 	protected Statement parseStatment(ParserRuleContext node) {
-		Statement statement = parseStatment(node);
-		if(lastLine!=statement.token.line){
-			lastLine = statement.token.line;
-			return new WrapDebugHoldonStatement(statement);
+		Statement statement = super.parseStatment(node);
+		if(lastLine<node.getStart().getLine()){
+			lastLine = node.getStart().getLine();
+			return new WrapDebugHoldonStatement(statement,node.getStart().getLine());
 		}
 		return statement;
 

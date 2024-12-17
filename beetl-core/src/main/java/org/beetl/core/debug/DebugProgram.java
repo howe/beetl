@@ -1,6 +1,8 @@
 package org.beetl.core.debug;
 
 import org.beetl.core.Context;
+import org.beetl.core.GroupTemplate;
+import org.beetl.core.cache.ContextBuffer;
 import org.beetl.core.statement.Program;
 
 /**
@@ -8,9 +10,20 @@ import org.beetl.core.statement.Program;
  */
 public class DebugProgram extends Program {
 
-	public void execute(Context ctx) {
-		DebugContext debugContext = new DebugContext(ctx.gt,(DebugProgramMetaData)metaData);
-		super.execute(debugContext);
+
+	@Override
+	public Context newContext(GroupTemplate groupTemplate){
+		DebugContext debugContext = new DebugContext(groupTemplate,(DebugProgramMetaData)metaData);
+		return debugContext;
 	}
+
+	@Override
+	public Context newContext(GroupTemplate groupTemplate, ContextBuffer buffer){
+		DebugContext debugContext = new DebugContext(groupTemplate,(DebugProgramMetaData)metaData,buffer);
+		return debugContext;
+	}
+
+
+
 
 }

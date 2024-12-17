@@ -40,12 +40,12 @@ import org.beetl.core.tag.Tag;
  */
 public class Context {
 
-    protected Context(GroupTemplate gt) {
+    public Context(GroupTemplate gt) {
         this.gt = gt;
         this.localBuffer = gt.buffers.getContextLocalBuffer();
     }
 
-    protected Context(GroupTemplate gt, ContextBuffer buffer) {
+    public Context(GroupTemplate gt, ContextBuffer buffer) {
         this.gt = gt;
         this.localBuffer = buffer;
 

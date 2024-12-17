@@ -5,7 +5,7 @@ import org.beetl.core.Context;
 import org.beetl.core.debug.DebugContext;
 import org.beetl.core.statement.*;
 
-public   class DebugGeneralForStatement extends ForStatement {
+public   class DebugGeneralForStatement extends ForStatement  {
 	public  ForStatement oldStatement  = null;
 
 	public DebugGeneralForStatement(VarDefineNode idNode, Expression exp, boolean hasSafe, Statement forPart,

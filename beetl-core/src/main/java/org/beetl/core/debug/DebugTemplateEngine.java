@@ -1,13 +1,12 @@
 package org.beetl.core.debug;
 
 import org.beetl.core.AntlrProgramBuilder;
-import org.beetl.core.Context;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.engine.DefaultTemplateEngine;
 import org.beetl.core.engine.GrammarCreator;
 import org.beetl.core.statement.*;
 
-public class DebugOnlineTemplateEngine extends DefaultTemplateEngine {
+public class DebugTemplateEngine extends DefaultTemplateEngine {
 	@Override
 	protected GrammarCreator getGrammarCreator(GroupTemplate groupTemplate) {
 		GrammarCreator result = new DebugGrammarCreator();
