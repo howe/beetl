@@ -19,6 +19,8 @@ public class DebugProgramBuilderContext extends ProgramBuilderContext {
 	public Map<Statement,Integer> blockRange = new HashMap<>();
 	public Map<Statement,BlockEnvContext> blockStatementMap = new HashMap<>();
 
+
+
 	public void anzlyszeGlobal() {
 		int index = 0;
 		for (Map.Entry<String, VarDescrption> entry : globalVar.entrySet()) {

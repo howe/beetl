@@ -33,8 +33,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.beetl.core.debug.BlockEnvContext;
 import org.beetl.core.debug.VarDescrption;
+import org.beetl.core.parser.BeetlParser;
 import org.beetl.core.statement.*;
 
 /**
@@ -44,7 +46,7 @@ import org.beetl.core.statement.*;
  */
 public class ProgramBuilderContext {
 	// 最顶层的变量,非全局变量
-	static public BlockEnvContext root = new BlockEnvContext();
+	public BlockEnvContext root = newBlockEnvContext();
 	// 当前block
 	public BlockEnvContext current = root;
 
@@ -68,8 +70,8 @@ public class ProgramBuilderContext {
 	/**
 	 * 进入一个scope
 	 */
-	public void enterBlock() {
-		BlockEnvContext blockVar = new BlockEnvContext();
+	public void enterBlock(ParserRuleContext ruleContext) {
+		BlockEnvContext blockVar =newBlockEnvContext();
 		blockVar.setParent(current);
 		current = blockVar;
 	}
@@ -80,7 +82,7 @@ public class ProgramBuilderContext {
 	}
 
 	public void addVarAndPostion(ASTNode first) {
-		this.addVar(first.token.text);
+		this.addVar(first);
 		this.setVarPosition(first.token.text, first);
 	}
 
@@ -120,10 +122,11 @@ public class ProgramBuilderContext {
 	/**
 	 * 在当前context定义变量
 	 */
-	public void addVar(String varName) {
+	public void addVar(ASTNode varNode) {
 		VarDescrption varDesc = new VarDescrption();
-		varDesc.setVarName(varName);
-		this.current.getVars().put(varName, varDesc);
+		varDesc.setVarName(varNode.token.text);
+		varDesc.setLine(varNode.token.line);
+		this.current.getVars().put(varDesc.getVarName(), varDesc);
 	}
 
 	public ASTNode contain(String varName) {
@@ -196,9 +199,14 @@ public class ProgramBuilderContext {
 			VarDescrption vd = entry.getValue();
 			for (ASTNode node : vd.where) {
 				((IVarIndex) node).setVarIndex(index);
+
 			}
 			index++;
 		}
+	}
+
+	protected void varIndexPoint(BlockEnvContext blockEnvContext,VarDescrption vd,int index){
+
 	}
 
 	public void anzlyszeLocal() {
@@ -209,17 +217,14 @@ public class ProgramBuilderContext {
 
 		for (Entry<String, VarDescrption> entry : block.vars.entrySet()) {
 			VarDescrption vd = entry.getValue();
-			// 暂时不考虑变量有可能没有被引用，（for 循环中的状态变量），因此不需要分配空间
-			// if (!vd.where.isEmpty()) {
 			for (ASTNode node : vd.where) {
 				((IVarIndex) node).setVarIndex(nextIndex);
+				varIndexPoint(block,vd,nextIndex);
 				if (isRoot) {
 					this.rootIndexMap.put(vd.getVarName(), nextIndex);
 				}
 			}
 			nextIndex++;
-			// }
-
 		}
 		varIndexSize = Math.max(varIndexSize, nextIndex);
 
@@ -229,6 +234,10 @@ public class ProgramBuilderContext {
 			varIndexSize = Math.max(varIndexSize, nextIndex + inc);
 		}
 
+	}
+
+	public BlockEnvContext newBlockEnvContext(){
+		return new BlockEnvContext();
 	}
 
 }

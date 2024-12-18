@@ -11,6 +11,7 @@ import java.util.Set;
 public class VarDescrption {
 
 	public String varName;
+	public int line;
 	public Set<String> attrList = new HashSet<String>();
 	public List<ASTNode> where = new ArrayList<ASTNode>();
 
@@ -28,6 +29,14 @@ public class VarDescrption {
 
 	public void setAttrList(Set<String> attrList) {
 		this.attrList = attrList;
+	}
+
+	public int getLine() {
+		return line;
+	}
+
+	public void setLine(int line) {
+		this.line = line;
 	}
 
 	public String toString() {

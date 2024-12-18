@@ -42,7 +42,8 @@ class Test {
 		conf.setEngine("org.beetl.core.debug.DebugTemplateEngine");
 		GroupTemplate gt = new GroupTemplate(conf);
 		StringTemplateResourceLoader loader = new StringTemplateResourceLoader();
-		Script script = gt.getScript("var a=100;\n{ var b=c+1;var d=107;  \n{ var k=22+c;}return b;}",loader);
+		String str ="while(c!=1)\n{prinln(c);\nprintln(c);\n}";
+		Script script = gt.getScript(str,loader);
 		Map map = new HashMap();
 		map.put("c",500);
 		script.binding(map);

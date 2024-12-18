@@ -466,7 +466,7 @@ public class AntlrProgramBuilder {
             throw new BeetlException(BeetlException.VAR_ALREADY_DEFINED, "已经在第" + token.line + "行定义")
                     .pushToken(vas.token);
         }
-        pbCtx.addVar(vas.token.text);
+        pbCtx.addVar(vas);
         pbCtx.setVarPosition(vas.token.text, vas);
     }
 
@@ -547,7 +547,8 @@ public class AntlrProgramBuilder {
     }
 
     protected WhileStatement parseWhile(WhileStContext wc) {
-        pbCtx.enterBlock();
+        pbCtx.enterBlock(wc);
+
         // break，continue语句到此为止
         pbCtx.current.canStopContinueBreakFlag = true;
         BeetlParser.ExpressionContext condtionCtx = wc.parExpression().expression();
@@ -604,10 +605,10 @@ public class AntlrProgramBuilder {
                 BlockContext blockCtx = fc.block();
                 block = parseBlock(blockCtx.statement(), blockCtx);
             } else {
-
+				BeetlParser.BlockContext blockCtx = fc.block();
                 if (id.equals("htmltagvar")) {
                     // htmltagvar定义的变量仅仅在标签体内可见,htmltagexport则跟随标签所在的范围
-                    this.pbCtx.enterBlock();
+                    this.pbCtx.enterBlock(blockCtx);
                 }
 
                 for (int i = 0; i < vars.length; i++) {
@@ -622,7 +623,7 @@ public class AntlrProgramBuilder {
                     }
 
                 }
-                BeetlParser.BlockContext blockCtx = fc.block();
+
                 block = parseBlock(blockCtx.statement(), blockCtx);
                 if (id.equals("htmltagvar")) {
 
@@ -659,14 +660,14 @@ public class AntlrProgramBuilder {
         BlockStatement catchPart = null;
         VarDefineNode errorNode = null;
         if (tryStCtx.Catch() != null) {
-            this.pbCtx.enterBlock();
+			BlockContext catchBlockCtx = tryStCtx.block(1);
+            this.pbCtx.enterBlock(catchBlockCtx);
             if (tryStCtx.Identifier() != null) {
                 Token errorToken = tryStCtx.Identifier().getSymbol();
                 errorNode = new VarDefineNode(this.getBTToken(errorToken));
                 this.pbCtx.addVarAndPostion(errorNode);
             }
 
-            BlockContext catchBlockCtx = tryStCtx.block(1);
             catchPart = this.parseBlock(catchBlockCtx.statement(), catchBlockCtx);
             this.pbCtx.exitBlock(catchPart);
 
@@ -834,7 +835,7 @@ public class AntlrProgramBuilder {
 
     protected Statement parseForSt(ForStContext ctx) {
 
-        pbCtx.enterBlock();
+        pbCtx.enterBlock(ctx);
         // break，continue语句到此为止
         pbCtx.current.canStopContinueBreakFlag = true;
 
@@ -1641,7 +1642,7 @@ public class AntlrProgramBuilder {
     }
 
     protected BlockStatement parseBlock(List list, ParserRuleContext ctx) {
-        pbCtx.enterBlock();
+        pbCtx.enterBlock(ctx);
         ASTNode[] statements = new ASTNode[list.size()];
         List<Statement> nodes = new ArrayList<Statement>();
         boolean hasGoto = false;
