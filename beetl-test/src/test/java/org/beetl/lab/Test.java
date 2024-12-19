@@ -42,14 +42,14 @@ class Test {
 		conf.setEngine("org.beetl.core.debug.DebugTemplateEngine");
 		GroupTemplate gt = new GroupTemplate(conf);
 		StringTemplateResourceLoader loader = new StringTemplateResourceLoader();
-		String str ="var arrays=[1,3,4];\n" +
-				"for(i in arrays){\n" +
-				"\tvar temp = i+5;\n" +
-				"\tvar k = i+100;\n" +
-				"\t k = i+100;\n" +
-				"\t\n" +
+		String str ="for(var i=0;i<2;i++){\n" +
+				"\tvar temp = i;\n" +
+				"\tfor(var j=i;j<5;j++){\n" +
+				"\t\tvar kkk =i+j;\n" +
+				"\t}\n" +
+				"\n" +
 				"}\n" +
-				"return arrays;";
+				"return null;";
 		Script script = gt.getScript(str,loader);
 		Map map = new HashMap();
 		map.put("c",500);

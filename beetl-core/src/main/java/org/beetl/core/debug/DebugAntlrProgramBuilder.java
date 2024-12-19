@@ -6,6 +6,7 @@ import org.beetl.core.AntlrProgramBuilder;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Resource;
 import org.beetl.core.engine.GrammarCreator;
+import org.beetl.core.statement.BlockStatement;
 import org.beetl.core.statement.ProgramMetaData;
 import org.beetl.core.statement.Statement;
 
@@ -37,6 +38,9 @@ public class DebugAntlrProgramBuilder extends AntlrProgramBuilder {
 		if(lastLine<node.getStart().getLine()){
 			lastLine = node.getStart().getLine();
 			return new WrapDebugHoldonStatement(statement,node.getStart().getLine());
+		}
+		if(statement instanceof BlockStatement){
+			return new WrapDebugHoldonBlockStatement(statement,node.getStart().getLine(),node.getStop().getLine());
 		}
 		return statement;
 
