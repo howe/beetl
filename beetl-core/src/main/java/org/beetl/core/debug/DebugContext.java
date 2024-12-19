@@ -28,6 +28,14 @@ public class DebugContext extends Context {
 					.forEach(varPoint -> map.put(varPoint.getVarName(),vars[varPoint.getIndex()]));
 		}
 
+		//有些全局变量未被模板使用，而不存在map中，需要再补上
+		for(Map.Entry<String,Object> entry:globalVar.entrySet()){
+			String name = entry.getKey();
+			if(!map.containsKey(name)){
+				map.put(name,entry.getValue());
+			}
+		}
+
 		return map;
 	}
 

@@ -46,6 +46,7 @@ class Test {
 				"for(i in arrays){\n" +
 				"\tvar temp = i+5;\n" +
 				"\tvar k = i+100;\n" +
+				"\t k = i+100;\n" +
 				"\t\n" +
 				"}\n" +
 				"return arrays;";

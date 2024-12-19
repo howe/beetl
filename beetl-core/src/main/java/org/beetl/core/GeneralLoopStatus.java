@@ -161,6 +161,13 @@ public class GeneralLoopStatus implements ILoopStatus {
         return hasData;
     }
 
+    @Override
+    public String toString() {
+        return "GeneralLoopStatus{" +
+                "index=" + index +
+                '}';
+    }
+
     static class ArrayIterator implements Iterator {
         Object[] array = null;
         int i = 0;
