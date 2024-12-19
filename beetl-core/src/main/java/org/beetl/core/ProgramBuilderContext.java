@@ -35,8 +35,7 @@ import java.util.Map.Entry;
 
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.beetl.core.debug.BlockEnvContext;
-import org.beetl.core.debug.VarDescrption;
-import org.beetl.core.parser.BeetlParser;
+import org.beetl.core.debug.VarDescription;
 import org.beetl.core.statement.*;
 
 /**
@@ -53,7 +52,7 @@ public class ProgramBuilderContext {
 	// 节点运算辅助对象
 	protected List<Object> listNodeEval = new LinkedList<Object>();
 	// 全局变量名以及描述
-	protected Map<String, VarDescrption> globalVar = new HashMap<String, VarDescrption>();
+	protected Map<String, VarDescription> globalVar = new HashMap<String, VarDescription>();
 
 	// 为所有变量分配的空间长度
 	protected int varIndexSize = 0;
@@ -96,7 +95,7 @@ public class ProgramBuilderContext {
 			return true;
 		}
 
-		VarDescrption varDesc = new VarDescrption();
+		VarDescription varDesc = newVarDescription();
 		varDesc.setVarName(varName);
 		varDesc.where.add(first);
 		root.getVars().put(varName, varDesc);
@@ -122,15 +121,15 @@ public class ProgramBuilderContext {
 	/**
 	 * 在当前context定义变量
 	 */
-	public void addVar(ASTNode varNode) {
-		VarDescrption varDesc = new VarDescrption();
+	public VarDescription addVar(ASTNode varNode) {
+		VarDescription varDesc = newVarDescription();
 		varDesc.setVarName(varNode.token.text);
-		varDesc.setLine(varNode.token.line);
 		this.current.getVars().put(varDesc.getVarName(), varDesc);
+		return varDesc;
 	}
 
 	public ASTNode contain(String varName) {
-		VarDescrption varDesc = this.current.getVars().get(varName);
+		VarDescription varDesc = this.current.getVars().get(varName);
 		if (varDesc == null) {
 			return null;
 		} else {
@@ -142,19 +141,19 @@ public class ProgramBuilderContext {
 	 * 变量属性，展示没用上，本来想用在ide属性提示,但ide插件门槛太高了，搞不定
 	 */
 	public void setVarAttr(String varName, String attrName) {
-		VarDescrption varDesc = findVar(varName);
+		VarDescription varDesc = findVar(varName);
 		varDesc.attrList.add(attrName);
 	}
 
 	public void setVarPosition(String varName, ASTNode where) {
-		VarDescrption varDesc = findVar(varName);
+		VarDescription varDesc = findVar(varName);
 		varDesc.where.add(where);
 	}
 
 	protected GrammarToken hasDefined(String varName) {
 		BlockEnvContext scope = current;
 		while (scope != null) {
-			VarDescrption varDesc = scope.getVarDescrption(varName);
+			VarDescription varDesc = scope.getVarDescrption(varName);
 			if (varDesc != null) {
 				return varDesc.where.get(0).token;
 			} else {
@@ -164,10 +163,10 @@ public class ProgramBuilderContext {
 		return null;
 	}
 
-	protected VarDescrption findVar(String varName) {
+	protected VarDescription findVar(String varName) {
 		BlockEnvContext scope = current;
 		while (scope != null) {
-			VarDescrption varDesc = scope.getVarDescrption(varName);
+			VarDescription varDesc = scope.getVarDescrption(varName);
 			if (varDesc != null) {
 				return varDesc;
 			} else {
@@ -176,9 +175,10 @@ public class ProgramBuilderContext {
 		}
 
 		// 未发现，是模板全局变量
-		VarDescrption desc = globalVar.get(varName);
+		VarDescription desc = globalVar.get(varName);
 		if (desc == null) {
-			desc = new VarDescrption();
+			desc = newVarDescription();
+			desc.setVarName(varName);
 			globalVar.put(varName, desc);
 		}
 
@@ -193,10 +193,12 @@ public class ProgramBuilderContext {
 
 	public void anzlyszeGlobal() {
 		int index = 0;
-		for (Entry<String, VarDescrption> entry : globalVar.entrySet()) {
+		for (Entry<String, VarDescription> entry : globalVar.entrySet()) {
 			globalIndexMap.put(entry.getKey(), index);
-
-			VarDescrption vd = entry.getValue();
+//			//TODO,为啥这里为空
+//			entry.getValue().setVarName(entry.getKey());
+			varIndexPoint(current,entry.getValue(),index);
+			VarDescription vd = entry.getValue();
 			for (ASTNode node : vd.where) {
 				((IVarIndex) node).setVarIndex(index);
 
@@ -205,7 +207,7 @@ public class ProgramBuilderContext {
 		}
 	}
 
-	protected void varIndexPoint(BlockEnvContext blockEnvContext,VarDescrption vd,int index){
+	protected void varIndexPoint(BlockEnvContext blockEnvContext, VarDescription vd, int index){
 
 	}
 
@@ -215,8 +217,8 @@ public class ProgramBuilderContext {
 
 	protected void anzlysze(BlockEnvContext block, int nextIndex, boolean isRoot) {
 
-		for (Entry<String, VarDescrption> entry : block.vars.entrySet()) {
-			VarDescrption vd = entry.getValue();
+		for (Entry<String, VarDescription> entry : block.vars.entrySet()) {
+			VarDescription vd = entry.getValue();
 			for (ASTNode node : vd.where) {
 				((IVarIndex) node).setVarIndex(nextIndex);
 				varIndexPoint(block,vd,nextIndex);
@@ -238,6 +240,9 @@ public class ProgramBuilderContext {
 
 	public BlockEnvContext newBlockEnvContext(){
 		return new BlockEnvContext();
+	}
+	public VarDescription newVarDescription(){
+		return new VarDescription();
 	}
 
 }

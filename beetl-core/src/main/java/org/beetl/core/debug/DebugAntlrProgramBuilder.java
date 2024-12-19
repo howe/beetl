@@ -26,10 +26,7 @@ public class DebugAntlrProgramBuilder extends AntlrProgramBuilder {
 		super.build(tree,resource);
 		DebugProgramBuilderContext debugBuilderContext = (DebugProgramBuilderContext)pbCtx;
 		DebugProgramMetaData debugProgramMetaData = (DebugProgramMetaData)data;
-
-		debugProgramMetaData.debugInfo = debugBuilderContext.debugInfo;
-		debugProgramMetaData.blockRange = debugBuilderContext.blockRange;
-		debugProgramMetaData.blockStatementMap = debugBuilderContext.blockStatementMap;
+		debugProgramMetaData.setBlockEnvContext((DebugBlockEnvContext)debugBuilderContext.root);
 		return debugProgramMetaData;
 
 

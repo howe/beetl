@@ -20,11 +20,11 @@ public class DebugLock {
 		try {
 
 			if(debugContext.getDebugLockListener()!=null){
-				debugContext.getDebugLockListener().notifyHoldon(debugContext,debugContext.currentBlock(),nextStatement,line);
+				debugContext.getDebugLockListener().notifyHoldon(debugContext,line);
 			}
 			condition.await(time, TimeUnit.MILLISECONDS);
 		}catch (Exception exception){
-			//ignore
+			throw new IllegalStateException(exception);
 		}
 		finally {
 			lock.unlock();

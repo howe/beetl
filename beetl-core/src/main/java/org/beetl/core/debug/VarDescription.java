@@ -8,12 +8,19 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class VarDescrption {
+public class VarDescription {
 
 	public String varName;
-	public int line;
+
+	//变量的属性，收集了，目前暂时未用
 	public Set<String> attrList = new HashSet<String>();
+	//变量被那些节点使用
 	public List<ASTNode> where = new ArrayList<ASTNode>();
+
+	public VarDescription(){
+
+	}
+
 
 	public String getVarName() {
 		return varName;
@@ -31,13 +38,7 @@ public class VarDescrption {
 		this.attrList = attrList;
 	}
 
-	public int getLine() {
-		return line;
-	}
 
-	public void setLine(int line) {
-		this.line = line;
-	}
 
 	public String toString() {
 		StringBuilder sb = new StringBuilder();

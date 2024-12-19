@@ -42,7 +42,13 @@ class Test {
 		conf.setEngine("org.beetl.core.debug.DebugTemplateEngine");
 		GroupTemplate gt = new GroupTemplate(conf);
 		StringTemplateResourceLoader loader = new StringTemplateResourceLoader();
-		String str ="while(c!=1)\n{prinln(c);\nprintln(c);\n}";
+		String str ="var arrays=[1,3,4];\n" +
+				"for(i in arrays){\n" +
+				"\tvar temp = i+5;\n" +
+				"\tvar k = i+100;\n" +
+				"\t\n" +
+				"}\n" +
+				"return arrays;";
 		Script script = gt.getScript(str,loader);
 		Map map = new HashMap();
 		map.put("c",500);
@@ -51,9 +57,9 @@ class Test {
 		debugContext.setDebugLock(new MockDebugLock(debugContext));
 		debugContext.setDebugLockListener(new DebugLockListener() {
 			@Override
-			public void notifyHoldon(DebugContext debugContext, Statement currentBlock, Statement currentStatement,int line) {
+			public void notifyHoldon(DebugContext debugContext,int line) {
 				//执行到断点
-				System.out.println("wait on line "+line+"  vars "+debugContext.currentVars());;
+				System.out.println("wait on line "+line+"  vars "+debugContext.currentVars(line));;
 			}
 		});
 

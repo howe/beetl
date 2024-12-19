@@ -42,7 +42,7 @@ import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
-import org.beetl.core.debug.VarDescrption;
+import org.beetl.core.debug.VarDescription;
 import org.beetl.core.engine.GrammarCreator;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.MVCStrictException;
@@ -585,20 +585,20 @@ public class AntlrProgramBuilder {
                 for (int i = 0; i < vars.length; i++) {
                     //如果已经定义，忽略，比较符合html标签和jsp tag习惯
                     String varName = vars[i].trim();
-                    VarDescrption varDescrption = pbCtx.root.getVars().get(varName);
-                    if (varDescrption == null) {
+                    VarDescription varDescription = pbCtx.root.getVars().get(varName);
+                    if (varDescription == null) {
                         VarDefineNode varNode = new VarDefineNode(this.getBTToken(vars[i].trim(), line));
                         pbCtx.addRootVarAdnPosition(varNode);
                         varDefine[i] = varNode;
                     } else {
-                        ASTNode astNode = varDescrption.where.get(0);
+                        ASTNode astNode = varDescription.where.get(0);
                         if (!(astNode instanceof VarDefineNode)) {
                             //不可能发生，先保留
                             BeetlException ex = new BeetlException(BeetlException.PARSER_HTML_TAG_ERROR,
                                     "标签定义了一个全局变量 " + varName + " 但是此变量名在 " + astNode.token.line + " 使用了");
                             ex.pushToken(this.getBTToken(id, fc.functionNs().getStart().getLine()));
                         }
-                        varDefine[i] = (VarDefineNode) varDescrption.where.get(0);
+                        varDefine[i] = (VarDefineNode) varDescription.where.get(0);
                     }
 
                 }

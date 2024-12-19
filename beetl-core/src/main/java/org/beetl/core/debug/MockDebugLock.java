@@ -9,9 +9,10 @@ public class MockDebugLock extends DebugLock{
     public MockDebugLock(DebugContext debugContext) {
         super(debugContext);
     }
-    public void waitRun(long time, Statement nextStatement, int line){
+    @Override
+    public void waitRun(long time, Statement nextStatement,int line){
         if(debugContext.getDebugLockListener()!=null){
-            debugContext.getDebugLockListener().notifyHoldon(debugContext,debugContext.currentBlock(),nextStatement,line);
+            debugContext.getDebugLockListener().notifyHoldon(debugContext,line);
         }
     }
     public void continueRun(){

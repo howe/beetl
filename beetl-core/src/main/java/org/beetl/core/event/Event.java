@@ -31,7 +31,9 @@ package org.beetl.core.event;
  * 模板内部的一些事件
  *
  * @author xiandafu
+ * @deprecated
  */
+@Deprecated
 public class Event {
 
     /** 表示一个事件 */

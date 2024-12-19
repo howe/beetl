@@ -596,6 +596,7 @@ public class GroupTemplate {
         return classLoader;
     }
 
+    @Deprecated
     public void fireEvent(Event event) {
         for (EventListener l : this.events) {
             l.onEvent(event);

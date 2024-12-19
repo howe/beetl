@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 public class BlockEnvContext {
-	public Map<String, VarDescrption> vars = new TreeMap<String, VarDescrption>();
+	public Map<String, VarDescription> vars = new TreeMap<String, VarDescription>();
 	// chidren
 	public List<BlockEnvContext> blockList = new ArrayList<BlockEnvContext>();
 	public BlockEnvContext parent = null;
@@ -19,11 +19,11 @@ public class BlockEnvContext {
 
 	public Statement blockRef = null;
 
-	public Map<String, VarDescrption> getVars() {
+	public Map<String, VarDescription> getVars() {
 		return vars;
 	}
 
-	public void setVars(Map<String, VarDescrption> vars) {
+	public void setVars(Map<String, VarDescription> vars) {
 		this.vars = vars;
 	}
 
@@ -51,7 +51,7 @@ public class BlockEnvContext {
 		return blockRef;
 	}
 
-	public VarDescrption getVarDescrption(String varName) {
+	public VarDescription getVarDescrption(String varName) {
 		return vars.get(varName);
 	}
 
