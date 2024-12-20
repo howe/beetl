@@ -35,7 +35,7 @@ public class OnlineDebugController {
 		Script oldScript = (Script)request.getSession(true).getAttribute("script");
 		if(oldScript!=null){
 			DebugContext debugContext = (DebugContext)oldScript.getContext();
-			debugContext.setDebugStatus(3);
+			debugContext.setDebugStatus(2);
 			//运行旧的脚本，释放工作线程池
 			debugContext.stepToFinish();
 			request.getSession(true).removeAttribute("script");
@@ -61,6 +61,11 @@ public class OnlineDebugController {
 		}
 
 		Script script = groupTemplate.getScript(input);
+		BeetlException exception = script.validate();
+		if(exception!=null){
+			ErrorInfo errorInfo = new ErrorInfo(exception);
+			return getError("脚本校验出错:"+errorInfo.getMsg());
+		}
 		DebugContext debugContext = (DebugContext)script.getContext();
 		//默认单行调试开始
 		debugContext.setDebugStatus(0);
@@ -107,7 +112,8 @@ public class OnlineDebugController {
 			return getError("无可Debug的脚本，可能会话过期，请先运行脚本");
 		}
 		if(script.isDone()){
-			return getError("脚本运行已经结束 ");
+			debugInfo.put("line",0);
+			return getResponse("脚本运行已经结束 ",debugInfo);
 		}
 		DebugContext debugContext = (DebugContext)script.getContext();
 		debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
@@ -122,18 +128,22 @@ public class OnlineDebugController {
 		Script script = (Script)request.getSession(true).getAttribute("script");
 		Map debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
 		if(script==null||debugInfo==null){
+
 			return getError("无可Debug的脚本，可能会话过期，请先运行脚本");
 		}
 		if(script.isDone()){
-			return getError("脚本运行已经结束 ");
+			debugInfo.put("line",0);
+			return getResponse("脚本运行已经结束 ",debugInfo);
 		}
 		DebugContext debugContext = (DebugContext)script.getContext();
 		debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
 		debugContext.stepToFinish();
 		sleep();
+
 		Map result = script.getResult();
-		debugInfo.clear();
-		return getResponse("运行结束,输出最后结果",result);
+		debugInfo.put("line",0);
+		debugInfo.put("vars", result);
+		return getResponse("运行结束,输出最后结果",debugInfo);
 
 	}
 
@@ -188,7 +198,7 @@ public class OnlineDebugController {
 
 	protected void sleep(){
 		try {
-			Thread.sleep(50);
+			Thread.sleep(300);
 		} catch (InterruptedException e) {
 			throw new RuntimeException(e);
 		}

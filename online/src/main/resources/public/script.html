@@ -5,22 +5,46 @@
     <style type="text/css">
     <!--
     .STYLE1 {color: #FF0000}
+    .highlight-line {
+        background-color: yellow;
+        /* 将背景色设置为黄色来实现高亮 */
+        }
     -->
 
     </style>
-    <script src="https://apps.bdimg.com/libs/jquery/2.1.4/jquery.min.js">
-    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+
+
+
 
     <script>
     $(function(){
+        var inputEditor = CodeMirror.fromTextArea(document.getElementById('input'), {
+          lineNumbers: true, // 显示行号
+          mode: "javascript", // 设置编辑语言模式
+        });
 
+        var jsonEditor = CodeMirror.fromTextArea(document.getElementById('json'), {
+          lineNumbers: true, // 显示行号
+          mode: "javascript", // 设置编辑语言模式
+        });
+        var lastDebugLine=null ;
 
+        inputEditor.setSize('auto','200px');
+        jsonEditor.setSize('auto','100px');
         $("#submit").click(function(){
            validateForm();
+           lastDebugLine=lastDebugLine==null?-1:lastDebugLine;
+           inputEditor.removeLineClass(lastDebugLine,"background");
+           lastDebugLine=-1;
            $.post("/debug/run",
             {
-                input:$("#input").val(),
-                json:$("#json").val()
+                input:inputEditor.getValue(),
+                json:jsonEditor.getValue()
             },
             function(data,status){
                 handleData(data,status);
@@ -71,6 +95,14 @@
 
         function handleData(data,status){
               $("#console").val(data.console)
+              inputEditor.removeLineClass(lastDebugLine,"background");
+              if(data.debug.line!=null){
+                lastDebugLine = data.debug.line-1;
+              }else{
+                lastDebugLine =-1;
+              }
+
+              inputEditor.addLineClass(lastDebugLine, "background", "highlight-line");
               var newstr = JSON.stringify(data.debug);
               $("#debug").val(newstr)
         }
@@ -92,8 +124,8 @@
 	        return document.getElementById(id).value;
         }
 
-        $("#input").val("var a=1;\nvar b=2;");
-        $("#json").val("var c=3;");
+        inputEditor.setValue("var a=1;\nvar b=2+c.age;\nprint(b);\nreturn a+b;");
+        jsonEditor.setValue("var c={\"age\":10,\"name\":\"lijz\"};");
 
     });
 
@@ -108,7 +140,7 @@
     <table width="100%">
         <tr>
             <td valign="top">&nbsp;</td>
-            <td><h2>Beetl3</h2></td>
+            <td><h2>Beetl3 脚本引擎在线调试（试运行）</h2></td>
         </tr>
 
 
@@ -126,17 +158,18 @@
             </td>
             <td><textarea name="json" id="json" cols="100" rows="3"></textarea></td>
         </tr>
-        <tr>
-            <td valign="top">
-                <div align="left">消息控制台</div>
-            </td>
-            <td><textarea name="console" id="console" cols="100" rows="4"></textarea></td>
-        </tr>
+
         <tr>
             <td valign="top">
                 <div align="left">debug信息</div>
             </td>
             <td><textarea name="debug" id="debug" cols="100" rows="4"></textarea></td>
+        </tr>
+        <tr>
+            <td valign="top">
+                <div align="left">消息控制台</div>
+            </td>
+            <td><textarea name="console" id="console" cols="100" rows="4"></textarea></td>
         </tr>
 
 
@@ -155,7 +188,7 @@
                 <div align="left">设置断点行</div>
             </td>
             <td><input name="debugLine" id="debugLine"></input>
-                <input type="button" id="submitSetBreakline" name="submitSetBreakline" value="设置断点"/></td>
+                <input type="button" id="submitSetBreakline" name="submitSetBreakline" value="保存断点"/></td>
         </tr>
         <tr>
             <td>帮助：</td>
