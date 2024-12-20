@@ -41,7 +41,7 @@
            lastDebugLine=lastDebugLine==null?-1:lastDebugLine;
            inputEditor.removeLineClass(lastDebugLine,"background");
            lastDebugLine=-1;
-           $.post("/debug/run",
+           $.post("debug/run",
             {
                 input:inputEditor.getValue(),
                 json:jsonEditor.getValue()
@@ -53,7 +53,7 @@
 
         $("#submitStepOneLine").click(function(){
            validateForm();
-           $.post("/debug/stepOneLine",
+           $.post("debug/stepOneLine",
             {
 
             },
@@ -64,7 +64,7 @@
 
         $("#submitStepToFinish").click(function(){
            validateForm();
-           $.post("/debug/stepToFinish",
+           $.post("debug/stepToFinish",
             {
             },
             function(data,status){
@@ -74,7 +74,7 @@
 
         $("#submitSetBreakline").click(function(){
            validateForm();
-           $.post("/debug/setBreakline",
+           $.post("debug/setBreakline",
             {
              line:$("#debugLine").val(),
             },
@@ -85,7 +85,7 @@
 
          $("#submitStepToBreak").click(function(){
            validateForm();
-           $.post("/debug/stepToBreak",
+           $.post("debug/stepToBreak",
             {
             },
             function(data,status){
