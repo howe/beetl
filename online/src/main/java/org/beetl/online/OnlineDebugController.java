@@ -1,0 +1,222 @@
+package org.beetl.online;
+
+import org.beetl.core.*;
+import org.beetl.core.debug.DebugContext;
+import org.beetl.core.debug.DebugLockListener;
+import org.beetl.core.engine.OnlineTemplateEngine;
+import org.beetl.core.exception.BeetlException;
+import org.beetl.core.exception.ErrorInfo;
+import org.beetl.core.resource.StringTemplateResourceLoader;
+import org.beetl.ext.util.JsonFactory;
+import org.beetl.ext.util.JsonTool;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.PostConstruct;
+import javax.servlet.http.HttpServletRequest;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+
+@RestController
+public class OnlineDebugController {
+	GroupTemplate groupTemplate;
+	ThreadPoolExecutor executor = new ThreadPoolExecutor(1,10,1, TimeUnit.MINUTES,new ArrayBlockingQueue<>(100));
+
+	@PostMapping("/debug/run")
+	public Map render(String json, String input, HttpServletRequest request){
+		if(input.length()>250||json.length()>100){
+			return getError("输入内容过长");
+		}
+		//删除之前的脚本
+		Script oldScript = (Script)request.getSession(true).getAttribute("script");
+		if(oldScript!=null){
+			DebugContext debugContext = (DebugContext)oldScript.getContext();
+			debugContext.setDebugStatus(3);
+			//运行旧的脚本，释放工作线程池
+			debugContext.stepToFinish();
+			request.getSession(true).removeAttribute("script");
+			request.getSession(true).removeAttribute("debugInfo");
+
+		}
+
+		Map jsonParas = new HashMap();
+		if(json!=null){
+			Script script = groupTemplate.getScript(json);
+			DebugContext debugContext = (DebugContext)script.getContext();
+			//忽略所有断点和单行调试，直接运行结束
+			debugContext.setDebugStatus(2);
+			script.execute();
+			if(!script.isSuccess()){
+				return getError("执行输入脚本出错:"+getErrorMsg(script.getErrorInfo()));
+			}
+			jsonParas = script.getResult();
+		}
+
+		if(input==null||input.trim().length()==0) {
+			getError("需要输入运行脚本");
+		}
+
+		Script script = groupTemplate.getScript(input);
+		DebugContext debugContext = (DebugContext)script.getContext();
+		//默认单行调试开始
+		debugContext.setDebugStatus(0);
+		Map debugInfo = new HashMap();
+		debugInfo.put("line",-1);
+		debugInfo.put("vars", null);
+		request.getSession(true).setAttribute("debugInfo",debugInfo);
+		debugContext.setDebugLockListener(new DebugLockListener() {
+			@Override
+			public void notifyHoldon(DebugContext debugContext,int line) {
+				//执行到断点
+				debugInfo.put("line",line);
+				debugInfo.put("vars",debugContext.currentVars(line));
+				System.out.println("wait on line "+line+"  vars "+debugContext.currentVars(line));;
+			}
+		});
+		script.binding(jsonParas);
+		try{
+			executor.execute(new Runnable() {
+				@Override
+				public void run() {
+					script.execute();
+					if(!script.isSuccess()){
+						debugInfo.put("msg",script.getErrorInfo().toString());
+					}
+				}
+			});
+		}catch (Exception e){
+			e.printStackTrace();
+			return getError("服务器负荷满，请稍后再试");
+		}
+
+		sleep();
+		request.getSession(true).setAttribute("script",script);
+		return getResponse("运行到 "+debugContext.getDebugLock().getCurrentLine()+"行",debugInfo);
+
+	}
+
+	@PostMapping("/debug/stepOneLine")
+	public Map step(HttpServletRequest request){
+		Script script = (Script)request.getSession(true).getAttribute("script");
+		Map debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
+		if(script==null||debugInfo==null){
+			return getError("无可Debug的脚本，可能会话过期，请先运行脚本");
+		}
+		if(script.isDone()){
+			return getError("脚本运行已经结束 ");
+		}
+		DebugContext debugContext = (DebugContext)script.getContext();
+		debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
+		debugContext.stepOnLine();
+		sleep();
+		return getResponse("运行到 "+debugContext.getDebugLock().getCurrentLine()+"行",debugInfo);
+
+	}
+
+	@PostMapping("/debug/stepToFinish")
+	public Map stepToFinish(HttpServletRequest request){
+		Script script = (Script)request.getSession(true).getAttribute("script");
+		Map debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
+		if(script==null||debugInfo==null){
+			return getError("无可Debug的脚本，可能会话过期，请先运行脚本");
+		}
+		if(script.isDone()){
+			return getError("脚本运行已经结束 ");
+		}
+		DebugContext debugContext = (DebugContext)script.getContext();
+		debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
+		debugContext.stepToFinish();
+		sleep();
+		Map result = script.getResult();
+		debugInfo.clear();
+		return getResponse("运行结束,输出最后结果",result);
+
+	}
+
+	/**
+	 * 在线体验简单的只允许设置一个断点
+	 * @param line
+	 * @param request
+	 * @return
+	 */
+	@PostMapping("/debug/setBreakline")
+	public Map stepToFinish(int line,HttpServletRequest request){
+		Script script = (Script)request.getSession(true).getAttribute("script");
+		Map debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
+		if(script==null||debugInfo==null){
+			return getError("无可Debug的脚本，可能会话过期，请先运行脚本");
+		}
+		if(script.isDone()){
+			return getError("脚本运行已经结束 ");
+		}
+		DebugContext debugContext = (DebugContext)script.getContext();
+		debugContext.getBreakLines().clear();
+		debugContext.getBreakLines().add(line);
+		debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
+
+		return getResponse("下个断点设置到"+line+"行",debugInfo);
+
+	}
+
+	@PostMapping("/debug/stepToBreak")
+	public Map stepToBreak(HttpServletRequest request){
+		Script script = (Script)request.getSession(true).getAttribute("script");
+		Map debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
+		if(script==null||debugInfo==null){
+			return getError("无可Debug的脚本，可能会话过期，请先运行脚本");
+		}
+		if(script.isDone()){
+			return getError("脚本运行已经结束 ");
+		}
+		DebugContext debugContext = (DebugContext)script.getContext();
+		debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
+		debugContext.stepNextToBreakLine();
+		sleep();
+		return getResponse("运行到 "+debugContext.getDebugLock().getCurrentLine()+"行",debugInfo);
+
+	}
+
+
+
+	protected String getErrorMsg(ErrorInfo errorInfo){
+		return errorInfo.toString();
+	}
+
+	protected void sleep(){
+		try {
+			Thread.sleep(50);
+		} catch (InterruptedException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+	protected Map getError(String msg){
+		Map map = new HashMap();
+		map.put("console",msg);
+		map.put("debug","");
+		return map;
+	}
+
+
+	protected Map getResponse(String msg,Map debugInfo){
+		Map map = new HashMap();
+		map.put("console",msg);
+		map.put("debug",debugInfo);
+		return map;
+	}
+
+
+	@PostConstruct
+	protected  void init() throws IOException {
+		StringTemplateResourceLoader loader = new StringTemplateResourceLoader();
+		Configuration conf = Configuration.defaultConfiguration();
+		groupTemplate = new GroupTemplate(loader, conf);
+		groupTemplate.setEngine(new org.beetl.core.debug.OnlineDebugTemplateEngine());
+		groupTemplate.setErrorHandler(new ReThrowConsoleErrorHandler());
+		groupTemplate.setNativeSecurity(new WhiteListNativeSecurityManager());
+	}
+}

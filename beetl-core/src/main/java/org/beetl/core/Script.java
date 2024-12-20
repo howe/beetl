@@ -214,4 +214,7 @@ public class Script<T>  extends Template{
         return this.ctx;
     }
 
+    public boolean isDone() {
+        return done;
+    }
 }

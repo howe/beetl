@@ -45,7 +45,7 @@ public class OnlineTemplateEngine extends DefaultTemplateEngine {
     /**
      * 线上引擎的语法创建者，通过重写 {@code for} 和 {@code while} 语句块来限制循环次数等
      */
-    private static class OnlineGrammarCreator extends GrammarCreator {
+    public static class OnlineGrammarCreator extends GrammarCreator {
 
         @Override
         public GeneralForStatement createFor(VarAssignSeqStatement varAssignSeq, Expression[] expInit,
@@ -63,7 +63,7 @@ public class OnlineTemplateEngine extends DefaultTemplateEngine {
     /**
      * 受限制的循环，用于重写循环块，主要是对最大循环次数作了限制
      */
-    private static class RestrictForStatement extends GeneralForStatement {
+    public static class RestrictForStatement extends GeneralForStatement {
 
         /**
          * 构造方法
@@ -134,7 +134,7 @@ public class OnlineTemplateEngine extends DefaultTemplateEngine {
 
     }
 
-    private static class RestrictWhileStatement extends WhileStatement {
+    public static class RestrictWhileStatement extends WhileStatement {
         public RestrictWhileStatement(Expression exp, Statement whileBody, GrammarToken token) {
             super(exp, whileBody, token);
         }

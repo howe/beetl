@@ -14,7 +14,7 @@
     <artifactId>beetl-test</artifactId>
     <version>3.18.0.RELEASE</version>
     <properties>
-
+        <maven.deploy.skip>true</maven.deploy.skip>
     </properties>
 
     <dependencies>

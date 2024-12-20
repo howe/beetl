@@ -1,0 +1,176 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Beetl3  脚本运行和调试--闲大赋</title>
+    <style type="text/css">
+    <!--
+    .STYLE1 {color: #FF0000}
+    -->
+
+    </style>
+    <script src="https://apps.bdimg.com/libs/jquery/2.1.4/jquery.min.js">
+    </script>
+
+    <script>
+    $(function(){
+
+
+        $("#submit").click(function(){
+           validateForm();
+           $.post("/debug/run",
+            {
+                input:$("#input").val(),
+                json:$("#json").val()
+            },
+            function(data,status){
+                handleData(data,status);
+            });
+        });
+
+        $("#submitStepOneLine").click(function(){
+           validateForm();
+           $.post("/debug/stepOneLine",
+            {
+
+            },
+            function(data,status){
+               handleData(data,status);
+            });
+        });
+
+        $("#submitStepToFinish").click(function(){
+           validateForm();
+           $.post("/debug/stepToFinish",
+            {
+            },
+            function(data,status){
+               handleData(data,status);
+            });
+        });
+
+        $("#submitSetBreakline").click(function(){
+           validateForm();
+           $.post("/debug/setBreakline",
+            {
+             line:$("#debugLine").val(),
+            },
+            function(data,status){
+               handleData(data,status);
+            });
+        });
+
+         $("#submitStepToBreak").click(function(){
+           validateForm();
+           $.post("/debug/stepToBreak",
+            {
+            },
+            function(data,status){
+                handleData(data,status);
+            });
+        });
+
+        function handleData(data,status){
+              $("#console").val(data.console)
+              var newstr = JSON.stringify(data.debug);
+              $("#debug").val(newstr)
+        }
+        function validateForm(){
+            var input = getContent("input");
+            if(input.length>500){
+                alert("脚本输出内容太长");
+                return false ;
+            }
+
+            var json = getContent("json");
+            if(json.length>100){
+                alert("变量内容太长");
+                return false ;
+            }
+        }
+
+        function getContent(id){
+	        return document.getElementById(id).value;
+        }
+
+        $("#input").val("var a=1;\nvar b=2;");
+        $("#json").val("var c=3;");
+
+    });
+
+
+
+</script>
+
+</head>
+
+<body>
+<form>
+    <table width="100%">
+        <tr>
+            <td valign="top">&nbsp;</td>
+            <td><h2>Beetl3</h2></td>
+        </tr>
+
+
+        <tr>
+            <td width="11%" valign="top">
+                <div align="left">脚本<span class="STYLE1">*</span></div>
+            </td>
+            <td width="89%"><label>
+                <textarea name="input" id="input" cols="100" rows="8"></textarea>
+            </label></td>
+        </tr>
+        <tr>
+            <td valign="top">
+                <div align="left">脚本的参数</div>
+            </td>
+            <td><textarea name="json" id="json" cols="100" rows="3"></textarea></td>
+        </tr>
+        <tr>
+            <td valign="top">
+                <div align="left">消息控制台</div>
+            </td>
+            <td><textarea name="console" id="console" cols="100" rows="4"></textarea></td>
+        </tr>
+        <tr>
+            <td valign="top">
+                <div align="left">debug信息</div>
+            </td>
+            <td><textarea name="debug" id="debug" cols="100" rows="4"></textarea></td>
+        </tr>
+
+
+        <tr>
+            <td>&nbsp;</td>
+            <td><label>
+                <input type="button" id="submit" name="submit" value="开始Debug"/>
+                <input type="button" id="submitStepOneLine" name="submitStepOneLine" value="下一行"/>
+                <input type="button" id="submitStepToFinish" name="submitStepToFinish" value="运行到结束"/>
+                <input type="button" id="submitStepToBreak" name="submitStepToBreak" value="运行到下一个断点"/>
+                <input type="reset" name="reset" value="重置"/>
+            </label></td>
+        </tr>
+        <tr>
+            <td valign="top">
+                <div align="left">设置断点行</div>
+            </td>
+            <td><input name="debugLine" id="debugLine"></input>
+                <input type="button" id="submitSetBreakline" name="submitSetBreakline" value="设置断点"/></td>
+        </tr>
+        <tr>
+            <td>帮助：</td>
+            <td>
+                <ul>
+                    <li>Gitee:https://gitee.com/xiandafu/beetl</li>
+                    <li>有任何问题，请发送邮件xiandafu@126.com</li>
+                    <li><a target="_blank" href="https://www.kancloud.cn/xiandafu/beetl3_guide/1992542">了解什么是Beetl</a>
+                </ul>
+                <p></p></td>
+
+        </tr>
+    </table>
+</form>
+
+
+</body>
+</html>

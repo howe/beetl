@@ -8,14 +8,18 @@ import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
+/**
+ * 用于调试
+ */
 public class DebugContext extends Context {
 	DebugLock debugLock = new DebugLock(this);
 
 	DebugProgramMetaData debugProgramMetaData = null;
 
 	private DebugLockListener debugLockListener = null;
-
-
+	private Set<Integer> breakLines = new TreeSet<>();
+	//0 单行调试， 1 运行到断点行 2 忽略所有断点，运行到结束
+	private  int debugStatus = 0;
 
 	public Map<String,Object> currentVars(int line){
 		Map<String,Object> map = new TreeMap<>();
@@ -37,6 +41,52 @@ public class DebugContext extends Context {
 		}
 
 		return map;
+	}
+
+	/**
+	 * 单行调试
+	 */
+	public int stepOnLine(){
+		this.debugStatus = 0;
+		debugLock.continueRun();
+		return debugLock.getCurrentLine();
+	}
+
+	/**
+	 * 运行到下一个断点
+	 */
+	public int stepNextToBreakLine(){
+		this.debugStatus = 1;
+		debugLock.continueRun();
+		return debugLock.getCurrentLine();
+	}
+	public int stepToFinish(){
+		this.debugStatus = 2;
+		debugLock.continueRun();
+		return debugLock.getCurrentLine();
+	}
+
+	/**
+	 * 当前停留在哪一行
+	 * @return
+	 */
+	public int currentBreakLine(){
+		return debugLock.getCurrentLine();
+	}
+	public void addBreakLine(int line){
+		breakLines.add(line);
+	}
+
+	public void removeBreakLine(int line){
+		breakLines.remove(line);
+	}
+
+	public Set<Integer> getBreakLines() {
+		return breakLines;
+	}
+
+	public void setBreakLines(Set<Integer> breakLines) {
+		this.breakLines = breakLines;
 	}
 
 	/**
@@ -104,5 +154,13 @@ public class DebugContext extends Context {
 
 	public void setDebugLockListener(DebugLockListener debugLockListener) {
 		this.debugLockListener = debugLockListener;
+	}
+
+	public int getDebugStatus() {
+		return debugStatus;
+	}
+
+	public void setDebugStatus(int debugStatus) {
+		this.debugStatus = debugStatus;
 	}
 }

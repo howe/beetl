@@ -7,12 +7,6 @@ import org.beetl.core.engine.GrammarCreator;
 import org.beetl.core.statement.*;
 
 public class DebugTemplateEngine extends DefaultTemplateEngine {
-	@Override
-	protected GrammarCreator getGrammarCreator(GroupTemplate groupTemplate) {
-		GrammarCreator result = new DebugGrammarCreator();
-		super.setStrictDisableGrammars(result, groupTemplate);
-		return result;
-	}
 
 	@Override
 	protected Program getProgram(){

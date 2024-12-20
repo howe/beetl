@@ -11,24 +11,5 @@ class DebugGrammarCreator extends GrammarCreator {
 
 	}
 
-//	@Override
-//	public ForStatement createForIn(VarDefineNode forVar, Expression exp, boolean hasSafe, Statement forPart,
-//			Statement elseForPart) {
-//		ForStatement forStatement = super.createForIn(forVar, exp, hasSafe, forPart, elseForPart);
-//		DebugGeneralForStatement debugGeneralForStatement = new DebugGeneralForStatement(
-//				(VarDefineNode) forStatement.idNode, forStatement.exp, forStatement.hasSafe, forStatement.forPart,
-//				forStatement.elseforPart, forStatement.token);
-//		debugGeneralForStatement.oldStatement = forStatement;
-//		return debugGeneralForStatement;
-//	}
-//
-//	@Override
-//	public BlockStatement createBlock(Statement[] nodes, GrammarToken token) {
-//		BlockStatement blockStatement = super.createBlock(nodes,token);
-//		DebugBlockStatement debugBlockStatement = new DebugBlockStatement(blockStatement,blockStatement.nodes,blockStatement.token);
-//		return debugBlockStatement;
-//	}
-
-
 
 }

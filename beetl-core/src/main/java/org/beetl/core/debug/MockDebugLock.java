@@ -10,13 +10,12 @@ public class MockDebugLock extends DebugLock{
         super(debugContext);
     }
     @Override
-    public void waitRun(long time, Statement nextStatement,int line){
+    protected void doLock(long time,int line){
         if(debugContext.getDebugLockListener()!=null){
             debugContext.getDebugLockListener().notifyHoldon(debugContext,line);
         }
     }
     public void continueRun(){
-
 
     }
 }

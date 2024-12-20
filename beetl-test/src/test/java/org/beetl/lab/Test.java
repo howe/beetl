@@ -56,6 +56,7 @@ class Test {
 		script.binding(map);
 		DebugContext debugContext = (DebugContext)script.getContext();
 		debugContext.setDebugLock(new MockDebugLock(debugContext));
+
 		debugContext.setDebugLockListener(new DebugLockListener() {
 			@Override
 			public void notifyHoldon(DebugContext debugContext,int line) {
