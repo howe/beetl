@@ -220,7 +220,10 @@ Velocity.benchmark    thrpt    5    8024.042 ±  2097.396  ops/s
 
 * 表达式/规则性能 (参考express-benchmark) 
 
+
 Liquor>>WastEl>JfireEL=Spel>> Aviator=Beetl=Jexl3 >>Mvel=Groovy>>Nashorn
+
+> 在线Debug&运行 Beetl脚本 http://ibeetl.com/beetlonline/script.html 
 
 ```
 Benchmark               Mode  Cnt          Score         Error  Units

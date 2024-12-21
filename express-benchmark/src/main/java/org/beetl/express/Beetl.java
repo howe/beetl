@@ -24,11 +24,17 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * todo,如果用beetl内置的Script script = gt.getScript(..),执行性能会稍高一点
+ */
 public class Beetl extends BaseExpressBenchmark{
 
 	ScriptEngineManager scriptEngineManager = new ScriptEngineManager();
 	ScriptEngine beetlEngine = scriptEngineManager.getEngineByName("beetl");
 
+	String simpleStr = "return arg.age+(arg.pay+12);";
+	String ifStr = "if(arg.age==10) return true ; else return  false;";
+	String forStr = "var c =0; for(var i=0;i<arg.age;i++){ c=c+1;}";
 	@Benchmark
 	public Object simpleExpress() {
 		Arg arg = getArg();
@@ -36,7 +42,7 @@ public class Beetl extends BaseExpressBenchmark{
 		simpleBindings.put("arg",arg);
 		Map map = null;
 		try {
-			map = (Map)beetlEngine.eval("return arg.age+(arg.pay+12);",simpleBindings);
+			map = (Map)beetlEngine.eval(simpleStr,simpleBindings);
 			return map.get("return");
 		} catch (ScriptException e) {
 			throw new RuntimeException(e);
@@ -64,7 +70,7 @@ public class Beetl extends BaseExpressBenchmark{
 		simpleBindings.put("arg",arg);
 		Map map = null;
 		try {
-			map = (Map)beetlEngine.eval("if(arg.age==10) return true ; else return  false;",simpleBindings);
+			map = (Map)beetlEngine.eval(ifStr,simpleBindings);
 			return map.get("return");
 		} catch (ScriptException e) {
 			throw new RuntimeException(e);
@@ -79,7 +85,7 @@ public class Beetl extends BaseExpressBenchmark{
 		simpleBindings.put("arg",arg);
 		Map map = null;
 		try {
-			map = (Map)beetlEngine.eval("var c =0; for(var i=0;i<arg.age;i++){ c=c+1;}",simpleBindings);
+			map = (Map)beetlEngine.eval(forStr,simpleBindings);
 			return map.get("return");
 		} catch (ScriptException e) {
 			throw new RuntimeException(e);

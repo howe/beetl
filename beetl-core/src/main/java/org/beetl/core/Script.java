@@ -36,6 +36,7 @@ import java.util.Map.Entry;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
 import org.beetl.core.io.ByteWriter_Char;
+import org.beetl.core.io.EmptyWriter;
 import org.beetl.core.misc.BeetlUtil;
 import org.beetl.core.statement.ErrorGrammarProgram;
 import org.beetl.core.statement.Program;
@@ -66,7 +67,7 @@ public class Script<T>  extends Template{
         if (done) {
             return;
         }
-        StringWriter sw = new StringWriter();
+		EmptyWriter sw = new EmptyWriter();
         try {
             renderTo(sw);
             success = true;
