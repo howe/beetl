@@ -24,3 +24,9 @@
 # 3.17.0 （不兼容修改）
 * 修复 CVE-2024-22533：需要注意，这些Beetl的所谓安全漏洞，是把Beetl的模板编写权给不受控用户，可能会导致。绝大部分情况都不可能发生这个事情
 
+# 3.18.0 
+* 集成javax.script
+# 3.19.0
+* 模板和脚本支持debug
+* onlne纳入工程模块
+* 新增 http://ibeetl.com/beetlonline/script.html  用来运行和调试脚本
