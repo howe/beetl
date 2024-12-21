@@ -1,4 +1,4 @@
-package org.beetl.core.debug;
+package org.beetl.core;
 
 import org.beetl.core.statement.ASTNode;
 import org.beetl.core.statement.IVarIndex;

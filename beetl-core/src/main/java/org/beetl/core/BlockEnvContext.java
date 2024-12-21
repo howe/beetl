@@ -1,4 +1,4 @@
-package org.beetl.core.debug;
+package org.beetl.core;
 
 import org.beetl.core.statement.IGoto;
 import org.beetl.core.statement.Statement;

@@ -1,11 +1,8 @@
 package org.beetl.core.debug;
 
+import org.beetl.core.BlockEnvContext;
 import org.beetl.core.Context;
 import org.beetl.core.statement.ProgramMetaData;
-import org.beetl.core.statement.Statement;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class DebugProgramMetaData extends ProgramMetaData {
 	//debug运行，会保留变量名字，位置信息

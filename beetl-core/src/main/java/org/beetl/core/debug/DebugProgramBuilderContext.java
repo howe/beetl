@@ -1,7 +1,9 @@
 package org.beetl.core.debug;
 
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.beetl.core.BlockEnvContext;
 import org.beetl.core.ProgramBuilderContext;
+import org.beetl.core.VarDescription;
 import org.beetl.core.statement.ASTNode;
 import org.beetl.core.statement.Statement;
 

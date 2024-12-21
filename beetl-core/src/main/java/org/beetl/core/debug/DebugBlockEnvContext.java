@@ -1,9 +1,11 @@
 package org.beetl.core.debug;
 
+import org.beetl.core.BlockEnvContext;
+
 import java.util.HashSet;
 import java.util.Set;
 
-public class DebugBlockEnvContext extends  BlockEnvContext{
+public class DebugBlockEnvContext extends BlockEnvContext {
 	protected int blockStartLine=0;
 	//默认结束行数
 	protected int blockEndLine = 10*10000;

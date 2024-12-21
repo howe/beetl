@@ -56,6 +56,7 @@ public class Script<T>  extends Template{
     protected Script(GroupTemplate gt, Program program, Resource resource,Configuration cf) {
     	super(gt,program,resource,cf);
     	this.ctx.template = this;
+
     }
 
     /**

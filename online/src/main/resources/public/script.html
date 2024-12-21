@@ -93,6 +93,17 @@
             });
         });
 
+         $("#validate").click(function(){
+               validateForm();
+               $.post("debug/validate",
+                {
+                 input:inputEditor.getValue()
+                },
+                function(data,status){
+                    handleData(data,status);
+                });
+           });
+
         function handleData(data,status){
               $("#console").val(data.console)
               inputEditor.removeLineClass(lastDebugLine,"background");
@@ -102,9 +113,13 @@
                 lastDebugLine =-1;
               }
 
+
               inputEditor.addLineClass(lastDebugLine, "background", "highlight-line");
-              var newstr = JSON.stringify(data.debug);
-              $("#debug").val(newstr)
+              if(lastDebugLine!=-1){
+                var newstr = JSON.stringify(data.debug);
+                $("#debug").val(newstr)
+              }
+
         }
         function validateForm(){
             var input = getContent("input");
@@ -180,7 +195,7 @@
                 <input type="button" id="submitStepOneLine" name="submitStepOneLine" value="下一行"/>
                 <input type="button" id="submitStepToFinish" name="submitStepToFinish" value="运行到结束"/>
                 <input type="button" id="submitStepToBreak" name="submitStepToBreak" value="运行到下一个断点"/>
-                <input type="reset" name="reset" value="重置"/>
+                <input type="button" name="validate" id="validate" value="校验脚本"/>
             </label></td>
         </tr>
         <tr>

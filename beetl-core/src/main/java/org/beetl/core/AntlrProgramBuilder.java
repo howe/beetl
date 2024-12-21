@@ -42,7 +42,6 @@ import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
-import org.beetl.core.debug.VarDescription;
 import org.beetl.core.engine.GrammarCreator;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.MVCStrictException;

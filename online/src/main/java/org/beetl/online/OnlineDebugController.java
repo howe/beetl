@@ -3,20 +3,16 @@ package org.beetl.online;
 import org.beetl.core.*;
 import org.beetl.core.debug.DebugContext;
 import org.beetl.core.debug.DebugLockListener;
-import org.beetl.core.engine.OnlineTemplateEngine;
 import org.beetl.core.exception.BeetlException;
 import org.beetl.core.exception.ErrorInfo;
 import org.beetl.core.resource.StringTemplateResourceLoader;
-import org.beetl.ext.util.JsonFactory;
-import org.beetl.ext.util.JsonTool;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.PostConstruct;
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
@@ -29,7 +25,7 @@ public class OnlineDebugController {
 	@PostMapping("/debug/run")
 	public Map render(String json, String input, HttpServletRequest request){
 		if(input.length()>250||json.length()>100){
-			return getError("输入内容过长");
+			return getConsole("输入内容过长");
 		}
 		//删除之前的脚本
 		Script oldScript = (Script)request.getSession(true).getAttribute("script");
@@ -42,29 +38,35 @@ public class OnlineDebugController {
 			request.getSession(true).removeAttribute("debugInfo");
 
 		}
-
+		//输入变量
 		Map jsonParas = new HashMap();
 		if(json!=null){
 			Script script = groupTemplate.getScript(json);
+			BeetlException beetlException = script.validate();
+			if(beetlException!=null){
+				ErrorInfo errorInfo = new ErrorInfo(beetlException);
+				return getConsole("执行参数脚本校验出错:"+getErrorMsg(errorInfo)+" @line "+errorInfo.getErrorTokenLine());
+			}
 			DebugContext debugContext = (DebugContext)script.getContext();
 			//忽略所有断点和单行调试，直接运行结束
 			debugContext.setDebugStatus(2);
 			script.execute();
 			if(!script.isSuccess()){
-				return getError("执行输入脚本出错:"+getErrorMsg(script.getErrorInfo()));
+				return getConsole("执行参数脚本运行出错:"+getErrorMsg(script.getErrorInfo())+" @line "+script.getErrorInfo().getErrorTokenLine());
 			}
 			jsonParas = script.getResult();
 		}
 
 		if(input==null||input.trim().length()==0) {
-			getError("需要输入运行脚本");
+			getConsole("需要输入运行脚本");
 		}
 
+		//脚本执行
 		Script script = groupTemplate.getScript(input);
 		BeetlException exception = script.validate();
 		if(exception!=null){
 			ErrorInfo errorInfo = new ErrorInfo(exception);
-			return getError("脚本校验出错:"+errorInfo.getMsg());
+			return getConsole("脚本校验出错:"+errorInfo.getMsg()+" @line "+errorInfo.getErrorTokenLine());
 		}
 		DebugContext debugContext = (DebugContext)script.getContext();
 		//默认单行调试开始
@@ -95,7 +97,7 @@ public class OnlineDebugController {
 			});
 		}catch (Exception e){
 			e.printStackTrace();
-			return getError("服务器负荷满，请稍后再试");
+			return getConsole("服务器负荷满，请稍后再试");
 		}
 
 		sleep();
@@ -104,12 +106,27 @@ public class OnlineDebugController {
 
 	}
 
+	@PostMapping("/debug/validate")
+	public Map validate( String input){
+		Script script = groupTemplate.getScript(input);
+		BeetlException exception = script.validate();
+		if(exception!=null){
+			ErrorInfo errorInfo = new ErrorInfo(exception);
+			return getConsole("脚本校验出错:"+getErrorMsg(errorInfo));
+		}
+		Map<String, Integer> levelOneMap = script.program.metaData.getTemplateRootScopeIndexMap();
+		Map<String, Integer> globalIndexMap = script.program.metaData.globalIndexMap;
+		Map<String, String[]> globalAttrs = script.program.metaData.globalVarAttr;
+//		globalAttrs.entrySet().stream().forEach(
+//				stringIntegerEntry -> globalAttrsOutput.put(stringIntegerEntry.getKey(),Arrays.asList(stringIntegerEntry.getValue())));
+		return getConsole("脚本校验成功:"+"需要外部输入的变量是 "+ globalIndexMap.keySet()+",脚本计算的变量有 "+levelOneMap.keySet());
+	}
 	@PostMapping("/debug/stepOneLine")
 	public Map step(HttpServletRequest request){
 		Script script = (Script)request.getSession(true).getAttribute("script");
 		Map debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
 		if(script==null||debugInfo==null){
-			return getError("无可Debug的脚本，可能会话过期，请先运行脚本");
+			return getConsole("无可Debug的脚本，可能会话过期，请先运行脚本");
 		}
 		if(script.isDone()){
 			debugInfo.put("line",0);
@@ -129,7 +146,7 @@ public class OnlineDebugController {
 		Map debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
 		if(script==null||debugInfo==null){
 
-			return getError("无可Debug的脚本，可能会话过期，请先运行脚本");
+			return getConsole("无可Debug的脚本，可能会话过期，请先运行脚本");
 		}
 		if(script.isDone()){
 			debugInfo.put("line",0);
@@ -158,17 +175,17 @@ public class OnlineDebugController {
 		Script script = (Script)request.getSession(true).getAttribute("script");
 		Map debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
 		if(script==null||debugInfo==null){
-			return getError("无可Debug的脚本，可能会话过期，请先运行脚本");
+			return getConsole("无可Debug的脚本，可能会话过期，请先运行脚本");
 		}
 		if(script.isDone()){
-			return getError("脚本运行已经结束 ");
+			return getConsole("脚本运行已经结束 ");
 		}
 		DebugContext debugContext = (DebugContext)script.getContext();
 		debugContext.getBreakLines().clear();
 		debugContext.getBreakLines().add(line);
 		debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
 
-		return getResponse("下个断点设置到"+line+"行",debugInfo);
+		return getResponse("下个断点设置到"+line+"行,beetl允许设置多个断点，在线体验支持设置1个",debugInfo);
 
 	}
 
@@ -177,10 +194,10 @@ public class OnlineDebugController {
 		Script script = (Script)request.getSession(true).getAttribute("script");
 		Map debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
 		if(script==null||debugInfo==null){
-			return getError("无可Debug的脚本，可能会话过期，请先运行脚本");
+			return getConsole("无可Debug的脚本，可能会话过期，请先运行脚本");
 		}
 		if(script.isDone()){
-			return getError("脚本运行已经结束 ");
+			return getConsole("脚本运行已经结束 ");
 		}
 		DebugContext debugContext = (DebugContext)script.getContext();
 		debugInfo = (Map)request.getSession(true).getAttribute("debugInfo");
@@ -204,7 +221,7 @@ public class OnlineDebugController {
 		}
 	}
 
-	protected Map getError(String msg){
+	protected Map getConsole(String msg){
 		Map map = new HashMap();
 		map.put("console",msg);
 		map.put("debug","");

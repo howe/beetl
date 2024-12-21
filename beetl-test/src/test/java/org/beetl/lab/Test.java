@@ -42,15 +42,13 @@ class Test {
 		conf.setEngine("org.beetl.core.debug.DebugTemplateEngine");
 		GroupTemplate gt = new GroupTemplate(conf);
 		StringTemplateResourceLoader loader = new StringTemplateResourceLoader();
-		String str ="for(var i=0;i<2;i++){\n" +
-				"\tvar temp = i;\n" +
-				"\tfor(var j=i;j<5;j++){\n" +
-				"\t\tvar kkk =i+j;\n" +
-				"\t}\n" +
-				"\n" +
-				"}\n" +
-				"return null;";
+		String str ="var b=c+d;";
 		Script script = gt.getScript(str,loader);
+		if(script.validate()!=null){
+			BeetlException beetlException =  script.validate();
+			System.out.println(new ErrorInfo(beetlException));
+			return ;
+		}
 		Map map = new HashMap();
 		map.put("c",500);
 		script.binding(map);
