@@ -19,9 +19,11 @@ import java.util.concurrent.TimeUnit;
 
 @RestController
 public class OnlineDebugController {
+	GroupTemplate debugGroupTemplate;
 	GroupTemplate groupTemplate;
 	ThreadPoolExecutor executor = new ThreadPoolExecutor(1,10,1, TimeUnit.MINUTES,new ArrayBlockingQueue<>(100));
 
+	StringTemplateResourceLoader loader = new StringTemplateResourceLoader();
 	@PostMapping("/debug/run")
 	public Map render(String json, String input, HttpServletRequest request){
 		if(input.length()>250||json.length()>100){
@@ -41,7 +43,7 @@ public class OnlineDebugController {
 		//输入变量
 		Map jsonParas = new HashMap();
 		if(json!=null){
-			Script script = groupTemplate.getScript(json);
+			Script script = debugGroupTemplate.getScript(json,loader);
 			BeetlException beetlException = script.validate();
 			if(beetlException!=null){
 				ErrorInfo errorInfo = new ErrorInfo(beetlException);
@@ -62,7 +64,7 @@ public class OnlineDebugController {
 		}
 
 		//脚本执行
-		Script script = groupTemplate.getScript(input);
+		Script script = debugGroupTemplate.getScript(input,loader);
 		BeetlException exception = script.validate();
 		if(exception!=null){
 			ErrorInfo errorInfo = new ErrorInfo(exception);
@@ -106,9 +108,58 @@ public class OnlineDebugController {
 
 	}
 
+	//运行脚本
+	@PostMapping("/debug/runScript")
+	public Map runScript(String json, String input, HttpServletRequest request){
+		if(input.length()>250||json.length()>100){
+			return getConsole("输入内容过长");
+		}
+
+		Map jsonParas = null;
+		if(json!=null){
+			Script script = groupTemplate.getScript(json,loader);
+			BeetlException beetlException = script.validate();
+			if(beetlException!=null){
+				ErrorInfo errorInfo = new ErrorInfo(beetlException);
+				return getConsole("执行参数脚本校验出错:"+getErrorMsg(errorInfo)+" @line "+errorInfo.getErrorTokenLine());
+			}
+			script.execute();
+			if(!script.isSuccess()){
+				return getConsole("执行参数脚本运行出错:"+getErrorMsg(script.getErrorInfo())+" @line "+script.getErrorInfo().getErrorTokenLine());
+			}
+			jsonParas = script.getResult();
+		}
+
+		Map ret = null;
+		double time=0;
+		if(input!=null){
+			long start = System.nanoTime();
+			Script script = groupTemplate.getScript(input,loader);
+			BeetlException beetlException = script.validate();
+			if(beetlException!=null){
+				ErrorInfo errorInfo = new ErrorInfo(beetlException);
+				return getConsole("脚本校验出错:"+getErrorMsg(errorInfo)+" @line "+errorInfo.getErrorTokenLine());
+			}
+
+			script.binding(jsonParas);
+			script.execute();
+			if(!script.isSuccess()){
+				return getConsole("执行脚本运行出错:"+getErrorMsg(script.getErrorInfo())+" @line "+script.getErrorInfo().getErrorTokenLine());
+			}
+			ret = script.getResult();
+			long end = System.nanoTime();
+			time = ((double)(end-start))/(1000*1000);
+		}
+
+		return getConsole("执行时间:"+time+"毫秒 执行结果 "+ret);
+
+
+	}
+
 	@PostMapping("/debug/validate")
-	public Map validate( String input){
-		Script script = groupTemplate.getScript(input);
+	public Map validate( String input,HttpServletRequest request){
+
+		Script script = groupTemplate.getScript(input,loader);
 		BeetlException exception = script.validate();
 		if(exception!=null){
 			ErrorInfo errorInfo = new ErrorInfo(exception);
@@ -117,8 +168,6 @@ public class OnlineDebugController {
 		Map<String, Integer> levelOneMap = script.program.metaData.getTemplateRootScopeIndexMap();
 		Map<String, Integer> globalIndexMap = script.program.metaData.globalIndexMap;
 		Map<String, String[]> globalAttrs = script.program.metaData.globalVarAttr;
-//		globalAttrs.entrySet().stream().forEach(
-//				stringIntegerEntry -> globalAttrsOutput.put(stringIntegerEntry.getKey(),Arrays.asList(stringIntegerEntry.getValue())));
 		return getConsole("脚本校验成功:"+"需要外部输入的变量是 "+ globalIndexMap.keySet()+",脚本计算的变量有 "+levelOneMap.keySet());
 	}
 	@PostMapping("/debug/stepOneLine")
@@ -239,10 +288,18 @@ public class OnlineDebugController {
 
 	@PostConstruct
 	protected  void init() throws IOException {
-		StringTemplateResourceLoader loader = new StringTemplateResourceLoader();
+
+
 		Configuration conf = Configuration.defaultConfiguration();
-		groupTemplate = new GroupTemplate(loader, conf);
-		groupTemplate.setEngine(new org.beetl.core.debug.OnlineDebugTemplateEngine());
+		debugGroupTemplate = new GroupTemplate(conf);
+		//Debug
+		debugGroupTemplate.setEngine(new org.beetl.core.debug.OnlineDebugTemplateEngine());
+		debugGroupTemplate.setErrorHandler(new ReThrowConsoleErrorHandler());
+		debugGroupTemplate.setNativeSecurity(new WhiteListNativeSecurityManager());
+
+		//不包含debug信息
+		Configuration conf2 = Configuration.defaultConfiguration();
+		groupTemplate = new GroupTemplate(conf2);
 		groupTemplate.setErrorHandler(new ReThrowConsoleErrorHandler());
 		groupTemplate.setNativeSecurity(new WhiteListNativeSecurityManager());
 	}

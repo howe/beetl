@@ -51,6 +51,18 @@
             });
         });
 
+         $("#run").click(function(){
+           validateForm();
+           $.post("debug/runScript",
+            {
+                input:inputEditor.getValue(),
+                json:jsonEditor.getValue()
+            },
+            function(data,status){
+                handleData(data,status);
+            });
+        });
+
         $("#submitStepOneLine").click(function(){
            validateForm();
            $.post("debug/stepOneLine",
@@ -139,7 +151,7 @@
 	        return document.getElementById(id).value;
         }
 
-        inputEditor.setValue("var a=1;\nvar b=2+c.age;\nprint(b);\nreturn a+b;");
+        inputEditor.setValue("var a=1;\nvar b=2+c.age;\nreturn a+b;");
         jsonEditor.setValue("var c={\"age\":10,\"name\":\"lijz\"};");
 
     });
@@ -191,11 +203,14 @@
         <tr>
             <td>&nbsp;</td>
             <td><label>
+                <input type="button" id="run" name="run" value="运行"/>
+                <input type="button" name="validate" id="validate" value="校验脚本"/>
+                ||
                 <input type="button" id="submit" name="submit" value="开始Debug"/>
                 <input type="button" id="submitStepOneLine" name="submitStepOneLine" value="下一行"/>
                 <input type="button" id="submitStepToFinish" name="submitStepToFinish" value="运行到结束"/>
                 <input type="button" id="submitStepToBreak" name="submitStepToBreak" value="运行到下一个断点"/>
-                <input type="button" name="validate" id="validate" value="校验脚本"/>
+
             </label></td>
         </tr>
         <tr>

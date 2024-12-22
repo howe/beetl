@@ -42,7 +42,7 @@ class Test {
 		conf.setEngine("org.beetl.core.debug.DebugTemplateEngine");
 		GroupTemplate gt = new GroupTemplate(conf);
 		StringTemplateResourceLoader loader = new StringTemplateResourceLoader();
-		String str ="var b=c+d;";
+		String str ="println(now()); return b ;";
 		Script script = gt.getScript(str,loader);
 		if(script.validate()!=null){
 			BeetlException beetlException =  script.validate();

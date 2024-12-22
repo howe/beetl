@@ -16,7 +16,7 @@ public class WrapDebugHoldonStatement extends Statement {
 	public void execute(Context ctx) {
 		//当运行到下一行的时候，停止
 		DebugContext debugContext = (DebugContext) ctx;
-		debugContext.getDebugLock().waitRun(1000 * 600,this.oldStatement,line);
+		debugContext.getDebugLock().waitRun(debugContext.getLockTime(),this.oldStatement,line);
 		this.oldStatement.execute(ctx);
 	}
 }

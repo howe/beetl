@@ -75,4 +75,7 @@ public class DebugLock {
 	public void setCurrentLine(int currentLine) {
 		this.currentLine = currentLine;
 	}
+
+	protected void finalize() throws Throwable { }
+
 }

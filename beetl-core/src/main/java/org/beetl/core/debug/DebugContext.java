@@ -12,6 +12,8 @@ import java.util.*;
  */
 public class DebugContext extends Context {
 	DebugLock debugLock = new DebugLock(this);
+	//debug暂停一分钟
+	int lockTime = 1000*60;
 
 	DebugProgramMetaData debugProgramMetaData = null;
 
@@ -161,5 +163,13 @@ public class DebugContext extends Context {
 
 	public void setDebugStatus(int debugStatus) {
 		this.debugStatus = debugStatus;
+	}
+
+	public int getLockTime() {
+		return lockTime;
+	}
+
+	public void setLockTime(int lockTime) {
+		this.lockTime = lockTime;
 	}
 }
