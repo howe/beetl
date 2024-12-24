@@ -14,7 +14,7 @@ public class Groovy extends BaseExpressBenchmark{
 	GroovyScriptEngineImpl engine= null;
 	String  addJs2="arg.age+(arg.pay+12);";
 	String ifJs = "if(arg.age==10)  true ; else  false;";
-	String forJs = "int c =0 ; for(int i=0;i<arg.age;i++){ c=c+1;}  return c>0;";
+	String forJs = "int c =0 ; for(int i=0;i<arg.age;i++){ c=c+1;}  ;";
 
 	CompiledScript addJsScript2 = null;
 	CompiledScript ifScript = null;
