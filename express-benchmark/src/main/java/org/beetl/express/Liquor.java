@@ -60,10 +60,10 @@ public class Liquor extends BaseExpressBenchmark {
     }
 
     public static void main(String[] args) {
-        Liquor aviator = new Liquor();
-        aviator.init();
-        System.out.println(aviator.simpleExpress());
-        System.out.println(aviator.ifExpresss());
-        System.out.println(aviator.forExpresss());
+        Liquor liquor = new Liquor();
+        liquor.init();
+        System.out.println(liquor.simpleExpress());
+        System.out.println(liquor.ifExpresss());
+        System.out.println(liquor.forExpresss());
     }
 }
