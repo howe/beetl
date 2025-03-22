@@ -71,7 +71,7 @@ public class BeetlKit {
      * @param paras 返回map，包含的"return" 是返回值，其他均为顶级变量
      */
     public static Map execute(String script, Map<String, Object> paras) throws BeetlException {
-        return gt.runScript(script, emptyMap);
+        return gt.runScript(script, paras);
     }
 
     /**

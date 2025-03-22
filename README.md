@@ -53,7 +53,7 @@ typora-root-url: ../beetl3.0
  <dependency>
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl</artifactId>
-    <version>3.19.0.RELEASE</version>
+    <version>3.19.1.RELEASE</version>
 </dependency>
 ```
 

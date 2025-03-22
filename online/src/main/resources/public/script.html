@@ -33,12 +33,14 @@
           mode: "javascript", // 设置编辑语言模式
         });
         var lastDebugLine=null ;
+        var lastBreakLine = -1;
 
         inputEditor.setSize('auto','200px');
         jsonEditor.setSize('auto','100px');
         $("#submit").click(function(){
            validateForm();
            lastDebugLine=lastDebugLine==null?-1:lastDebugLine;
+           lastBreakLine=-1;
            inputEditor.removeLineClass(lastDebugLine,"background");
            lastDebugLine=-1;
            $.post("debug/run",
@@ -86,12 +88,18 @@
 
         $("#submitSetBreakline").click(function(){
            validateForm();
+           var line =$("#debugLine").val()
            $.post("debug/setBreakline",
             {
-             line:$("#debugLine").val(),
+             "line":line,
             },
             function(data,status){
                handleData(data,status);
+               if(lastBreakLine!=-1){
+                $(".CodeMirror-linenumber").eq(lastBreakLine-1).html(lastBreakLine);
+               }
+               lastBreakLine = line;
+               $(".CodeMirror-linenumber").eq(lastBreakLine-1).html("*"+lastBreakLine);
             });
         });
 
@@ -151,8 +159,13 @@
 	        return document.getElementById(id).value;
         }
 
-        inputEditor.setValue("var a=1;\nvar b=2+c.age;\nreturn a+b;");
-        jsonEditor.setValue("var c={\"age\":10,\"name\":\"lijz\"};");
+        inputEditor.setValue("var a=1;\n"
+                            +"var b=2+c.age;\n"
+                            +"for(id in c.wife){\n"
+                            +"	b=b+id;\n"
+                            +"}\n"
+                            +"return a+b;");
+        jsonEditor.setValue("var c={\"age\":10,\"name\":\"lijz\",\"wife\":@java.util.Arrays.asList(1,2,3)};");
 
     });
 
@@ -227,7 +240,7 @@
                     <li>Gitee:https://gitee.com/xiandafu/beetl</li>
                     <li>循环语句重写，同模板在线体验一样，只允许循环5次</li>
                     <li>有任何问题，请发送邮件xiandafu@126.com</li>
-                    <li><a target="_blank" href="https://www.kancloud.cn/xiandafu/beetl3_guide/1992542">了解什么是Beetl</a>
+                    <li><a target="_blank" href="https://www.kancloud.cn/xiandafu/beetl3_guide/1992542">了解什么是Beetl脚本引擎</a>
                 </ul>
                 <p></p></td>
 
