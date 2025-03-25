@@ -12,7 +12,8 @@ Beetl 内核是脚本引擎，Beetl模板会被解析成脚本引擎执行渲染
 * Nashorn https://github.com/openjdk/nashorn
 * Jexl3 https://commons.apache.org/proper/commons-jexl/reference/examples.html
 * Mvel http://mvel.documentnode.com/#language-guide-for-2.0
-* liquor https://gitee.com/noear/liquor
+* Liquor https://gitee.com/noear/liquor
+* Solon-Expression https://gitee.com/noear/solon
 * Magic-script https://gitee.com/ssssssss-team/magic-script
 * WastEl https://gitee.com/xiaoch0209/wast
 
