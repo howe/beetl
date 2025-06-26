@@ -1,0 +1,61 @@
+package org.beetl.core.engine;
+
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.beetl.core.aa.JacksonTest;
+import org.beetl.core.exception.BeetlException;
+import org.beetl.core.fun.MethodInvoker;
+import org.beetl.core.fun.ObjectUtil;
+import org.beetl.core.om.*;
+import org.beetl.core.om.asm.AsmBeanFactory;
+
+import java.lang.reflect.Modifier;
+
+public class RecordSupportEngine extends FastRuntimeEngine
+{
+
+    public RecordSupportEngine() {
+        super();
+        // 记录类型访问类
+        AABuilder.defaultAAFactory = new MyRecordFactory();
+    }
+
+    public static class  MyRecordFactory extends DefaultAAFactory {
+
+
+        public MyRecordFactory(){super();
+           this.reflectBeanAA = new ReflectRecordBeanAA();
+        }
+
+    }
+
+    public static class ReflectRecordBeanAA extends  ReflectBeanAA{
+
+        @Override
+        public Object value(Object o, Object name) {
+            Class c = o.getClass();
+            String key = (String) name;
+
+            //record
+            if (c.isRecord()) {
+                try {
+                    return c.getMethod(key).invoke(o);
+                } catch (Exception e) {
+                    throw new BeetlException(BeetlException.ATTRIBUTE_NOT_FOUND, "record " + c.getName() + " no field " + key, e);
+                }
+            }
+            //普通类
+            MethodInvoker mi = ObjectUtil.getInvokder(c, key);
+            if(mi!=null){
+                return mi.get(o);
+            }else{
+                throw new BeetlException(ObjectUtil.hasPrivateAttribute(c, key)
+                        ? BeetlException.ATTRIBUTE_NOT_FOUND_PRIVATE : BeetlException.ATTRIBUTE_NOT_FOUND, key);
+            }
+
+
+        }
+    }
+
+
+}

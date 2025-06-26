@@ -48,7 +48,7 @@ public class DefaultAAFactory {
     protected ArrayAA arrayAA = new ArrayAA();
     protected MapEntryAA mapEntryAA = new MapEntryAA();
     /** 可以替换成自己的实现，比如，允许属性上增加注解来设定返回的属性值 */
-    protected ReflectBeanAA reflectBeanAA = ReflectBeanAA.INSTANCE;
+    protected ReflectBeanAA reflectBeanAA = new ReflectBeanAA();
 
     /** [Class] 为 key，[获取对象的属性的值的方法]为 value 的映射 */
     protected Map<Class, AttributeAccess> classAttrs;

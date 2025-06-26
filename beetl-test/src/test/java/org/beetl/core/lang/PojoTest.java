@@ -22,7 +22,37 @@ public class PojoTest extends BasicTestCase
 		String str = t.render();
 		AssertJUnit.assertEquals(this.getFileContent("/lang/pojo_expected.html"), str);
 
+
+
+
 	}
+
+	@Test
+	public void testSimpleRecord() throws Exception
+	{
+
+		PojoRecord p = new PojoRecord("cName",
+				"myName",
+				true,
+				true,
+				true
+		);
+		
+		Template t = gt.getTemplate("/lang/pojo_template.html");
+		t.binding("p",p);
+		String str = t.render();
+		AssertJUnit.assertEquals(this.getFileContent("/lang/pojo_expected.html"), str);
+
+
+
+
+	}
+
+	public record PojoRecord(String cName,
+			String myName,
+			boolean isGood,
+			boolean girl,
+			boolean iGood){}
 
 }
 

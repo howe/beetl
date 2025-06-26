@@ -46,6 +46,49 @@ public class MyEngineTest extends BasicTestCase
 	}
 
 	@Test
+	public void testRecordAndPojo() throws Exception
+	{
+
+		GroupTemplate newGt = getGt();
+		RecordSupportEngine myTemplateEngine = new RecordSupportEngine();
+		newGt.setEngine(myTemplateEngine);
+		{
+			Template t = newGt.getTemplate("/engine/my_record_engine_template.html");
+
+			MyPojo pojo = new MyPojo();
+			pojo.setAge(18);
+			pojo.setName("joel");
+			t.binding("r", new MyRecord("joel", 18));
+			t.binding("p",pojo);
+			String str = t.render();
+			AssertJUnit.assertEquals(this.getFileContent("/engine/my_record_engine_expected.html"), str);
+
+		}
+
+	}
+	public static record MyRecord(String name, int age) {}
+	public static class MyPojo{
+		String name;
+		int age;
+
+		public String getName() {
+			return name;
+		}
+
+		public void setName(String name) {
+			this.name = name;
+		}
+
+		public int getAge() {
+			return age;
+		}
+
+		public void setAge(int age) {
+			this.age = age;
+		}
+	}
+
+	@Test
 	public void testDelimeter() throws Exception
 	{
 

@@ -13,8 +13,7 @@ import org.beetl.core.fun.ObjectUtil;
 public class ReflectBeanAA extends AttributeAccess {
 
     public static final ReflectBeanAA INSTANCE = new ReflectBeanAA();
-
-    private ReflectBeanAA() {
+    public ReflectBeanAA() {
 
     }
 
