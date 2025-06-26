@@ -53,7 +53,7 @@ typora-root-url: ../beetl3.0
  <dependency>
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl</artifactId>
-    <version>3.19.0.RELEASE</version>
+    <version>3.19.1.RELEASE</version>
 </dependency>
 ```
 
@@ -221,38 +221,46 @@ Velocity.benchmark    thrpt    5    8024.042 ±  2097.396  ops/s
 * 表达式/规则性能 (参考express-benchmark) 
 
 
-Liquor>>WastEl>JfireEL=Spel>> Aviator=Beetl=Jexl3 >>Mvel=Groovy>>Nashorn
+WastEl>>Liquor>>JfireEL=Spel>> Aviator=Beetl=Snel=Magic=Jexl3 >>Mvel=Groovy>>Nashorn
 
 > 在线Debug&运行 Beetl脚本 http://ibeetl.com/beetlonline/script.html 
 
 ```
-Benchmark               Mode  Cnt          Score         Error  Units
-Aviator.forExpresss    thrpt    5     452423.525 ±   98409.357  ops/s
-Aviator.ifExpresss     thrpt    5    4537367.630 ±   64633.119  ops/s
-Aviator.simpleExpress  thrpt    5    3836403.575 ±   31114.019  ops/s
-Beetl.forExpresss      thrpt    5    1526847.329 ±  265889.574  ops/s
-Beetl.ifExpresss       thrpt    5    4423805.098 ± 1124023.073  ops/s
-Beetl.reflect          thrpt    5      70820.070 ±   97197.223  ops/s
-Beetl.simpleExpress    thrpt    5    4668751.853 ±  242267.492  ops/s
-Groovy.ifExpresss      thrpt    5     138120.419 ±    3309.883  ops/s
-Groovy.simpleExpress   thrpt    5     143464.468 ±    4109.476  ops/s
-Jexl3.forExpresss      thrpt    5     778238.519 ±   37223.120  ops/s
-Jexl3.ifExpresss       thrpt    5    4546708.051 ±  102121.733  ops/s
-Jexl3.simpleExpress    thrpt    5    3959981.088 ±  104018.551  ops/s
-JfireEL.ifExpresss     thrpt    5   28492758.519 ± 1255731.601  ops/s
-JfireEL.simpleExpress  thrpt    5   20056530.964 ±  180910.226  ops/s
-Liquor.forExpresss     thrpt    5  153428936.910 ± 1546258.435  ops/s
-Liquor.ifExpresss      thrpt    5  164543228.416 ± 5095296.054  ops/s
-Liquor.simpleExpress   thrpt    5  146376926.076 ± 4291072.121  ops/s
-Mvel.forExpresss       thrpt    5      12189.900 ±     338.097  ops/s
-Mvel.ifExpresss        thrpt    5     221874.548 ±   37709.654  ops/s
-Mvel.simpleExpress     thrpt    5     322864.761 ±    6554.101  ops/s
-Spel.ifExpresss        thrpt    5   18967054.667 ±  443073.976  ops/s
-Spel.simpleExpress     thrpt    5   18319163.907 ±  627641.759  ops/s
-WastEl.ifExpresss      thrpt    5   43778985.720 ±  502399.670  ops/s
-WastEl.simpleExpress   thrpt    5   42311866.127 ± 2747860.496  ops/s
+Benchmark               Mode  Cnt          Score          Error  Units
+Aviator.forExpresss    thrpt    5     525398.696 ±    27189.961  ops/s
+Aviator.ifExpresss     thrpt    5    3726179.588 ±   132874.023  ops/s
+Aviator.simpleExpress  thrpt    5    3778320.090 ±   122532.674  ops/s
+Beetl.forExpresss      thrpt    5    1534072.092 ±    70189.033  ops/s
+Beetl.ifExpresss       thrpt    5    4879738.902 ±   178031.649  ops/s
+Beetl.reflect          thrpt    5      69098.735 ±   111448.898  ops/s
+Beetl.simpleExpress    thrpt    5    4513275.389 ±   336284.514  ops/s
+Groovy.forExpresss     thrpt    5     138726.489 ±    11629.723  ops/s
+Groovy.ifExpresss      thrpt    5     137266.741 ±    11607.655  ops/s
+Groovy.simpleExpress   thrpt    5     138921.490 ±     7511.140  ops/s
+Jexl3.forExpresss      thrpt    5     784704.385 ±    36250.222  ops/s
+Jexl3.ifExpresss       thrpt    5    4626638.379 ±   107156.370  ops/s
+Jexl3.simpleExpress    thrpt    5    3740325.101 ±   162665.992  ops/s
+JfireEL.ifExpresss     thrpt    5   27471072.321 ±  2525553.860  ops/s
+JfireEL.simpleExpress  thrpt    5   19171430.421 ±  2196028.648  ops/s
+Liquor.forExpresss     thrpt    5  376970457.238 ± 12662851.104  ops/s
+Liquor.ifExpresss      thrpt    5  587016463.396 ± 33597208.386  ops/s
+Liquor.simpleExpress   thrpt    5  415106716.161 ± 12949512.370  ops/s
+Magic.forExpresss      thrpt    5      35378.224 ±     2062.149  ops/s
+Magic.ifExpresss       thrpt    5    8963604.538 ±   390240.691  ops/s
+Magic.simpleExpress    thrpt    5    5948785.593 ±   215081.556  ops/s
+Mvel.forExpresss       thrpt    5      11666.909 ±      466.589  ops/s
+Mvel.ifExpresss        thrpt    5     221933.234 ±    14768.597  ops/s
+Mvel.simpleExpress     thrpt    5     310877.532 ±    16866.247  ops/s
+Snel.ifExpresss        thrpt    5   12633739.052 ±   674081.894  ops/s
+Snel.simpleExpress     thrpt    5    7101424.524 ±   523315.431  ops/s
+Spel.ifExpresss        thrpt    5   18342273.231 ±   917578.666  ops/s
+Spel.simpleExpress     thrpt    5   17660176.713 ±   634936.823  ops/s
+WastEl.forExpresss     thrpt    5  411984521.816 ± 22584962.426  ops/s
+WastEl.ifExpresss      thrpt    5  576750545.597 ± 44349124.380  ops/s
+WastEl.simpleExpress   thrpt    5  579483294.975 ± 15145289.882  ops/s
 
 ```
+
 
 
 ### 基本功能

@@ -11,7 +11,7 @@ public class Nashorn extends BaseExpressBenchmark{
 	NashornScriptEngine engine= (NashornScriptEngine) new ScriptEngineManager().getEngineByName("Nashorn");
 	String  addJs2="arg.age+(arg.pay+12);";
 	String ifJs = "if(arg.age==10)  true ; else  false;";
-//	String forJs = "var c =0; for(var i=0;i<arg.age;i++){c=c+1;} return c;";
+	String forJs = "var c =0; for(var i=0;i<arg.age;i++){c=c+1;}";
 
 	CompiledScript addJsScript2 = null;
 	CompiledScript ifScript = null;
@@ -46,16 +46,24 @@ public class Nashorn extends BaseExpressBenchmark{
 	}
 
 	@Override
-//	@Benchmark
+	@Benchmark
 	public Object forExpresss() {
-		return null;
+		try {
+			Bindings bindings = engine.createBindings();
+			bindings.put("arg",getArg());
+			Object  o=  (Object) forScript.eval(bindings);
+			return o;
+
+		} catch (ScriptException e) {
+			throw new RuntimeException(e);
+		}
 	}
 
 	@Setup
 	public void init() throws ScriptException {
 		this.addJsScript2 = engine.compile(addJs2);
 		this.ifScript = engine.compile(ifJs);
-//		this.forScript = engine.compile(forJs);
+		this.forScript = engine.compile(forJs);
 	}
 
 	public static void main(String[] args) throws ScriptException {

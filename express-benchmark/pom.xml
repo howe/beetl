@@ -7,12 +7,12 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>beetl-parent</artifactId>
-        <version>3.19.0.RELEASE</version>
+        <version>3.19.1.RELEASE</version>
     </parent>
 
     <groupId>com.ibeetl</groupId>
     <artifactId>express-benchmark</artifactId>
-    <version>3.19.0.RELEASE</version>
+    <version>3.19.1.RELEASE</version>
     <properties>
         <jmh.version>1.35</jmh.version>
         <uberjar.name>benchmarks</uberjar.name>
@@ -22,12 +22,22 @@
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl</artifactId>
-            <version>3.19.0.RELEASE</version>
+            <version>3.19.1.RELEASE</version>
         </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.ibeetl</groupId>-->
+<!--            <artifactId>beetl-default-antlr4.9-support</artifactId>-->
+<!--            <version>3.19.1.RELEASE</version>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>org.noear</groupId>
             <artifactId>liquor-eval</artifactId>
-            <version>1.3.4</version>
+            <version>1.4.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.noear</groupId>
+            <artifactId>solon-expression</artifactId>
+            <version>3.1.1</version>
         </dependency>
         <dependency>
             <groupId>com.googlecode.aviator</groupId>
@@ -91,7 +101,12 @@
         <dependency>
             <groupId>io.github.wycst</groupId>
             <artifactId>wast</artifactId>
-            <version>0.0.17</version>
+            <version>0.0.20</version>
+        </dependency>
+        <dependency>
+            <groupId>org.ssssssss</groupId>
+            <artifactId>magic-script</artifactId>
+            <version>1.8.8</version>
         </dependency>
 
     </dependencies>

@@ -5,7 +5,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeUnit;
 
 import org.openjdk.jmh.annotations.*;
-@Fork(1)
+@Fork(0)
 @Warmup(iterations = 5,time=1)
 @Measurement(iterations =5 ,time=1,timeUnit= TimeUnit.SECONDS )
 @Threads(1)
