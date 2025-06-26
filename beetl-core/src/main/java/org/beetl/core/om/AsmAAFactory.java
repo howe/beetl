@@ -14,7 +14,7 @@ public class AsmAAFactory extends DefaultAAFactory {
     private static final boolean USE_PROPERTY_DESCRIPTOR = true;
 
     /** ASM JavaBean 工厂 */
-    private final AsmBeanFactory asmBeanFactory;
+    protected  AsmBeanFactory asmBeanFactory;
 
     public AsmAAFactory() {
         super();

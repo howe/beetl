@@ -38,18 +38,25 @@ import org.beetl.core.misc.ALU;
  */
 public class CompareExpression extends Expression {
 
-    final short EQUAL = 0;
-    final short NOT_EQUAL = 1;
-    final short LARGE = 2;
-    final short LARGE_EQUAL = 3;
-    final short LESS = 4;
-    final short LESS_EQUAL = 5;
+	static protected  final short EQUAL = 0;
+	static protected final short NOT_EQUAL = 1;
+	static protected final short LARGE = 2;
+	static protected final short LARGE_EQUAL = 3;
+	static protected final short LESS = 4;
+	static protected final short LESS_EQUAL = 5;
 
-    short compareMode = EQUAL;
+    protected short compareMode = EQUAL;
 
     public Expression a;
     public Expression b;
 
+	/**
+	 *
+	 * @param a
+	 * @param b
+	 * @param mode 比较符号，未来应该换成一个比较实现内，以提高可扩展性
+	 * @param token
+	 */
     public CompareExpression(Expression a, Expression b, short mode, GrammarToken token) {
         super(token);
         this.a = a;
@@ -60,7 +67,7 @@ public class CompareExpression extends Expression {
     public Object evaluate(Context ctx) {
         Object x = a.evaluate(ctx);
         Object y = b.evaluate(ctx);
-        int r = 0;
+
         switch (compareMode) {
             case EQUAL:
                 return ALU.equals(x, y);

@@ -11,6 +11,9 @@ import org.beetl.core.om.asm.AsmBeanFactory;
 
 import java.lang.reflect.Modifier;
 
+/**
+ * 让Beetl支持record，未来计划内置，但考虑jdk8没有这个record语法，等过一段时间内置
+ */
 public class RecordSupportEngine extends FastRuntimeEngine
 {
 
@@ -24,11 +27,15 @@ public class RecordSupportEngine extends FastRuntimeEngine
 
 
         public MyRecordFactory(){super();
+			//换成实现
            this.reflectBeanAA = new ReflectRecordBeanAA();
         }
 
     }
 
+	/**
+	 * 同时支持POJO和Record
+	 */
     public static class ReflectRecordBeanAA extends  ReflectBeanAA{
 
         @Override

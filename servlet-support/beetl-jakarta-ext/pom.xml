@@ -7,19 +7,19 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>servlet-support</artifactId>
-        <version>3.19.1.RELEASE</version>
+        <version>3.19.2.RELEASE</version>
     </parent>
     <properties>
     </properties>
 
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-jakarta-ext</artifactId>
-    <version>3.19.1.RELEASE</version>
+    <version>3.19.2.RELEASE</version>
     <dependencies>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-core</artifactId>
-            <version>3.19.1.RELEASE</version>
+            <version>3.19.2.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>jakarta.servlet</groupId>

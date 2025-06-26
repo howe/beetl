@@ -2,6 +2,7 @@ package org.beetl.core.engine;
 
 import org.beetl.core.*;
 import org.beetl.core.resource.ClasspathResourceLoader;
+import org.beetl.core.resource.StringTemplateResourceLoader;
 import org.testng.Assert;
 import org.testng.AssertJUnit;
 import org.testng.annotations.Test;
@@ -64,6 +65,31 @@ public class MyEngineTest extends BasicTestCase
 			AssertJUnit.assertEquals(this.getFileContent("/engine/my_record_engine_expected.html"), str);
 
 		}
+
+	}
+
+
+	@Test
+	public void testCompareExt() throws Exception
+	{
+
+		GroupTemplate newGt = getGt();
+		CompareExtEngine myTemplateEngine = new CompareExtEngine();
+		newGt.setEngine(myTemplateEngine);
+		StringTemplateResourceLoader scriptLoader = new StringTemplateResourceLoader();
+		{
+			Script s1 = newGt.getScript("var a=3>'1';",scriptLoader);
+			s1.execute();
+			Boolean b = (Boolean)s1.getResult().get("a");
+			Assert.assertTrue(b);
+		}
+		{
+			Script s1 = newGt.getScript("var a=3>'7.9000';",scriptLoader);
+			s1.execute();
+			Boolean b = (Boolean)s1.getResult().get("a");
+			Assert.assertFalse(b);
+		}
+
 
 	}
 	public static record MyRecord(String name, int age) {}
