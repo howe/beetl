@@ -25,7 +25,7 @@ public class AsmAAFactory extends DefaultAAFactory {
 
     @Override
     protected AttributeAccess registerClass(Class c) {
-		if(JavaVersion.supportRecord()&&c.isRecord()){
+		if(JavaVersion.supportRecord()&&JavaVersion.isRecordClass(c)){
 			return RecordBeanAA.INSTANCE;
 		}
 

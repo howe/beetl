@@ -104,7 +104,7 @@ public class DefaultAAFactory {
     }
 
     protected AttributeAccess registerClass(Class c) {
-		if(JavaVersion.supportRecord()&&c.isRecord()){
+		if(JavaVersion.supportRecord()&&JavaVersion.isRecordClass(c)){
 			classAttrs.put(c, RecordBeanAA.INSTANCE);
 			return RecordBeanAA.INSTANCE;
 		}

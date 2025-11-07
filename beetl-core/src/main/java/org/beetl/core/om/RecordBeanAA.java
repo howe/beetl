@@ -24,26 +24,21 @@ public class RecordBeanAA extends AttributeAccess {
     public Object value(Object o, Object name) {
         Class c = o.getClass();
         String key = (String) name;
-		if (c.isRecord()) {
-			Method m = null;
-			try {
-				try{
-					m =  c.getMethod(key);
-				}catch (NoSuchMethodException methodException){
-
-				}
-
-				if(m==null){
-					return  pojoValue(c,o,key);
-				}
-				return m.invoke(o);
-
-			} catch (Exception e) {
-				throw new BeetlException(BeetlException.ATTRIBUTE_NOT_FOUND, " Record " + c.getName() + " no field " + key, e);
+		Method m = null;
+		try {
+			try{
+				m =  c.getMethod(key);
+			}catch (NoSuchMethodException methodException){
+				//POJO or General Get，also support！
 			}
-		}else{
-			//不可能进入这里，DefaultAAFactory已经判断是否是Record类和JDK16
-			return  pojoValue(c,o,key);
+
+			if(m==null){
+				return  pojoValue(c,o,key);
+			}
+			return m.invoke(o);
+
+		} catch (Exception e) {
+			throw new BeetlException(BeetlException.ATTRIBUTE_NOT_FOUND, " Record  Class " + c.getName() + " no field " + key, e);
 		}
 
 
