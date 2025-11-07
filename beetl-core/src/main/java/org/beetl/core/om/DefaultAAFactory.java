@@ -27,6 +27,8 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 package org.beetl.core.om;
 
+import org.beetl.core.util.JavaVersion;
+
 import java.util.*;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
@@ -48,7 +50,7 @@ public class DefaultAAFactory {
     protected ArrayAA arrayAA = new ArrayAA();
     protected MapEntryAA mapEntryAA = new MapEntryAA();
     /** 可以替换成自己的实现，比如，允许属性上增加注解来设定返回的属性值 */
-    protected ReflectBeanAA reflectBeanAA = new ReflectBeanAA();
+    protected ReflectBeanAA reflectBeanAA = ReflectBeanAA.INSTANCE;
 
     /** [Class] 为 key，[获取对象的属性的值的方法]为 value 的映射 */
     protected Map<Class, AttributeAccess> classAttrs;
@@ -102,6 +104,10 @@ public class DefaultAAFactory {
     }
 
     protected AttributeAccess registerClass(Class c) {
+		if(JavaVersion.supportRecord()&&c.isRecord()){
+			classAttrs.put(c, RecordBeanAA.INSTANCE);
+			return RecordBeanAA.INSTANCE;
+		}
         classAttrs.put(c, reflectBeanAA);
         return reflectBeanAA;
     }

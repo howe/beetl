@@ -37,7 +37,7 @@ public class PojoTest extends BasicTestCase
 				true,
 				true
 		);
-		
+
 		Template t = gt.getTemplate("/lang/pojo_template.html");
 		t.binding("p",p);
 		String str = t.render();
@@ -52,7 +52,12 @@ public class PojoTest extends BasicTestCase
 			String myName,
 			boolean isGood,
 			boolean girl,
-			boolean iGood){}
+			boolean iGood){
+			public Object get(Object a){
+			return a+"cc";
+		}
+		}
+
 
 }
 

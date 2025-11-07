@@ -91,7 +91,6 @@ public class NativeTest extends BasicTestCase {
 		Configuration cfg = Configuration.defaultConfiguration();
 		GroupTemplate gt = new GroupTemplate(resourceLoader, cfg);
 		Template t = gt.getTemplate("hello,${@java.lang.System.currentTimeMillis()}");
-
 		String str = t.render();
 		AssertJUnit.assertEquals("hello,", str);
 

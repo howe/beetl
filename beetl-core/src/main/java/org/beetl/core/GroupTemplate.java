@@ -752,7 +752,9 @@ public class GroupTemplate {
 
     public void setNativeSecurity(NativeSecurityManager nativeSecurity){
     	this.nativeSecurity = nativeSecurity;
+		this.conf.setNativeCall(true);
 	}
+
 
     public ErrorHandler getErrorHandler() {
         return errorHandler;

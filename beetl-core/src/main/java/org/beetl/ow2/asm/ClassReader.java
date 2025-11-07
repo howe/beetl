@@ -166,9 +166,9 @@ public class ClassReader {
     public ClassReader(final byte[] b, final int off, final int len) {
         this.b = b;
         // checks the class version
-        if (readShort(off + 6) > Opcodes.V1_8) {
-            throw new IllegalArgumentException();
-        }
+//        if (readShort(off + 6) > Opcodes.V1_8) {
+//            throw new IllegalArgumentException();
+//        }
         // parses the constant pool
         items = new int[readUnsignedShort(off + 8)];
         int n = items.length;
@@ -1826,6 +1826,7 @@ public class ClassReader {
      *            the visitor that must visit the value.
      * @return the end offset of the annotation value.
      */
+
     private int readAnnotationValue(int v, final char[] buf, final String name,
                                     final AnnotationVisitor av) {
         int i;

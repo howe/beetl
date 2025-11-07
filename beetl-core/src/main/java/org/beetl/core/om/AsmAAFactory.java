@@ -1,11 +1,12 @@
 package org.beetl.core.om;
 
 import org.beetl.core.om.asm.AsmBeanFactory;
+import org.beetl.core.util.JavaVersion;
 
 import java.lang.reflect.Modifier;
 
 /**
- * 一个字节码增强来访问属性
+ * 一个字节码增强来访问属性,支持对Java Bean的访问增强，不支持Java Record（依然采用反射访问）
  *
  * @author xiandafu
  */
@@ -24,6 +25,10 @@ public class AsmAAFactory extends DefaultAAFactory {
 
     @Override
     protected AttributeAccess registerClass(Class c) {
+		if(JavaVersion.supportRecord()&&c.isRecord()){
+			return RecordBeanAA.INSTANCE;
+		}
+
         if (Modifier.isPublic(c.getModifiers())) {
             AttributeAccess aa = asmBeanFactory.generateBean(c);
             classAttrs.put(c, aa);

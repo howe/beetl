@@ -36,6 +36,8 @@ package org.beetl.core.om;
  * <li>普通PoJo对象,</li>
  * </ul>
  *
+ * 开发者可以设置defaultAAFactory为DefaultAAFactory子类，重载buildFiledAccessor或者registerClass 以实现扩展，比如"AsmAAFactory"
+ *
  * @author xiandafu
  */
 public class AABuilder {
