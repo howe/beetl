@@ -11,6 +11,7 @@
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-release</artifactId>
     <version>3.20.0.RELEASE</version>
+    <name>${project.artifactId}</name>
     <packaging>pom</packaging>
     <modules>
         <!-- 默认选项，采用antlr4.9，兼容antlr4.7，4.8-->

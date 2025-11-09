@@ -13,6 +13,7 @@
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-test</artifactId>
     <version>3.20.0.RELEASE</version>
+    <name>${project.artifactId}</name>
     <properties>
         <maven.deploy.skip>true</maven.deploy.skip>
     </properties>

@@ -7,11 +7,13 @@
     <groupId>com.ibeetl</groupId>
     <artifactId>antlr-support</artifactId>
     <version>3.20.0.RELEASE</version>
+    <name>${project.artifactId}</name>
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>beetl-parent</artifactId>
         <version>3.20.0.RELEASE</version>
     </parent>
+
     <packaging>pom</packaging>
     <modules>
         <!-- 采用antlr4.5，兼容antlr4.6-->

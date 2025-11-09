@@ -12,6 +12,7 @@
     <artifactId>beetl-classic-integration</artifactId>
     <version>3.20.0.RELEASE</version>
     <packaging>pom</packaging>
+    <name>${project.artifactId}</name>
     <modules>
         <module>beetl-spring-classic</module>
         <module>beetl-spring-boot-starter-classic</module>

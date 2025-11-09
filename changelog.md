@@ -30,3 +30,7 @@
 * 模板和脚本支持debug
 * onlne纳入工程模块
 * 新增 http://ibeetl.com/beetlonline/script.html  用来运行和调试脚本
+
+# 3.20.0
+
+* 增加对JDK16 新类型Record的支持

@@ -13,6 +13,7 @@
     <groupId>com.ibeetl</groupId>
     <artifactId>template-benchmark</artifactId>
     <version>3.20.0.RELEASE</version>
+    <name>${project.artifactId}</name>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <jmh.version>1.11.2</jmh.version>

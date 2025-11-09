@@ -13,6 +13,7 @@
     <groupId>com.ibeetl</groupId>
     <artifactId>servlet-support</artifactId>
     <version>3.20.0.RELEASE</version>
+    <name>${project.artifactId}</name>
     <packaging>pom</packaging>
     <modules>
         <!--  传统servlet api -->

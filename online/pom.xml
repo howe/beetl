@@ -12,6 +12,7 @@
     <groupId>com.ibeetl</groupId>
     <artifactId>online</artifactId>
     <version>3.20.0.RELEASE</version>
+    <name>${project.artifactId}</name>
     <packaging>war</packaging>
     <properties>
         <maven.deploy.skip>true</maven.deploy.skip>

@@ -13,6 +13,7 @@
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-integration</artifactId>
     <version>3.20.0.RELEASE</version>
+    <name>${project.artifactId}</name>
     <modules>
         <module>beetl-springboot-starter-jdk17</module>
         <module>beetl-spring-jdk17</module>
