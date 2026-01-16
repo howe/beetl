@@ -254,6 +254,7 @@ public class Configuration {
     }
 
     private void buildDelimeter() {
+		resetHtmlTag();//https://gitee.com/xiandafu/beetl/issues/IDJQHJ
         if (TextUtils.isBlank(placeholderStart) || TextUtils.isBlank(placeholderEnd)) {
             throw new IllegalArgumentException("占位符不能为空");
         }
