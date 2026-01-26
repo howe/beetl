@@ -21,7 +21,9 @@ import javax.script.ScriptEngine;
 import javax.script.ScriptEngineManager;
 import javax.script.SimpleBindings;
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -55,12 +57,130 @@ class Test {
 			}
 		});
 		StringTemplateResourceLoader loader = new StringTemplateResourceLoader();
-		String str ="${b=='b',and}";
+		String str ="${'b'==b-1,and}";
 //		String str ="${'a'}";
 		Template t = gt.getTemplate(str,loader);
 		t.binding("b",1);
 		System.out.println(t.render());
 	}
+
+	public static void print(String a){
+		System.out.println(a);
+	}
+
+	public void  set(String a,Context ctx){
+		System.out.println(a+ctx.gt);
+	}
+
+	public static class SQLEngine extends DefaultTemplateEngine {
+
+
+		protected AntlrProgramBuilder getAntlrBuilder(GroupTemplate groupTemplate) {
+			GrammarCreator grammarCreator = this.getGrammarCreator(groupTemplate);
+			return new SQLProgramBuilder(groupTemplate, grammarCreator);
+		}
+	}
+
+	public static class SQLProgramBuilder extends AntlrProgramBuilder {
+
+		public SQLProgramBuilder(GroupTemplate gt, GrammarCreator gc) {
+			super(gt, gc);
+		}
+
+		@Override
+		protected Statement parseTextOutputSt(BeetlParser.TextOutputStContext ctx) {
+			PlaceholderST st = (PlaceholderST) super.parseTextOutputSt(ctx);
+			if (st.getFormat()!=null&&st.getFormat().getName().equals("and") ) {
+				if (st.expression instanceof CompareExpression) {
+					CompareExpression compareExpression = (CompareExpression) st.expression;
+					Expression left = compareExpression.a;
+					Expression right = compareExpression.b;
+					int mode = compareExpression.compareMode;
+					//检测条件
+
+					if (left instanceof Literal ) {
+						VarRef ref = deepFind(right);
+						if(ref!=null){
+							return newPlaceholderStatement(st,right,ref,(Literal) left,st.getFormat().getName(),mode);
+						}
+
+					}else if(right instanceof Literal){
+						VarRef ref = deepFind(left);
+						if(ref!=null){
+							return newPlaceholderStatement(st,left,ref,(Literal) right,st.getFormat().getName(),mode);
+						}
+
+					}
+				}else {
+					VarRef  ref = deepFind(st.expression);
+					if(ref!=null){
+						int mode = CompareExpression.EQUAL;
+						String formatName = "and";
+						Literal literal = new Literal(ref.firstToken.text,ref.token);
+						return newPlaceholderStatement(st,ref,ref,literal,formatName,mode);
+					}
+
+				}
+
+			}
+			//其他情况返回默认的或者抛出异常
+			return st;
+		}
+		protected  PlaceholderST newPlaceholderStatement(PlaceholderST old,Expression expression,VarRef ref,Literal literal,String formatName,int mode){
+
+			//将原来的简单表达式转化为 b=='b' -->  isNotEmpty(b)?('and b='+b)
+			//isNotEmpty(b)
+			FunctionExpression condition = new FunctionExpression("isNotEmpty", new Expression[]{expression}, null, false, null, ref.token);
+			//'and b='+b
+			Literal colLiteral= new Literal(formatName+" "+literal+"=",literal.token);
+			ArthExpression arthExpression = new ArthExpression(colLiteral,expression,ArthExpression.PLUS,ref.token);
+			//null
+			Literal nullLiteral= new Literal("",ref.token);
+			//isEmpty(b)?null: ('and b='+b)
+			TernaryExpression ternaryExpression = new TernaryExpression(condition,arthExpression,null,ref.token);
+			PlaceholderST  newSt = new PlaceholderST(ternaryExpression,null,old.token);
+			return newSt;
+		}
+
+
+		protected VarRef deepFind(Expression expression) {
+			if(expression instanceof  VarRef){
+				return (VarRef)expression;
+			}
+
+			Field[] fields =expression.getClass().getFields();
+			List<Expression> expressionList = new ArrayList<>();
+			for(Field field:fields){
+				field.setAccessible(true);
+				Object value = null;
+				try{
+					 value = field.get(expression);
+				}catch (Exception re){
+					throw new RuntimeException(re);
+				}
+
+				if(value instanceof Expression){
+					if(value instanceof VarRef){
+						return (VarRef)value;
+					}else{
+						expressionList.add((Expression)value);
+					}
+				}
+
+			}
+			for(Expression child:expressionList){
+				VarRef varRef = deepFind(child);
+				if(varRef!=null){
+					return varRef;
+				}
+			}
+			return null;
+
+		}
+	}
+
+
+
 	public static void debugTest() throws Exception{
 		Configuration conf = Configuration.defaultConfiguration();
 		conf.setEngine("org.beetl.core.debug.DebugTemplateEngine");
@@ -102,65 +222,6 @@ class Test {
 		simpleBindings.put("b",1);
 		Map ret = (Map)beetlEngine.eval("${b='b'}",simpleBindings);
 		System.out.println(ret);
-	}
-	public static void print(String a){
-		System.out.println(a);
-	}
-
-	public void  set(String a,Context ctx){
-		System.out.println(a+ctx.gt);
-	}
-
-	public static class SQLEngine extends DefaultTemplateEngine {
-
-
-		protected AntlrProgramBuilder getAntlrBuilder(GroupTemplate groupTemplate) {
-			GrammarCreator grammarCreator = this.getGrammarCreator(groupTemplate);
-			return new SQLProgramBuilder(groupTemplate, grammarCreator);
-		}
-	}
-
-	public static class SQLProgramBuilder extends AntlrProgramBuilder {
-
-		public SQLProgramBuilder(GroupTemplate gt, GrammarCreator gc) {
-			super(gt, gc);
-		}
-
-		@Override
-		protected Statement parseTextOutputSt(BeetlParser.TextOutputStContext ctx) {
-			PlaceholderST st = (PlaceholderST) super.parseTextOutputSt(ctx);
-			if (st.getFormat()!=null&&st.getFormat().getName().equals("and") && st.expression instanceof CompareExpression) {
-				CompareExpression compareExpression = (CompareExpression) st.expression;
-				Expression left = compareExpression.a;
-				Expression right = compareExpression.b;
-				int mode = compareExpression.compareMode;
-				//检测条件
-				if (left instanceof Literal && right instanceof VarRef) {
-					return newPlaceholderStatement(st,(VarRef) right,(Literal) left,st.getFormat().getName(),mode);
-				}else if(left instanceof VarRef  && right instanceof Literal){
-					return newPlaceholderStatement(st,(VarRef) left,(Literal) right,st.getFormat().getName(),mode);
-				}else{
-					return st;
-				}
-			}
-
-			return st;
-		}
-		protected  PlaceholderST newPlaceholderStatement(PlaceholderST old,VarRef ref,Literal literal,String formatName,int mode){
-			String varName = ref.token.text;
-			//将原来的简单表达式转化为 b=='b' -->  isNotEmpty(b)?('and b='+b)
-			//isEmpty(b)
-			FunctionExpression condition = new FunctionExpression("isNotEmpty", new Expression[]{ref}, null, false, null, ref.token);
-			//'and b='+b
-			Literal colLiteral= new Literal(formatName+" "+literal+"=",literal.token);
-			ArthExpression arthExpression = new ArthExpression(colLiteral,ref,ArthExpression.PLUS,ref.token);
-			//null
-			Literal nullLiteral= new Literal("",ref.token);
-			//isEmpty(b)?null: ('and b='+b)
-			TernaryExpression ternaryExpression = new TernaryExpression(condition,arthExpression,null,ref.token);
-			PlaceholderST  newSt = new PlaceholderST(ternaryExpression,null,old.token);
-			return newSt;
-		}
 	}
 
 }

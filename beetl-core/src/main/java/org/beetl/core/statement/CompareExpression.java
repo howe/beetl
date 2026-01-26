@@ -38,12 +38,12 @@ import org.beetl.core.misc.ALU;
  */
 public class CompareExpression extends Expression {
 
-	static protected  final short EQUAL = 0;
-	static protected final short NOT_EQUAL = 1;
-	static protected final short LARGE = 2;
-	static protected final short LARGE_EQUAL = 3;
-	static protected final short LESS = 4;
-	static protected final short LESS_EQUAL = 5;
+	static public   final short EQUAL = 0;
+	static public final short NOT_EQUAL = 1;
+	static public final short LARGE = 2;
+	static public final short LARGE_EQUAL = 3;
+	static public final short LESS = 4;
+	static public final short LESS_EQUAL = 5;
 
     public short compareMode = EQUAL;
 
