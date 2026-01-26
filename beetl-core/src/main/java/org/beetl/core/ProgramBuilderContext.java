@@ -148,7 +148,7 @@ public class ProgramBuilderContext {
 		varDesc.where.add(where);
 	}
 
-	protected GrammarToken hasDefined(String varName) {
+	public GrammarToken hasDefined(String varName) {
 		BlockEnvContext scope = current;
 		while (scope != null) {
 			VarDescription varDesc = scope.getVarDescrption(varName);

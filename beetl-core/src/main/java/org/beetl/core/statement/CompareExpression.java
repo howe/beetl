@@ -45,7 +45,7 @@ public class CompareExpression extends Expression {
 	static protected final short LESS = 4;
 	static protected final short LESS_EQUAL = 5;
 
-    protected short compareMode = EQUAL;
+    public short compareMode = EQUAL;
 
     public Expression a;
     public Expression b;

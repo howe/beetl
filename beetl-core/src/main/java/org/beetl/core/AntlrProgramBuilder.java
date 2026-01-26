@@ -126,7 +126,7 @@ public class AntlrProgramBuilder {
         safeParameters.add("isNotEmpty");
     }
 
-    GrammarCreator gc;
+    protected  GrammarCreator gc;
 
     public AntlrProgramBuilder(GroupTemplate gt, GrammarCreator gc) {
         this.gt = gt;
