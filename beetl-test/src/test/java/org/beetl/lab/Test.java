@@ -21,10 +21,7 @@ import javax.script.ScriptEngine;
 import javax.script.ScriptEngineManager;
 import javax.script.SimpleBindings;
 import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -57,10 +54,11 @@ class Test {
 			}
 		});
 		StringTemplateResourceLoader loader = new StringTemplateResourceLoader();
-		String str ="${'b'==b-1,and}";
+		String str ="${'table.b'==1-b,and}";
 //		String str ="${'a'}";
 		Template t = gt.getTemplate(str,loader);
 		t.binding("b",1);
+		t.binding("a",10);
 		System.out.println(t.render());
 	}
 
@@ -100,12 +98,14 @@ class Test {
 
 					if (left instanceof Literal ) {
 						VarRef ref = deepFind(right);
+						ref.hasSafe =true;
 						if(ref!=null){
 							return newPlaceholderStatement(st,right,ref,(Literal) left,st.getFormat().getName(),mode);
 						}
 
 					}else if(right instanceof Literal){
 						VarRef ref = deepFind(left);
+						ref.hasSafe =true;
 						if(ref!=null){
 							return newPlaceholderStatement(st,left,ref,(Literal) right,st.getFormat().getName(),mode);
 						}
@@ -113,11 +113,13 @@ class Test {
 					}
 				}else {
 					VarRef  ref = deepFind(st.expression);
+
 					if(ref!=null){
+//						ref.hasSafe =true;
 						int mode = CompareExpression.EQUAL;
 						String formatName = "and";
 						Literal literal = new Literal(ref.firstToken.text,ref.token);
-						return newPlaceholderStatement(st,ref,ref,literal,formatName,mode);
+						return newPlaceholderStatement(st,st.expression,ref,literal,formatName,mode);
 					}
 
 				}
@@ -130,7 +132,12 @@ class Test {
 
 			//将原来的简单表达式转化为 b=='b' -->  isNotEmpty(b)?('and b='+b)
 			//isNotEmpty(b)
-			FunctionExpression condition = new FunctionExpression("isNotEmpty", new Expression[]{expression}, null, false, null, ref.token);
+
+			//改成安全输出
+			VarRef newRef = new VarRef(ref.attributes,true,null,ref.token);
+			newRef.setVarIndex(ref.getVarIndex());
+
+			FunctionExpression condition = new FunctionExpression("isNotEmpty", new Expression[]{newRef}, null, false, null, ref.token);
 			//'and b='+b
 			Literal colLiteral= new Literal(formatName+" "+literal+"=",literal.token);
 			ArthExpression arthExpression = new ArthExpression(colLiteral,expression,ArthExpression.PLUS,ref.token);
@@ -165,6 +172,12 @@ class Test {
 					}else{
 						expressionList.add((Expression)value);
 					}
+				}else if(value.getClass().isArray()&&value.getClass().getComponentType()==Expression.class){
+					Expression[] expressions = (Expression[])value;
+					if(expressions.length>0&&expressions[0] instanceof VarRef){
+						return (VarRef)expressions[0];
+					}
+					expressionList.addAll(Arrays.asList(expressions));
 				}
 
 			}
