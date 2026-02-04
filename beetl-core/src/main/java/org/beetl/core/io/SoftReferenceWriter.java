@@ -4,7 +4,7 @@ import java.lang.ref.SoftReference;
 
 /**
  * 一个缓存Writer,降低内存每次分配和扩展,能较大程度提高性能。 使用风险是如果toString或者close方法没有被调用，
- * 则渲染内容会被保存,因此需要调用toString或者close
+ * 则渲染内容会被保存,因此需要调用close
  * <pre>
  * try(SoftReferenceWriter sw = SoftReferenceWriter.local()){
  * 			template.renderTo(sw);
@@ -69,7 +69,6 @@ public class SoftReferenceWriter extends  NoLockStringWriter{
 	@Override
 	public String toString() {
 		String str =  new String(buf, 0, pos);
-		clearCache();
 		return  str;
 	}
 

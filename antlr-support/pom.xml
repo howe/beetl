@@ -6,12 +6,12 @@
 
     <groupId>com.ibeetl</groupId>
     <artifactId>antlr-support</artifactId>
-    <version>3.20.1.RELEASE</version>
+    <version>3.20.2.RELEASE</version>
     <name>${project.artifactId}</name>
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>beetl-parent</artifactId>
-        <version>3.20.1.RELEASE</version>
+        <version>3.20.2.RELEASE</version>
     </parent>
 
     <packaging>pom</packaging>

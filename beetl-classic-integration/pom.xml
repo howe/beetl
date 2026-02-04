@@ -6,11 +6,11 @@
     <parent>
         <groupId>com.ibeetl</groupId>
         <artifactId>beetl-parent</artifactId>
-        <version>3.20.1.RELEASE</version>
+        <version>3.20.2.RELEASE</version>
     </parent>
     <groupId>com.ibeetl</groupId>
     <artifactId>beetl-classic-integration</artifactId>
-    <version>3.20.1.RELEASE</version>
+    <version>3.20.2.RELEASE</version>
     <packaging>pom</packaging>
     <name>${project.artifactId}</name>
     <modules>
@@ -25,12 +25,12 @@
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl</artifactId>
-            <version>3.20.1.RELEASE</version>
+            <version>3.20.2.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>com.ibeetl</groupId>
             <artifactId>beetl-servlet-ext</artifactId>
-            <version>3.20.1.RELEASE</version>
+            <version>3.20.2.RELEASE</version>
         </dependency>
     </dependencies>
 
